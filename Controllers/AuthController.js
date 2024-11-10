@@ -15,13 +15,16 @@ exports.signUp = async (req, res) => {
     // Hash the password
     const hashedPassword = await bcrypt.hash(password, 10);
 
+    const dateOnly = new Date(birthDate);
+    dateOnly.setUTCHours(0, 0, 0, 0);
+
     // Create a new user
     const newUser = new User({
       name,
       email,
       password: hashedPassword,
       phoneNumber,
-      birthDate,
+      birthDate:dateOnly,
     });
 
     // Save the user to the database
