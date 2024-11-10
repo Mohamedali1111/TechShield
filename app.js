@@ -17,7 +17,7 @@ async function main() {
   await mongoose.connect('mongodb+srv://MohamedAli:vWCbEcaVCWK7Efy4@techshield.35slo.mongodb.net/?retryWrites=true&w=majority&appName=TechShield')
   .then(()=>{
     app.listen(port, () => {
-        console.log(`data base connected and working on http://localhost:${port}/`)
+        console.log(`data base connected and server is working on http://localhost:${port}/`)
       })
 
 
