@@ -36,3 +36,29 @@ exports.signUp = async (req, res) => {
     res.status(500).json({ message: 'An error occurred', error });
   }
 };
+
+exports.signIn = async (req,res)=>{
+
+    const { email, password } = req.body;
+
+    try {
+      // Check if the user exists
+      const user = await User.findOne({ email });
+      if (!user) return res.status(400).json({ message: 'Invalid email or password' });
+  
+      // Validate the password
+      const isMatch = await user.isValidPassword(password);
+      if (!isMatch) return res.status(400).json({ message: 'Invalid email or password' });
+  
+      // Store user data in session
+      req.session.user = {
+        id: user._id,
+        email: user.email
+      };
+  
+      res.json({ message: 'Login successful', user: req.session.user });
+    } catch (err) {
+        //handle server errors 
+      res.status(500).json({ message: 'Internal Server error'});
+    }
+}

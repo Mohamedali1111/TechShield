@@ -5,4 +5,6 @@ const authController = require('../controllers/AuthController');
 // POST route for sign-up
 router.post('/signup', authController.signUp);
 
+router.post('/signin',authController.signIn);
+
 module.exports = router;
