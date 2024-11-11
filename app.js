@@ -6,7 +6,21 @@ const port = process.env.port
 const mongoose = require('mongoose');
 const authRoutes = require ('./routes/auth')
 const mainRoutes= require('./routes/mainroutes')
+const session = require('express-session');
+const crypto = require('crypto');
 
+
+// Generate a secure random secret key
+const secretKey = crypto.randomBytes(64).toString('hex');
+
+app.use(session({
+  secret: secretKey,
+  resave: false,
+  saveUninitialized: true,
+  cookie: { 
+    maxAge: 12 * 60 * 60 * 1000 // 12 hours in milliseconds
+  }
+}));
 
 //MiddleWare 
 app.use(express.json()); 
