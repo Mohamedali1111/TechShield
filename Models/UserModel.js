@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const bcrypt = require('bcrypt');
 
 const userSchema = new mongoose.Schema({
   name: {
@@ -27,6 +28,11 @@ const userSchema = new mongoose.Schema({
     required: true,
   },
 });
+
+// Compare password to the hashed one method
+userSchema.methods.isValidPassword = function (password) {
+    return bcrypt.compare(password, this.password);
+  };
 
 const User = mongoose.model('User', userSchema);
 module.exports = User;
