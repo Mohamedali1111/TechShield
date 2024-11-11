@@ -7,8 +7,12 @@ const mongoose = require('mongoose');
 const authRoutes = require ('./routes/auth')
 const mainRoutes= require('./routes/mainroutes')
 
+
 //MiddleWare 
 app.use(express.json()); 
+
+//serve static files 
+app.use(express.static('public'));
 
 //auth route 
 app.use('/auth', authRoutes); 
