@@ -5,6 +5,7 @@ const app = express()
 const port = process.env.port
 const mongoose = require('mongoose');
 const authRoutes = require ('./routes/auth')
+const mainRoutes= require('./routes/mainroutes')
 
 //MiddleWare 
 app.use(express.json()); 
@@ -12,11 +13,10 @@ app.use(express.json());
 //auth route 
 app.use('/auth', authRoutes); 
 
+//mainroute
+app.use('/home',mainRoutes)
 
 
-app.get('/', (req, res) => {
-  res.send('Hello World!')
-})
 
 
 
