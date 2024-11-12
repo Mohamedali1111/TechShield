@@ -26,6 +26,7 @@ section{
     background-size: cover;
     background-position: center;
     animation: animateBg 5s linear infinite ;
+    filter: brightness(80%);
 }
 /* @keyframes animateBg{
     100%{
@@ -143,6 +144,7 @@ button{
     color: #000;
     font-weight: 500;
 
+
 }
 
 .register-link{
@@ -151,6 +153,9 @@ button{
     text-align: center;
     margin: 25px 0 10px;
 
+}
+button:hover{
+    background-color: rgb(42, 136, 224);
 }
 
 .register-link p a{
