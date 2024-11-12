@@ -7,3 +7,7 @@ exports.LoadSignUp=(req,res)=>{
 exports.LoadHome=(req,res)=>{
     res.sendFile(path.join(__dirname, '../views/index.html'));
 }
+
+exports.LoadMailPhishing=(req,res)=>{
+    res.sendFile(path.join(__dirname, '../views/mailPhishing.html'));
+}

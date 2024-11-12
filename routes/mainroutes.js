@@ -7,4 +7,5 @@ router.get('/signup', MainController.LoadSignUp);
 
 router.get('/', MainController.LoadHome);
 
+router.get('/mail', MainController.LoadMailPhishing);
 module.exports = router;
