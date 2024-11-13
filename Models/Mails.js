@@ -29,7 +29,10 @@ const fakeMailSchema = new mongoose.Schema({
     type: Boolean,
     required: true,
     default: true,
-  }
+  },
+  level: { 
+    type: String, 
+     required: true },
 });
 
 const FakeMail = mongoose.model('FakeMail', fakeMailSchema);
