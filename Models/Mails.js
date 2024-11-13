@@ -1,0 +1,37 @@
+const mongoose = require('mongoose');
+
+const fakeMailSchema = new mongoose.Schema({
+  title: {
+    type: String,
+    required: true,
+  },
+  sender: {
+    type: String,
+    required: true,
+  },
+  textBeforeUrl: {
+    type: String,
+    required: true,
+  },
+  url: {
+    type: String,
+    required: true,
+  },
+  textAfterUrl: {
+    type: String,
+    required: true,
+  },
+  violatedPrinciples: {
+    type: [String],
+    required: true,
+  },
+  fake: {
+    type: Boolean,
+    required: true,
+    default: true,
+  }
+});
+
+const FakeMail = mongoose.model('FakeMail', fakeMailSchema);
+
+module.exports = FakeMail;
