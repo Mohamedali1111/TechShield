@@ -61,3 +61,17 @@ const render = function (data) {
 };
 
 render(data);
+// Injected window.emailData from EJS
+if (window.emailData) {
+  render(window.emailData);
+}
+
+//handle email click
+function handleEmailClick(emailId) {
+  fetch(`/home/email/${emailId}`, {
+    method: "POST",
+  }).then(response => {
+    // handle hena b'a
+    console.log(`Email ${emailId} clicked and logged.`);
+  }).catch(error => console.error("Error handling email click:", error));
+}
