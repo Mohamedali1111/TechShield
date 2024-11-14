@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Viewer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"><script type="module" src="https://unpkg.com/ionicons@latest/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule="" src="https://unpkg.com/ionicons@latest/dist/ionicons/ionicons.js"></script>
+    
+</head>
+
+<style>
+
+</style>
+<body>
+    <section>
+        <header class="header">
+          <div class="left-area flex">
+            <div class="menu hover">
+              <span class="icon"></span>
+              <span class="icon"></span>
+              <span class="icon"></span>
+            </div>
+            <img src="/images/logo-24.png" alt="logo" />
+            <span class="mail-text">Gmail</span>
+          </div>
+        
+          <div class="right-area flex">
+            <ion-icon name="help-circle-outline" class="hover"></ion-icon>
+            <ion-icon name="settings-outline" class="hover"></ion-icon>
+            <ion-icon name="apps" class="hover"></ion-icon>
+            <img src="/images/man.jpg" alt="user-photo" />
+          </div>
+        </header>
+        <nav>
+          <div class="nav_container">
+            <div class="nav_top">
+              <span> <ion-icon name="pencil"></ion-icon> Compose</span>
+            </div>
+            <div class="nav_middle">
+              <ul>
+                <li>
+                  <a href="#">
+                    <ion-icon name="image-outline"></ion-icon>
+                    Inbox
+                  </a>
+                  <span>4</span>
+                </li>
+                <li>
+                  <a href="#">
+                    <ion-icon name="star-outline"></ion-icon>
+                    Starred
+                  </a>
+                </li>
+                <li>
+                  <a href="#">
+                    <ion-icon name="time-outline"></ion-icon>
+                    Snoozed
+                  </a>
+                </li>
+                <li>
+                  <a href="#">
+                    <ion-icon name="send-outline"></ion-icon>
+                    Sent
+                  </a>
+                </li>
+                <li>
+                  <a href="#">
+                    <ion-icon name="document-outline"></ion-icon>
+                    Draft
+                  </a>
+                </li>
+                <li>
+                  <a href="#">
+                    <ion-icon name="chevron-down-outline"></ion-icon>
+                    More
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div class="nav_bottom">
+              <span>Labels</span>
+              <ion-icon name="add" class="hover"></ion-icon>
+            </div>
+          </div>
+        </nav>
+
+ <!-- Main Content -->
+<main class="main-content">
+    <div class="email-header">
+        <h2 class="subject">Phishing Email Example</h2>
+        <div class="sender-info">
+            <p><strong>From:</strong> suspicious@example.com</p>
+            <p><strong>To:</strong> user@example.com</p>
+        </div>
+        <div class="email-actions">
+            <ion-icon name="reply-outline"></ion-icon>
+            <ion-icon name="share-outline"></ion-icon>
+            <ion-icon name="trash-outline"></ion-icon>
+        </div>
+    </div>
+    <hr>
+    <div class="email-body">
+        <p>Dear User,</p>
+        <p>We noticed unusual activity on your account. Please click the link below to verify your details.</p>
+        <p><a href="#">Verify Account</a></p>
+        <p>Regards,<br>Phishing Team</p>
+        
+        <div class="embedded-images">
+            <img src="/images/testimonial-1.jpg" alt="Suspicious Image 1">
+            <img src="/images/testimonial-1.jpg" alt="Suspicious Image 2">
+        </div>
+
+        <!-- Attachment -->
+        <div class="attachments">
+            <h3>Attachments:</h3>
+            <div class="attachment-item">
+                <ion-icon name="document-outline"></ion-icon>
+                <span>malicious_document.pdf</span>
+            </div>
+            <div class="attachment-item">
+                <ion-icon name="image-outline"></ion-icon>
+                <span>suspicious_image.jpg</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-actions">
+        <button class="btn report-btn" onclick="openReportPopup()">
+            <ion-icon name="alert-circle-outline"></ion-icon> Report as Phishing
+        </button>
+        <button class="btn not-phishing-btn"><ion-icon name="checkmark-circle-outline"></ion-icon> Not Phishing</button>
+    </div>
+</main>
+
+    </section>
+
+
+
+<!-- Popup -->
+<div id="reportPopup" class="popup-overlay">
+    <div class="popup-content">
+        <h3>Report as Phishing</h3>
+        <p>Select up to 4 reasons:</p>
+        
+        <form id="reportForm" class="report-form">
+            <div class="checkbox-grid">
+        
+                <label>
+                    <input type="checkbox" name="reason" value="Generic greeting" onclick="limitSelection()"> Generic greeting
+                </label>
+                <label>
+                    <input type="checkbox" name="reason" value="Generic greeting" onclick="limitSelection()"> Generic greeting
+                </label> <label>
+                    <input type="checkbox" name="reason" value="Generic greeting" onclick="limitSelection()"> Generic greeting
+                </label> <label>
+                    <input type="checkbox" name="reason" value="Generic greeting" onclick="limitSelection()"> Generic greeting
+                </label> <label>
+                    <input type="checkbox" name="reason" value="Generic greeting" onclick="limitSelection()"> Generic greeting
+                </label> <label>
+                    <input type="checkbox" name="reason" value="Generic greeting" onclick="limitSelection()"> Generic greeting
+                </label> <label>
+                    <input type="checkbox" name="reason" value="Generic greeting" onclick="limitSelection()"> Generic greeting
+                </label> <label>
+                    <input type="checkbox" name="reason" value="Generic greeting" onclick="limitSelection()"> Generic greeting
+                </label> <label>
+                    <input type="checkbox" name="reason" value="Generic greeting" onclick="limitSelection()"> Generic greeting
+                </label>
+            </div>
+        </form>
+
+       
+        <p id="selectionStatus" class="selection-status"></p>
+        <button id="submitReportBtn" class="btn" onclick="submitReport()" disabled>Submit</button>
+        <button onclick="closeReportPopup()" class="cancel-btn">Cancel</button>
+    </div>
+</div>
+</body>
+
+</html>
