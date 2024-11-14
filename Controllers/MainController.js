@@ -11,3 +11,18 @@ exports.LoadHome=(req,res)=>{
 exports.LoadMailPhishing=(req,res)=>{
     res.sendFile(path.join(__dirname, '../views/mailPhishing.html'));
 }
+
+
+
+const FakeMail = require('../Models/Mails');
+
+exports.loadMailPhishing = async (req, res) => {
+  try {
+    // Fetch 4 random emails from the database
+    const emails = await FakeMail.aggregate([{ $sample: { size: 4 } }]);
+    res.render('mailPhishing', { emails });
+  } catch (error) {
+    console.error("Error loading emails:", error);
+    res.status(500).send("Error loading emails");
+  }
+};
