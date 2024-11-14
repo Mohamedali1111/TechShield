@@ -8,7 +8,7 @@ const authRoutes = require ('./routes/auth')
 const mainRoutes= require('./routes/mainroutes')
 const session = require('express-session');
 const crypto = require('crypto');
-
+const path = require('path');
 
 // Generate a secure random secret key
 const secretKey = crypto.randomBytes(64).toString('hex');
@@ -27,6 +27,10 @@ app.use(express.json());
 
 //serve static files 
 app.use(express.static('public'));
+
+// Set EJS as the view engine
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
 
 //auth route 
 app.use('/auth', authRoutes); 
