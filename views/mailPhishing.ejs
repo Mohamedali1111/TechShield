@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phishing Emails</title>
+  <link rel="stylesheet" href="/css/mailPhishing.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
+</head>
+<body>
+  <section>
+    <header>
+      <h1>Inbox</h1>
+    </header>
+    <main class="main_content">
+      <div class="messages_area">
+        <% emails.forEach((email) => { %>
+          <div class="messages">
+            <div class="messages_left">
+              <div class="check check_2">
+                <img src="/images/checkbox.png" alt="Checkbox" />
+                <span> <ion-icon name="checkmark"></ion-icon> </span>
+              </div>
+              <ion-icon name="star-outline" class="hover star"></ion-icon>
+              <span><%= email.sender %></span>
+            </div>
+            <div class="messages_content"><%= email.message %></div>
+            <div class="messages_date"><%= email.date %></div>
+            <div class="actions">
+              <button onclick="markAsFake('<%= email._id %>')">Mark as Fake</button>
+              <button onclick="markAsReal('<%= email._id %>')">Mark as Real</button>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </main>
+  </section>
+  <script>
+    // Function to handle marking an email as fake
+    function markAsFake(emailId) {
+      axios.post(`/mark-fake`, { id: emailId })
+        .then(response => {
+          alert("Marked as fake");
+        })
+        .catch(error => {
+          console.error("Error marking email as fake:", error);
+        });
+    }
+
+    // Function to handle marking an email as real
+    function markAsReal(emailId) {
+      axios.post(`/mark-real`, { id: emailId })
+        .then(response => {
+          alert("Marked as real");
+        })
+        .catch(error => {
+          console.error("Error marking email as real:", error);
+        });
+    }
+  </script>
+</body>
+</html>

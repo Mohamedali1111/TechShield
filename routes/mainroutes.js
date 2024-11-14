@@ -8,4 +8,8 @@ router.get('/signup', MainController.LoadSignUp);
 router.get('/', MainController.LoadHome);
 
 router.get('/mail', MainController.LoadMailPhishing);
+
+router.get('/mailPhishing', MainController.loadMailPhishing);
+
+
 module.exports = router;
