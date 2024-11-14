@@ -1,13 +1,13 @@
 const express = require('express');
 const router = express.Router();
-const MainController = require('../controllers/MainController');
+const MainController = require('../Controllers/MainController');
 
 // GET route for sign-up
 router.get('/signup', MainController.LoadSignUp);
 
 router.get('/', MainController.LoadHome);
 
-router.get('/mail', MainController.LoadMailPhishing);
+// router.get('/mail', MainController.LoadMailPhishing);
 
 router.get('/mailPhishing', MainController.loadMailPhishing);
 

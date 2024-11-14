@@ -30,3 +30,20 @@ exports.loadMailPhishing = async (req, res) => {
     res.status(500).send("Error loading emails");
   }
 };
+
+exports.LoadMailBody = async (req, res) => {
+  try {
+    const emailId = req.query.emailId;
+
+    const email = await FakeMail.findById(emailId);
+
+    if (!email) {
+      return res.status(404).send("Email not found");
+    }
+
+    res.render('mailBody', { email });
+  } catch (error) {
+    console.error("Error loading email body:", error);
+    res.status(500).send("Error loading email body");
+  }
+};

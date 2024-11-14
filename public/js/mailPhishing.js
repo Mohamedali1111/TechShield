@@ -1,43 +1,43 @@
 "use strict";
 
-const data = [
-  // 1
-  {
-    sender: "Sadam",
-    date: "Dec, 12",
-    message:
-      " Lorem, ipsum dolor sit amet consectetur adipisicing elit. Autem libero delectus sint delectus sint adipisicing ...",
-  },
-  // 2
-  {
-    sender: "Twitter",
-    date: "Dec, 22",
-    message:
-      " Lorem, ipsum dolor sit amet consectetur adipisicing elit. Autem libero delectus sint delectus sint adipisicing ...",
-  },
-  //  3
-  {
-    sender: "Yahye",
-    date: "Dec, 14",
-    message:
-      " Lorem, ipsum dolor sit amet consectetur adipisicing elit. Autem libero delectus sint delectus sint adipisicing ...",
-  },
-  // 4
-  {
-    sender: "Sadam",
-    date: "Jan, 11",
-    message:
-      " Lorem, ipsum dolor sit amet consectetur adipisicing elit. Autem libero delectus sint delectus sint adipisicing ...",
-  },
-  // 5
-  {
-    sender: "Qadar",
-    date: "Dec, 12",
-    message:
-      " Lorem, ipsum dolor sit amet consectetur adipisicing elit. Autem libero delectus sint delectus sint adipisicing ...",
-  },
+// const data = [
+//   // 1
+//   {
+//     sender: "Sadam",
+//     date: "Dec, 12",
+//     message:
+//       " Lorem, ipsum dolor sit amet consectetur adipisicing elit. Autem libero delectus sint delectus sint adipisicing ...",
+//   },
+//   // 2
+//   {
+//     sender: "Twitter",
+//     date: "Dec, 22",
+//     message:
+//       " Lorem, ipsum dolor sit amet consectetur adipisicing elit. Autem libero delectus sint delectus sint adipisicing ...",
+//   },
+//   //  3
+//   {
+//     sender: "Yahye",
+//     date: "Dec, 14",
+//     message:
+//       " Lorem, ipsum dolor sit amet consectetur adipisicing elit. Autem libero delectus sint delectus sint adipisicing ...",
+//   },
+//   // 4
+//   {
+//     sender: "Sadam",
+//     date: "Jan, 11",
+//     message:
+//       " Lorem, ipsum dolor sit amet consectetur adipisicing elit. Autem libero delectus sint delectus sint adipisicing ...",
+//   },
+//   // 5
+//   {
+//     sender: "Qadar",
+//     date: "Dec, 12",
+//     message:
+//       " Lorem, ipsum dolor sit amet consectetur adipisicing elit. Autem libero delectus sint delectus sint adipisicing ...",
+//   },
 
-];
+// ];
 
 const messages = document.querySelector(".messages_area");
 
