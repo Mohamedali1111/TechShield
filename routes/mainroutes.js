@@ -5,6 +5,8 @@ const MainController = require('../Controllers/MainController');
 // GET route for sign-up
 router.get('/signup', MainController.LoadSignUp);
 
+router.get('/signin', MainController.LoadSignIn);
+
 router.get('/', MainController.LoadHome);
 
 // router.get('/mail', MainController.LoadMailPhishing);
