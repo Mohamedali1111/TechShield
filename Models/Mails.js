@@ -32,9 +32,12 @@ const fakeMailSchema = new mongoose.Schema({
   },
   level: { 
     type: String, 
-     required: true },
+    required: true,
+    enum: ['easy', 'medium', 'hard'] 
+  },
 });
 
-const FakeMail = mongoose.model('FakeMail', fakeMailSchema);
+
+const FakeMail = mongoose.models.FakeMail || mongoose.model('FakeMail', fakeMailSchema);
 
 module.exports = FakeMail;

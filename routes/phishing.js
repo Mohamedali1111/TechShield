@@ -13,3 +13,5 @@ router.get("/MediumLevel",(req,res)=>{
 router.get("/HardLevel",(req,res)=>{
     SimulationController.generateLevel(req,res,"hard");
 })
+
+module.exports = router;

@@ -38,8 +38,7 @@ app.use('/auth', authRoutes);
 
 //main route
 app.use('/home',mainRoutes)
-
-
+ 
 //phishing simulation route 
 app.use('/SimulatePhishing',PhishingRoute)
 

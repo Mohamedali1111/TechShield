@@ -1,4 +1,4 @@
-const FakeMail = require('../models/FakeMail'); // Adjust the path to your model
+const FakeMail = require('../models/Mails'); 
 
 
 
@@ -32,7 +32,7 @@ async function generateLevel(req, res,level) {
     const emailSet = [...fakeEasyEmails, ...realEmail];
 
     const createdSimulation= await createPhishingSimulation(req,emailSet,level);
-    
+
     //assign the new simulation id to the current session 
     req.session.phishing.id=createdSimulation._id;
    
