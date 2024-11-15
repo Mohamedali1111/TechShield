@@ -34,21 +34,6 @@ section{
     }
 } */
 
-.login-box{
-    position: relative;
-    width: 400px;
-    height: 750px;
-    background:transparent;
-    border: 2px solid rgba(255, 255, 255, .5);
-    border-radius: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    backdrop-filter: blur(15px);
-
-
-
-}
 
 h2{
     font-size: 2em;
@@ -221,4 +206,20 @@ button:hover{
     top: -5px;
     color: #fff;
     font-size: 0.8em;
+}
+
+
+
+.login-box {
+    position: relative;
+    width: 400px;
+    height: 750px;
+    background: rgba(0, 0, 0, 0.6); 
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(25px); 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
 }
