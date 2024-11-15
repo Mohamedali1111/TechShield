@@ -16,6 +16,12 @@ exports.LoadMailBody=(req,res)=>{
   res.sendFile(path.join(__dirname, '../views/mailBody.html'));
 }
 
+exports.LoadInstrucions=(req,res)=>{
+  res.sendFile(path.join(__dirname, '../views/phishing-instructions.html'));
+}
+
+
+
 
 
 const FakeMail = require('../Models/Mails');

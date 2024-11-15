@@ -1,0 +1,174 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #0b2b40;
+    color: #e1e8ed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.instructions-section {
+    width: 100%;
+    max-width: 1200px;
+    padding: 40px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #00c7a9;
+    margin-bottom: 20px;
+}
+
+p.intro-text {
+    color: #a8b3c1;
+    font-size: 1.1em;
+    margin-bottom: 40px;
+}
+
+
+.how-it-works,
+.instructions {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+    color: #e1e8ed;
+    text-align: left;
+}
+
+.how-it-works h2,
+.instructions h2 {
+    color: #00c7a9;
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.how-it-works p,
+.instructions p {
+    font-size: 1em;
+    color: #a8b3c1;
+    margin-bottom: 10px;
+}
+
+.how-it-works ul,
+.instructions ol {
+    margin: 15px 0;
+    padding-left: 20px;
+}
+
+.how-it-works li,
+.instructions li {
+    font-size: 1em;
+    color: #e1e8ed;
+    margin: 8px 0;
+}
+
+
+.level-cards {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.level-card {
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    width: 30%;
+    padding: 20px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    color: #e1e8ed;
+    min-width: 250px;
+    flex: 1;
+}
+
+.level-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.level-card h2 {
+    color: #00c7a9;
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.level-card p {
+    font-size: 1em;
+    color: #a8b3c1;
+    margin-bottom: 20px;
+}
+
+.level-card button {
+    padding: 10px 20px;
+    font-size: 1em;
+    color: #0b2b40;
+    background-color: #00c7a9;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.level-card button:hover {
+    background-color: #009b88;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .instructions-section {
+        padding: 20px;
+    }
+
+    .how-it-works,
+    .instructions {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+
+    .level-cards {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .level-card {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.8em;
+    }
+
+    .how-it-works h2,
+    .instructions h2,
+    .level-card h2 {
+        font-size: 1.5em;
+    }
+
+    .intro-text {
+        font-size: 1em;
+    }
+
+    .level-card p {
+        font-size: 0.9em;
+    }
+}
+

@@ -13,5 +13,7 @@ router.get('/mailPhishing', MainController.loadMailPhishing);
 
 router.get('/mailBody', MainController.LoadMailBody);
 
+router.get('/instructions', MainController.LoadInstrucions);
+
 
 module.exports = router;
