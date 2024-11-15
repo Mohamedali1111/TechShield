@@ -31,6 +31,10 @@ async function generateLevel(req, res,level) {
   
     const emailSet = [...fakeEasyEmails, ...realEmail];
 
+    const createdSimulation= await createPhishingSimulation(req,emailSet,level);
+    
+    //assign the new simulation id to the current session 
+    req.session.phishing.id=createdSimulation._id;
    
     return res.status(200).json(emailSet);
   } catch (error) {
