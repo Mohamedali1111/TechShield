@@ -12,7 +12,7 @@ async function handleSubmit(event) {
     };
 
     try {
-        const response = await fetch('/signin', {
+        const response = await fetch('/auth/signin', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
