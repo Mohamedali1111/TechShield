@@ -35,7 +35,7 @@ async function generateLevel(req, res,level) {
 
     //assign the new simulation id to the current session 
     req.session.phishing= {id:createdSimulation._id};
-   console.log(req.session)
+ 
     return res.status(200).json(emailSet);
   } catch (error) {
     console.error('Error generating easy level emails:', error);
@@ -43,46 +43,44 @@ async function generateLevel(req, res,level) {
   }
 }
 
-const PhishingSimulation = require('path/to/phishingSimulationModel'); // Import your phishing simulation model
+
 
 async function SaveResponse(req, res) {
-  try {
-    const { Mailid, answers } = req.body;
-    const userid = req.session.user.id;
-    const simulationid = req.session.phishing.id;
-
-    // Find the PhishingSimulation document using simulationid
-    const phishingSimulation = await PhishingSimulation.findOne({ _id: simulationid, 'user.id': userid });
-
-    if (!phishingSimulation) {
-      return res.status(404).json({ message: 'Phishing simulation not found for this user' });
+    try {
+      const { Mailid, answers } = req.body; 
+      const userid = req.session.user.id; 
+      const simulationid = req.session.phishing.id; 
+  
+      
+      const phishingSimulation = await PhishingSimulation.findOne({ _id: simulationid, userId: userid });
+  
+      if (!phishingSimulation) {
+        return res.status(404).json({ message: 'Phishing simulation not found for this user' });
+      }
+  
+     
+      const mailToUpdate =  phishingSimulation.mails.find(mail => mail.mail.toString() === Mailid);
+  
+      
+        
+        await calculateAccuracy(mailToUpdate,answers); 
+   
+  
+    
+    //   await phishingSimulation.save();
+  
+      return res.status(200).json({ message: 'Response saved successfully' });
+    } catch (error) {
+      console.error('Error saving response:', error);
+      return res.status(500).json({ message: 'Error saving response' });
     }
-
-    // Check if the mail with Mailid already exists in the mails array
-    const existingMail = phishingSimulation.mails.find(mail => mail.mailId.toString() === Mailid);
-
-    if (existingMail) {
-      // If mail exists, update the answers (or other fields as necessary)
-      existingMail.answers = answers;
-    } else {
-      // If mail does not exist, push new mail data into the mails array
-      phishingSimulation.mails.push({
-        mailId: Mailid,
-        answers: answers,
-      });
-    }
-
-    // Save the updated phishingSimulation document
-    await phishingSimulation.save();
-
-    return res.status(200).json({ message: 'Response saved successfully' });
-  } catch (error) {
-    console.error('Error saving response:', error);
-    return res.status(500).json({ message: 'Error saving response' });
   }
+
+async function calculateAccuracy(mailobj,answers){
+    
+    const mail=await FakeMail.findById(mailobj.mail.toString())
+   
 }
-
-
 
 async function createPhishingSimulation(req, mails,level) {
     try {
@@ -123,4 +121,5 @@ async function createPhishingSimulation(req, mails,level) {
 
 module.exports = {
   generateLevel,
+  SaveResponse
 };

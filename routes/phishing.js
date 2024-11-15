@@ -14,4 +14,6 @@ router.get("/HardLevel",(req,res)=>{
     SimulationController.generateLevel(req,res,"hard");
 })
 
+router.post("/submit",SimulationController.SaveResponse)
+
 module.exports = router;
