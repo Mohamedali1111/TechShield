@@ -6,6 +6,7 @@ const port = process.env.port
 const mongoose = require('mongoose');
 const authRoutes = require ('./routes/auth')
 const mainRoutes= require('./routes/mainroutes')
+const PhishingRoute= require('./routes/phishing')
 const session = require('express-session');
 const crypto = require('crypto');
 const path = require('path');
@@ -35,10 +36,12 @@ app.set('views', path.join(__dirname, 'views'));
 //auth route 
 app.use('/auth', authRoutes); 
 
-//mainroute
+//main route
 app.use('/home',mainRoutes)
 
 
+//phishing simulation route 
+app.use('/SimulatePhishing',PhishingRoute)
 
 
 
