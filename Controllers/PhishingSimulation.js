@@ -61,13 +61,14 @@ async function SaveResponse(req, res) {
      
       const mailToUpdate =  phishingSimulation.mails.find(mail => mail.mail.toString() === Mailid);
   
-      
         
-        await calculateAccuracy(mailToUpdate,answers); 
-   
-  
+       const accuracy= await calculateAccuracy(mailToUpdate,answers); 
+       mailToUpdate.accuracy=accuracy;
+
+       phishingSimulation.totalScore= await calculateMainAccuracy(phishingSimulation);
+
     
-    //   await phishingSimulation.save();
+      await phishingSimulation.save();
   
       return res.status(200).json({ message: 'Response saved successfully' });
     } catch (error) {
@@ -77,9 +78,27 @@ async function SaveResponse(req, res) {
   }
 
 async function calculateAccuracy(mailobj,answers){
-    
     const mail=await FakeMail.findById(mailobj.mail.toString())
+    if(!mail.fake&&answers.length===0){
+        return 20;
+    }
+    const violations=mail.violatedPrinciples;
+    let score=0;
+    await answers.forEach(item=>{
+        if(violations.includes(item)){
+            score+=5;
+        }
+    })
+    return score ;
    
+}
+
+async function calculateMainAccuracy(simulation){
+    let score=0;
+await simulation.mails.forEach(mail=>{
+    score+=mail.accuracy;
+})
+return score;
 }
 
 async function createPhishingSimulation(req, mails,level) {
