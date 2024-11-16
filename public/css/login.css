@@ -37,13 +37,14 @@ section{
     position: relative;
     width: 400px;
     height: 450px;
-    background:transparent;
+    background: rgba(0, 0, 0, 0.6); 
     border: 2px solid rgba(255, 255, 255, .5);
     border-radius: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
-    backdrop-filter: blur(15px);
+    backdrop-filter: blur(25px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
 
 
 
@@ -146,6 +147,10 @@ button{
     color: #000;
     font-weight: 500;
 
+}
+
+button:hover{
+    background-color: #00C7A9;
 }
 
 .register-link{
