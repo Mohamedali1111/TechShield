@@ -1,4 +1,4 @@
-const FakeMail = require('../models/Mails'); 
+const FakeMail = require('../Models/Mails'); 
 const PhishingSimulation = require('../Models/PhishingSimulation')
 const mongoose =require('mongoose')
 
@@ -36,7 +36,7 @@ async function generateLevel(req, res,level) {
     //assign the new simulation id to the current session 
     req.session.phishing= {id:createdSimulation._id};
  
-    return res.status(200).json(emailSet);
+    return res.render('mailPhishing', { emails: emailSet });
   } catch (error) {
     console.error('Error generating easy level emails:', error);
     res.status(500).json({ message: 'Error generating easy level emails' });
