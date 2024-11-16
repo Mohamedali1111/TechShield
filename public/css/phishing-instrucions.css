@@ -172,3 +172,31 @@ p.intro-text {
     }
 }
 
+
+
+
+.latest-attempts {
+    margin: 20px 0;
+    text-align: center;
+    color: var(--light);
+    background-color: var(--dark);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.level-card button:disabled {
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.level-card button:enabled {
+    background-color: var(--primary);
+    color: var(--light);
+    cursor: pointer;
+}
+
+.level-card button:hover:enabled {
+    background-color: #019582;
+}
