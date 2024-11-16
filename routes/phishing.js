@@ -14,6 +14,8 @@ router.get("/HardLevel",(req,res)=>{
     SimulationController.generateLevel(req,res,"hard");
 })
 
-router.post("/submit",SimulationController.SaveResponse)
+router.post("/submit",SimulationController.SaveResponse);
+
+router.get("/highScores",SimulationController.getTopScoresByLevel);
 
 module.exports = router;

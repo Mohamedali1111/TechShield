@@ -1,6 +1,6 @@
 const FakeMail = require('../models/Mails'); 
 const PhishingSimulation = require('../Models/PhishingSimulation')
-
+const mongoose =require('mongoose')
 
 
 // Controller function to generate an level set of emails
@@ -138,7 +138,50 @@ async function createPhishingSimulation(req, mails,level) {
   }
   
 
+
+  function formatDate(date) {
+    const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+    return new Intl.DateTimeFormat('en-GB', options).format(date);
+  }
+  
+  
+  async function getTopScoresByLevel(req,res) {
+
+    try {
+        const allLevels = ['easy', 'medium', 'hard'];
+      const userId=req.session.user.id;
+
+      const topScores = await PhishingSimulation.aggregate([
+        { $match: { userId: new mongoose.Types.ObjectId(userId) } }, 
+        {
+          $sort: { totalScore: -1, date: -1 } 
+        },
+        {
+          $group: {
+            _id: "$simulationLevel", 
+            topScore: { $first: "$totalScore" }, 
+            date: { $first: "$date" } 
+          }
+        },
+        { $project: { _id: 0, simulationLevel: "$_id", topScore: 1, date: 1 } }, 
+       
+      ]);
+  
+      
+      const resultsWithNullLevels = allLevels.map(level => {
+        const result = topScores.find(score => score.simulationLevel === level);
+        return result ? { ...result, date: formatDate(result.date) } : { simulationLevel: level, topScore: null, date: null };
+      });
+  
+      res.status(200).json({ success: true, resultsWithNullLevels });
+    } catch (error) {
+      console.error("Error fetching top scores with formatted date:", error);
+      throw error;
+    }
+  }
+
 module.exports = {
   generateLevel,
-  SaveResponse
+  SaveResponse,
+  getTopScoresByLevel
 };
