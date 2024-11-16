@@ -613,3 +613,38 @@ nav {
     outline: none !important;
     box-shadow: none !important;
 }
+
+
+
+
+.service-item {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.service-item img {
+    max-width: 80px;
+    filter: brightness(0.8);
+}
+
+.service-item h4 {
+    font-size: 1.5rem;
+}
+
+.service-item p {
+    font-size: 1rem;
+}
+
+.btn-outline-primary {
+    border-color: #00C7A9;
+    color: #00C7A9;
+}
+
+.btn-outline-primary:hover {
+    background-color: #00C7A9;
+    color: #FFFFFF;
+}
