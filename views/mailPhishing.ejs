@@ -15,9 +15,12 @@
     <link rel="stylesheet" href="/css/mailPhishing.css" />
     <script src="https://unpkg.com/ionicons@latest/dist/ionicons.js"></script>
     <script defer src="/js/mailPhishing.js"></script>
+    <%- include('partials/head') %>
   </head>
   <body>
-    <section>
+
+    <%- include('partials/navbar') %>
+    <section class="mailsection">
       <header class="header">
         <div class="left-area flex">
           <div class="menu hover">
@@ -126,7 +129,10 @@
         </div>
       </main>
     </section>
-  
+    <%- include('partials/footer') %>
+
+
+    <%- include('partials/scripts') %>
     <script>
       // roh l email body
       function openEmail(emailId) {
