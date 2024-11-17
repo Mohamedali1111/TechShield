@@ -1106,6 +1106,9 @@
         align-items: center;
         z-index: 1000;
     }
+    .popup-overlay.active {
+      display: flex; /* Enable flexbox for centering */
+  }
     
     /* Popup content style */
     .popup-content {
@@ -1116,6 +1119,7 @@
         max-width: 400px;
         width: 90%;
         text-align: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
     }
     
     .popup-content h3 {
@@ -1159,6 +1163,13 @@
         border-radius: 5px;
         cursor: pointer;
     }
+
+    .popup-content .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 10px; /* Space between buttons */
+      margin-top: 15px; /* Add spacing above the buttons */
+  }
     
     .popup-content .cancel-btn {
         background-color: #e53e3e; /* Red color for Cancel */

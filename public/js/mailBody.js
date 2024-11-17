@@ -1,18 +1,18 @@
 function openReportPopup(emailId) {
-    // Save the emailId for later use
-    document.getElementById('reportPopup').dataset.emailId = emailId;
-    document.getElementById('reportPopup').style.display = 'block';
+    // Save the emailId for later use in the dataset
+    const popup = document.getElementById('reportPopup');
+    popup.dataset.emailId = emailId;
+
+    // Add the "active" class to display and center the popup
+    popup.classList.add('active');
 }
 
 function closeReportPopup() {
-    document.getElementById('reportPopup').style.display = 'none';
+    // Remove the "active" class to hide the popup
+    const popup = document.getElementById('reportPopup');
+    popup.classList.remove('active');
 }
 
-
-
-function closeReportPopup() {
-    document.getElementById("reportPopup").style.display = "none";
-}
 
 function limitSelection() {
     const checkboxes = document.querySelectorAll('input[name="reason"]');
