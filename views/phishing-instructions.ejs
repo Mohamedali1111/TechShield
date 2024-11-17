@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Phishing Exercise Instructions</title>
+    <%- include('partials/head') %>
     <link rel="stylesheet" href="/css/phishing-instrucions.css">
 </head>
 
 <body>
+    <%- include('partials/navbar') %>
     <section class="instructions-section">
         <div class="content">
             <h1>Phishing Simulation Exercise</h1>
@@ -38,8 +40,8 @@
             </div>
 
            
-            <div class="latest-attempts">
-                <h2>Your Latest Attempt</h2>
+            <div class="instructions">
+                <h2>Your Latest Attempts</h2>
                 <p id="latest-attempt-text">You have not attempted any levels yet. Start from the Beginner level.</p>
             </div>
             
@@ -60,7 +62,15 @@
                     <button id="advanced-btn" disabled>Select Advanced</button>
                 </div>
             </div>
-            
+        </div>
+            </section>
+        
+            <%- include('partials/footer') %>
+
+
+            <%- include('partials/scripts') %>
+
+
 
     <script>
         function selectLevel(level) {

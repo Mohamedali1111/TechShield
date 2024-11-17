@@ -12,16 +12,8 @@ exports.LoadHome = (req, res) => {
   res.render('index'); 
 };
 
-exports.LoadMailPhishing=(req,res)=>{
-    res.sendFile(path.join(__dirname, '../views/mailPhishing.html'));
-}
-
-exports.LoadMailBody=(req,res)=>{
-  res.sendFile(path.join(__dirname, '../views/mailBody.html'));
-}
-
 exports.LoadInstrucions=(req,res)=>{
-  res.sendFile(path.join(__dirname, '../views/phishing-instructions.html'));
+  res.render('phishing-instructions');
 }
 
 
