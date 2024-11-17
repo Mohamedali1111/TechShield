@@ -1,4 +1,4 @@
-const User = require('../models/UserModel'); // Import the User model
+const User = require('../Models/UserModel'); // Import the User model
 const bcrypt = require('bcrypt');
 
 // Sign-up function

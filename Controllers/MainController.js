@@ -37,13 +37,18 @@ exports.LoadMailBody = async (req, res) => {
   try {
     const emailId = req.query.emailId;
 
+    // Fetch email details by ID
     const email = await FakeMail.findById(emailId);
 
     if (!email) {
       return res.status(404).send("Email not found");
     }
 
-    res.render('mailBody', { email });
+    // Ensure the session contains the user's email
+    const loggedInUserEmail = req.session.user ? req.session.user.email : "unknown@example.com";
+
+    // Render the template, passing both email and the logged-in user's email
+    res.render('mailBody', { email, userEmail: loggedInUserEmail });
   } catch (error) {
     console.error("Error loading email body:", error);
     res.status(500).send("Error loading email body");
