@@ -809,7 +809,8 @@
   
   /* Navigation */
   .mailsection  nav {
-    grid-area: nav;
+    position:absolute;
+    grid-area: nav; 
     background-color: var(--dark-gray);
   }
   
@@ -889,3 +890,38 @@
     color: var(--text-bright);
   }
   
+
+
+
+
+
+
+  body {
+    font-family: "Roboto", sans-serif;
+    background-color: var(--navy-blue);
+    color: var(--text-bright);
+    /* Remove overflow hidden to allow scrolling */
+    overflow: auto;
+}
+
+/* Ensure the parent container scrolls when the content overflows */
+.mailsection {
+    min-height: 100vh; /* Ensure it stretches to the viewport height */
+    display: grid;
+    grid-template-areas:
+        "header header header"
+        "nav main-content sidebar";
+    grid-template-columns: 265px 1fr 60px;
+    grid-template-rows: 70px auto; /* Allow the main content to grow */
+}
+
+/* Main Content */
+.mailsection main {
+    grid-area: main-content;
+    background-color: var(--light-gray-bg);
+    padding: 10px;
+    overflow-y: auto; /* Enable vertical scrolling */
+    max-height: calc(100vh - 70px); /* Adjust height to avoid overflow */
+}
+
+
