@@ -8,9 +8,9 @@ exports.LoadSignIn=(req,res)=>{
   res.sendFile(path.join(__dirname, '../views/signin.html'));
 }
 
-exports.LoadHome=(req,res)=>{
-    res.sendFile(path.join(__dirname, '../views/index.html'));
-}
+exports.LoadHome = (req, res) => {
+  res.render('index'); 
+};
 
 exports.LoadMailPhishing=(req,res)=>{
     res.sendFile(path.join(__dirname, '../views/mailPhishing.html'));
