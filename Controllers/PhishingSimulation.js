@@ -46,36 +46,41 @@ async function generateLevel(req, res,level) {
 
 
 async function SaveResponse(req, res) {
-    try {
-      const { Mailid, answers } = req.body; 
-      const userid = req.session.user.id; 
-      const simulationid = req.session.phishing.id; 
-  
-      
-      const phishingSimulation = await PhishingSimulation.findOne({ _id: simulationid, userId: userid });
-  
-      if (!phishingSimulation) {
-        return res.status(404).json({ message: 'Phishing simulation not found for this user' });
-      }
-  
-     
-      const mailToUpdate =  phishingSimulation.mails.find(mail => mail.mail.toString() === Mailid);
-  
-        
-       const accuracy= await calculateAccuracy(mailToUpdate,answers); 
-       mailToUpdate.accuracy=accuracy;
+  try {
+    const { Mailid, answers = [] } = req.body; // Default to an empty array if no answers provided
+    const userid = req.session.user.id;
+    const simulationid = req.session.phishing.id;
 
-       phishingSimulation.totalScore= await calculateMainAccuracy(phishingSimulation);
+    // Find the simulation for the user
+    const phishingSimulation = await PhishingSimulation.findOne({ _id: simulationid, userId: userid });
 
-    
-      await phishingSimulation.save();
-  
-      return res.status(200).json({ message: 'Response saved successfully' });
-    } catch (error) {
-      console.error('Error saving response:', error);
-      return res.status(500).json({ message: 'Error saving response' });
+    if (!phishingSimulation) {
+      return res.status(404).json({ message: 'Phishing simulation not found for this user' });
     }
+
+    // Find the email in the simulation
+    const mailToUpdate = phishingSimulation.mails.find(mail => mail.mail.toString() === Mailid);
+
+    if (!mailToUpdate) {
+      return res.status(404).json({ message: 'Mail not found in simulation' });
+    }
+
+    // Calculate accuracy
+    const accuracy = await calculateAccuracy(mailToUpdate, answers);
+    mailToUpdate.accuracy = accuracy;
+
+    // Update total score
+    phishingSimulation.totalScore = await calculateMainAccuracy(phishingSimulation);
+
+    // Save the updated simulation
+    await phishingSimulation.save();
+
+    return res.status(200).json({ message: 'Response saved successfully' });
+  } catch (error) {
+    console.error('Error saving response:', error);
+    return res.status(500).json({ message: 'Error saving response' });
   }
+}
 
 async function calculateAccuracy(mailobj,answers){
     const mail=await FakeMail.findById(mailobj.mail.toString())

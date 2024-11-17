@@ -18,4 +18,17 @@ router.post("/submit",SimulationController.SaveResponse);
 
 router.get("/highScores",SimulationController.getTopScoresByLevel);
 
+router.post('/submitResponse', async (req, res) => {
+    try {
+      const { Mailid, answers } = req.body;
+      const response = await SimulationController.SaveResponse(req, res);
+      res.status(response.status || 200).json(response);
+    } catch (error) {
+      res.status(500).json({ error: 'Error submitting response' });
+    }
+  });
+  
+
+  
+
 module.exports = router;
