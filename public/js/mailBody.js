@@ -39,7 +39,7 @@ function submitReport(emailId = null, isPhishing = true) {
         ? Array.from(document.querySelectorAll('input[name="reason"]:checked')).map(input => input.value)
         : [];
 
-    fetch('/SimulatePhishing/submitResponse', {
+    fetch('/SimulatePhishing/submit', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
