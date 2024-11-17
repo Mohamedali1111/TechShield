@@ -5,9 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up</title>
     <link rel="stylesheet" href="/css/signup.css">
+    <%- include('partials/head') %>
 </head>
 <body>
-    <section>
+    <%- include('partials/navbar') %>
+    <section class="formSection">
         <div class="login-box">
             <form id="signupForm">
                 <h2>Sign Up</h2>
@@ -48,6 +50,10 @@
             </form>
         </div>
     </section>
+    <%- include('partials/footer') %>
+
+
+    <%- include('partials/scripts') %>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
     <script src="/js/signup.js"></script> 

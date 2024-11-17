@@ -1,11 +1,11 @@
 const path = require('path');
 
 exports.LoadSignUp=(req,res)=>{
-    res.sendFile(path.join(__dirname, '../views/signup.html'));
+    res.render('signup');
 }
 
 exports.LoadSignIn=(req,res)=>{
-  res.sendFile(path.join(__dirname, '../views/signin.html'));
+  res.render('signin');
 }
 
 exports.LoadHome = (req, res) => {
