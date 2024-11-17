@@ -1,27 +1,19 @@
 const path = require('path');
 
 exports.LoadSignUp=(req,res)=>{
-    res.sendFile(path.join(__dirname, '../views/signup.html'));
+    res.render('signup');
 }
 
 exports.LoadSignIn=(req,res)=>{
-  res.sendFile(path.join(__dirname, '../views/signin.html'));
+  res.render('signin');
 }
 
-exports.LoadHome=(req,res)=>{
-    res.sendFile(path.join(__dirname, '../views/index.html'));
-}
-
-exports.LoadMailPhishing=(req,res)=>{
-    res.sendFile(path.join(__dirname, '../views/mailPhishing.html'));
-}
-
-exports.LoadMailBody=(req,res)=>{
-  res.sendFile(path.join(__dirname, '../views/mailBody.html'));
-}
+exports.LoadHome = (req, res) => {
+  res.render('index'); 
+};
 
 exports.LoadInstrucions=(req,res)=>{
-  res.sendFile(path.join(__dirname, '../views/phishing-instructions.html'));
+  res.render('phishing-instructions');
 }
 
 
