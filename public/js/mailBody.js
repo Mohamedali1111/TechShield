@@ -46,13 +46,34 @@ function submitReport(emailId = null, isPhishing = true) {
         },
         body: JSON.stringify({ Mailid: emailId, answers: selectedReasons }),
     })
-        .then(response => response.json())
-        .then(data => {
-            console.log(data);
-        })
-        .catch(error => {
-            console.error('Error:', error);
-        });
+    .then(response => response.json())
+    .then(data => {
+        console.log("Submission Successful:", data);
+        displaySuccessMessage();
+    })
+    .catch(error => {
+        console.error('Error during submission:', error);
+    });
 
     closeReportPopup();
+}
+
+function displaySuccessMessage() {
+    const successMessage = document.createElement("div");
+    successMessage.textContent = "Submitted successfully!";
+    successMessage.style.position = "fixed";
+    successMessage.style.bottom = "20px";
+    successMessage.style.left = "50%";
+    successMessage.style.transform = "translateX(-50%)";
+    successMessage.style.backgroundColor = "#4CAF50";
+    successMessage.style.color = "white";
+    successMessage.style.padding = "10px 20px";
+    successMessage.style.borderRadius = "5px";
+    successMessage.style.boxShadow = "0px 4px 6px rgba(0, 0, 0, 0.1)";
+    successMessage.style.zIndex = "1000";
+    document.body.appendChild(successMessage);
+
+    setTimeout(() => {
+        successMessage.remove();
+    }, 3000);
 }
