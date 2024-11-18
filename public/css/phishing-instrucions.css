@@ -8,15 +8,13 @@
 body {
     background-color: #022a32;
     color: #e1e8ed;
-   
+    display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
 }
 
 .instructions-section {
-    margin-left: 220px;
-    margin-top: 60px;
     width: 100%;
     max-width: 1200px;
     padding: 40px;
