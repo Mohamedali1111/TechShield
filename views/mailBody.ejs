@@ -35,10 +35,9 @@
     </div>
     <hr>
     <div class="email-body">
-        <p>Dear User,</p>
+        <h1 style="font-size: 24px; font-weight: bold; margin-bottom: 16px;"><%= email.title %></h1>
         <p><%= email.textBeforeUrl %></p>
-        <p><a href="<%= email.url %>">Verify Account</a></p>
-        <p>Regards,<br>Phishing Team</p>
+    <p><a href="<%= email.url %>" style="color: #007BFF; text-decoration: none;"><%= email.url %></a></p>
     </div>
         
         <!-- <div class="embedded-images">
