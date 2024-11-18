@@ -71,60 +71,62 @@
                     <button id="advanced-btn" disabled onclick="selectLevel('advanced')">Select Advanced</button>
                 </div>
             </div>
-            
+            <input type="hidden" id="topScores" value='<%= JSON.stringify(topScores).replace(/'/g, "&#39;") %>' />
+            <input type="hidden" id="lastUnlockedLevel" value="<%= lastUnlockedLevel %>" /> 
             
 </body>
 <script>
-  function initializePage() {
-    const latestAttemptText = document.getElementById("latest-attempt-text");
-    const beginnerBtn = document.getElementById("beginner-btn");
-    const intermediateBtn = document.getElementById("intermediate-btn");
-    const advancedBtn = document.getElementById("advanced-btn");
-
-    const topScores = <%- JSON.stringify(topScores) %>; ///json from the backend
-    const lastUnlockedLevel = "<%= lastUnlockedLevel %>"; 
-
-    const levelMapping = {
-        easy: beginnerBtn,
-        medium: intermediateBtn,
-        hard: advancedBtn,
-    };
-
-    let message = "You have not attempted any levels yet. Start from Beginner.";
-    let levelsUnlocked = 0;
-    beginnerBtn.disabled = false;
-
-
-    topScores.forEach((level) => {
-        const { simulationLevel, topScore } = level;
-        if (topScore !== null) {
-            levelsUnlocked++; 
-            levelMapping[simulationLevel].disabled = false; 
-        }
-    });  
-    if (lastUnlockedLevel) {
-        if (lastUnlockedLevel === "easy") {
-            intermediateBtn.disabled = false; 
-            message = "You completed Beginner. Proceed to Intermediate!";
-        } else if (lastUnlockedLevel === "medium") {
-            advancedBtn.disabled = false; 
-            message = "You completed Intermediate. Proceed to Advanced!";
-        } else if (lastUnlockedLevel === "hard") {
-            message = "You completed all levels! Feel free to revisit any level.";
-        }
+    function initializePage() {
+      const latestAttemptText = document.getElementById("latest-attempt-text");
+      const beginnerBtn = document.getElementById("beginner-btn");
+      const intermediateBtn = document.getElementById("intermediate-btn");
+      const advancedBtn = document.getElementById("advanced-btn");
+  
+      // Parse data from hidden inputs
+      const topScores = JSON.parse(document.getElementById("topScores").value);
+      const lastUnlockedLevel = document.getElementById("lastUnlockedLevel").value;
+  
+      const levelMapping = {
+          easy: beginnerBtn,
+          medium: intermediateBtn,
+          hard: advancedBtn,
+      };
+  
+      let message = "You have not attempted any levels yet. Start from Beginner.";
+      let levelsUnlocked = 0;
+      beginnerBtn.disabled = false;
+  
+      // Process top scores
+      topScores.forEach((level) => {
+          const { simulationLevel, topScore } = level;
+          if (topScore !== null) {
+              levelsUnlocked++;
+              levelMapping[simulationLevel].disabled = false;
+          }
+      });
+  
+      // Handle the last unlocked level
+      if (lastUnlockedLevel) {
+          if (lastUnlockedLevel === "easy") {
+              intermediateBtn.disabled = false;
+              message = "You completed Beginner. Proceed to Intermediate!";
+          } else if (lastUnlockedLevel === "medium") {
+              advancedBtn.disabled = false;
+              message = "You completed Intermediate. Proceed to Advanced!";
+          } else if (lastUnlockedLevel === "hard") {
+              message = "You completed all levels! Feel free to revisit any level.";
+          }
+      }
+  
+      // Update message and enable buttons
+      latestAttemptText.innerText = message;
+      Object.values(levelMapping).forEach((btn) => {
+          if (!btn.disabled) {
+              btn.onclick = () => alert(`You selected the ${btn.innerText} level. Starting the exercise...`);
+          }
+      });
     }
-
-    
-    latestAttemptText.innerText = message;
-    Object.values(levelMapping).forEach((btn) => {
-        if (!btn.disabled) {
-            btn.onclick = () => alert(`You selected the ${btn.innerText} level. Starting the exercise...`);
-        }
-    });
-}
-
-window.onload = initializePage;
-
-
-</script>
+  
+    window.onload = initializePage;
+  </script>
 </html>
