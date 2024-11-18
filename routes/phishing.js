@@ -16,7 +16,24 @@ router.get("/HardLevel",(req,res)=>{
 
 router.post("/submit",SimulationController.SaveResponse);
 
-router.get("/highScores",SimulationController.getTopScoresByLevel);
+router.get("/highScores", async (req, res) => {
+  try {
+      const scoresData = await SimulationController.getTopScoresByLevel(req);
+
+      const unlockedLevels = scoresData.resultsWithNullLevels.filter(score => score.topScore !== null).map(score => score.simulationLevel);
+      const lastUnlockedLevel = unlockedLevels[unlockedLevels.length - 1] || null;
+
+      res.render('phishing-instructions', {
+          topScores: scoresData.resultsWithNullLevels,
+          lastUnlockedLevel: lastUnlockedLevel,
+      });
+  } catch (error) {
+      console.error("Error loading instructions page:", error);
+      res.status(500).send("Error loading instructions page");
+  }
+});
+
+
 
 router.post('/submitResponse', async (req, res) => {
     try {

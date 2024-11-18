@@ -42,88 +42,37 @@
            
             <div class="instructions">
                 <h2>Your Latest Attempts</h2>
-                <p id="latest-attempt-text">You have not attempted any levels yet. Start from the Beginner level.</p>
+                <ul>
+                    <% topScores.forEach(score => { %>
+                        <li>
+                            <strong><%= score.simulationLevel.charAt(0).toUpperCase() + score.simulationLevel.slice(1) %>:</strong>
+                            <% if (score.topScore !== null) { %>
+                                High Score: <%= score.topScore %> (Last Attempt: <%= score.date || 'N/A' %>)
+                            <% } else { %>
+                                Not Attempted
+                            <% } %>
+                        </li>
+                    <% }); %>
+                </ul>
             </div>
             
             <div class="level-cards">
-                <div class="level-card" onclick="selectLevel('beginner')">
+                <div class="level-card" onclick="selectLevel('easy')">
                     <h2>Beginner</h2>
                     <p>Simple phishing examples with clear signs. Great for beginners.</p>
-                    <button id="beginner-btn" disabled>Select Beginner</button>
+                    <button id="easy-btn" <%= lastUnlockedLevel === null || lastUnlockedLevel === 'easy' ? '' : 'disabled' %>>Select Beginner</button>
                 </div>
-                <div class="level-card" onclick="selectLevel('intermediate')">
+                <div class="level-card" onclick="selectLevel('medium')">
                     <h2>Intermediate</h2>
                     <p>More realistic phishing emails with subtle clues. Suitable for users with some experience.</p>
-                    <button id="intermediate-btn" disabled>Select Intermediate</button>
+                    <button id="medium-btn" <%= lastUnlockedLevel === 'easy' ? '' : 'disabled' %>>Select Intermediate</button>
                 </div>
-                <div class="level-card" onclick="selectLevel('advanced')">
+                <div class="level-card" onclick="selectLevel('hard')">
                     <h2>Advanced</h2>
                     <p>Complex phishing scenarios that closely resemble real-world attacks. Ideal for advanced users.</p>
-                    <button id="advanced-btn" disabled>Select Advanced</button>
+                    <button id="hard-btn" <%= lastUnlockedLevel === 'medium' ? '' : 'disabled' %>>Select Advanced</button>
                 </div>
             </div>
-        </div>
-            </section>
-        
-            <%- include('partials/footer') %>
-
-
-            <%- include('partials/scripts') %>
-
-
-
-    <script>
-        function selectLevel(level) {
-            alert("You selected the " + level + " level. Starting the exercise...");
-         
-        }
-
-
-       
-const userSession = {
-    lastLevel: null 
-};
-
-
-function initializePage() {
-    const latestAttemptText = document.getElementById("latest-attempt-text");
-    const beginnerBtn = document.getElementById("beginner-btn");
-    const intermediateBtn = document.getElementById("intermediate-btn");
-    const advancedBtn = document.getElementById("advanced-btn");
-
-    if (!userSession.lastLevel) {
-        
-        latestAttemptText.innerText = "You have not attempted any levels yet. Start from the Beginner level.";
-        beginnerBtn.disabled = false;
-    } else if (userSession.lastLevel === "beginner") {
-        latestAttemptText.innerText = "Your latest attempt was the Beginner level. Proceed to the Intermediate level.";
-        beginnerBtn.disabled = false;
-        intermediateBtn.disabled = false;
-    } else if (userSession.lastLevel === "intermediate") {
-        latestAttemptText.innerText = "Your latest attempt was the Intermediate level. Proceed to the Advanced level.";
-        beginnerBtn.disabled = false;
-        intermediateBtn.disabled = false;
-        advancedBtn.disabled = false;
-    } else {
-        latestAttemptText.innerText = "You completed all levels! Feel free to revisit any level.";
-        beginnerBtn.disabled = false;
-        intermediateBtn.disabled = false;
-        advancedBtn.disabled = false;
-    }
-}
-
-function selectLevel(level) {
-    if (level === "beginner" || (level === "intermediate" && userSession.lastLevel === "beginner") || (level === "advanced" && userSession.lastLevel === "intermediate")) {
-        alert("You selected the " + level + " level. Starting the exercise...");
-        userSession.lastLevel = level; 
-        initializePage();
-    } else {
-        alert("You must complete previous levels before starting the " + level + " level.");
-    }
-}
-
-window.onload = initializePage;
-
-    </script>
+            
 </body>
 </html>

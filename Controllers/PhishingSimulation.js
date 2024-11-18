@@ -150,40 +150,38 @@ async function createPhishingSimulation(req, mails,level) {
   }
   
   
-  async function getTopScoresByLevel(req,res) {
-
+  async function getTopScoresByLevel(req) {
     try {
         const allLevels = ['easy', 'medium', 'hard'];
-      const userId=req.session.user.id;
+        const userId = req.session.user.id;
 
-      const topScores = await PhishingSimulation.aggregate([
-        { $match: { userId: new mongoose.Types.ObjectId(userId) } }, 
-        {
-          $sort: { totalScore: -1, date: -1 } 
-        },
-        {
-          $group: {
-            _id: "$simulationLevel", 
-            topScore: { $first: "$totalScore" }, 
-            date: { $first: "$date" } 
-          }
-        },
-        { $project: { _id: 0, simulationLevel: "$_id", topScore: 1, date: 1 } }, 
-       
-      ]);
-  
-      
-      const resultsWithNullLevels = allLevels.map(level => {
-        const result = topScores.find(score => score.simulationLevel === level);
-        return result ? { ...result, date: formatDate(result.date) } : { simulationLevel: level, topScore: null, date: null };
-      });
-  
-      res.status(200).json({ success: true, resultsWithNullLevels });
+        const topScores = await PhishingSimulation.aggregate([
+            { $match: { userId: new mongoose.Types.ObjectId(userId) } },
+            { $sort: { totalScore: -1, date: -1 } },
+            {
+                $group: {
+                    _id: "$simulationLevel",
+                    topScore: { $first: "$totalScore" },
+                    date: { $first: "$date" },
+                },
+            },
+            { $project: { _id: 0, simulationLevel: "$_id", topScore: 1, date: 1 } },
+        ]);
+
+        const resultsWithNullLevels = allLevels.map((level) => {
+            const result = topScores.find((score) => score.simulationLevel === level);
+            return result
+                ? { ...result, date: formatDate(result.date) }
+                : { simulationLevel: level, topScore: null, date: null };
+        });
+
+        return { success: true, resultsWithNullLevels };
     } catch (error) {
-      console.error("Error fetching top scores with formatted date:", error);
-      throw error;
+        console.error("Error fetching top scores with formatted date:", error);
+        throw error;
     }
-  }
+}
+
 
 module.exports = {
   generateLevel,
