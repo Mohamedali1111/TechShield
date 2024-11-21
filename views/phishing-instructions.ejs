@@ -76,61 +76,55 @@
             
 </body>
 <script>
-   function initializePage() {
-  const latestAttemptText = document.getElementById("latest-attempt-text");
-  const beginnerBtn = document.getElementById("beginner-btn");
-  const intermediateBtn = document.getElementById("intermediate-btn");
-  const advancedBtn = document.getElementById("advanced-btn");
-  const topScores = JSON.parse(document.getElementById("topScores").value);
-  const lastUnlockedLevel = document.getElementById("lastUnlockedLevel").value;
-
-  const levelMapping = {
-    easy: beginnerBtn,
-    medium: intermediateBtn,
-    hard: advancedBtn,
-  };
-
-  let message = "You have not attempted any levels yet. Start from Beginner.";
-  beginnerBtn.disabled = false;
-  let easyScore = null;
-  let mediumScore = null;
-
-  topScores.forEach((level) => {
-    const { simulationLevel, topScore } = level;
-
-   
-    if (simulationLevel === "easy") easyScore = topScore;
-    if (simulationLevel === "medium") mediumScore = topScore;
-
-   
-    if (topScore !== null && topScore >= 50) {
-      levelMapping[simulationLevel].disabled = false;
-    }
-  });
-
-
-  if (easyScore === null || easyScore < 50) {
-    intermediateBtn.disabled = true; 
-    advancedBtn.disabled = true; 
-    message = "Your Beginner score is less than 50. Improve it to unlock Intermediate.";
-  } else if (mediumScore === null || mediumScore < 50) {
-    advancedBtn.disabled = true; 
-    message = "Your Intermediate score is less than 50. Improve it to unlock Advanced.";
-  } else if (lastUnlockedLevel === "hard") {
-    message = "You completed all levels! Feel free to revisit any level.";
-  } else {
-    message = "Great work! Proceed to the next level.";
-  }
-
-
-  latestAttemptText.innerText = message;
-
-  Object.values(levelMapping).forEach((btn) => {
-    if (!btn.disabled) {
-      btn.onclick = () =>
-        alert(`You selected the ${btn.innerText} level. Starting the exercise...`);
-    }
-  });
+ function initializePage() {
+      const latestAttemptText = document.getElementById("latest-attempt-text");
+      const beginnerBtn = document.getElementById("beginner-btn");
+      const intermediateBtn = document.getElementById("intermediate-btn");
+      const advancedBtn = document.getElementById("advanced-btn");
+  
+      // Parse data from hidden inputs
+      const topScores = JSON.parse(document.getElementById("topScores").value);
+      const lastUnlockedLevel = document.getElementById("lastUnlockedLevel").value;
+  
+      const levelMapping = {
+          easy: beginnerBtn,
+          medium: intermediateBtn,
+          hard: advancedBtn,
+      };
+  
+      let message = "You have not attempted any levels yet. Start from Beginner.";
+      let levelsUnlocked = 0;
+      beginnerBtn.disabled = false;
+  
+      // Process top scores
+      topScores.forEach((level) => {
+          const { simulationLevel, topScore } = level;
+          if (topScore !== null) {
+              levelsUnlocked++;
+              levelMapping[simulationLevel].disabled = false;
+          }
+      });
+  
+      // Handle the last unlocked level
+      if (lastUnlockedLevel) {
+          if (lastUnlockedLevel === "easy") {
+              intermediateBtn.disabled = false;
+              message = "You completed Beginner. Proceed to Intermediate!";
+          } else if (lastUnlockedLevel === "medium") {
+              advancedBtn.disabled = false;
+              message = "You completed Intermediate. Proceed to Advanced!";
+          } else if (lastUnlockedLevel === "hard") {
+              message = "You completed all levels! Feel free to revisit any level.";
+          }
+      }
+  
+      // Update message and enable buttons
+      latestAttemptText.innerText = message;
+      Object.values(levelMapping).forEach((btn) => {
+          if (!btn.disabled) {
+              btn.onclick = () => alert(`You selected the ${btn.innerText} level. Starting the exercise...`);
+          }
+      });
 }
 
 window.onload = initializePage;
