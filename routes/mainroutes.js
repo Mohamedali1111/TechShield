@@ -19,6 +19,8 @@ router.get('/instructions', MainController.LoadInstrucions);
 
 router.get('/principles', MainController.LoadPrinciples);
 
+router.get('/profile', MainController.LoadProfile);
+
 
 
 module.exports = router;

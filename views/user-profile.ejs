@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Exercise Instructions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/user-profile.css">
+</head>
+
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <h2>Username</h2>
+            <ul>
+                <li class="active" data-target="profile"><a href="#"><i class="fa fa-user"></i> Profile</a></li>
+                <li data-target="rankings"><a href="#"><i class="fa fa-star"></i> Rankings</a></li>
+                <li data-target="badges"><a href="#"><i class="fa fa-trophy"></i> Badges</a></li>
+                <li data-target="competitions"><a href="#"><i class="fa fa-gamepad"></i> Competitions</a></li>
+                <li data-target="improvement"><a href="#"><i class="fa fa-chart-line"></i> Improvements</a></li>
+                <li data-target="history"><a href="#"><i class="fa fa-clock"></i> History</a></li>
+            </ul>
+        </nav>
+        <main class="content">
+
+
+
+
+
+            <section id="profile" class="section active">
+                <h1>Profile</h1>
+                <p>Manage and edit your information below:</p>
+            
+                <!-- User Information -->
+                <div class="profile-info">
+                    <div class="info-row">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" value="John Doe" disabled>
+                        <button class="edit-btn" onclick="enableEdit('username')">Edit</button>
+                    </div>
+            
+                    <div class="info-row">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" value="john.doe@example.com" disabled>
+                        <button class="edit-btn" onclick="enableEdit('email')">Edit</button>
+                    </div>
+            
+                    <div class="info-row">
+                        <label for="phone">Phone:</label>
+                        <input type="tel" id="phone" value="+1234567890" disabled>
+                        <button class="edit-btn" onclick="enableEdit('phone')">Edit</button>
+                    </div>
+            
+                    <div class="info-row">
+                        <label for="birthdate">Birthdate:</label>
+                        <input type="date" id="birthdate" value="1990-01-01" disabled>
+                        <button class="edit-btn" onclick="enableEdit('birthdate')">Edit</button>
+                    </div>
+                </div>
+            
+                <!-- Save Button -->
+                <div class="save-btn-container">
+                    <button class="save-btn" onclick="saveChanges()">Save Changes</button>
+                </div>
+            
+                <!-- Ranking Table -->
+                <h2 class="section-heading">Your Rankings</h2>
+                <div class="rankings-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>User</th>
+                                <th>Points</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Jane Smith</td>
+                                <td>2000</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>John Doe</td>
+                                <td>1850</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Emily Johnson</td>
+                                <td>1700</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+            </section>
+            
+            
+
+
+
+
+    
+            <!-- Rankings Section -->
+            <section id="rankings" class="section">
+                <h1>Rankings</h1>
+                <p>Your rank is #5 on the leaderboard.</p>
+            </section>
+    
+
+
+
+            <!-- Badges Section -->
+            <section id="badges" class="section">
+                <h1>Badges</h1>
+                <p>You've earned the "Phishing Expert" badge!</p>
+            </section>
+    
+
+
+
+            <!-- Competitions Section -->
+            <section id="competitions" class="section">
+                <h1>Competitions</h1>
+                <p>Upcoming competition: Cyber Defense Challenge on Dec 15th.</p>
+            </section>
+    
+
+
+
+            <!-- Improvements Section -->
+            <section id="improvement" class="section">
+                <h1>Improvements</h1>
+                <p>Focus on Social Engineering and Password Management.</p>
+            </section>
+    
+
+
+
+            <!-- History Section -->
+            <section id="history" class="section">
+                <h1>History</h1>
+                <p>Last activity: Completed "Phishing Quiz" with 85%.</p>
+            </section>
+
+
+
+
+
+
+
+        </main>
+    </div>
+</body>
+
+
+
+
+<script>
+const menuItems = document.querySelectorAll('.sidebar ul li');
+const sections = document.querySelectorAll('.section');
+
+menuItems.forEach((item) => {
+    item.addEventListener('click', () => {
+        menuItems.forEach((menuItem) => menuItem.classList.remove('active'));
+        sections.forEach((section) => section.classList.remove('active'));
+        item.classList.add('active');
+        const targetSection = item.getAttribute('data-target');
+        document.getElementById(targetSection).classList.add('active');
+    });
+});
+function enableEdit(fieldId) {
+    const inputField = document.getElementById(fieldId);
+    inputField.disabled = false;
+    inputField.focus();
+}
+
+function saveChanges() {
+    const fields = ['username', 'email', 'phone', 'birthdate'];
+    let userData = {};
+
+    fields.forEach((field) => {
+        const inputField = document.getElementById(field);
+        userData[field] = inputField.value;
+        inputField.disabled = true;
+    });
+
+    console.log('User data saved:', userData);
+    alert('Your changes have been saved!');
+}
+
+</script>
+</html>

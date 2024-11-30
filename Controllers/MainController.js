@@ -22,6 +22,14 @@ exports.LoadPrinciples=(req,res)=>{
 }
 
 
+exports.LoadProfile=(req,res)=>{
+  res.render('user-profile');
+}
+
+
+
+
+
 
 
 
