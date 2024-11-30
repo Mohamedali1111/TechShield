@@ -17,6 +17,12 @@ exports.LoadInstrucions=(req,res)=>{
 }
 
 
+exports.LoadPrinciples=(req,res)=>{
+  res.render('principles-information');
+}
+
+
+
 
 
 

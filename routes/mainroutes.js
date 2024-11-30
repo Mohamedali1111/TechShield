@@ -17,5 +17,8 @@ router.get('/mailBody', MainController.LoadMailBody);
 
 router.get('/instructions', MainController.LoadInstrucions);
 
+router.get('/principles', MainController.LoadPrinciples);
+
+
 
 module.exports = router;
