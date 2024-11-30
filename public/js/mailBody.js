@@ -77,3 +77,15 @@ function displaySuccessMessage() {
         successMessage.remove();
     }, 3000);
 }
+
+
+
+function navigateBack() {
+    window.history.back();
+}
+
+
+function endSimulation() {
+    window.location.href = '/SimulatePhishing/EasyLevel'; 
+}
+

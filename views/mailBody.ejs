@@ -23,6 +23,15 @@
  
 
   <%- include('partials/mailHeader') %>
+
+  <header class="header">
+    <button id="back-btn" class="back-btn" onclick="navigateBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon> Back
+    </button>
+    
+</header>
+
+
    
  <!-- Main Content -->
  <main class="main-content">
@@ -68,6 +77,11 @@
             <ion-icon name="checkmark-circle-outline"></ion-icon> Not Phishing
         </button>
     </div>
+
+
+    <button id="end-simulation-btn" onclick="endSimulation()">
+        <ion-icon name="flag-outline"></ion-icon> End Simulation
+    </button>
         </main>
 
     </section>
