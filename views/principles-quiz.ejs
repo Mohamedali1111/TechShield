@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="/css/principles-quiz.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+</head>
+<body>
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <h1>Phishing Awareness Quiz</h1>
+        </div>
+        <div class="top-info">
+            <div class="question-count"></div>
+            <div class="question-category"></div>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar"></div>
+        </div>
+        <div id="quiz-content">
+            <div class="question"></div>
+            <div class="options"></div>
+            <div class="navigation-buttons">
+                <button class="prev-btn">Previous</button>
+                <button class="next-btn">Next</button>
+            </div>
+        </div>
+        <div class="stars"></div>
+        <div class="quiz-summary">
+            <h2>Quiz Completed!</h2>
+            <p id="score"></p>
+            <button onclick="location.reload()" class="rett">Retake Quiz</button>
+            <button onclick="showFeedback()">Show Full Feedback</button>
+        </div>
+        <div class="feedback-section" id="feedback-section"></div>
+    </div>
+    </div>
+    <script>
+        const questions = [
+            {
+                category: "Phishing Basics",
+                question: "What is phishing?",
+                options: [
+                    { text: "A scam to trick people into giving sensitive information", correct: true },
+                    { text: "A type of software", correct: false },
+                    { text: "A secure internet protocol", correct: false },
+                    { text: "A harmless email", correct: false },
+                ],
+            },
+            {
+                category: "Phishing Indicators",
+                question: "Which is a sign of a phishing email?",
+                options: [
+                    { text: "Spelling errors in the email", correct: true },
+                    { text: "A trusted domain name", correct: false },
+                    { text: "Encrypted attachments", correct: false },
+                    { text: "Secure HTTPS links", correct: false },
+                ],
+            },
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const questionCountElement = document.querySelector(".question-count");
+        const questionCategoryElement = document.querySelector(".question-category");
+        const questionElement = document.querySelector(".question");
+        const optionsContainer = document.querySelector(".options");
+        const prevButton = document.querySelector(".prev-btn");
+        const nextButton = document.querySelector(".next-btn");
+        const progressBar = document.querySelector(".progress-bar");
+        const quizSummary = document.querySelector(".quiz-summary");
+        const scoreElement = document.querySelector("#score");
+        const starsContainer = document.querySelector(".stars");
+
+        function updateStars() {
+            starsContainer.innerHTML = "";
+            const starCount = Math.min(3, Math.round((score / questions.length) * 3));
+            for (let i = 1; i <= 3; i++) {
+                const star = document.createElement("i");
+                star.className = "fa fa-star";
+                if (i <= starCount) {
+                    star.classList.add("active");
+                }
+                starsContainer.appendChild(star);
+            }
+        }
+
+        function loadQuestion() {
+            const currentQuestion = questions[currentQuestionIndex];
+            questionCountElement.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+            questionCategoryElement.textContent = `Category: ${currentQuestion.category}`;
+            questionElement.textContent = currentQuestion.question;
+            optionsContainer.innerHTML = "";
+            currentQuestion.options.forEach((option) => {
+                const button = document.createElement("button");
+                button.textContent = option.text;
+                button.dataset.correct = option.correct;
+                button.addEventListener("click", selectOption);
+                optionsContainer.appendChild(button);
+            });
+
+            prevButton.style.display = currentQuestionIndex > 0 ? "inline-block" : "none";
+            nextButton.style.display = "none";
+        }
+
+        function selectOption(e) {
+            const selectedButton = e.target;
+            const isCorrect = selectedButton.dataset.correct === "true";
+            if (isCorrect) {
+                selectedButton.classList.add("correct");
+                score++;
+            } else {
+                selectedButton.classList.add("wrong");
+            }
+
+            Array.from(optionsContainer.children).forEach((button) => {
+                button.disabled = true;
+                if (button.dataset.correct === "true") {
+                    button.classList.add("correct");
+                }
+            });
+
+            nextButton.style.display = "inline-block";
+            updateStars();
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showSummary();
+            }
+            progressBar.style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+
+        function showSummary() {
+            document.getElementById("quiz-content").style.display = "none";
+            quizSummary.style.display = "block";
+            scoreElement.textContent = `You scored ${score} out of ${questions.length}.`;
+        }
+
+        prevButton.addEventListener("click", prevQuestion);
+        nextButton.addEventListener("click", nextQuestion);
+
+        loadQuestion();
+
+
+
+
+
+        function showFeedback() {
+            feedbackSection.style.display = "block";
+            feedbackSection.innerHTML = "<h3>Full Feedback</h3>";
+            userAnswers.forEach((answer, index) => {
+                const feedbackItem = document.createElement("div");
+                feedbackItem.className = "feedback-item";
+                feedbackItem.innerHTML = `
+                    <p><strong>Question ${index + 1}:</strong> ${answer.question}</p>
+                    <p><strong>Your Answer:</strong> <span class="${answer.isCorrect ? "correct" : "wrong"}">${answer.selected}</span></p>
+                    <p><strong>Correct Answer:</strong> ${answer.correct}</p>
+                `;
+                feedbackSection.appendChild(feedbackItem);
+            });
+        }
+    </script>
+</body>
+</html>

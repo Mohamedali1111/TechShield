@@ -21,6 +21,8 @@ router.get('/principles', MainController.LoadPrinciples);
 
 router.get('/profile', MainController.LoadProfile);
 
+router.get('/quiz', MainController.LoadQuiz);
+
 
 
 module.exports = router;

@@ -27,6 +27,11 @@ exports.LoadProfile=(req,res)=>{
 }
 
 
+exports.LoadQuiz=(req,res)=>{
+  res.render('principles-quiz');
+}
+
+
 
 
 
