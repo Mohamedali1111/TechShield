@@ -8,134 +8,56 @@
 </head>
 
 <body>
-    <section class="principles-section">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <h2>Principles</h2>
-            </div>
+    <div class="container">
+        <button class="toggle-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <nav class="sidebar">
+            <h2>Principles</h2>
             <ul>
-                <li data-content="principle-1" class="active">Impersonation</li>
-                <li data-content="principle-2">Urgency</li>
-                <li data-content="principle-3">Sensitive Info</li>
+                <li class="active" data-target="profile"><a href="#">Principle 1</a></li>
+                <li data-target="rankings"><a href="#"> Principle</a></li>
+                <li data-target="badges"><a href="#"> Principle</a></li>
             </ul>
-        </aside>
-
-        <!-- Main Content -->
-        <div class="content">
-            <div id="principle-1" class="principle active">
-                <div class="card">
-                    <h1>Impersonation of Trusted Sources</h1>
-                    <p>Pretending to be a trusted source like a bank, government, or company to trick users into providing sensitive information.</p>
-                </div>
-                <div class="card">
-                    <h1>Impersonation of Trusted Sources</h1>
-                    <p>Pretending to be a trusted source like a bank, government, or company to trick users into providing sensitive information.</p>
-                </div>
-                <div class="additional-info">
-                    <div class="info-card">
-                        <h3>Example 1</h3>
-                        <p>Details about impersonation in phishing emails.</p>
-                    </div>
-                    <div class="info-card">
-                        <h3>Example 2</h3>
-                        <p>Signs of impersonation attempts in calls.</p>
-                    </div>
-                    <div class="info-card">
-                        <h3>Example 3</h3>
-                        <p>Signs of impersonation attempts in calls.</p>
-                    </div>
-                </div>
-            
-                <!-- Lessons Section -->
-                <div class="lessons-section">
-                    <div class="lesson-card">
-                        <h2>Lesson 1: Identifying Impersonation</h2>
-                        <p>Understand how attackers mimic trusted sources and how to identify impersonation attempts.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
-                    <div class="lesson-card">
-                        <h2>Lesson 2: Countering Urgency Tactics</h2>
-                        <p>Learn strategies to recognize and counteract urgency tactics used by malicious actors.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
-                </div>
-            
-                <!-- Quiz Section -->
-                <div class="quiz-section">
-                    <h2>Ready to Test Your Knowledge?</h2>
-                    <p>Take the quiz to reinforce your understanding of this principle.</p>
-                    <a href="#" class="quiz-btn">Start Quiz</a>
-                </div>
-            </div>
-            
+        </nav>
 
 
 
+        <main class="content">
 
-            <div id="principle-2" class="principle">
-                <div class="card">
-                    <h1>Impersonation of Trusted Sources</h1>
-                    <p>Pretending to be a trusted source like a bank, government, or company to trick users into providing sensitive information.</p>
-                </div>
-                <div class="card">
-                    <h1>Impersonation of Trusted Sources</h1>
-                    <p>Pretending to be a trusted source like a bank, government, or company to trick users into providing sensitive information.</p>
-                </div>
-                <div class="additional-info">
-                    <div class="info-card">
-                        <h3>Example 1</h3>
-                        <p>Details about impersonation in phishing emails.</p>
-                    </div>
-                    <div class="info-card">
-                        <h3>Example 2</h3>
-                        <p>Signs of impersonation attempts in calls.</p>
-                    </div>
-                    <div class="info-card">
-                        <h3>Example 3</h3>
-                        <p>Signs of impersonation attempts in calls.</p>
-                    </div>
-                </div>
+            <section id="profile" class="section active">
+                <section class="instructions-section">
+                <h1>Principle name</h1>
+            <p class="intro-text">Enhance your cybersecurity awareness with this phishing simulation exercise. Select a difficulty level to get started and learn how to protect yourself against common phishing tactics.</p>
             
-                <!-- Lessons Section -->
-                <div class="lessons-section">
-                    <div class="lesson-card">
-                        <h2>Lesson 1: Identifying Impersonation</h2>
-                        <p>Understand how attackers mimic trusted sources and how to identify impersonation attempts.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
-                    <div class="lesson-card">
-                        <h2>Lesson 2: Countering Urgency Tactics</h2>
-                        <p>Learn strategies to recognize and counteract urgency tactics used by malicious actors.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
-                </div>
-            
-                <!-- Quiz Section -->
-                <div class="quiz-section">
-                    <h2>Ready to Test Your Knowledge?</h2>
-                    <p>Take the quiz to reinforce your understanding of this principle.</p>
-                    <a href="#" class="quiz-btn">Start Quiz</a>
-                </div>
+        
+            <div class="how-it-works">
+                <h2>info</h2>
+                <p>This exercise is designed to simulate real-world phishing attacks in a safe environment. Here’s a quick overview:</p>
+                <ul>
+                    <li><strong>Identify Threats:</strong> Each level presents various phishing attempts. Your goal is to spot suspicious elements.</li>
+                    <li><strong>Learn to Respond:</strong> Get hands-on practice recognizing phishing red flags and understanding the appropriate actions to take.</li>
+                    <li><strong>Track Your Progress:</strong> After each attempt, you’ll receive feedback to help improve your skills for future scenarios.</li>
+                </ul>
             </div>
 
+           
+            <div class="instructions">
+                <h2>info</h2>
+                <p>Follow these steps to complete the phishing simulation exercise:</p>
+                <ol>
+                    <li>Select a difficulty level that matches your comfort level.</li>
+                    <li>Examine each simulated email carefully for any signs of phishing.</li>
+                    <li>Click on potential red flags or suspicious elements to investigate further.</li>
+                    <li>Once you’ve reviewed the email, submit your response.</li>
+                    <li>Receive immediate feedback and tips on improving your phishing detection skills.</li>
+                </ol>
+            </div>
 
-
-
-
-
-
+           
 
             <div id="principle-3" class="principle">
-                <div class="card">
-                    <h1>Impersonation of Trusted Sources</h1>
-                    <p>Pretending to be a trusted source like a bank, government, or company to trick users into providing sensitive information.</p>
-                </div>
-                <div class="card">
-                    <h1>Impersonation of Trusted Sources</h1>
-                    <p>Pretending to be a trusted source like a bank, government, or company to trick users into providing sensitive information.</p>
-                </div>
+                <h2>Examples of Impersonation in Phishing</h2>
                 <div class="additional-info">
+                    
                     <div class="info-card">
                         <h3>Example 1</h3>
                         <p>Details about impersonation in phishing emails.</p>
@@ -149,261 +71,139 @@
                         <p>Signs of impersonation attempts in calls.</p>
                     </div>
                 </div>
-            
-                <!-- Lessons Section -->
-                <div class="lessons-section">
-                    <div class="lesson-card">
-                        <h2>Lesson 1: Identifying Impersonation</h2>
-                        <p>Understand how attackers mimic trusted sources and how to identify impersonation attempts.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
-                    <div class="lesson-card">
-                        <h2>Lesson 2: Countering Urgency Tactics</h2>
-                        <p>Learn strategies to recognize and counteract urgency tactics used by malicious actors.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
+
+
+
+                
+                <h2>Lessons</h2>
+            <div class="level-cards">
+                
+                <div class="level-card">
+                    <h2>lesson 1</h2>
+                    <p>Simple phishing examples with clear signs. Great for beginners.</p>
+                    <button id="beginner-btn" disabled onclick="window.location.href='/SimulatePhishing/EasyLevel'">Show Lesson</button>
                 </div>
-            
+                <div class="level-card">
+                    <h2>lesson</h2>
+                    <p>More realistic phishing emails with subtle clues. Suitable for users with some experience.</p>
+                    <button id="intermediate-btn" disabled onclick="window.location.href='/SimulatePhishing/MediumLevel'">Show Lesson</button>
+                </div>
+                <div class="level-card">
+                    <h2>lesson</h2>
+                    <p>Complex phishing scenarios that closely resemble real-world attacks. Ideal for advanced users.</p>
+                    <button id="advanced-btn" disabled onclick="window.location.href='/SimulatePhishing/HardLevel'">Show Lesson</button>
+                </div>
+            </div>
+
+
       
+            </section>
+            
+            
 
 
 
-
-
-        </div>
-
-
-
-
-
-
-
-
-
-
-<!-- Quiz Overlay -->
-<div class="quiz-overlay"></div>
-
-<!-- Instructions Container -->
-<div class="instructions-container" id="instructions-container">
-   <button class="close-btn" id="close-instructions">&times;</button>
-   <h2>Quiz Instructions</h2>
-   <ul>
-       <li>There are 2 questions in this quiz.</li>
-       <li>Each question has only one correct answer.</li>
-       <li>You can skip questions using the "Next" button.</li>
-       <li>You can end the quiz anytime using the "End Quiz" button.</li>
-   </ul>
-   <button class="start-quiz-btn" id="start-quiz-btn">Start Quiz</button>
-</div>
-
-<!-- Quiz Container -->
-<div class="quiz-container" id="quiz-container">
-   <button class="close-btn" id="close-quiz">&times;</button>
-   <h2 id="quiz-title">Quiz</h2>
-   <p id="quiz-progress">Question 1 of 2</p>
-   <div id="quiz-question">Loading...</div>
-   <div class="options" id="quiz-options"></div>
-   <div class="actions">
-       <button class="end-btn" id="end-btn">End Quiz</button>
-       <button class="next-btn" id="next-btn" disabled>Next</button>
-   </div>
-</div>
-
-
-
-
-
-
-
-
-
-
-
-
-    </section>
-
-     <script>
-     
-
-     document.querySelectorAll('.sidebar ul li').forEach((item) => {
-    item.addEventListener('click', function () {
-        document.querySelectorAll('.sidebar ul li').forEach((li) => li.classList.remove('active'));
-        this.classList.add('active');
-
-        document.querySelectorAll('.principle').forEach((content) => content.classList.remove('active'));
 
     
-        const contentId = this.getAttribute('data-content');
-        document.getElementById(contentId).classList.add('active');
-    });
-});
+            <!-- Rankings Section -->
+            <section id="rankings" class="section">
+                <h1>Rankings</h1>
+                <p>Your rank is #5 on the leaderboard.</p>
+            </section>
+    
+
+
+
+            <!-- Badges Section -->
+            <section id="badges" class="section">
+                <h1>Badges</h1>
+                <p>You've earned the "Phishing Expert" badge!</p>
+            </section>
+    
+
+
+
+            <!-- Competitions Section -->
+            <section id="competitions" class="section">
+                <h1>Competitions</h1>
+                <p>Upcoming competition: Cyber Defense Challenge on Dec 15th.</p>
+            </section>
+    
+
+
+
+            <!-- Improvements Section -->
+            <section id="improvement" class="section">
+                <h1>Improvements</h1>
+                <p>Focus on Social Engineering and Password Management.</p>
+            </section>
+    
+
+
+
+            <!-- History Section -->
+            <section id="history" class="section">
+                <h1>History</h1>
+                <p>Last activity: Completed "Phishing Quiz" with 85%.</p>
+            </section>
+        </section>
 
 
 
 
 
+        <div class="quiz-section">
+            <h2>Ready to Test Your Knowledge?</h2>
+            <p>This quiz will cover all the principles you’ve learned. It’s a great way to assess your understanding and identify areas for improvement!</p>
+            <button class="quiz-btn" onclick="">Take the Quiz</button>
+        </div>
+        
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-const questions = [
-        {
-            question: 'What does HTML stand for?',
-            options: [
-                'Hyper Text Markup Language',
-                'Home Tool Markup Language',
-                'Hyperlink Text Markup Language',
-                'Hyper Tech Multi Language',
-            ],
-            correct: 0,
-        },
-        {
-            question: 'What does CSS stand for?',
-            options: [
-                'Cascading Style Sheets',
-                'Colorful Style Sheets',
-                'Creative Style Sheets',
-                'Computer Style Sheets',
-            ],
-            correct: 0,
-        },
-    ];
-
-    let currentQuestionIndex = 0;
-    let score = 0;
-
-    const quizContainer = document.getElementById('quiz-container');
-    const instructionsContainer = document.getElementById('instructions-container');
-    const quizOverlay = document.querySelector('.quiz-overlay');
-    const quizQuestion = document.getElementById('quiz-question');
-    const quizOptions = document.getElementById('quiz-options');
-    const quizProgress = document.getElementById('quiz-progress');
-    const nextBtn = document.getElementById('next-btn');
-    const endBtn = document.getElementById('end-btn');
-    const quizBtn = document.querySelector('.quiz-btn');
-    const startQuizBtn = document.getElementById('start-quiz-btn');
-
-    function loadQuestion() {
-        const currentQuestion = questions[currentQuestionIndex];
-        quizQuestion.textContent = currentQuestion.question;
-        quizProgress.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
-        quizOptions.innerHTML = '';
-        nextBtn.disabled = true;
-
-        currentQuestion.options.forEach((option, index) => {
-            const button = document.createElement('button');
-            button.textContent = option;
-            button.classList.remove('selected');
-            button.addEventListener('click', () => {
-                quizOptions.querySelectorAll('button').forEach((btn) => btn.classList.remove('selected'));
-                button.classList.add('selected');
-                nextBtn.disabled = false;
-
-                // Check if the answer is correct
-                if (index === currentQuestion.correct) {
-                    score++;
-                }
-            });
-            quizOptions.appendChild(button);
-        });
-    }
-
-    function showResults() {
-        quizQuestion.textContent = 'Quiz Completed!';
-        quizOptions.innerHTML = `<p>You scored ${score} out of ${questions.length}!</p>
-            <div style="margin-top: 20px; color: ${
-                score === questions.length ? '#4CAF50' : '#FF5722'
-            }; font-size: 1.2rem;">
-                ${score === questions.length ? 'Excellent! You are a pro!' : 'Good effort! Try again to improve!'}
-            </div>`;
-        quizProgress.textContent = '';
-        nextBtn.style.display = 'none';
-        endBtn.style.display = 'none';
-        setTimeout(() => {
-            resetQuiz();
-        }, 5000); // Display results for 5 seconds
-    }
-
-    function resetQuiz() {
-        currentQuestionIndex = 0;
-        score = 0;
-        nextBtn.style.display = 'inline-block';
-        endBtn.style.display = 'inline-block';
-        quizContainer.style.display = 'none';
-        quizOverlay.style.display = 'none';
-        instructionsContainer.style.display = 'block'; // Show instructions for restart
-    }
-
-    nextBtn.addEventListener('click', () => {
-        currentQuestionIndex++;
-        if (currentQuestionIndex < questions.length) {
-            loadQuestion();
-        } else {
-            showResults();
-        }
-    });
-
-    endBtn.addEventListener('click', () => {
-        resetQuiz();
-    });
-
-    quizBtn.addEventListener('click', () => {
-        instructionsContainer.style.display = 'block';
-        quizOverlay.style.display = 'block';
-    });
-
-    startQuizBtn.addEventListener('click', () => {
-        instructionsContainer.style.display = 'none';
-        quizContainer.style.display = 'block';
-        currentQuestionIndex = 0;
-        score = 0;
-        nextBtn.style.display = 'inline-block';
-        endBtn.style.display = 'inline-block';
-        loadQuestion();
-    });
-
-    quizOverlay.addEventListener('click', () => {
-        instructionsContainer.style.display = 'none';
-        quizContainer.style.display = 'none';
-        quizOverlay.style.display = 'none';
-    });
-
-
-
-
-
-
-
-
-
-    // Close Buttons
-const closeInstructionsBtn = document.getElementById('close-instructions');
-const closeQuizBtn = document.getElementById('close-quiz');
-
-closeInstructionsBtn.addEventListener('click', () => {
-    instructionsContainer.style.display = 'none';
-    quizOverlay.style.display = 'none';
-});
-
-closeQuizBtn.addEventListener('click', () => {
-    quizContainer.style.display = 'none';
-    quizOverlay.style.display = 'none';
-    resetQuiz();
-});
-
-
-    </script>
+        </main>
+    </div>
 </body>
 
+
+
+
+<script>
+const menuItems = document.querySelectorAll('.sidebar ul li');
+const sections = document.querySelectorAll('.section');
+
+menuItems.forEach((item) => {
+    item.addEventListener('click', () => {
+        menuItems.forEach((menuItem) => menuItem.classList.remove('active'));
+        sections.forEach((section) => section.classList.remove('active'));
+        item.classList.add('active');
+        const targetSection = item.getAttribute('data-target');
+        document.getElementById(targetSection).classList.add('active');
+    });
+});
+function enableEdit(fieldId) {
+    const inputField = document.getElementById(fieldId);
+    inputField.disabled = false;
+    inputField.focus();
+}
+
+function saveChanges() {
+    const fields = ['username', 'email', 'phone', 'birthdate'];
+    let userData = {};
+
+    fields.forEach((field) => {
+        const inputField = document.getElementById(field);
+        userData[field] = inputField.value;
+        inputField.disabled = true;
+    });
+
+    console.log('User data saved:', userData);
+    alert('Your changes have been saved!');
+}
+
+
+
+
+
+</script>
 </html>
+
+
