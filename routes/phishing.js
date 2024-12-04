@@ -1,6 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const SimulationController = require('../controllers/PhishingSimulation');
+const principleController = require('../Controllers/PrincipleController');
+
+router.get('/principles', principleController.getPrinciples);
 
 router.get("/EasyLevel",(req,res)=>{
     SimulationController.generateLevel(req,res,"easy");
