@@ -1,0 +1,21 @@
+const mongoose = require('mongoose');
+
+const principleSchema = new mongoose.Schema({
+    title: String,
+    description: String,
+    examples: [
+        {
+            title: String,
+            description: String
+        }
+    ],
+    lessons: [
+        {
+            title: String,
+            description: String,
+            link: String
+        }
+    ]
+});
+
+module.exports = mongoose.model('Principle', principleSchema);

@@ -17,9 +17,9 @@ exports.LoadInstrucions=(req,res)=>{
 }
 
 
-exports.LoadPrinciples=(req,res)=>{
-  res.render('principles-information');
-}
+// exports.LoadPrinciples=(req,res)=>{
+//   res.render('principles-information');
+// }
 
 
 exports.LoadProfile=(req,res)=>{
