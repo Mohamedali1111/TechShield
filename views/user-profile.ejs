@@ -28,70 +28,38 @@
 
 
             <section id="profile" class="section active">
-                <h1>Profile</h1>
-                <p>Manage and edit your information below:</p>
-            
-                <!-- User Information -->
-                <div class="profile-info">
-                    <div class="info-row">
-                        <label for="username">Username:</label>
-                        <input type="text" id="username" value="John Doe" disabled>
-                        <button class="edit-btn" onclick="enableEdit('username')">Edit</button>
+                <div class="profile-container">
+                    <div class="avatar-container">
+                        <div class="avatar"></div>
+                        <button class="edit-avatar" onclick="alert('Change Avatar Functionality Here!')">
+                            <i class="fas fa-edit"></i>
+                        </button>
                     </div>
-            
-                    <div class="info-row">
-                        <label for="email">Email:</label>
-                        <input type="email" id="email" value="john.doe@example.com" disabled>
-                        <button class="edit-btn" onclick="enableEdit('email')">Edit</button>
-                    </div>
-            
-                    <div class="info-row">
-                        <label for="phone">Phone:</label>
-                        <input type="tel" id="phone" value="+1234567890" disabled>
-                        <button class="edit-btn" onclick="enableEdit('phone')">Edit</button>
-                    </div>
-            
-                    <div class="info-row">
-                        <label for="birthdate">Birthdate:</label>
-                        <input type="date" id="birthdate" value="1990-01-01" disabled>
-                        <button class="edit-btn" onclick="enableEdit('birthdate')">Edit</button>
-                    </div>
-                </div>
-            
-                <!-- Save Button -->
-                <div class="save-btn-container">
-                    <button class="save-btn" onclick="saveChanges()">Save Changes</button>
-                </div>
-            
-                <!-- Ranking Table -->
-                <h2 class="section-heading">Your Rankings</h2>
-                <div class="rankings-table">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Rank</th>
-                                <th>User</th>
-                                <th>Points</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>Jane Smith</td>
-                                <td>2000</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>John Doe</td>
-                                <td>1850</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>Emily Johnson</td>
-                                <td>1700</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <form>
+                        <div class="form-container">
+                            <div class="input-group">
+                                <label for="username">Username</label>
+                                <input type="text" id="username" value="JohnDoe" disabled>
+                            </div>
+                            <div class="input-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" value="johndoe@example.com">
+                            </div>
+                            <div class="input-group">
+                                <label for="phone">Mobile Number</label>
+                                <input type="tel" id="phone" value="+1234567890">
+                            </div>
+                            <div class="input-group">
+                                <label for="birthdate">Birthdate</label>
+                                <input type="date" id="birthdate" value="1990-01-01">
+                            </div>
+                        </div>
+                        <div class="input-group" style="margin-top: 20px;">
+                            <label for="bio">Bio</label>
+                            <textarea id="bio">This is a short bio about the user.</textarea>
+                        </div>
+                        <button type="submit" class="save-btn">Save Changes</button>
+                    </form>
                 </div>
                 
             </section>
@@ -104,8 +72,86 @@
     
             <!-- Rankings Section -->
             <section id="rankings" class="section">
-                <h1>Rankings</h1>
-                <p>Your rank is #5 on the leaderboard.</p>
+                <div class="rankings-container">
+                    <div class="header">
+                        <h1>Welcome to the Leaderboard</h1>
+                        <p>Track your ranking and earn badges as you progress!</p>
+                    </div>
+            
+                    <div class="leaderboard-section">
+                        <!-- Leaderboard -->
+                        <div class="leaderboard">
+                            <h2>Leaderboard</h2>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Username</th>
+                                        <th>Score</th>
+                                        <th>Rank</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="active">
+                                        <td>1</td>
+                                        <td>JohnDoe</td>
+                                        <td>5000</td>
+                                        <td>Gold</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>JaneSmith</td>
+                                        <td>4800</td>
+                                        <td>Silver</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>JaneSmith</td>
+                                        <td>4800</td>
+                                        <td>Silver</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>JaneSmith</td>
+                                        <td>4800</td>
+                                        <td>Silver</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>JaneSmith</td>
+                                        <td>4800</td>
+                                        <td>Silver</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>MikeTaylor</td>
+                                        <td>4600</td>
+                                        <td>Bronze</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+            
+                        <!-- Badges -->
+                        <div class="badges-section">
+                            <h2>Your Badges</h2>
+                            <div class="badge-container">
+                                <div class="badge" title="Consistency"><i class="fas fa-star"></i></div>
+                                <div class="badge" title="Top Scorer"><i class="fas fa-crown"></i></div>
+                                <div class="badge" title="Fast Learner"><i class="fas fa-bolt"></i></div>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <!-- Progress Section -->
+                    <div class="progress-section">
+                        <h3>Your Progress</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar"></div>
+                        </div>
+                        <p class="progress-info">You are 70% closer to the next rank!</p>
+                    </div>
+                </div>
             </section>
     
 
@@ -113,8 +159,68 @@
 
             <!-- Badges Section -->
             <section id="badges" class="section">
-                <h1>Badges</h1>
-                <p>You've earned the "Phishing Expert" badge!</p>
+                <div class="badges-container">
+                    <div class="header">
+                        <h1>Earn Badges</h1>
+                        <p>Compete with others to unlock exclusive badges and showcase your achievements!</p>
+                    </div>
+                
+                    <div class="badge-progress-section">
+                        <div class="badge-progress">
+                            <div class="badge-icon earned">🏆</div>
+                            <h3>Cyber Champion</h3>
+                            <p>Earned for completing 10 challenges</p>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 100%;"></div>
+                            </div>
+                            <button class="action-btn earned" disabled>Badge Earned</button>
+                        </div>
+                
+                        <div class="badge-progress">
+                            <div class="badge-icon in-progress">⚡</div>
+                            <h3>Quick Thinker</h3>
+                            <p>Awarded for identifying phishing emails in under 10 seconds</p>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 60%;"></div>
+                            </div>
+                            <button class="action-btn">Earn Badge</button>
+                        </div>
+                
+                        <div class="badge-progress">
+                            <div class="badge-icon locked">🛡️</div>
+                            <h3>Shield Expert</h3>
+                            <p>Unlock by scoring 90% in all cybersecurity quizzes</p>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 30%;"></div>
+                            </div>
+                            <button class="action-btn">Earn Badge</button>
+                        </div>
+                    </div>
+                
+                    <div class="badge-leaderboard">
+                        <h2>Top Badge Earners</h2>
+                        <div class="leaderboard-grid">
+                            <div class="leaderboard-card">
+                                <div class="avatar">JD</div>
+                                <h4>JohnDoe</h4>
+                                <p>15 Badges Earned</p>
+                            </div>
+                            <div class="leaderboard-card">
+                                <div class="avatar">JS</div>
+                                <h4>JaneSmith</h4>
+                                <p>12 Badges Earned</p>
+                            </div>
+                            <div class="leaderboard-card">
+                                <div class="avatar">MT</div>
+                                <h4>MarkTech</h4>
+                                <p>10 Badges Earned</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                
             </section>
     
 
@@ -122,8 +228,75 @@
 
             <!-- Competitions Section -->
             <section id="competitions" class="section">
-                <h1>Competitions</h1>
-                <p>Upcoming competition: Cyber Defense Challenge on Dec 15th.</p>
+                <div class="competitions-container">
+                    <div class="header">
+                        <h1>Competitions</h1>
+                        <p>Engage in thrilling challenges, earn badges, and climb to the top of the leaderboard!</p>
+                    </div>
+                    <div class="competitions-cards">
+                        <div class="competition-card">
+                            <h2>Cyber Defense Challenge</h2>
+                            <p>Start Date: <strong>15 Dec 2024</strong></p>
+                            <p>Participants: <strong>150+</strong></p>
+                            <div class="badge-container">
+                                <div class="badge">🔥</div>
+                                <div class="badge">💡</div>
+                                <div class="badge">🏆</div>
+                            </div>
+                            <button class="join-btn">Join Now</button>
+                        </div>
+                        <div class="competition-card">
+                            <h2>Secure Coding Sprint</h2>
+                            <p>Start Date: <strong>10 Jan 2025</strong></p>
+                            <p>Participants: <strong>200+</strong></p>
+                            <div class="badge-container">
+                                <div class="badge">👾</div>
+                                <div class="badge">⚡</div>
+                                <div class="badge">🏅</div>
+                            </div>
+                            <button class="join-btn">Join Now</button>
+                        </div>
+                        <div class="competition-card">
+                            <h2>Bug Bounty Blitz</h2>
+                            <p>Start Date: <strong>25 Feb 2025</strong></p>
+                            <p>Participants: <strong>300+</strong></p>
+                            <div class="badge-container">
+                                <div class="badge">🛡️</div>
+                                <div class="badge">💻</div>
+                                <div class="badge">✨</div>
+                            </div>
+                            <button class="join-btn">Join Now</button>
+                        </div>
+                    </div>
+                    <div class="highlight-section">
+                        <h2>Top Performers</h2>
+                        <div class="highlight-cards">
+                            <div class="highlight-card">
+                                <div class="avatar">JD</div>
+                                <p><strong>JohnDoe</strong></p>
+                                <p>Cyber Defense Champion</p>
+                            </div>
+                            <div class="highlight-card">
+                                <div class="avatar">JS</div>
+                                <p><strong>JaneSmith</strong></p>
+                                <p>Secure Coding Sprint Winner</p>
+                            </div>
+                            <div class="highlight-card">
+                                <div class="avatar">MT</div>
+                                <p><strong>MarkTech</strong></p>
+                                <p>Bug Bounty Prodigy</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progress-section">
+                        <h2>Your Progress</h2>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 50%;"></div>
+                        </div>
+                        <p class="progress-info">50% towards the next badge!</p>
+                    </div>
+                </div>
+                
             </section>
     
 
@@ -131,8 +304,89 @@
 
             <!-- Improvements Section -->
             <section id="improvement" class="section">
-                <h1>Improvements</h1>
-                <p>Focus on Social Engineering and Password Management.</p>
+                <div class="improvements-container">
+                    <div class="header">
+                        <h1>Improvements</h1>
+                        <p>Level up your skills with interactive insights and gamified progress tracking!</p>
+                    </div>
+                
+                    <!-- Interactive Milestones Section -->
+                    <div class="milestones">
+                        <h2>Milestones</h2>
+                        <div class="milestone-cards">
+                            <div class="milestone-card">
+                                <h3>Novice</h3>
+                                <p>Complete 10 challenges</p>
+                                <div class="badge">⭐</div>
+                                <p><strong>Progress: 7/10</strong></p>
+                            </div>
+                            <div class="milestone-card">
+                                <h3>Intermediate</h3>
+                                <p>Achieve 80% proficiency in Password Management</p>
+                                <div class="badge">🔥</div>
+                                <p><strong>Progress: 65%</strong></p>
+                            </div>
+                            <div class="milestone-card">
+                                <h3>Expert</h3>
+                                <p>Master Incident Response</p>
+                                <div class="badge">🏆</div>
+                                <p><strong>Progress: 50%</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- Interactive Suggestions Section -->
+                    <div class="suggestions">
+                        <h2>Suggestions</h2>
+                        <div class="suggestion-cards">
+                            <div class="suggestion-card">
+                                <h3>Improve Social Engineering</h3>
+                                <p>Learn to identify advanced phishing attempts.</p>
+                                <button class="action-btn">Explore Tips</button>
+                            </div>
+                            <div class="suggestion-card">
+                                <h3>Boost Password Security</h3>
+                                <p>Adopt password managers and secure habits.</p>
+                                <button class="action-btn">Start Learning</button>
+                            </div>
+                            <div class="suggestion-card">
+                                <h3>Master Incident Response</h3>
+                                <p>Understand how to respond to threats effectively.</p>
+                                <button class="action-btn">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- Dynamic Progress Tracking -->
+                    <div class="progress-tracker">
+                        <h2>Your Progress</h2>
+                        <div class="progress-visual">
+                            <div class="progress-item">
+                                <h4>Social Engineering</h4>
+                                <div class="progress-circle" data-progress="80">
+                                    <div class="progress-inner"></div>
+                                    <div class="progress-text">80%</div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <h4>Password Management</h4>
+                                <div class="progress-circle" data-progress="65">
+                                    <div class="progress-inner"></div>
+                                    <div class="progress-text">65%</div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <h4>Incident Response</h4>
+                                <div class="progress-circle" data-progress="50">
+                                    <div class="progress-inner"></div>
+                                    <div class="progress-text">50%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
             </section>
     
 
@@ -140,8 +394,56 @@
 
             <!-- History Section -->
             <section id="history" class="section">
-                <h1>History</h1>
-                <p>Last activity: Completed "Phishing Quiz" with 85%.</p>
+                <section class="history-achievements">
+                    <h1>My Journey</h1>
+                    <div class="timeline-container">
+                        <!-- Education Section -->
+                        <div class="timeline-section">
+                            <h2>Education</h2>
+                            <div class="timeline-card">
+                                <div class="timeline-card-header">
+                                    <i class="fa fa-calendar"></i> 2017 - 2018
+                                </div>
+                                <h3>Master's Degree - University</h3>
+                                <p>Specialized in cybersecurity and software development, graduating with honors.</p>
+                            </div>
+                            <div class="timeline-card">
+                                <div class="timeline-card-header">
+                                    <i class="fa fa-calendar"></i> 2017 - 2018
+                                </div>
+                                <h3>Master's Degree - University</h3>
+                                <p>Specialized in cybersecurity and software development, graduating with honors.</p>
+                            </div>
+                            <div class="timeline-card">
+                                <div class="timeline-card-header">
+                                    <i class="fa fa-calendar"></i> 2018 - 2019
+                                </div>
+                                <h3>Bachelor's Degree - University</h3>
+                                <p>Focused on computer science and data analysis techniques.</p>
+                            </div>
+                        </div>
+                
+                        <!-- Experience Section -->
+                        <div class="timeline-section">
+                            <h2>Experience</h2>
+                            <div class="timeline-card">
+                                <div class="timeline-card-header">
+                                    <i class="fa fa-calendar"></i> 2019 - 2020
+                                </div>
+                                <h3>Cybersecurity Intern - ABC Corp</h3>
+                                <p>Worked on securing web applications and monitoring potential vulnerabilities.</p>
+                            </div>
+                            <div class="timeline-card">
+                                <div class="timeline-card-header">
+                                    <i class="fa fa-calendar"></i> 2020 - 2021
+                                </div>
+                                <h3>Software Developer - XYZ Tech</h3>
+                                <p>Developed and optimized security tools for enterprise clients.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
             </section>
 
 
