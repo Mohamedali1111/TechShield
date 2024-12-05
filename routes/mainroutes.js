@@ -1,9 +1,6 @@
 const express = require('express');
 const router = express.Router();
 const MainController = require('../Controllers/MainController');
-const principleController = require('../Controllers/PrincipleController');
-
-router.get('/principles', principleController.getPrinciples);
 
 // GET route for sign-up
 router.get('/signup', MainController.LoadSignUp);
