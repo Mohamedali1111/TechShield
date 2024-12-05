@@ -73,3 +73,19 @@ exports.LoadMailBody = async (req, res) => {
     res.status(500).send("Error loading email body");
   }
 };
+
+
+exports.LoadResult = (req, res) => {
+  const resultData = {
+      score: 86, // Replace with your dynamic data
+      percentile: 65, // Percentage of people scored lower
+      categories: [
+          { name: 'Math', score: 85 },
+          { name: 'Science', score: 70 },
+          { name: 'History', score: 49 },
+          { name: 'English', score: 90 },
+      ],
+  };
+
+  res.render('resultpage', { title: 'Results Summary', result: resultData });
+};
