@@ -692,3 +692,18 @@ body {
         align-items: flex-start;
     }
 }
+
+  .star-rating {
+    margin-top: 20px;
+  }
+  
+  .star {
+    font-size: 2rem;
+    color: #053139;
+    transition: color 0.3s ease-in-out;
+  }
+  
+  .star.filled {
+    color: #00c7a9;
+  }
+  
