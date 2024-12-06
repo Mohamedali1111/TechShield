@@ -104,11 +104,20 @@ async function createphishingacc(){
   }
 
   async function GetQuizQuestion(req,res){
-    //the function will extract the current saved quiz id in the session 
     //the function will use the question number sent in the parameter 
-    //the function will fetch from the database the question by the question number and the quiz id 
-    //after getting the question id the question model will be asked for the question with this id 
+    const RequiredNum=req.query.question;
+    //the function will fetch from the database the questionid by the question number and the quiz id 
+     let CurrentQuiz=await quizModel.findById("67529cd99896793c02b5a48a");
+     let questionid = CurrentQuiz.questions[RequiredNum].questionId;
+
+    //after getting the question id the question model will be asked for the question with this id
+    let CurrentQuestion=await questionModel.findById(questionid);
+    CurrentQuestion=CurrentQuestion.toObject();
     //after getting the question the test page will be loaded again 
+     delete CurrentQuestion.rightChoice;
+    delete CurrentQuestion.targetedPrinciple;
+    
+    res.status(200).json({"question":CurrentQuestion});
     
   }
 
@@ -116,5 +125,6 @@ async function createphishingacc(){
 
 
     module.exports={
-createQuiz
+createQuiz,
+GetQuizQuestion
     };

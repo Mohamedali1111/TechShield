@@ -50,6 +50,7 @@ router.post('/submitResponse', async (req, res) => {
   });
   
 router.get('/startquiz',PhishingAssesmentController.createQuiz);
+router.get('/phishquiz/questions',PhishingAssesmentController.GetQuizQuestion);
   
 
 module.exports = router;
