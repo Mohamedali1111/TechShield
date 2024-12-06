@@ -52,6 +52,41 @@
     item.classList.add('green-bg');
   }
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+document.querySelectorAll('.summary__item').forEach(item => {
+    const score = parseInt(item.querySelector('.category-score').innerText.split('/')[0].trim(), 10);
+
+    let borderWidth;
+    let borderColorClass;
+    if (score < 50) {
+        borderWidth = `${Math.min(score, 30)}px`; 
+        borderColorClass = 'red-bg';
+    } else if (score >= 50 && score < 80) {
+        borderWidth = `${Math.min(score - 50, 70)}px`; 
+        borderColorClass = 'orange-bg';
+    } else {
+        borderWidth = `${Math.min(score - 80, 30)}px`; 
+        borderColorClass = 'green-bg';
+    }
+
+    // Add class and dynamically set style
+    item.classList.add(borderColorClass);
+    item.style.borderLeftWidth = borderWidth;
+});
+
   </script>
 </body>
 </html>
