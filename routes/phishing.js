@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const SimulationController = require('../controllers/PhishingSimulation');
 const principleController = require('../Controllers/PrincipleController');
+const PhishingAssesmentController=require('../Controllers/phishingAssesment')
 
 router.get('/principles', principleController.getPrinciples);
 
@@ -48,7 +49,7 @@ router.post('/submitResponse', async (req, res) => {
     }
   });
   
-
+router.get('/startquiz',PhishingAssesmentController.createQuiz);
   
 
 module.exports = router;

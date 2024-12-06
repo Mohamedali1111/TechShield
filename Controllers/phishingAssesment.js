@@ -67,18 +67,17 @@ async function createphishingacc(){
       
     return accuracyByPrinciple;
 }
-  async function createQuiz() {
+  async function createQuiz(req,res) {
     try {
  
       const randomQuestions = await getRandomQuestionsForPrinciples();
-  
-console.log("start");
+
      const accuracyByPrinciple=await createphishingacc();
-     console.log("end"+accuracyByPrinciple);
-     console.log("start in creating");
+
+   
       const quizData = {
         date: new Date(), 
-        userId: new mongoose.Types.ObjectId('507f1f77bcf86cd799439011'), 
+        userId:req.session.user.id, 
         principlesAccuracy:  accuracyByPrinciple,
         overallAccuracy: 0, 
         questions: randomQuestions.map((question, index) => ({
@@ -87,23 +86,35 @@ console.log("start");
           answer: "", 
         })),
       };
-      console.log("end in creating");
+     
      
       const newQuiz = new quizModel(quizData);
   
  
       await newQuiz.save();
   
-      console.log('New phishing quiz saved successfully:', newQuiz);
+      req.session.PhishQuiz={
+        id:newQuiz._id
+      }
+      res.status(200).json({"message":`the quiz has been created successfully for the user ${req.session.user.email} And quiz : 
+      ${newQuiz._id}`});
     } catch (error) {
       console.error('Error creating new phishing quiz:', error);
     }
   }
+
+  async function GetQuizQuestion(req,res){
+    //the function will extract the current saved quiz id in the session 
+    //the function will use the question number sent in the parameter 
+    //the function will fetch from the database the question by the question number and the quiz id 
+    //after getting the question id the question model will be asked for the question with this id 
+    //after getting the question the test page will be loaded again 
+    
+  }
+
   
 
 
-
-
     module.exports={
-
+createQuiz
     };
