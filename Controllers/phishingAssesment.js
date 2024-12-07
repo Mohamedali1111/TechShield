@@ -102,24 +102,28 @@ async function createphishingacc(){
       console.error('Error creating new phishing quiz:', error);
     }
   }
+  async function GetQuizQuestion(req, res) {
+    try {
+        // Find the quiz by its ID
+        const quizId = "67529cd99896793c02b5a48a"; // Static quiz ID as per your request
+        const quiz = await quizModel.findById(quizId);
 
-  async function GetQuizQuestion(req,res){
-    //the function will use the question number sent in the parameter 
-    const RequiredNum=req.query.question;
-    //the function will fetch from the database the questionid by the question number and the quiz id 
-     let CurrentQuiz=await quizModel.findById("67529cd99896793c02b5a48a");
-     let questionid = CurrentQuiz.questions[RequiredNum].questionId;
+        if (!quiz) {
+            return res.status(404).json({ message: "Quiz not found" });
+        }
 
-    //after getting the question id the question model will be asked for the question with this id
-    let CurrentQuestion=await questionModel.findById(questionid);
-    CurrentQuestion=CurrentQuestion.toObject();
-    //after getting the question the test page will be loaded again 
-     delete CurrentQuestion.rightChoice;
-    delete CurrentQuestion.targetedPrinciple;
-    
-    res.status(200).json({"question":CurrentQuestion});
-    
-  }
+        // Fetch questions using their IDs from the database
+        const questionIds = quiz.questions.map((q) => q.questionId);
+        const questions = await questionModel.find({ _id: { $in: questionIds } });
+
+        // Return the questions as a response
+        res.status(200).json({ questions });
+    } catch (error) {
+        console.error("Error fetching quiz questions:", error);
+        res.status(500).json({ message: "Internal Server Error" });
+    }
+}
+
 
   
 
