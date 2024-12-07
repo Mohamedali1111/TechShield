@@ -112,10 +112,7 @@ function loadQuestion() {
 }
 
 function selectOption(button) {
-    // Clear previous selection
     Array.from(optionsContainer.children).forEach((btn) => btn.classList.remove("selected"));
-
-    // Mark the new selection
     button.classList.add("selected");
     userAnswers[currentQuestionIndex] = parseInt(button.dataset.index, 10);
 }
@@ -124,6 +121,7 @@ function nextQuestion() {
     if (currentQuestionIndex < questions.length - 1) {
         currentQuestionIndex++;
         loadQuestion();
+        updateSidebar(); 
     } else {
         showSummary();
     }
@@ -134,8 +132,20 @@ function prevQuestion() {
     if (currentQuestionIndex > 0) {
         currentQuestionIndex--;
         loadQuestion();
+        updateSidebar(); 
     }
 }
+
+function updateSidebar() {
+    const sidebarItems = document.querySelectorAll("#question-list li");
+    sidebarItems.forEach((item, index) => {
+        item.classList.toggle("active", index === currentQuestionIndex); 
+    });
+}
+
+loadQuestion();
+updateSidebar();
+
 
 function showSummary() {
     document.getElementById("quiz-content").style.display = "none";

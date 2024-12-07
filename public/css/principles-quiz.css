@@ -750,3 +750,37 @@ body {
     color: #ffffff;
     transform: scale(1.05);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+.sidebar ul li {
+    margin: 10px 0;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    border-radius: 5px;
+}
+
+.sidebar ul li.active {
+    background-color: #00c7a9;
+    color: #01272e;
+    font-weight: bold;
+    transform: scale(1.05);
+}
+
+.sidebar ul li:hover {
+    background-color: #009b88;
+    color: #ffffff;
+    transform: scale(1.03);
+}
