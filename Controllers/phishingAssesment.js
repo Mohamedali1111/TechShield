@@ -105,7 +105,7 @@ async function createphishingacc(){
   async function GetQuizQuestion(req, res) {
     try {
         // Find the quiz by its ID
-        const quizId = "67529cd99896793c02b5a48a"; // Static quiz ID as per your request
+        const quizId = "67529cd99896793c02b5a48a"; // Static quiz ID
         const quiz = await quizModel.findById(quizId);
 
         if (!quiz) {

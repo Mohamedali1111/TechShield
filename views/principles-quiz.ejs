@@ -11,219 +11,195 @@
     <nav class="sidebar">
         <h2>Questions</h2>
         <ul id="question-list">
-          
         </ul>
     </nav>
 
     <main class="content">
-    <div class="quiz-container">
-        <div class="quiz-header">
-            <h1>Phishing Awareness Quiz</h1>
-        </div>
-        <div class="top-info">
-            <div class="question-count"></div>
-            <div class="question-category"></div>
-        </div>
-        <div class="progress-bar-container">
-            <div class="progress-bar"></div>
-        </div>
-        <div id="quiz-content">
-            <div class="question"></div>
-            <div class="options"></div>
-            <div class="navigation-buttons">
-                <button class="prev-btn">Previous</button>
-                <button class="next-btn">Next</button>
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <h1>Phishing Awareness Quiz</h1>
             </div>
+            <div class="top-info">
+                <div class="question-count"></div>
+                <div class="question-category"></div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar"></div>
+            </div>
+            <div id="quiz-content">
+                <div class="question"></div>
+                <div class="options"></div>
+                <div class="navigation-buttons">
+                    <button class="prev-btn">Previous</button>
+                    <button class="next-btn">Next</button>
+                </div>
+            </div>
+            <div class="stars"></div>
+            <div class="quiz-summary">
+                <h2>Quiz Completed!</h2>
+                <p id="score"></p>
+                <button onclick="location.reload()" class="rett">Retake Quiz</button>
+                <button onclick="showFeedback()">Show Full Feedback</button>
+            </div>
+            <div class="feedback-section" id="feedback-section"></div>
         </div>
-        <div class="stars"></div>
-        <div class="quiz-summary">
-            <h2>Quiz Completed!</h2>
-            <p id="score"></p>
-            <button onclick="location.reload()" class="rett">Retake Quiz</button>
-            <button onclick="showFeedback()">Show Full Feedback</button>
-        </div>
-        <div class="feedback-section" id="feedback-section"></div>
-    </div>
-    </div>
-</main>
+    </main>
+
     <script>
-    const questions = [
-    {
-        category: "Phishing Basics",
-        question: "What is phishing?",
-        options: [
-            { text: "A scam to trick people into giving sensitive information", correct: true },
-            { text: "A type of software", correct: false },
-            { text: "A secure internet protocol", correct: false },
-            { text: "A harmless email", correct: false },
-        ],
-    },
-    {
-        category: "Phishing Indicators",
-        question: "Which is a sign of a phishing email?",
-        options: [
-            { text: "Spelling errors in the email", correct: true },
-            { text: "A trusted domain name", correct: false },
-            { text: "Encrypted attachments", correct: false },
-            { text: "Secure HTTPS links", correct: false },
-        ],
-    },
-];
+        let questions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = [];
 
-let currentQuestionIndex = 0;
-let score = 0;
-let userAnswers = [];
+        // UI Elements
+        const questionCountElement = document.querySelector(".question-count");
+        const questionCategoryElement = document.querySelector(".question-category");
+        const questionElement = document.querySelector(".question");
+        const optionsContainer = document.querySelector(".options");
+        const prevButton = document.querySelector(".prev-btn");
+        const nextButton = document.querySelector(".next-btn");
+        const progressBar = document.querySelector(".progress-bar");
+        const quizSummary = document.querySelector(".quiz-summary");
+        const scoreElement = document.querySelector("#score");
+        const starsContainer = document.querySelector(".stars");
+        const feedbackSection = document.getElementById("feedback-section");
 
-const questionCountElement = document.querySelector(".question-count");
-const questionCategoryElement = document.querySelector(".question-category");
-const questionElement = document.querySelector(".question");
-const optionsContainer = document.querySelector(".options");
-const prevButton = document.querySelector(".prev-btn");
-const nextButton = document.querySelector(".next-btn");
-const progressBar = document.querySelector(".progress-bar");
-const quizSummary = document.querySelector(".quiz-summary");
-const scoreElement = document.querySelector("#score");
-const starsContainer = document.querySelector(".stars");
-const feedbackSection = document.getElementById("feedback-section");
-
-function loadQuestion() {
-    const currentQuestion = questions[currentQuestionIndex];
-    questionCountElement.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
-    questionCategoryElement.textContent = `Category: ${currentQuestion.category}`;
-    questionElement.textContent = currentQuestion.question;
-    optionsContainer.innerHTML = "";
-
-    currentQuestion.options.forEach((option, index) => {
-        const button = document.createElement("button");
-        button.textContent = option.text;
-        button.dataset.index = index;
-        button.classList.add("option-btn");
-        button.addEventListener("click", () => selectOption(button));
-        // Highlight previously selected option, if any
-        if (userAnswers[currentQuestionIndex] === index) {
-            button.classList.add("selected");
+        // Fetch questions from the server
+        async function fetchQuestions() {
+            try {
+                const response = await fetch('/SimulatePhishing/phishquiz/questions');
+                const data = await response.json();
+                questions = data.questions;
+                populateSidebar();  
+                loadQuestion();     
+            } catch (error) {
+                console.error("Error fetching questions:", error);
+            }
         }
-        optionsContainer.appendChild(button);
-    });
 
-    prevButton.style.display = currentQuestionIndex > 0 ? "inline-block" : "none";
-    nextButton.style.display = "inline-block";
-    nextButton.textContent = currentQuestionIndex === questions.length - 1 ? "Submit" : "Next";
-}
+        // Populate the sidebar with question numbers
+        function populateSidebar() {
+            const sidebar = document.getElementById("question-list");
+            sidebar.innerHTML = ""; // Clear the sidebar before populating it
 
-function selectOption(button) {
-    Array.from(optionsContainer.children).forEach((btn) => btn.classList.remove("selected"));
-    button.classList.add("selected");
-    userAnswers[currentQuestionIndex] = parseInt(button.dataset.index, 10);
-}
+            questions.forEach((_, index) => {
+                const listItem = document.createElement("li");
+                listItem.textContent = `Question ${index + 1}`;
+                listItem.dataset.index = index;
+                listItem.addEventListener("click", () => {
+                    currentQuestionIndex = index;
+                    loadQuestion();
+                    updateSidebar();
+                });
+                sidebar.appendChild(listItem);
+            });
 
-function nextQuestion() {
-    if (currentQuestionIndex < questions.length - 1) {
-        currentQuestionIndex++;
-        loadQuestion();
-        updateSidebar(); 
-    } else {
-        showSummary();
-    }
-    progressBar.style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
-}
+            updateSidebar(); // Update the sidebar's active state after it is populated
+        }
 
-function prevQuestion() {
-    if (currentQuestionIndex > 0) {
-        currentQuestionIndex--;
-        loadQuestion();
-        updateSidebar(); 
-    }
-}
+        // Load the current question and options
+        function loadQuestion() {
+            const currentQuestion = questions[currentQuestionIndex];
+            questionCountElement.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+            questionCategoryElement.textContent = `Category: ${currentQuestion.category}`; // Add category info
+            questionElement.textContent = currentQuestion.questionBody;
 
-function updateSidebar() {
-    const sidebarItems = document.querySelectorAll("#question-list li");
-    sidebarItems.forEach((item, index) => {
-        item.classList.toggle("active", index === currentQuestionIndex); 
-    });
-}
+            optionsContainer.innerHTML = "";
+            currentQuestion.choices.forEach((choice, index) => {
+                const button = document.createElement("button");
+                button.textContent = choice;
+                button.dataset.correct = choice === currentQuestion.rightChoice;
+                button.addEventListener("click", selectOption);
+                optionsContainer.appendChild(button);
+            });
 
-loadQuestion();
-updateSidebar();
+            prevButton.style.display = currentQuestionIndex > 0 ? "inline-block" : "none";
+            nextButton.style.display = currentQuestionIndex === questions.length - 1 ? "inline-block" : "none";
+            nextButton.textContent = currentQuestionIndex === questions.length - 1 ? "Submit" : "Next";
+        }
 
+        // Select an option
+        function selectOption(e) {
+            const selectedButton = e.target;
+            const isCorrect = selectedButton.dataset.correct === "true";
+            if (isCorrect) {
+                selectedButton.classList.add("correct");
+                score++;
+            } else {
+                selectedButton.classList.add("wrong");
+            }
 
-function showSummary() {
-    document.getElementById("quiz-content").style.display = "none";
-    quizSummary.style.display = "block";
+            Array.from(optionsContainer.children).forEach((button) => {
+                button.disabled = true;
+                if (button.dataset.correct === "true") {
+                    button.classList.add("correct");
+                }
+            });
 
-    let summaryHTML = `<h3>Your Answers:</h3>`;
-    userAnswers.forEach((answer, index) => {
-        const question = questions[index];
-        const correctOption = question.options.find((opt) => opt.correct).text;
-        const userOption = question.options[answer]?.text || "No Answer Selected";
+            nextButton.style.display = "inline-block";
+        }
 
-        const isCorrect = question.options[answer]?.correct || false;
-        if (isCorrect) score++;
+        // Go to next question
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+                updateSidebar();
+            } else {
+                showSummary();
+            }
+            progressBar.style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+        }
 
-        summaryHTML += `
-            <div class="feedback-item">
-                <p><strong>Question ${index + 1}:</strong> ${question.question}</p>
-                <p><strong>Your Answer:</strong> <span class="${isCorrect ? "correct" : "wrong"}">${userOption}</span></p>
-                <p><strong>Correct Answer:</strong> ${correctOption}</p>
-            </div>`;
-    });
+        // Go to previous question
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+                updateSidebar();
+            }
+        }
 
-    feedbackSection.innerHTML = summaryHTML;
-    scoreElement.textContent = `You scored ${score} out of ${questions.length}.`;
-    feedbackSection.style.display = "block";
-}
+        // Show quiz summary and feedback
+        function showSummary() {
+            document.getElementById("quiz-content").style.display = "none";
+            quizSummary.style.display = "block";
+            let summaryHTML = `<h3>Your Answers:</h3>`;
+            userAnswers.forEach((answer, index) => {
+                const question = questions[index];
+                const correctOption = question.choices.find((opt) => opt === question.rightChoice);
+                const userOption = question.choices[answer] || "No Answer Selected";
 
-prevButton.addEventListener("click", prevQuestion);
-nextButton.addEventListener("click", nextQuestion);
+                const isCorrect = question.choices[answer] === question.rightChoice;
+                if (isCorrect) score++;
 
-loadQuestion();
+                summaryHTML += `
+                    <div class="feedback-item">
+                        <p><strong>Question ${index + 1}:</strong> ${question.questionBody}</p>
+                        <p><strong>Your Answer:</strong> <span class="${isCorrect ? "correct" : "wrong"}">${userOption}</span></p>
+                        <p><strong>Correct Answer:</strong> ${correctOption}</p>
+                    </div>`;
+            });
 
+            feedbackSection.innerHTML = summaryHTML;
+            scoreElement.textContent = `You scored ${score} out of ${questions.length}.`;
+            feedbackSection.style.display = "block";
+        }
 
+        // Update the sidebar to show the active question
+        function updateSidebar() {
+            const sidebarItems = document.querySelectorAll("#question-list li");
+            sidebarItems.forEach((item, index) => {
+                item.classList.toggle("active", index === currentQuestionIndex);
+            });
+        }
 
+        // Event listeners for buttons
+        prevButton.addEventListener("click", prevQuestion);
+        nextButton.addEventListener("click", nextQuestion);
 
-
-
-
-
-
-
-function selectOption(button) {
-    Array.from(optionsContainer.children).forEach((btn) => btn.classList.remove("selected"));
-    button.classList.add("selected");
-    userAnswers[currentQuestionIndex] = parseInt(button.dataset.index, 10); 
-}
-
-
-
-
-
-
-
-
-const sidebar = document.getElementById("question-list");
-questions.forEach((_, index) => {
-    const listItem = document.createElement("li");
-    listItem.textContent = `Question ${index + 1}`;
-    listItem.dataset.index = index;
-    listItem.addEventListener("click", () => {
-        currentQuestionIndex = index;
-        loadQuestion(); 
-        updateSidebar(); 
-    });
-    sidebar.appendChild(listItem);
-});
-
-function updateSidebar() {
-    const sidebarItems = document.querySelectorAll("#question-list li");
-    sidebarItems.forEach((item, index) => {
-        item.classList.toggle("active", index === currentQuestionIndex); 
-    });
-}
-
-
-updateSidebar();
-loadQuestion();
-
+        // Load the questions on page load
+        fetchQuestions();
     </script>
 </body>
 </html>
