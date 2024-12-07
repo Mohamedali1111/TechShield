@@ -36,3 +36,32 @@ document.getElementById("signupForm").addEventListener("submit", async (event) =
         alert("An error occurred. Please try again.");
     }
 });
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const formSteps = document.querySelectorAll(".form-step");
+    const nextBtn = document.querySelector(".next-btn");
+    const prevBtn = document.querySelector(".prev-btn");
+    let currentStep = 0;
+
+    function updateSteps() {
+        formSteps.forEach((formStep, index) => {
+            formStep.classList.toggle("active", index === currentStep);
+        });
+    }
+
+    nextBtn.addEventListener("click", () => {
+        if (currentStep < formSteps.length - 1) {
+            currentStep++;
+            updateSteps();
+        }
+    });
+
+    prevBtn.addEventListener("click", () => {
+        if (currentStep > 0) {
+            currentStep--;
+            updateSteps();
+        }
+    });
+});

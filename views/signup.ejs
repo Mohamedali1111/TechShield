@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up</title>
     <link rel="stylesheet" href="/css/signup.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
     <%- include('partials/head') %>
 </head>
 <body>
@@ -12,6 +14,7 @@
     <section class="formSection">
         <div class="login-box">
             <form id="signupForm">
+                <div class="form-step active">
                 <h2>Sign Up</h2>
                 <div class="input-box">
                     <span class="icon"><ion-icon name="person"></ion-icon></span>
@@ -43,9 +46,63 @@
                     <input type="password" id="confirmPassword" required>
                     <label>Confirm Password</label>
                 </div>
-                <button type="submit">Sign Up</button>
+                <button type="button" class="next-btn">Next</button>
                 <div class="register-link">
-                    <p>Already have an account? <a href="#">Login</a></p>
+                    <p>Already have an account?<a href="#">Login</a></p>
+                </div>
+                </div>
+
+                   <!-- Step 2 -->
+                   <div class="form-step" id="q2">
+                    <h2>Security Questions</h2>
+                    <div class="input-box">
+                        <label>What is your favorite color?</label>
+                        <select name="question1" required>
+                            <option value="">-- Select an option --</option>
+                            <option value="red">Red</option>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                        </select>
+                    </div>
+                    <div class="input-box">
+                        <label>What is your favorite color?</label>
+                        <select name="question1" required>
+                            <option value="">-- Select an option --</option>
+                            <option value="red">Red</option>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                        </select>
+                    </div>
+                    <div class="input-box">
+                        <label>What is your favorite color?</label>
+                        <select name="question1" required>
+                            <option value="">-- Select an option --</option>
+                            <option value="red">Red</option>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                        </select>
+                    </div>
+                    <div class="input-box">
+                        <label>What is your favorite animal?</label>
+                        <select name="question2" required>
+                            <option value="">-- Select an option --</option>
+                            <option value="cat">Cat</option>
+                            <option value="dog">Dog</option>
+                            <option value="bird">Bird</option>
+                        </select>
+                    </div>
+                    <div class="input-box">
+                        <label>What is your hobby?</label>
+                        <select name="question3" required>
+                            <option value="">-- Select an option --</option>
+                            <option value="reading">Reading</option>
+                            <option value="traveling">Traveling</option>
+                            <option value="sports">Sports</option>
+                        </select>
+                    </div>
+                    <button type="button" class="prev-btn">Back</button>
+                    <button type="submit">Submit</button>
+                </div>
                 </div>
             </form>
         </div>
@@ -54,8 +111,7 @@
 
 
     <%- include('partials/scripts') %>
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+   
     <script src="/js/signup.js"></script> 
 </body>
 </html>
