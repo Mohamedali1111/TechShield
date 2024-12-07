@@ -177,6 +177,11 @@ loadQuestion();
 
 
 
+function selectOption(button) {
+    Array.from(optionsContainer.children).forEach((btn) => btn.classList.remove("selected"));
+    button.classList.add("selected");
+    userAnswers[currentQuestionIndex] = parseInt(button.dataset.index, 10); 
+}
 
 
 
