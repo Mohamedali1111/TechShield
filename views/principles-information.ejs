@@ -4,11 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Principles</title>
+    <link rel="stylesheet" href="/css/principles-information.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-    <link rel="stylesheet" href="../css/principles-information.css">
 </head>
+
 <body>
     <div class="container">
+        <button class="toggle-btn" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+        </button>
         <nav class="sidebar">
             <h2>Principles</h2>
             <ul>
@@ -19,61 +23,78 @@
                 <% }) %>
             </ul>
         </nav>
+
         <main class="content">
             <% principles.forEach((principle, index) => { %>
                 <section id="principle-<%= index %>" class="section <%= index === 0 ? 'active' : '' %>">
-                    <h1><%= principle.title %></h1>
-                    <div class="info-card">
-                        <p><%= principle.description %></p>
-                    </div>
-
-                    <h2>Examples</h2>
-                    <div class="examples">
-                        <% principle.examples.forEach(example => { %>
-                            <div class="info-card">
-                                <h3><%= example.title %></h3>
-                                <p><%= example.description %></p>
+                    <section class="instructions-section">
+                        <h1><%= principle.title %></h1>
+                        <p class="intro-text"><%= principle.description %></p>
+                        <div id="principle-<%= index %>" class="principle">
+                            <h2>Examples of <%= principle.title %></h2>
+                            <div class="additional-info">
+                                <% principle.examples.forEach(example => { %>
+                                    <div class="info-card">
+                                        <h3><%= example.title %></h3>
+                                        <p><%= example.description %></p>
+                                    </div>
+                                <% }) %>
                             </div>
-                        <% }) %>
-                    </div>
-
-                    <h2>Lessons</h2>
-                    <div class="lessons">
-                        <% principle.lessons.forEach(lesson => { %>
-                            <div class="level-card">
-                                <h2><%= lesson.title %></h2>
-                                <p><%= lesson.description %></p>
-                                <button class="learn-more-btn" onclick="window.location.href='<%= lesson.link %>'">Learn More</button>
-                            </div>
-                        <% }) %>
-                    </div>
-                </section>
-            <% }) %>
+                            
+                        <h2>Lessons</h2>
+                        <div class="level-cards">
+                            <% principle.lessons.forEach(lesson => { %>
+                                <div class="level-card">
+                                    <h2><%= lesson.title %></h2>
+                                    <p><%= lesson.description %></p>
+                                    <button id="beginner-btn" onclick="window.location.href='<%= lesson.link %>'">Show Lesson</button>
+                                </div>
+                            <% }) %>
+                        </div>
+               </section>
+        </section>
+        <% }) %>
+        <div class="quiz-section">
+            <h2>Ready to Test Your Knowledge?</h2>
+            <p>This quiz will cover all the principles you’ve learned. It’s a great way to assess your understanding and identify areas for improvement!</p>
+            <button class="quiz-btn" onclick="">Take the Quiz</button>
+        </div>
+        
         </main>
     </div>
-
-    <script>
-        const menuItems = document.querySelectorAll('.sidebar ul li');
-        const sections = document.querySelectorAll('.section');
-
-        menuItems.forEach(item => {
-            item.addEventListener('click', () => {
-                menuItems.forEach(menuItem => menuItem.classList.remove('active'));
-                sections.forEach(section => section.classList.remove('active'));
-                item.classList.add('active');
-                const target = item.getAttribute('data-target');
-                document.getElementById(target).classList.add('active');
-            });
-        });
-    </script>
 </body>
+<script>
+    const menuItems = document.querySelectorAll('.sidebar ul li');
+    const sections = document.querySelectorAll('.section');
+    
+    menuItems.forEach((item) => {
+        item.addEventListener('click', () => {
+            menuItems.forEach((menuItem) => menuItem.classList.remove('active'));
+            sections.forEach((section) => section.classList.remove('active'));
+            item.classList.add('active');
+            const targetSection = item.getAttribute('data-target');
+            document.getElementById(targetSection).classList.add('active');
+        });
+    });
+    function enableEdit(fieldId) {
+        const inputField = document.getElementById(fieldId);
+        inputField.disabled = false;
+        inputField.focus();
+    }
+    
+    function saveChanges() {
+        const fields = ['username', 'email', 'phone', 'birthdate'];
+        let userData = {};
+    
+        fields.forEach((field) => {
+            const inputField = document.getElementById(field);
+            userData[field] = inputField.value;
+            inputField.disabled = true;
+        });
+    
+        console.log('User data saved:', userData);
+        alert('Your changes have been saved!');
+    }
+</script>
 </html>
-
-
-
-
-
-
-
-
-
+    
