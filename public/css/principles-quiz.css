@@ -247,3 +247,45 @@ body {
 .feedback-section .wrong {
     color: #dc3545;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+button.option-btn {
+    padding: 10px 20px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #00c7a9;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button.option-btn.selected {
+    background-color: #01272e;
+    color: #fff;
+}
+
+button.correct {
+    background-color: #28a745;
+    color: #fff;
+}
+
+button.wrong {
+    background-color: #dc3545;
+    color: #fff;
+}
