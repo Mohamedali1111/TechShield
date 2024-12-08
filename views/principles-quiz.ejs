@@ -116,6 +116,11 @@
             prevButton.style.display = currentQuestionIndex > 0 ? "inline-block" : "none";
             nextButton.style.display = currentQuestionIndex === questions.length - 1 ? "inline-block" : "none";
             nextButton.textContent = currentQuestionIndex === questions.length - 1 ? "Submit" : "Next";
+            if(nextButton.textContent==="Submit"){
+                nextButton.addEventListener('click',()=>{
+                    location.href='/home/result';
+                })
+            }
         }
 
         // Select an option
