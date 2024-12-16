@@ -80,10 +80,10 @@ exports.LoadResult = (req, res) => {
       score: 86, // Replace with your dynamic data
       percentile: 65, // Percentage of people scored lower
       categories: [
-          { name: 'Math', score: 85 },
-          { name: 'Science', score: 70 },
-          { name: 'History', score: 49 },
-          { name: 'English', score: 90 },
+          { name: 'Unexpected link', score: 85 },
+          { name: 'Confidentiality', score: 70 },
+          { name: 'Poor spelling', score: 49 },
+          { name: 'Unusual sender', score: 90 },
       ],
   };
 

@@ -11,7 +11,7 @@
 <body>
     <div class="container">
         <nav class="sidebar">
-            <h2>Username</h2>
+            <h2>User Profile</h2>
             <ul>
                 <li class="active" data-target="profile"><a href="#"><i class="fa fa-user"></i> Profile</a></li>
                 <li data-target="rankings"><a href="#"><i class="fa fa-star"></i> Rankings</a></li>
@@ -30,20 +30,21 @@
             <section id="profile" class="section active">
                 <div class="profile-container">
                     <div class="avatar-container">
-                        <div class="avatar"></div>
+                        <div class="avatar" id="avatar-initials"></div>
                         <button class="edit-avatar" onclick="alert('Change Avatar Functionality Here!')">
                             <i class="fas fa-edit"></i>
                         </button>
                     </div>
+                    
                     <form>
                         <div class="form-container">
                             <div class="input-group">
                                 <label for="username">Username</label>
-                                <input type="text" id="username" value="JohnDoe" disabled>
+                                <input type="text" id="username" value="Mohamed Ali" disabled>
                             </div>
                             <div class="input-group">
                                 <label for="email">Email Address</label>
-                                <input type="email" id="email" value="johndoe@example.com">
+                                <input type="email" id="email" value="moo@gmail.com">
                             </div>
                             <div class="input-group">
                                 <label for="phone">Mobile Number</label>
@@ -399,7 +400,7 @@
                     <div class="timeline-container">
                         <!-- Education Section -->
                         <div class="timeline-section">
-                            <h2>Education</h2>
+                            <h2>Experience</h2>
                             <div class="timeline-card">
                                 <div class="timeline-card-header">
                                     <i class="fa fa-calendar"></i> 2017 - 2018
@@ -425,7 +426,7 @@
                 
                         <!-- Experience Section -->
                         <div class="timeline-section">
-                            <h2>Experience</h2>
+                            <h2>Competitions</h2>
                             <div class="timeline-card">
                                 <div class="timeline-card-header">
                                     <i class="fa fa-calendar"></i> 2019 - 2020
@@ -491,6 +492,19 @@ function saveChanges() {
     console.log('User data saved:', userData);
     alert('Your changes have been saved!');
 }
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const avatarElement = document.getElementById("avatar-initials");
+    const username = "Mohamed Ali"; // Replace with dynamic data as needed
+    const initials = username
+        .split(" ")
+        .map((name) => name.charAt(0))
+        .join("")
+        .toUpperCase();
+    avatarElement.textContent = initials; // Set the initials
+});
+
 
 </script>
 </html>
