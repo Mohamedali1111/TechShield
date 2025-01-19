@@ -28,7 +28,7 @@ router.get('/HardLevel', (req, res) => {
   SimulationController.generateLevel(req, res, 'hard');
 });
 
-router.post('/submit', SimulationController.SaveResponse);
+router.post('/submit', SimulationController.checkSimulationTime,SimulationController.SaveResponse);
 
 router.get('/highScores', async (req, res) => {
   try {
@@ -49,7 +49,7 @@ router.get('/highScores', async (req, res) => {
   }
 });
 
-router.post('/submitResponse', async (req, res) => {
+router.post('/submitResponse',SimulationController.checkSimulationTime, async (req, res) => {
   try {
     const { Mailid, answers } = req.body;
     const response = await SimulationController.SaveResponse(req, res);
@@ -58,6 +58,8 @@ router.post('/submitResponse', async (req, res) => {
     res.status(500).json({ error: 'Error submitting response' });
   }
 });
+
+//--------------------------------- Assesment Routes --------------------------------------------------------
 
 router.get('/startquiz', PhishingAssesmentController.createQuiz);
 router.get('/phishquiz/questions', PhishingAssesmentController.GetQuizQuestion);

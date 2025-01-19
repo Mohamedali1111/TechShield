@@ -41,7 +41,7 @@ async function getRandomQuestionsForPrinciples() {
   
     } catch (error) {
       console.error('Error fetching random questions:', error);
-      throw error; // Propagate the error for further handling
+     
     }
   }
 async function createphishingacc(){
