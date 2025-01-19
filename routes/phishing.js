@@ -1,8 +1,8 @@
 const express = require('express');
 const router = express.Router();
-const SimulationController = require('../controllers/PhishingSimulation');
-const principleController = require('../Controllers/PrincipleController');
-const PhishingAssesmentController=require('../Controllers/phishingAssesment')
+const SimulationController = require('../Controllers/PhishingSimulationControllers/PhishingSimulation');
+const principleController = require('../Controllers/PhishingSimulationControllers/PrincipleController');
+const PhishingAssesmentController=require('../Controllers/PhishingSimulationControllers/phishingAssesment')
 
 router.get('/principles', principleController.getPrinciples);
 

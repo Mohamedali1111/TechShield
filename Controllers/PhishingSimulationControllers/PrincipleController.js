@@ -1,4 +1,4 @@
-const Principle = require('../Models/Principle');
+const Principle = require('../../Models/Principle');
 
 exports.getPrinciples = async (req, res) => {
     try {

@@ -1,5 +1,5 @@
-const FakeMail = require('../Models/Mails'); 
-const PhishingSimulation = require('../Models/PhishingSimulation')
+const FakeMail = require('../../Models/Mails'); 
+const PhishingSimulation = require('../../Models/PhishingSimulation')
 const mongoose =require('mongoose')
 
 

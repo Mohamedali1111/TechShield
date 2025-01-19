@@ -1,6 +1,6 @@
-const questionModel=require('../Models/principleQuestions');
+const questionModel=require('../../Models/principleQuestions');
 const mongoose=require('mongoose');
-const quizModel= require('../Models/PhishingQuiz')
+const quizModel= require('../../Models/PhishingQuiz')
 require('dotenv').config(); 
 
 async function getRandomQuestionsForPrinciples() {
