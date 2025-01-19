@@ -125,6 +125,7 @@ async function createPhishingSimulation(req, mails,level) {
   
    
       const newSimulation = new PhishingSimulation({
+        
         userId: userId,
         mails: formattedMails, 
         totalScore: 0, 

@@ -13,6 +13,7 @@ const PhishingSimulationSchema = new mongoose.Schema({
   ],
   totalScore: { type: Number, min: 0, max: 100, default: 0 },
   simulationLevel: { type: String, enum: ['easy', 'medium', 'hard'], required: true },
+  
 });
 
-module.exports = mongoose.model('PhishingSimulation', PhishingSimulationSchema);
+module.exports = mongoose.model('PhishingSimulationMail', PhishingSimulationSchema);
