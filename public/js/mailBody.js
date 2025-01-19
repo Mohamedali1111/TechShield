@@ -1,3 +1,5 @@
+
+
 function openReportPopup(emailId) {
     // Save the emailId for later use in the dataset
     const popup = document.getElementById('reportPopup');
@@ -46,11 +48,18 @@ function submitReport(emailId = null, isPhishing = true) {
         },
         body: JSON.stringify({ Mailid: emailId, answers: selectedReasons }),
     })
-    .then(response => response.json())
-    .then(data => {
-        console.log("Submission Successful:", data);
-        displaySuccessMessage();
+    .then(response => {
+        if(!response.ok){
+            displaySuccessMessage("Simulation time has expired","red");
+            setTimeout(() => {
+                window.location.href="/SimulatePhishing/highScores";
+            }, 3000);
+           
+        }else{
+            displaySuccessMessage("Submitted successfully!","#4CAF50");
+        }
     })
+  
     .catch(error => {
         console.error('Error during submission:', error);
     });
@@ -58,14 +67,14 @@ function submitReport(emailId = null, isPhishing = true) {
     closeReportPopup();
 }
 
-function displaySuccessMessage() {
+function displaySuccessMessage(text,color) {
     const successMessage = document.createElement("div");
-    successMessage.textContent = "Submitted successfully!";
+    successMessage.textContent = text;
     successMessage.style.position = "fixed";
     successMessage.style.bottom = "20px";
     successMessage.style.left = "50%";
     successMessage.style.transform = "translateX(-50%)";
-    successMessage.style.backgroundColor = "#4CAF50";
+    successMessage.style.backgroundColor = color;
     successMessage.style.color = "white";
     successMessage.style.padding = "10px 20px";
     successMessage.style.borderRadius = "5px";
