@@ -2,55 +2,64 @@ const express = require('express');
 const router = express.Router();
 const SimulationController = require('../Controllers/PhishingSimulationControllers/PhishingSimulation');
 const principleController = require('../Controllers/PhishingSimulationControllers/PrincipleController');
-const PhishingAssesmentController=require('../Controllers/PhishingSimulationControllers/phishingAssesment')
+const PhishingAssesmentController = require('../Controllers/PhishingAssesmentController/phishingAssesment');
+const AuthenticationController = require('../Controllers/AuthenticationControllers/AuthController');
 
-router.get('/principles', principleController.getPrinciples);
 
-router.get("/EasyLevel",(req,res)=>{
-    SimulationController.generateLevel(req,res,"easy");
-})
-
-router.get("/MediumLevel",(req,res)=>{
-    SimulationController.generateLevel(req,res,"medium");
-})
-
-router.get("/HardLevel",(req,res)=>{
-    SimulationController.generateLevel(req,res,"hard");
-})
-
-router.post("/submit",SimulationController.SaveResponse);
-
-router.get("/highScores", async (req, res) => {
-  try {
-      const scoresData = await SimulationController.getTopScoresByLevel(req);
-
-      const unlockedLevels = scoresData.resultsWithNullLevels.filter(score => score.topScore !== null).map(score => score.simulationLevel);
-      const lastUnlockedLevel = unlockedLevels[unlockedLevels.length - 1] || null;
-
-      res.render('phishing-instructions', {
-          topScores: scoresData.resultsWithNullLevels,
-          lastUnlockedLevel: lastUnlockedLevel,
-      });
-  } catch (error) {
-      console.error("Error loading instructions page:", error);
-      res.status(500).send("Error loading instructions page");
+router.use((req, res, next) => {
+  if (req.path === '/principles') {
+    return next(); 
   }
+  AuthenticationController.checkSignIn(req, res, next);
 });
 
 
+router.get('/principles', principleController.getPrinciples);
+
+router.get('/EasyLevel', (req, res) => {
+  SimulationController.generateLevel(req, res, 'easy');
+});
+
+router.get('/MediumLevel', (req, res) => {
+  SimulationController.generateLevel(req, res, 'medium');
+});
+
+router.get('/HardLevel', (req, res) => {
+  SimulationController.generateLevel(req, res, 'hard');
+});
+
+router.post('/submit', SimulationController.SaveResponse);
+
+router.get('/highScores', async (req, res) => {
+  try {
+    const scoresData = await SimulationController.getTopScoresByLevel(req);
+
+    const unlockedLevels = scoresData.resultsWithNullLevels
+      .filter(score => score.topScore !== null)
+      .map(score => score.simulationLevel);
+    const lastUnlockedLevel = unlockedLevels[unlockedLevels.length - 1] || null;
+
+    res.render('phishing-instructions', {
+      topScores: scoresData.resultsWithNullLevels,
+      lastUnlockedLevel: lastUnlockedLevel,
+    });
+  } catch (error) {
+    console.error('Error loading instructions page:', error);
+    res.status(500).send('Error loading instructions page');
+  }
+});
 
 router.post('/submitResponse', async (req, res) => {
-    try {
-      const { Mailid, answers } = req.body;
-      const response = await SimulationController.SaveResponse(req, res);
-      res.status(response.status || 200).json(response);
-    } catch (error) {
-      res.status(500).json({ error: 'Error submitting response' });
-    }
-  });
-  
-router.get('/startquiz',PhishingAssesmentController.createQuiz);
-router.get('/phishquiz/questions',PhishingAssesmentController.GetQuizQuestion);
-  
+  try {
+    const { Mailid, answers } = req.body;
+    const response = await SimulationController.SaveResponse(req, res);
+    res.status(response.status || 200).json(response);
+  } catch (error) {
+    res.status(500).json({ error: 'Error submitting response' });
+  }
+});
+
+router.get('/startquiz', PhishingAssesmentController.createQuiz);
+router.get('/phishquiz/questions', PhishingAssesmentController.GetQuizQuestion);
 
 module.exports = router;

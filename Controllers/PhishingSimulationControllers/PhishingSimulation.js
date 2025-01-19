@@ -184,6 +184,8 @@ async function createPhishingSimulation(req, mails,level) {
 }
 
 
+
+
 module.exports = {
   generateLevel,
   SaveResponse,
