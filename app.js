@@ -10,6 +10,7 @@ const PhishingRoute= require('./routes/phishing')
 const session = require('express-session');
 const crypto = require('crypto');
 const path = require('path');
+const simulationModel= require ('./Models/PhishingSimulation')
 
 // Generate a secure random secret key
 const secretKey = crypto.randomBytes(64).toString('hex');
@@ -49,8 +50,8 @@ main().catch(err => console.log(err));
 async function main() {
   await mongoose.connect(process.env.MONGODB_URL)
   .then(()=>{
-    app.listen(port, () => {
-        console.log(`data base connected and server is working on http://localhost:${port}/`)
+    app.listen(port,  () => {
+        console.log(`data base connected and server is working on http://localhost:${port}/home`);
       })
 
 

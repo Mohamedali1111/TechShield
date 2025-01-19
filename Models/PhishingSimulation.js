@@ -16,4 +16,4 @@ const PhishingSimulationSchema = new mongoose.Schema({
   
 });
 
-module.exports = mongoose.model('PhishingSimulationMail', PhishingSimulationSchema);
+module.exports = mongoose.model('PhishingSimulation_Mails', PhishingSimulationSchema);
