@@ -4,6 +4,7 @@ const SimulationController = require('../Controllers/PhishingSimulationControlle
 const principleController = require('../Controllers/PhishingSimulationControllers/PrincipleController');
 const PhishingAssesmentController = require('../Controllers/PhishingAssesmentController/phishingAssesment');
 const AuthenticationController = require('../Controllers/AuthenticationControllers/AuthController');
+const MainController =require ('../Controllers/MainController')
 
 
 router.use((req, res, next) => {
@@ -27,6 +28,7 @@ router.get('/MediumLevel', (req, res) => {
 router.get('/HardLevel', (req, res) => {
   SimulationController.generateLevel(req, res, 'hard');
 });
+router.get('/mailBody', MainController.LoadMailBody);
 
 router.post('/submit', SimulationController.checkSimulationTime,SimulationController.SaveResponse);
 

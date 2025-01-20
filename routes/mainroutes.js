@@ -13,7 +13,7 @@ router.get('/', MainController.LoadHome);
 
 router.get('/mailPhishing', MainController.loadMailPhishing);
 
-router.get('/mailBody', MainController.LoadMailBody);
+
 
 router.get('/instructions', MainController.LoadInstrucions);
 

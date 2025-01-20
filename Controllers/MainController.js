@@ -1,4 +1,5 @@
 const path = require('path');
+const phishingSimulation = require("../Models/PhishingSimulation");
 
 exports.LoadSignUp=(req,res)=>{
     res.render('signup');
@@ -56,7 +57,29 @@ exports.loadMailPhishing = async (req, res) => {
 };
 
 exports.LoadMailBody = async (req, res) => {
+  async function checkSimulationTime () {
+    const currentSimulation =await phishingSimulation.findById(req.session.phishing.id);
+    const currentTime = new Date(); 
+    const startTime = currentSimulation.date; 
+    const timeLimitInMillis = 60 * 1000; //time limit is one hour for every simulation 
+  
+    const timeElapsed = currentTime - startTime;
+  
+    if (timeElapsed > timeLimitInMillis) {
+      console.log(`Quiz ${req.session.phishing.id} time has expired.`);
+      res.redirect("/SimulatePhishing/highScores");
+      return false ; 
+    } else {
+      console.log(`Quiz is still within the time limit.`);
+   return true;
+    }
+  }
+
   try {
+    const checker =await checkSimulationTime();
+    if(!checker){
+      return ; 
+    }
     const emailId = req.query.emailId;
 
     // Fetch email details by ID

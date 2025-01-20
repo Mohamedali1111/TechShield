@@ -66,7 +66,7 @@ function submitReport(emailId = null, isPhishing = true) {
 
     closeReportPopup();
 }
-
+console.log(`the time at start is ${localStorage.getItem("totalTime")}`);
 function displaySuccessMessage(text,color) {
     const successMessage = document.createElement("div");
     successMessage.textContent = text;
