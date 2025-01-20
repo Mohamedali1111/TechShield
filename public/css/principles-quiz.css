@@ -887,26 +887,43 @@ body {
     font-size: 1em;
     margin-left: 5px;
 }
-
-/* Hints Button */
+/* Hints Button - Positioned Perfectly */
 .hints-btn {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
     background: #00c7a9;
     color: #01272e;
-    padding: 10px 20px;
+    padding: 12px 25px;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     font-size: 1em;
+    font-weight: bold;
     cursor: pointer;
     transition: background 0.3s ease, transform 0.2s ease;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
+/* Hints Button - Hover Effect */
 .hints-btn:hover {
     background: #009b88;
-    transform: translateY(-2px);
+    transform: translateY(-50%) scale(1.05);
 }
 
-/* Hint Image Container */
+/* Top Info Section - Ensure Proper Spacing */
+.top-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #01151a;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Hint Image Container - Smooth Transition */
 .hint-container {
     display: none;
     margin-top: 20px;
@@ -914,20 +931,22 @@ body {
     animation: fadeIn 0.5s ease-in-out;
 }
 
+/* Hint Image - Adjusted Size */
 .hint-container img {
-    max-width: 100%;
+    max-width: 80%;
     height: auto;
-    border: 2px solid #00c7a9;
+    border: 3px solid #00c7a9;
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     transition: transform 0.3s ease;
 }
 
+/* Hover Effect for Hint Image */
 .hint-container img:hover {
-    transform: scale(1.05);
+    transform: scale(1.08);
 }
 
-/* Fade-in animation */
+/* Fade-in animation for hint */
 @keyframes fadeIn {
     from {
         opacity: 0;
