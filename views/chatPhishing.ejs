@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Chat Simulation</title>
+    <link rel="stylesheet" href="/css/chatPhishing.css">
+    <script defer src="/js/chat.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@latest/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@latest/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+
+    <!-- Sidebar for Chat Navigation -->
+    <nav class="chat-sidebar">
+        <div class="sidebar-header">
+            <h2>Chats</h2>
+            <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+        </div>
+        <ul class="chat-list">
+            <li class="chat-item active" onclick="loadChat('John Doe')">
+                <div class="chat-info">
+                    <h3>John Doe</h3>
+                    <p>Hey, did you see this link? 🤔</p>
+                </div>
+                <span class="chat-time">12:30 PM</span>
+            </li>
+            <li class="chat-item" onclick="loadChat('Alice')">
+                <div class="chat-info">
+                    <h3>Alice</h3>
+                    <p>Check this out! 🔥</p>
+                </div>
+                <span class="chat-time">11:15 AM</span>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Chat Area -->
+    <main class="chat-container">
+        <div class="chat-header">
+            <button class="back-btn" onclick="goBack()">
+                <ion-icon name="arrow-back-outline"></ion-icon>
+            </button>
+            <h2 id="chat-title">John Doe</h2>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="message received">
+                <p>Hey, did you see this? <a href="http://fake-bank.com" class="phishing-link">http://fake-bank.com</a></p>
+                <span class="timestamp">12:30 PM</span>
+            </div>
+            <div class="message sent">
+                <p>What is this about? 🤔</p>
+                <span class="timestamp">12:31 PM</span>
+            </div>
+        </div>
+
+        <div class="chat-footer">
+            <button class="report-btn" onclick="reportMessage()">
+                <ion-icon name="alert-circle-outline"></ion-icon> Report Phishing
+            </button>
+            <div class="message-input">
+                <input type="text" id="messageInput" placeholder="Type a message...">
+                <button onclick="sendMessage()">
+                    <ion-icon name="send-outline"></ion-icon>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Report Popup -->
+    <div id="reportPopup" class="popup-overlay">
+        <div class="popup-content">
+            <h3>Report Phishing Message</h3>
+            <p>Are you sure you want to report this message?</p>
+            <div class="button-group">
+                <button class="btn" onclick="confirmReport()">Yes, Report</button>
+                <button class="cancel-btn" onclick="closeReportPopup()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            let message = document.getElementById("messageInput").value;
+            if (message.trim() === "") return;
+
+            let chatBox = document.getElementById("chat-messages");
+            chatBox.innerHTML += `<div class="message sent"><p>${message}</p><span class="timestamp">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span></div>`;
+            document.getElementById("messageInput").value = "";
+
+            setTimeout(() => {
+                chatBox.innerHTML += `<div class="message received"><p>Hey, check this out: <a href="#">http://scam-site.com</a></p><span class="timestamp">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span></div>`;
+            }, 1000);
+        }
+
+        function reportMessage() {
+            document.getElementById("reportPopup").style.display = "flex";
+        }
+
+        function closeReportPopup() {
+            document.getElementById("reportPopup").style.display = "none";
+        }
+
+        function confirmReport() {
+            alert("Message reported as phishing.");
+            closeReportPopup();
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        function loadChat(user) {
+            const chatTitle = document.getElementById("chat-title");
+            const chatMessages = document.getElementById("chat-messages");
+            chatTitle.textContent = user;
+
+           
+            chatMessages.innerHTML = '';
+            if (user === 'John Doe') {
+                chatMessages.innerHTML += `
+                    <div class="message received">
+                        <p>Hey, did you see this? <a href="http://fake-bank.com" class="phishing-link">http://fake-bank.com</a></p>
+                        <span class="timestamp">12:30 PM</span>
+                    </div>
+                    <div class="message sent">
+                        <p>What is this about? 🤔</p>
+                        <span class="timestamp">12:31 PM</span>
+                    </div>
+                `;
+            } else if (user === 'Alice') {
+                chatMessages.innerHTML += `
+                    <div class="message received">
+                        <p>Check this out! <a href="http://phishing-site.com" class="phishing-link">http://phishing-site.com</a></p>
+                        <span class="timestamp">11:15 AM</span>
+                    </div>
+                    <div class="message sent">
+                        <p>Is this safe? 🔥</p>
+                        <span class="timestamp">11:16 AM</span>
+                    </div>
+                `;
+            }
+
+           
+            document.querySelectorAll('.chat-item').forEach(item => item.classList.remove('active'));
+            document.querySelector(`.chat-item[onclick="loadChat('${user}')"]`).classList.add('active');
+        }
+    </script>
+</body>
+</html>

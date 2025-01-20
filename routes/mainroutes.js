@@ -26,4 +26,7 @@ router.get('/quiz', MainController.LoadQuiz);
 router.get('/result', MainController.LoadResult);
 
 
+router.get('/chat', MainController.LoadChat);
+
+
 module.exports = router;

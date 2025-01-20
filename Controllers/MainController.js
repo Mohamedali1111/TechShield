@@ -34,6 +34,9 @@ exports.LoadQuiz=(req,res)=>{
 
 
 
+exports.LoadChat=(req,res)=>{
+  res.render('chatPhishing');
+}
 
 
 
