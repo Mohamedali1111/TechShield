@@ -23,7 +23,8 @@
             </div>
             <div class="top-info">
                 <div class="question-count"></div>
-                <!-- Added Hints button -->
+
+                <!-- = Hints button -->
                 <button id="hints-btn" class="hints-btn">Hints (5)</button>
             </div>
             <div class="progress-bar-container">
@@ -32,6 +33,10 @@
             <div id="quiz-content">
                 <div class="question"></div>
                 <div class="options"></div>
+             
+                <div id="hint-container" class="hint-container" style="display: none;">
+                    <img id="hint-image" src="" alt="Hint Image">
+                </div>
                 <div class="navigation-buttons">
                     <button class="prev-btn">Previous</button>
                     <button class="next-btn">Next</button>
@@ -45,10 +50,6 @@
                 <button onclick="window.location.href='/home/result'">Show Full Feedback</button>
             </div>
             <div class="feedback-section" id="feedback-section"></div>
-            <!-- Added hint image container -->
-            <div id="hint-container" class="hint-container" style="display: none;">
-                <img id="hint-image" src="" alt="Hint Image">
-            </div>
         </div>
     </main>
 
@@ -125,7 +126,7 @@
             prevButton.style.display = currentQuestionIndex > 0 ? "inline-block" : "none";
             nextButton.style.display = currentQuestionIndex === questions.length - 1 ? "inline-block" : "none";
             nextButton.textContent = currentQuestionIndex === questions.length - 1 ? "Submit" : "Next";
-
+            hintContainer.style.display = "none";
         }
 
         // Select an option
