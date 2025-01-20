@@ -65,7 +65,7 @@ exports.signIn = async (req,res)=>{
 
 exports.checkSignIn= (req,res,next)=>{
   if (req.session && req.session.user) { // Assuming you use sessions
-    next(); // User is signed in, proceed to the next middleware or route handler
+    return next(); // User is signed in, proceed to the next middleware or route handler
 } else {
     res.redirect("/home/signin");
 }
