@@ -98,3 +98,6 @@ function endSimulation() {
     window.location.href = '/home/'; 
 }
 
+function navigateBack() {
+    window.location.href = "/SimulatePhishing/EasyLevel"; 
+}

@@ -20,21 +20,16 @@
 </style>
 
 <body>
- 
 
-  <%- include('partials/mailHeader') %>
+    <%- include('partials/mailHeader') %>
 
-  <header class="header">
+<main class="main-content">
+    <!-- Back Button -->
     <button id="back-btn" class="back-btn" onclick="navigateBack()">
-        <ion-icon name="arrow-back-outline"></ion-icon> Back
+        <ion-icon name="arrow-back-outline"></ion-icon> Back to Inbox
     </button>
-    
-</header>
 
-
-   
- <!-- Main Content -->
- <main class="main-content">
+    <!-- Email Header -->
     <div class="email-header">
         <h2 class="subject"><%= email.subject %></h2>
         <div class="sender-info">
@@ -42,34 +37,16 @@
             <p><strong>To:</strong> <%= userEmail %></p>
         </div>
     </div>
-    <hr>
+
+    <!-- Email Body -->
     <div class="email-body">
-        <h1 style="font-size: 24px; font-weight: bold; margin-bottom: 16px;"><%= email.title %></h1>
+        <h1><%= email.title %></h1>
         <p><%= email.textBeforeUrl %></p>
-    <p><a href="<%= email.url %>" style="color: #007BFF; text-decoration: none;"><%= email.url %></a></p>
+        <p><a href="<%= email.url %>" target="_blank"><%= email.url %></a></p>
     </div>
-        
-        <!-- <div class="embedded-images">
-            <img src="/images/testimonial-1.jpg" alt="Suspicious Image 1">
-            <img src="/images/testimonial-1.jpg" alt="Suspicious Image 2">
-        </div> -->
 
-            <!-- Attachment -->
-            <!-- <div class="attachments">
-            <h3>Attachments:</h3>
-            <div class="attachment-item">
-                <ion-icon name="document-outline"></ion-icon>
-                <span>malicious_document.pdf</span>
-            </div>
-            <div class="attachment-item">
-                <ion-icon name="image-outline"></ion-icon>
-                <span>suspicious_image.jpg</span>
-            </div>
-        </div>
-    </div> -->
-
+    <!-- Action Buttons -->
     <div class="footer-actions">
-        <!-- Pass the email._id dynamically to submitReport -->
         <button class="btn report-btn" onclick="openReportPopup('<%= email._id %>')">
             <ion-icon name="alert-circle-outline"></ion-icon> Report as Phishing
         </button>
@@ -78,13 +55,11 @@
         </button>
     </div>
 
-
+    <!-- End Simulation Button -->
     <button id="end-simulation-btn" onclick="endSimulation()">
         <ion-icon name="flag-outline"></ion-icon> End Simulation
     </button>
-        </main>
-
-    </section>
+</main>
 
 
 

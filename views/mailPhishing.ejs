@@ -1,71 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gmail-clone</title>
-    <link rel="icon" type="image/x-icon" href="./img/logo-64.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/css/mailPhishing.css" />
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmail</title>
+    <link rel="stylesheet" href="/css/mailPhishing.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/ionicons@latest/dist/ionicons.js"></script>
-    <script defer src="/js/mailPhishing.js"></script>
+</head>
 
-  </head>
-  <body>
+<body>
+  <%- include('partials/mailHeader') %>
 
-   
-    <%- include('partials/mailHeader') %>
-   
-      <main class="main_content">
+    <main class="main_content">
+        <!-- Top Actions -->
         <div class="top">
-          <div class="left">
-            <div class="check">
-              <img src="/images/checkbox.png" alt="Checkbox" />
-              <span> <ion-icon name="checkmark"></ion-icon> </span>
-              <ion-icon name="caret-down-outline"></ion-icon>
-            </div>
-            <ion-icon name="reload-outline" class="hover content-icon"></ion-icon>
-            <ion-icon name="ellipsis-vertical" class="hover content-icon"></ion-icon>
-          </div>
-          <div class="right">
-            <div class="sort_numbers hover">1-50 of 94</div>
-            <ion-icon name="chevron-back-outline" class="chev content-icon"></ion-icon>
-            <ion-icon name="chevron-forward-outline" class="hover content-icon"></ion-icon>
-          </div>
-        </div>
-  
-        <div class="messages_area">
-          <% emails.forEach((email) => { %>
-            <div class="messages" onclick="openEmail('<%= email._id %>')">
-              <div class="messages_left">
-                <div class="check check_2">
-                  <img src="/images/checkbox.png" alt="Checkbox" />
-                  <span> <ion-icon name="checkmark"></ion-icon> </span>
+            <div class="left">
+                <div class="check">
+                    <img src="/images/checkbox.png" alt="Checkbox">
+                    <span> <ion-icon name="checkmark"></ion-icon> </span>
+                    <ion-icon name="caret-down-outline"></ion-icon>
                 </div>
-                <ion-icon name="star-outline" class="hover star"></ion-icon>
-                <span><%= email.sender %></span>
-              </div>
-              <div class="messages_content">
-                <%= email.textBeforeUrl %> 
-              </div>
-              <div class="messages_date"><%= email.date %></div>
+                <ion-icon name="reload-outline" class="hover content-icon"></ion-icon>
+                <ion-icon name="ellipsis-vertical" class="hover content-icon"></ion-icon>
             </div>
-          <% }); %>
+            <div class="right">
+                <div class="sort_numbers hover">1-50 of 94</div>
+                <ion-icon name="chevron-back-outline" class="chev content-icon"></ion-icon>
+                <ion-icon name="chevron-forward-outline" class="hover content-icon"></ion-icon>
+            </div>
         </div>
-      </main>
-    </section>
-  
+
+        <!-- Email List -->
+        <div class="messages_area">
+            <% emails.forEach((email) => { %>
+            <div class="messages" onclick="openEmail('<%= email._id %>')">
+                <div class="messages_left">
+                    <div class="check check_2">
+                        <img src="/images/checkbox.png" alt="Checkbox">
+                        <span> <ion-icon name="checkmark"></ion-icon> </span>
+                    </div>
+                    <ion-icon name="star-outline" class="hover star"></ion-icon>
+                    <span><%= email.sender %></span>
+                </div>
+                <div class="messages_content">
+                    <%= email.textBeforeUrl %>
+                </div>
+                <div class="messages_date"><%= email.date %></div>
+            </div>
+            <% }); %>
+        </div>
+    </main>
+
     <script>
-      // roh l email body
-      function openEmail(emailId) {
-        window.location.href = `/home/mailBody?emailId=${emailId}`; 
-      }
+        function openEmail(emailId) {
+            window.location.href = `/home/mailBody?emailId=${emailId}`;
+        }
     </script>
-  </body>
-  </html>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>
