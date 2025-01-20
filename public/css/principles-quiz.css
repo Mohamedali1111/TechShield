@@ -826,3 +826,95 @@ body {
 .sidebar::-webkit-scrollbar-thumb:hover {
     background: #009b88; 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#quiz-timer {
+    font-size: 1em; /* Reduced font size */
+    font-weight: bold;
+    color: #00c7a9;
+    background: #01151a;
+    padding: 4px 8px; /* Reduced padding */
+    border-radius: 4px; /* Reduced border radius */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #00c7a9;
+}
+
+/* Adjust positioning inside top-info */
+.top-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Make sure the time stands out */
+#time-remaining {
+    font-weight: bold;
+    color: #00e6b1;
+    font-size: 1em;
+    margin-left: 5px;
+}
+
+/* Hints Button */
+.hints-btn {
+    background: #00c7a9;
+    color: #01272e;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.hints-btn:hover {
+    background: #009b88;
+}
+
+/* Hint Image Container */
+.hint-container {
+    display: none;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.hint-container img {
+    max-width: 100%;
+    height: auto;
+    border: 2px solid #00c7a9;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}

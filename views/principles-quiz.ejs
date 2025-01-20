@@ -23,7 +23,8 @@
             </div>
             <div class="top-info">
                 <div class="question-count"></div>
-                <div class="question-category"></div>
+                <!-- Added Hints button -->
+                <button id="hints-btn" class="hints-btn">Hints (5)</button>
             </div>
             <div class="progress-bar-container">
                 <div class="progress-bar"></div>
@@ -44,6 +45,10 @@
                 <button onclick="window.location.href='/home/result'">Show Full Feedback</button>
             </div>
             <div class="feedback-section" id="feedback-section"></div>
+            <!-- Added hint image container -->
+            <div id="hint-container" class="hint-container" style="display: none;">
+                <img id="hint-image" src="" alt="Hint Image">
+            </div>
         </div>
     </main>
 
@@ -52,10 +57,10 @@
         let currentQuestionIndex = 0;
         let score = 0;
         let userAnswers = [];
+        let hintCount = 5; // Initialize hint count
 
         // UI Elements
         const questionCountElement = document.querySelector(".question-count");
-        const questionCategoryElement = document.querySelector(".question-category");
         const questionElement = document.querySelector(".question");
         const optionsContainer = document.querySelector(".options");
         const prevButton = document.querySelector(".prev-btn");
@@ -65,6 +70,9 @@
         const scoreElement = document.querySelector("#score");
         const starsContainer = document.querySelector(".stars");
         const feedbackSection = document.getElementById("feedback-section");
+        const hintsButton = document.getElementById("hints-btn");
+        const hintContainer = document.getElementById("hint-container");
+        const hintImage = document.getElementById("hint-image");
 
         // Fetch questions from the server
         async function fetchQuestions() {
@@ -103,7 +111,6 @@
         function loadQuestion() {
             const currentQuestion = questions[currentQuestionIndex];
             questionCountElement.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
-            questionCategoryElement.textContent = `Category: ${currentQuestion.category}`; // Add category info
             questionElement.textContent = currentQuestion.questionBody;
 
             optionsContainer.innerHTML = "";
@@ -123,24 +130,23 @@
 
         // Select an option
         function selectOption(e) {
-    const selectedButton = e.target;
-    const selectedAnswer = selectedButton.textContent;
+            const selectedButton = e.target;
+            const selectedAnswer = selectedButton.textContent;
 
-    // Remove previously selected state
-    Array.from(optionsContainer.children).forEach((button) => {
-        button.classList.remove("selected");
-    });
+            // Remove previously selected state
+            Array.from(optionsContainer.children).forEach((button) => {
+                button.classList.remove("selected");
+            });
 
-    // Mark the selected answer
-    selectedButton.classList.add("selected");
+            // Mark the selected answer
+            selectedButton.classList.add("selected");
 
-    // Store the selected answer in userAnswers
-    userAnswers[currentQuestionIndex] = selectedAnswer;
+            // Store the selected answer in userAnswers
+            userAnswers[currentQuestionIndex] = selectedAnswer;
 
-    // Enable Next button
-    nextButton.style.display = "inline-block";
-}
-
+            // Enable Next button
+            nextButton.style.display = "inline-block";
+        }
 
         // Go to next question
         function nextQuestion() {
@@ -165,29 +171,29 @@
 
         // Show quiz summary and feedback
         function showSummary() {
-    document.getElementById("quiz-content").style.display = "none";
-    quizSummary.style.display = "block";
-    let summaryHTML = `<h3>Your Answers:</h3>`;
-    userAnswers.forEach((answer, index) => {
-        const question = questions[index];
-        const correctOption = question.choices.find((opt) => opt === question.rightChoice);
-        const userOption = answer || "No Answer Selected";
+            document.getElementById("quiz-content").style.display = "none";
+            quizSummary.style.display = "block";
+            let summaryHTML = `<h3>Your Answers:</h3>`;
+            userAnswers.forEach((answer, index) => {
+                const question = questions[index];
+                const correctOption = question.choices.find((opt) => opt === question.rightChoice);
+                const userOption = answer || "No Answer Selected";
 
-        const isCorrect = answer === question.rightChoice;
-        if (isCorrect) score++;
+                const isCorrect = answer === question.rightChoice;
+                if (isCorrect) score++;
 
-        summaryHTML += `
-            <div class="feedback-item">
-                <p><strong>Question ${index + 1}:</strong> ${question.questionBody}</p>
-                <p><strong>Your Answer:</strong> <span class="${isCorrect ? "correct" : "wrong"}">${userOption}</span></p>
-                <p><strong>Correct Answer:</strong> ${correctOption}</p>
-            </div>`;
-    });
+                summaryHTML += `
+                    <div class="feedback-item">
+                        <p><strong>Question ${index + 1}:</strong> ${question.questionBody}</p>
+                        <p><strong>Your Answer:</strong> <span class="${isCorrect ? "correct" : "wrong"}">${userOption}</span></p>
+                        <p><strong>Correct Answer:</strong> ${correctOption}</p>
+                    </div>`;
+            });
 
-    feedbackSection.innerHTML = summaryHTML;
-    scoreElement.textContent = `You scored ${score} out of ${questions.length}.`;
-    feedbackSection.style.display = "block";
-}
+            feedbackSection.innerHTML = summaryHTML;
+            scoreElement.textContent = `You scored ${score} out of ${questions.length}.`;
+            feedbackSection.style.display = "block";
+        }
 
         // Update the sidebar to show the active question
         function updateSidebar() {
@@ -201,8 +207,55 @@
         prevButton.addEventListener("click", prevQuestion);
         nextButton.addEventListener("click", nextQuestion);
 
+        // Event listener for the Hints button
+        hintsButton.addEventListener("click", function() {
+            if (hintCount > 0) {
+                hintCount--;
+                hintsButton.textContent = `Hints (${hintCount})`;
+                displayHint();
+            } else {
+                alert("No more hints available.");
+            }
+        });
+
+        // Function to display the hint
+        function displayHint() {
+            const currentQuestion = questions[currentQuestionIndex];
+            hintImage.src = currentQuestion.hintImage; // Assuming each question has a hintImage property
+            hintContainer.style.display = "block";
+        }
+
         // Load the questions on page load
         fetchQuestions();
+
+        let totalTime = 60 * 60; 
+        const timerElement = document.createElement("div");
+        timerElement.id = "quiz-timer";
+
+        const topInfoContainer = document.querySelector(".top-info");
+        timerElement.innerHTML = `<span>🕒 Time Left: <span id="time-remaining"></span></span>`;
+        topInfoContainer.appendChild(timerElement);
+
+        function startTimer() {
+            function updateTimer() {
+                const minutes = Math.floor(totalTime / 60);
+                const seconds = totalTime % 60;
+                document.getElementById("time-remaining").textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+                
+                if (totalTime <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Time's up! Submitting your quiz.");
+                    showSummary(); 
+                } else {
+                    totalTime--;
+                }
+            }
+            updateTimer(); 
+            const timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        fetchQuestions().then(() => startTimer());
+
     </script>
 </body>
 
