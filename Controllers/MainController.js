@@ -57,12 +57,13 @@ exports.loadMailPhishing = async (req, res) => {
 };
 
 exports.LoadMailBody = async (req, res) => {
+  const emailId = req.query.emailId;
   async function checkSimulationTime () {
     const currentSimulation =await phishingSimulation.findById(req.session.phishing.id);
     const currentTime = new Date(); 
     const startTime = currentSimulation.date; 
     const timeLimitInMillis = 60 * 60 * 1000; //time limit is one hour for every simulation 
-  
+
     const timeElapsed = currentTime - startTime;
   
     if (timeElapsed > timeLimitInMillis) {
@@ -75,12 +76,34 @@ exports.LoadMailBody = async (req, res) => {
     }
   }
 
+  async function checkMailinSimulation () {
+    const currentSimulation=await phishingSimulation.findById(req.session.phishing.id);
+    const SimulationMails=currentSimulation.mails;
+    let checker = false;
+    for(const mail of SimulationMails){
+      if(mail.mail.toString()===emailId){
+        checker = true;
+        break;
+      }
+
+    }
+    if(!checker){
+      res.redirect("/SimulatePhishing/highScores");
+    }
+    return checker;
+
+  }
+
   try {
-    const checker =await checkSimulationTime();
+    let checker =await checkSimulationTime();
     if(!checker){
       return ; 
     }
-    const emailId = req.query.emailId;
+    checker = await checkMailinSimulation();
+    if(!checker){
+      return;
+    }
+    
 
     // Fetch email details by ID
     const email = await FakeMail.findById(emailId);
