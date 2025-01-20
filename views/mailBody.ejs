@@ -29,6 +29,11 @@
         <ion-icon name="arrow-back-outline"></ion-icon> Back to Inbox
     </button>
 
+    <!-- Timer -->
+    <div class="timer">
+        <span>🕒 Time Left: <span id="time-remaining"></span></span>
+    </div>
+
     <!-- Email Header -->
     <div class="email-header">
         <h2 class="subject"><%= email.subject %></h2>
@@ -109,6 +114,31 @@
         </div>
     </div>
 
+    <script>
+        function navigateBack() {
+            window.history.back();
+        }
+
+        function openReportPopup(emailId) {
+            document.getElementById("reportPopup").style.display = "flex";
+        }
+
+        function closeReportPopup() {
+            document.getElementById("reportPopup").style.display = "none";
+        }
+
+        function endSimulation() {
+            alert("Simulation Ended.");
+            window.location.href = "/home";
+        }
+
+        function submitReport(emailId, isPhishing = true) {
+            alert(`Report submitted for Email ID: ${emailId}, Phishing: ${isPhishing}`);
+            closeReportPopup();
+        }
+
+    
+    </script>
 </body>
 
 </html>

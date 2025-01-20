@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/ionicons@latest/dist/ionicons.js"></script>
+    <script defer src="/js/mailBody.js"></script>
 </head>
 
 <body>
@@ -32,6 +33,11 @@
                 <ion-icon name="chevron-back-outline" class="chev content-icon"></ion-icon>
                 <ion-icon name="chevron-forward-outline" class="hover content-icon"></ion-icon>
             </div>
+        </div>
+
+        <!-- Timer -->
+        <div class="timer">
+            <span>🕒 Time Left: <span id="time-remaining"></span></span>
         </div>
 
         <!-- Email List -->
@@ -59,6 +65,8 @@
         function openEmail(emailId) {
             window.location.href = `/home/mailBody?emailId=${emailId}`;
         }
+
+    
     </script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>

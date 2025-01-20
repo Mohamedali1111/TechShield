@@ -543,3 +543,69 @@ body {
       margin-left: 210px;
   }
 }
+
+
+
+
+
+
+/* Timer Styling */
+.timer {
+  font-size: 1em; /* Matches the quiz timer font size */
+  font-weight: bold;
+  color: #00c7a9;
+  background: #01151a;
+  padding: 4px 8px; /* Matches the quiz timer padding */
+  border-radius: 4px; /* Matches the quiz timer border radius */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #00c7a9;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+/* Hover Effect for Timer */
+.timer:hover {
+  transform: scale(1.05);
+}
+
+/* Make sure the time stands out */
+#time-remaining {
+  font-weight: bold;
+  color: #00e6b1;
+  font-size: 1em;
+  margin-left: 5px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

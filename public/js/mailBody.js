@@ -101,3 +101,31 @@ function endSimulation() {
 function navigateBack() {
     window.location.href = "/SimulatePhishing/EasyLevel"; 
 }
+
+
+
+
+    // Timer logic
+    let totalTime = localStorage.getItem('totalTime') || 60 * 60; 
+    const timerElement = document.getElementById("time-remaining");
+
+    function startTimer() {
+        function updateTimer() {
+            const minutes = Math.floor(totalTime / 60);
+            const seconds = totalTime % 60;
+            timerElement.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            
+            if (totalTime <= 0) {
+                clearInterval(timerInterval);
+                alert("Time's up! Ending simulation.");
+                window.location.href = "/home";
+            } else {
+                totalTime--;
+                localStorage.setItem('totalTime', totalTime);
+            }
+        }
+        updateTimer(); 
+        const timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    startTimer();
