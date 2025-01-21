@@ -66,7 +66,7 @@ function submitReport(emailId = null, isPhishing = true) {
 
     closeReportPopup();
 }
-console.log(`the time at start is ${localStorage.getItem("totalTime")}`);
+
 function displaySuccessMessage(text,color) {
     const successMessage = document.createElement("div");
     successMessage.textContent = text;
@@ -99,18 +99,21 @@ function endSimulation() {
 }
 
 function navigateBack() {
-    window.location.href = "/SimulatePhishing/EasyLevel"; 
+    window.history.back(); 
 }
 
 
 
 
-    // Timer logic
-    let totalTime = localStorage.getItem('totalTime') || 60 * 60; 
+    
+
+    
+    
     const timerElement = document.getElementById("time-remaining");
 
     function startTimer() {
         function updateTimer() {
+            let totalTime = localStorage.getItem('totalTime'); 
             const minutes = Math.floor(totalTime / 60);
             const seconds = totalTime % 60;
             timerElement.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;

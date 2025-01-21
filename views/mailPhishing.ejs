@@ -62,6 +62,8 @@
     </main>
 
     <script>
+        //set timer for one hour 
+    localStorage.setItem('totalTime',3600);
         function openEmail(emailId) {
             window.location.href = `/SimulatePhishing/mailBody?emailId=${emailId}`;
         }
