@@ -68,6 +68,8 @@ exports.LoadMailBody = async (req, res) => {
   
     if (timeElapsed > timeLimitInMillis) {
       console.log(`Quiz ${req.session.phishing.id} time has expired.`);
+      //delete the current simulation 
+      delete req.session.phishing;
       res.redirect("/SimulatePhishing/highScores");
       return false ; 
     } else {
@@ -95,10 +97,12 @@ exports.LoadMailBody = async (req, res) => {
   }
 
   try {
+    //check for simulation time witihin the boundries 
     let checker =await checkSimulationTime();
     if(!checker){
       return ; 
     }
+    //check for the requested mail and verify that it is within the current simulation mails 
     checker = await checkMailinSimulation();
     if(!checker){
       return;

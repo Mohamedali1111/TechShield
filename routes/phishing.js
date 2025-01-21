@@ -40,6 +40,7 @@ router.get('/highScores', async (req, res) => {
       .filter(score => score.topScore !== null)
       .map(score => score.simulationLevel);
     const lastUnlockedLevel = unlockedLevels[unlockedLevels.length - 1] || null;
+    delete req.session.phishing;
 
     res.render('phishing-instructions', {
       topScores: scoresData.resultsWithNullLevels,
