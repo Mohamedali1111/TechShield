@@ -56,9 +56,13 @@
         </div>
 
         <div class="chat-footer">
-            <button class="report-btn" onclick="reportMessage()">
+            <button class="report-btn" onclick="openReportPopup()">
                 <ion-icon name="alert-circle-outline"></ion-icon> Report Phishing
             </button>
+            <button class="report-btn not-phishing-btn" onclick="">
+                <ion-icon name="checkmark-circle-outline"></ion-icon>Not Phishing
+            </button>
+        
             <div class="message-input">
                 <input type="text" id="messageInput" placeholder="Type a message...">
                 <button onclick="sendMessage()">
@@ -68,14 +72,48 @@
         </div>
     </main>
 
-    <!-- Report Popup -->
+    <!-- Popup -->
     <div id="reportPopup" class="popup-overlay">
         <div class="popup-content">
-            <h3>Report Phishing Message</h3>
-            <p>Are you sure you want to report this message?</p>
+            <h3>Report as Phishing</h3>
+            <p>Select up to 4 reasons:</p>
+
+            <form id="reportForm" class="report-form">
+                <div class="checkbox-grid">
+
+                    <label>
+                        <input type="checkbox" name="reason" value="Impersonation of Trusted Sources"
+                            onclick="limitSelection()"> Impersonation of Trusted Sources</label>
+                    <label>
+                        <input type="checkbox" name="reason" value="Sense of Urgency" onclick="limitSelection()">
+                        Sense of Urgency
+                    </label> <label>
+                        <input type="checkbox" name="reason" value="Requests for Sensitive Information"
+                            onclick="limitSelection()"> Requests for Sensitive Information
+                    </label> <label>
+                        <input type="checkbox" name="reason" value="Suspicious Links and URL Spoofing"
+                            onclick="limitSelection()"> Suspicious Links and URL Spoofing
+                    </label> <label>
+                        <input type="checkbox" name="reason" value="Unexpected Attachments or Links"
+                            onclick="limitSelection()"> Unexpected Attachments or Links
+                    </label> <label>
+                        <input type="checkbox" name="reason" value="Poor Grammar and Spelling"
+                            onclick="limitSelection()"> Poor Grammar and Spelling
+                    </label> <label>
+                        <input type="checkbox" name="reason" value="Unusual Sender Address" onclick="limitSelection()">
+                        Unusual Sender Address
+                    </label> <label>
+                        <input type="checkbox" name="reason" value="Generic Greetings and Lack of Personalization"
+                            onclick="limitSelection()"> Generic Greetings and Lack of Personalization
+                    </label>
+                </div>
+            </form>
+
+
+            <p id="selectionStatus" class="selection-status"></p>
             <div class="button-group">
-                <button class="btn" onclick="confirmReport()">Yes, Report</button>
-                <button class="cancel-btn" onclick="closeReportPopup()">Cancel</button>
+                <button id="submitReportBtn" class="btn" onclick="submitReport()" disabled>Submit</button>
+                <button onclick="closeReportPopup()" class="cancel-btn">Cancel</button>
             </div>
         </div>
     </div>
@@ -94,7 +132,11 @@
             }, 1000);
         }
 
-        function reportMessage() {
+        function navigateBack() {
+            window.history.back();
+        }
+
+        function openReportPopup(emailId) {
             document.getElementById("reportPopup").style.display = "flex";
         }
 
@@ -102,10 +144,30 @@
             document.getElementById("reportPopup").style.display = "none";
         }
 
-        function confirmReport() {
-            alert("Message reported as phishing.");
+        function endSimulation() {
+            alert("Simulation Ended.");
+            window.location.href = "/home";
+        }
+
+        function submitReport(emailId, isPhishing = true) {
+            alert(`Report submitted for Email ID: ${emailId}, Phishing: ${isPhishing}`);
             closeReportPopup();
         }
+
+        function limitSelection() {
+    const checkboxes = document.querySelectorAll('input[name="reason"]');
+    const checkedCheckboxes = Array.from(checkboxes).filter(checkbox => checkbox.checked);
+    const submitButton = document.getElementById("submitReportBtn");
+    const statusMessage = document.getElementById("selectionStatus");
+
+    if (checkedCheckboxes.length > 4) {
+        statusMessage.textContent = "You can select a maximum of 4 reasons.";
+        submitButton.disabled = true;
+    } else {
+        statusMessage.textContent = `Selected ${checkedCheckboxes.length} of 4 reasons.`;
+        submitButton.disabled = checkedCheckboxes.length === 0; 
+    }
+}
 
         function goBack() {
             window.history.back();

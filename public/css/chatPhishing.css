@@ -1538,3 +1538,207 @@ body {
     text-overflow: ellipsis; /* Converts long messages to "..." */
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ====== Popup Overlay: Centering & Background ====== */
+.popup-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent background */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px); /* Subtle blur effect */
+    transition: opacity 0.3s ease-in-out;
+  }
+  
+  .popup-overlay.active {
+    display: flex; /* Enable flexbox for centering */
+    opacity: 1;
+  }
+  
+  /* ====== Popup Content: Sleek Card Style ====== */
+  .popup-content {
+    background-color: #011c22; /* Dark background to match theme */
+    color: #e1e8ed;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    transform: scale(0.95);
+    animation: fadeInScale 0.3s ease-in-out forwards;
+  }
+  
+  /* Smooth scale-in animation */
+  @keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+  }
+  
+  .popup-content h3 {
+    margin-bottom: 10px;
+    color: #00c7a9; /* Teal accent */
+    font-size: 1.5em;
+    font-weight: bold;
+  }
+  
+  .popup-content p {
+    margin-bottom: 15px;
+    font-size: 1em;
+    color: #c1c7ce;
+  }
+  
+  /* ====== Checkbox Grid: Cleaner Layout ====== */
+  .checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns */
+    gap: 12px; /* Space between checkboxes */
+    text-align: left;
+    margin-bottom: 15px;
+  }
+  
+  .checkbox-grid label {
+    display: flex;
+    align-items: center;
+    font-size: 1em;
+    color: #e1e8ed;
+    cursor: pointer;
+  }
+  
+  .checkbox-grid input[type="checkbox"] {
+    margin-right: 8px;
+    transform: scale(1.2); /* Slightly larger for accessibility */
+    cursor: pointer;
+  }
+  
+  /* ====== Selection Status: Clear Feedback ====== */
+  .selection-status {
+    color: #00c7a9;
+    font-size: 1em;
+    margin-top: 10px;
+    font-weight: bold;
+  }
+  
+  /* ====== Buttons: Modernized & Spaced Well ====== */
+  .button-group {
+    display: flex;
+    justify-content: center;
+    gap: 12px; /* Space between buttons */
+    margin-top: 20px; /* Add spacing above the buttons */
+  }
+  
+  /* General Button Style */
+  .popup-content button {
+    padding: 10px 20px;
+    font-size: 1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  /* Primary Button */
+  .popup-content .btn {
+    background-color: #00c7a9;
+    color: #01272e;
+  }
+  
+  .popup-content .btn:hover {
+    background-color: #009b88;
+    transform: scale(1.05);
+  }
+  
+  /* Disabled Button */
+  .popup-content .btn:disabled {
+    background-color: #4a4a4a;
+    cursor: not-allowed;
+  }
+  
+  .popup-content .cancel-btn {
+    background-color: #e53e3e; 
+    color: white;
+  }
+  
+  .popup-content .cancel-btn:hover {
+    background-color: #c92427;
+    transform: scale(1.05);
+  }
+  
+
+  @media (max-width: 500px) {
+    .popup-content {
+        max-width: 90%;
+        padding: 20px;
+    }
+    
+    .checkbox-grid {
+        grid-template-columns: 1fr; 
+    }
+  }
+  
+
+.report-btn {
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.phishing-btn {
+    background: red;
+    color: white;
+    margin-right: 8px;
+}
+
+.phishing-btn:hover {
+    background: #c92427;
+}
+
+/* Report as Not Phishing Button */
+.not-phishing-btn {
+    background: #00c7a9;
+    color: black;
+}
+
+.not-phishing-btn:hover {
+    background: #009b88;
+}
