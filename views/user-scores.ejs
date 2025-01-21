@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Scores & Rankings</title>
+    <link rel="stylesheet" href="/css/scores.css">
+    <script defer src="/js/scores.js"></script>
+    <link rel="stylesheet" href="/css/user-scores.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <button onclick="goBack()" class="back-btn">← Back</button>
+        <h1 id="pageTitle">My Scores & Rankings</h1>
+    </header>
+
+    <!-- Score Summary Section -->
+    <section class="scores-container">
+        <div class="score-card">
+            <h2>🏆 Current Rank</h2>
+            <p>#3 in Competitions</p>
+        </div>
+        <div class="score-card">
+            <h2>📊 Best Score</h2>
+            <p>95%</p>
+        </div>
+        <div class="score-card">
+            <h2>🔥 Challenges Completed</h2>
+            <p>12</p>
+        </div>
+        <div class="score-card">
+            <h2>📅 Last Activity</h2>
+            <p>January 20, 2025</p>
+        </div>
+    </section>
+
+
+    <!-- Achievements Section -->
+    <section class="achievements">
+        <h2>🏅 Achievements</h2>
+        <div class="achievement-list">
+            <div class="achievement-card">
+                <h3>🥇 Gold Performer</h3>
+                <p>Scored above 90% in 5+ competitions</p>
+            </div>
+            <div class="achievement-card">
+                <h3>💡 Quick Learner</h3>
+                <p>Completed 10+ cybersecurity challenges</p>
+            </div>
+            <div class="achievement-card">
+                <h3>🔥 Consistency Master</h3>
+                <p>Maintained top 5 rank for 6 months</p>
+            </div>
+        </div>
+    </section>
+    <section class="score-history">
+        <h2>📊 My Score History</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Category</th>
+                    <th>Score</th>
+                    <th>Rank</th>
+                   
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>January 20, 2025</td>
+                    <td>Phishing Detection</td>
+                    <td>95%</td>
+                    <td>#3</td>
+                  
+                </tr>
+                <tr>
+                    <td>January 15, 2025</td>
+                    <td>Password Strength</td>
+                    <td>92%</td>
+                    <td>#4</td>
+                  
+                </tr>
+                <tr>
+                    <td>January 10, 2025</td>
+                    <td>Social Engineering</td>
+                    <td>88%</td>
+                    <td>#6</td>
+                 
+                </tr>
+                <tr>
+                    <td>January 5, 2025</td>
+                    <td>Network Security</td>
+                    <td>90%</td>
+                    <td>#5</td>
+               
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    
+
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Score Progress Chart Data
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"],
+                    datasets: [{
+                        label: 'Score Progress',
+                        data: [80, 85, 90, 87, 92, 95, 96],
+                        borderColor: '#00c7a9',
+                        backgroundColor: 'rgba(0, 199, 169, 0.2)',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

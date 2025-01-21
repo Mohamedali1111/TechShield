@@ -27,6 +27,6 @@ router.get('/result', MainController.LoadResult);
 
 
 router.get('/chat', MainController.LoadChat);
-
+router.get('/scores', MainController.LoadScore);
 
 module.exports = router;

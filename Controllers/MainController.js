@@ -40,6 +40,10 @@ exports.LoadChat=(req,res)=>{
 }
 
 
+exports.LoadScore=(req,res)=>{
+  res.render('user-scores');
+}
+
 
 
 
