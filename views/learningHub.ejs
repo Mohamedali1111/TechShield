@@ -45,31 +45,31 @@
             <h2>🔰 Beginner Level</h2>
             <p>Start your cybersecurity journey with foundational concepts.</p>
             <div class="lessons-grid">
-                <div class="lesson-card" onclick="openLesson('password-security')">
+                <div class="lesson-card" onclick="openLesson('/Simulatephishing/principles')">
                     <i class="fas fa-key"></i>
                     <h3>what is Security basics</h3>
                     <p>How to create and manage strong passwords.</p>
                     <span class="xp-reward">+50 XP</span>
                 </div>
-                <div class="lesson-card" onclick="openLesson('password-security')">
+                <div class="lesson-card" onclick="openLesson('/Simulatephishing/principles')">
                     <i class="fas fa-key"></i>
                     <h3>cyberSecurity principles</h3>
                     <p>How to create and manage strong passwords.</p>
                     <span class="xp-reward">+50 XP</span>
                 </div>
-                <div class="lesson-card" onclick="openLesson('password-security')">
+                <div class="lesson-card" onclick="openLesson('/Simulatephishing/principles')">
                     <i class="fas fa-key"></i>
                     <h3>Phishing Detection</h3>
                     <p>How to create and manage strong passwords.</p>
                     <span class="xp-reward">+50 XP</span>
                 </div>
-                <div class="lesson-card" onclick="openLesson('password-security')">
+                <div class="lesson-card" onclick="openLesson('/Simulatephishing/principles')">
                     <i class="fas fa-key"></i>
                     <h3>Malware</h3>
                     <p>How to create and manage strong passwords.</p>
                     <span class="xp-reward">+50 XP</span>
                 </div>
-                <div class="lesson-card" onclick="openLesson('phishing-awareness')">
+                <div class="lesson-card" onclick="openLesson('/Simulatephishing/principles')">
                     <i class="fas fa-envelope"></i>
                     <h3>Phishing Awareness</h3>
                     <p>Detect and avoid phishing attacks.</p>
@@ -195,15 +195,11 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("intermediate").style.display = "none";
     document.getElementById("advanced").style.display = "none";
 });
-function startLesson(lesson) {
-    alert(`Starting ${lesson} lesson!`);
-    
-    // Simulate unlocking next lesson
-    if (lesson === 'phishing-awareness') {
-        document.querySelector(".lesson-card.locked").classList.remove("locked");
+ // Function to store lesson URL when opening a lesson
+ function openLesson(url) {
+        localStorage.setItem("lastLesson", url); // Store last visited lesson
+        window.location.href = url; // Navigate to lesson page
     }
-}
-
 
 </script>
 </body>
