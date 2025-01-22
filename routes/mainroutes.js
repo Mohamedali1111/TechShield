@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const MainController = require('../Controllers/MainController');
+const PhishingAssesmentController = require('../Controllers/PhishingAssesmentController/phishingAssesment')
 
 // GET route for sign-up
 router.get('/signup', MainController.LoadSignUp);
@@ -21,7 +22,7 @@ router.get('/instructions', MainController.LoadInstrucions);
 
 router.get('/profile', MainController.LoadProfile);
 
-router.get('/quiz', MainController.LoadQuiz);
+router.get('/quiz', PhishingAssesmentController.createQuiz,MainController.LoadQuiz);
 
 router.get('/result', MainController.LoadResult);
 

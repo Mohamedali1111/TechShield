@@ -67,7 +67,7 @@ async function createphishingacc(){
       
     return accuracyByPrinciple;
 }
-  async function createQuiz(req,res) {
+  async function createQuiz(req,res,next) {
     try {
  
       const randomQuestions = await getRandomQuestionsForPrinciples();
@@ -96,8 +96,9 @@ async function createphishingacc(){
       req.session.PhishQuiz={
         id:newQuiz._id
       }
-      res.status(200).json({"message":`the quiz has been created successfully for the user ${req.session.user.email} And quiz : 
-      ${newQuiz._id}`});
+      return next();
+      // res.status(200).json({"message":`the quiz has been created successfully for the user ${req.session.user.email} And quiz : 
+      // ${newQuiz._id}`});
     } catch (error) {
       console.error('Error creating new phishing quiz:', error);
     }
@@ -105,7 +106,7 @@ async function createphishingacc(){
   async function GetQuizQuestion(req, res) {
     try {
         // Find the quiz by its ID
-        const quizId = "67529cd99896793c02b5a48a"; // Static quiz ID
+        const quizId = req.session.PhishQuiz.id; 
         const quiz = await quizModel.findById(quizId);
 
         if (!quiz) {
@@ -116,12 +117,17 @@ async function createphishingacc(){
         const questionIds = quiz.questions.map((q) => q.questionId);
         const questions = await questionModel.find({ _id: { $in: questionIds } });
 
+
         // Return the questions as a response
         res.status(200).json({ questions });
     } catch (error) {
         console.error("Error fetching quiz questions:", error);
         res.status(500).json({ message: "Internal Server Error" });
     }
+}
+async function submitQuizAnswer(req,res){
+
+
 }
 
 
