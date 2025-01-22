@@ -887,12 +887,12 @@ body {
     font-size: 1em;
     margin-left: 5px;
 }
-/* Hints Button - Positioned Perfectly */
+/* Hints Button - Centered */
 .hints-btn {
     position: absolute;
-    right: 20px;
+    left: 50%;
     top: 50%;
-    transform: translateY(-50%);
+    transform: translate(-50%, -50%); /* Center horizontally and vertically */
     background: #00c7a9;
     color: #01272e;
     padding: 12px 25px;
@@ -908,7 +908,7 @@ body {
 /* Hints Button - Hover Effect */
 .hints-btn:hover {
     background: #009b88;
-    transform: translateY(-50%) scale(1.05);
+    transform: translate(-50%, -50%) scale(1.05);
 }
 
 /* Top Info Section - Ensure Proper Spacing */
