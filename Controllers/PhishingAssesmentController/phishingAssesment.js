@@ -116,7 +116,7 @@ async function createphishingacc(){
         // Fetch questions using their IDs from the database
         const questionIds = quiz.questions.map((q) => q.questionId);
         const questions = await questionModel.find({ _id: { $in: questionIds } });
-        console.log(`i will return ${questions}`)
+      
 
 
         // Return the questions as a response
@@ -147,7 +147,7 @@ async function submitQuizAnswer(req,res){
     res.status(400).json({message:"Bad Request Incorrect question id "});
     return;
   }
-  //save the new answer in the auestion 
+  //save the new answer in the question 
 
   let questionInQuiz =currentquiz.questions.find(item=> item.questionId.equals(question._id));
   questionInQuiz.answer=Answer;
@@ -165,16 +165,22 @@ async function submitQuizAnswer(req,res){
 
 }
 
-async function calaculateAccuracy(quiz,question){
+async function calaculateAccuracy(quiz,Sendedquestion){
 let accuracy=0 ; 
 
   //get the current question principle 
-  const principle=question.targetedPrinciple;
-  
+  const principle=Sendedquestion.targetedPrinciple;
+  const questionIds = quiz.questions.map(question => question.questionId);
+  const questions = await questionModel.find({ _id: { $in: questionIds } });
+  const questionsMap = questions.reduce((map, question) => {
+    map[question._id.toString()] = question; // Use `toString()` to ensure the key is a string
+    return map;
+  }, {});
   //get All the principle questions 
+  //compare between the quiz answers and the rest of the answers 
   for(let ques of quiz.questions){
 
-const Question =await questionModel.findById(ques.questionId.toString());
+const Question =questionsMap[ques.questionId.toString()];
 if(Question.targetedPrinciple===principle){
   if(ques.answer===Question.rightChoice){
 accuracy+=4.16
@@ -189,13 +195,13 @@ accuracy+=4.16
     
     if(CurrentPrinciple.principle===principle){
       CurrentPrinciple.accuracy=accuracy;
-      console.log(`the accuracu has been setted to ${accuracy}`)
+      
      
     }
     overall_score+=CurrentPrinciple.accuracy;
   }
   overall_score=Math.floor(overall_score);
-  console.log(overall_score);
+ 
   quiz.overallAccuracy=overall_score;
 
   //save the new updates 
