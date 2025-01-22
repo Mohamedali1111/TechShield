@@ -177,15 +177,23 @@ let accuracy=0 ;
     return map;
   }, {});
   //get All the principle questions 
-  //compare between the quiz answers and the rest of the answers 
+  //compare between the quiz answers and the rest of the answers
+  let count=0; 
   for(let ques of quiz.questions){
-
 const Question =questionsMap[ques.questionId.toString()];
+
 if(Question.targetedPrinciple===principle){
+ count++;
   if(ques.answer===Question.rightChoice){
 accuracy+=4.16
   }
 }
+
+if(count >=3){
+  
+  break;
+}
+
   }
   //iterate over every question and compare the save answer with the right answer if true +4.16 else +0 
   //save the total accuracy again for the principle by summing up all the questions scores
