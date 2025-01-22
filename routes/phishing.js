@@ -66,5 +66,6 @@ router.post('/submitResponse',SimulationController.checkSimulationTime, async (r
 
 router.get('/startquiz', PhishingAssesmentController.createQuiz);
 router.get('/phishquiz/questions', PhishingAssesmentController.GetQuizQuestion);
+router.post('/phishquiz/submit',PhishingAssesmentController.submitQuizAnswer);
 
 module.exports = router;

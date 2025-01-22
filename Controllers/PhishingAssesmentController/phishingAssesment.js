@@ -70,7 +70,7 @@ async function createphishingacc(){
   async function createQuiz(req,res,next) {
     try {
  
-      const randomQuestions = await getRandomQuestionsForPrinciples();
+     const randomQuestions = await getRandomQuestionsForPrinciples();
 
      const accuracyByPrinciple=await createphishingacc();
 
@@ -116,6 +116,7 @@ async function createphishingacc(){
         // Fetch questions using their IDs from the database
         const questionIds = quiz.questions.map((q) => q.questionId);
         const questions = await questionModel.find({ _id: { $in: questionIds } });
+        console.log(`i will return ${questions}`)
 
 
         // Return the questions as a response
@@ -126,7 +127,80 @@ async function createphishingacc(){
     }
 }
 async function submitQuizAnswer(req,res){
+  try{
 
+  const {questionID,Answer}=req.body;
+  if(!questionID||!Answer){
+    res.status(400).json({message:"Bad Request incorrect parameters "});
+    return ; 
+  }
+  //first fetch the question from the question model
+  const question = await questionModel.findById(questionID); 
+  //check if the question is in the quiz or not 
+  const currentquiz= await quizModel.findById(req.session.PhishQuiz.id);
+
+  const idExists = currentquiz.questions.some(obj => {
+   
+    return obj.questionId.equals(question._id)});
+
+  if(!idExists){
+    res.status(400).json({message:"Bad Request Incorrect question id "});
+    return;
+  }
+  //save the new answer in the auestion 
+
+  let questionInQuiz =currentquiz.questions.find(item=> item.questionId.equals(question._id));
+  questionInQuiz.answer=Answer;
+  //save the answer to the question firstly 
+    await currentquiz.save();
+    //calculate the new overall score and the principle score 
+    await calaculateAccuracy(currentquiz,question)
+    res.status(200).json({message:"The Answer has been saved successfully "});
+  
+  }catch (error){
+    res.status(500).json({message : "Internal Server Error "});
+    console.log(`An error happened during the submission of the answer for the phishing assesment ${error.stack}`);
+  }
+
+
+}
+
+async function calaculateAccuracy(quiz,question){
+let accuracy=0 ; 
+
+  //get the current question principle 
+  const principle=question.targetedPrinciple;
+  
+  //get All the principle questions 
+  for(let ques of quiz.questions){
+
+const Question =await questionModel.findById(ques.questionId.toString());
+if(Question.targetedPrinciple===principle){
+  if(ques.answer===Question.rightChoice){
+accuracy+=4.16
+  }
+}
+  }
+  //iterate over every question and compare the save answer with the right answer if true +4.16 else +0 
+  //save the total accuracy again for the principle by summing up all the questions scores
+   //calculate the main accuracy by iterate over the 8 principles again and summing all the accuracies then use Math.Floor()
+  let overall_score=0; 
+  for(const CurrentPrinciple of quiz.principlesAccuracy){
+    
+    if(CurrentPrinciple.principle===principle){
+      CurrentPrinciple.accuracy=accuracy;
+      console.log(`the accuracu has been setted to ${accuracy}`)
+     
+    }
+    overall_score+=CurrentPrinciple.accuracy;
+  }
+  overall_score=Math.floor(overall_score);
+  console.log(overall_score);
+  quiz.overallAccuracy=overall_score;
+
+  //save the new updates 
+  await quiz.save();
+ 
 
 }
 
@@ -136,5 +210,6 @@ async function submitQuizAnswer(req,res){
 
     module.exports={
 createQuiz,
-GetQuizQuestion
+GetQuizQuestion,
+submitQuizAnswer
     };

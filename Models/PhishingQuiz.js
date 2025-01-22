@@ -40,7 +40,6 @@ const phishingQuizSchema = new mongoose.Schema({
       },
       answer: {
         type: String
-        
       }
     }
   ]
