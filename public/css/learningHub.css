@@ -1,0 +1,639 @@
+
+    
+    /* General Styles */
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #011c22;
+        color: #e1e8ed;
+        margin: 0;
+        padding: 0;
+    }
+    
+    /* Navbar */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #01272e;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+    
+    .navbar h2 {
+        margin: 0;
+        color: #00c7a9;
+    }
+    
+    .navbar ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+    }
+    
+    .navbar ul li {
+        margin-left: 20px;
+    }
+    
+    .navbar ul li a {
+        text-decoration: none;
+        color: #e1e8ed;
+        font-size: 1rem;
+        transition: color 0.3s;
+    }
+    
+    .navbar ul li a:hover {
+        color: #00c7a9;
+    }
+    
+    /* Sections */
+    .main-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 40px;
+    }
+    
+    section {
+        margin-bottom: 60px;
+        text-align: center;
+    }
+    
+    section h1 {
+        color: #00c7a9;
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+    
+    section p {
+        font-size: 1.2rem;
+        color: #c1c7ce;
+        margin-bottom: 20px;
+    }
+    
+    /* Lessons Grid */
+    .lessons-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    
+    /* Lesson Boxes */
+    .lesson-box {
+        background: linear-gradient(135deg, #01272e, #011c22);
+        padding: 20px;
+        border-radius: 15px;
+        border: 1px solid #00c7a9;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    .lesson-box:hover {
+        transform: scale(1.05);
+    }
+    
+    .lesson-box i {
+        font-size: 2.5rem;
+        color: #00c7a9;
+        margin-bottom: 10px;
+    }
+    
+    .lesson-box h2 {
+        font-size: 1.4rem;
+        color: #eae3e3;
+    }
+    
+    .lesson-box p {
+        font-size: 1rem;
+        color: #c1c7ce;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .lessons-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+        
+        /* General Styles */
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #011c22;
+        color: #e1e8ed;
+        margin: 0;
+        padding: 0;
+    }
+    
+    /* Navbar */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #01272e;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+    
+    .navbar h2 {
+        margin: 0;
+        color: #00c7a9;
+    }
+    
+    .navbar ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+    }
+    
+    .navbar ul li {
+        margin-left: 20px;
+    }
+    
+    .navbar ul li a {
+        text-decoration: none;
+        color: #e1e8ed;
+        font-size: 1rem;
+        transition: color 0.3s;
+    }
+    
+    .navbar ul li a:hover {
+        color: #00c7a9;
+    }
+    
+    /* Sections */
+    .main-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 40px;
+    }
+    
+    section {
+        margin-bottom: 60px;
+        text-align: center;
+    }
+    
+    section h1 {
+        color: #00c7a9;
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+    
+    section p {
+        font-size: 1.2rem;
+        color: #c1c7ce;
+        margin-bottom: 20px;
+    }
+    
+    /* Lessons Grid */
+    .lessons-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    
+    /* Lesson Boxes */
+    .lesson-box {
+        background: linear-gradient(135deg, #01272e, #011c22);
+        padding: 20px;
+        border-radius: 15px;
+        border: 1px solid #00c7a9;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    .lesson-box:hover {
+        transform: scale(1.05);
+    }
+    
+    .lesson-box i {
+        font-size: 2.5rem;
+        color: #00c7a9;
+        margin-bottom: 10px;
+    }
+    
+    .lesson-box h2 {
+        font-size: 1.4rem;
+        color: #eae3e3;
+    }
+    
+    .lesson-box p {
+        font-size: 1rem;
+        color: #c1c7ce;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .lessons-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    
+    /* General Styles */
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #011c22;
+        color: #e1e8ed;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+    
+    /* Header */
+    .header {
+        padding: 30px;
+        background-color: #01272e;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Navbar */
+    .navbar {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin: 20px 0;
+    }
+    
+    .nav-button {
+        background: #01272e;
+        color: #e1e8ed;
+        padding: 12px 25px;
+        border: 2px solid #00c7a9;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: all 0.3s;
+    }
+    
+    .nav-button.active,
+    .nav-button:hover {
+        background: #00c7a9;
+        color: #011c22;
+    }
+    
+    /* XP Progress */
+    .xp-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .xp-bar {
+        width: 60%;
+        height: 12px;
+        background: #011c22;
+        border-radius: 5px;
+        border: 1px solid #00c7a9;
+        position: relative;
+    }
+    
+    .xp-fill {
+        height: 100%;
+        background: #00c7a9;
+        border-radius: 5px;
+    }
+    
+    /* Lessons */
+    .learning-container {
+        max-width: 1000px;
+        margin: 40px auto;
+    }
+    
+    .learning-section {
+        display: none;
+    }
+    
+    .learning-section.active {
+        display: block;
+    }
+    
+    .lessons-grid {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .lesson-card {
+        background: #01272e;
+        border: 2px solid #00c7a9;
+        padding: 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+    
+    .lesson-card:hover {
+        transform: scale(1.05);
+    }
+    
+    .lesson-card i {
+        font-size: 3rem;
+        color: #00c7a9;
+    }
+    
+    .lesson-card.locked {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+    
+    /* Lessons Grid (3 columns per row) */
+    .lessons-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        justify-content: center;
+        max-width: 1000px;
+        margin: auto;
+    }
+    
+    /* Lesson Cards */
+    .lesson-card {
+        background: #01272e;
+        border: 2px solid #00c7a9;
+        padding: 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        text-align: center;
+    }
+    
+    .lesson-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 15px rgba(0, 255, 165, 0.2);
+    }
+    
+    /* XP Rewards */
+    .xp-reward {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+        color: #00c7a9;
+    }
+    
+    /* Locked Lessons */
+    .lesson-card.locked {
+        opacity: 0.5;
+        cursor: not-allowed;
+        box-shadow: none;
+    }
+    
+    /* Navbar Button Active State */
+    .nav-button.active {
+        background: #00c7a9;
+        color: #011c22;
+    }
+    
+    /* General Styling */
+    .header {
+        text-align: center;
+        padding: 20px;
+        color: #e1e8ed;
+    }
+    
+    .header h1 {
+        font-size: 2.5rem;
+        color: #00c7a9;
+        text-shadow: 0 0 8px rgba(0, 255, 165, 0.3);
+    }
+    
+    .header p {
+        font-size: 1.2rem;
+        color: #c1c7ce;
+    }
+    
+    /* Level Selection Navigation */
+    .level-nav {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        padding: 15px;
+    }
+    
+    .level-btn {
+        background: transparent;
+        border: 2px solid #00c7a9;
+        color: #00c7a9;
+        padding: 10px 20px;
+        font-size: 1rem;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: all 0.3s ease-in-out;
+    }
+    
+    .level-btn.active {
+        background: #00c7a9;
+        color: #01272e;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(0, 255, 165, 0.3);
+    }
+    
+    .level-btn:hover {
+        background: rgba(0, 199, 169, 0.3);
+        color: #e1e8ed;
+    }
+    
+    /* XP Progress Bar Section */
+    .xp-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px;
+        margin: 20px auto;
+        max-width: 700px;
+    }
+    
+    .level-indicator {
+        font-size: 1.2rem;
+        color: #ff7300;
+        font-weight: bold;
+    }
+    
+    .xp-bar {
+        position: relative;
+        width: 60%;
+        height: 12px;
+        background: rgba(0, 255, 165, 0.1);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 0 5px rgba(0, 255, 165, 0.3);
+    }
+    
+    .xp-fill {
+        height: 100%;
+        background: #00c7a9;
+        width: 0%;
+        transition: width 1s ease-in-out;
+        border-radius: 20px;
+        position: relative;
+    }
+    
+    .xp-tooltip {
+        position: absolute;
+        top: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 255, 165, 0.8);
+        padding: 5px 10px;
+        font-size: 0.9rem;
+        border-radius: 5px;
+        display: none;
+        color: #01272e;
+    }
+    
+    .xp-bar:hover .xp-tooltip {
+        display: block;
+    }
+    
+    .xp-max {
+        font-size: 1rem;
+        color: #c1c7ce;
+    }
+    
+    
+    
+    /* Lessons Grid */
+    .lessons-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Three per row */
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    /* Lesson Cards */
+    .lesson-card {
+        background: linear-gradient(135deg, #01272e, #011c22);
+        padding: 20px;
+        border-radius: 15px;
+        border: 2px solid #00c7a9;
+        box-shadow: 0 5px 15px rgba(0, 199, 169, 0.2);
+        text-align: center;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    /* Lesson Hover Effects */
+    .lesson-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 199, 169, 0.4);
+    }
+    
+    /* Lesson Icon */
+    .lesson-card i {
+        font-size: 2rem;
+        color: #00c7a9;
+        margin-bottom: 10px;
+    }
+    
+    /* Lesson Title */
+    .lesson-card h3 {
+        font-size: 1.4rem;
+        color: #e1e8ed;
+        font-weight: bold;
+    }
+    
+    /* Lesson Description */
+    .lesson-card p {
+        font-size: 1rem;
+        color: #c1c7ce;
+        margin: 10px 0;
+    }
+    
+    /* XP Reward */
+    .xp-reward {
+        font-size: 1rem;
+        font-weight: bold;
+        color: #00e6b1;
+    }
+    
+    /* Locked Lesson */
+    .lesson-card.locked {
+        opacity: 0.5;
+        border: 2px dashed #555;
+        cursor: not-allowed;
+        filter: grayscale(70%);
+    }
+    
+    .lesson-card.locked:hover {
+        transform: none;
+        box-shadow: none;
+    }
+    
+    /* Lock Icon */
+    .lesson-card.locked i {
+        color: #777;
+    }
+    
+    .lesson-card.locked .xp-reward {
+        color: #777;
+    }
+    
+    /* Improved Lesson Grid Alignment */
+    .lessons-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 3 Lessons per row */
+        gap: 25px; /* Increased spacing between lessons */
+        padding: 30px 10px; /* Adds padding to the grid */
+        justify-content: center;
+    }
+    
+    /* Adjust Lesson Card Padding & Spacing */
+    .lesson-card {
+        padding: 25px; /* More padding inside the lesson cards */
+        min-height: 170px; /* Ensures equal height for all lessons */
+    }
+    
+    /* Add Extra Space Below Each Lesson */
+    .lesson-card h3 {
+        margin-bottom: 10px;
+    }
+    
+    .lesson-card p {
+        margin-bottom: 12px;
+    }
+    
+    /* Responsive Fix - Stack Lessons in One Column on Smaller Screens */
+    @media (max-width: 768px) {
+        .lessons-grid {
+            grid-template-columns: 1fr;
+            padding: 20px;
+        }
+    }
+    
+    
+    /* Floating Back Button */
+    #back-button {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        background: linear-gradient(135deg, #00c7a9, #009b88);
+        color: #01272e;
+        border: none;
+        padding: 12px 20px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        border-radius: 30px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease-in-out;
+    }
+    
+    #back-button i {
+        font-size: 1.5rem;
+    }
+    
+    #back-button:hover {
+        transform: scale(1.1);
+        background: linear-gradient(135deg, #009b88, #00c7a9);
+        box-shadow: 0 0 15px rgba(0, 199, 169, 0.8);
+    }
+    
+    

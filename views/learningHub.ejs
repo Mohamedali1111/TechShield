@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Learning Hub</title>
+    <link rel="stylesheet" href="/css/learningHub.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/js/all.min.js"></script>
+    <script defer src="lessons.js"></script>
+</head>
+<body>
+
+
+    <header class="header">
+        <h1>🛡️ Cybersecurity Learning Hub</h1>
+        <p>Master cybersecurity from <strong>zero to hero</strong> and earn XP as you progress!</p>
+    </header>
+    
+ <!-- Gamified Level Selection -->
+<nav class="level-nav">
+    <button class="level-btn active" data-level="beginner">Beginner</button>
+    <button class="level-btn" data-level="intermediate">Intermediate</button>
+    <button class="level-btn" data-level="advanced">Advanced</button>
+</nav>
+
+    
+<!-- XP Progress Bar -->
+<div class="xp-container">
+    <span class="level-indicator">🔥 Level <span id="level-number">1</span></span>
+    <div class="xp-bar">
+        <div class="xp-fill" style="width: 20%;" id="xp-progress"></div>
+        <span class="xp-tooltip">20 XP / 100 XP</span>
+    </div>
+    <span class="xp-max">Next Level: <span id="xp-next">100 XP</span></span>
+</div>
+
+
+    <!-- Learning Sections -->
+    <main class="learning-container">
+
+     <!-- Lessons Sections -->
+<section id="beginner" class="lesson-section">
+  
+            <h2>🔰 Beginner Level</h2>
+            <p>Start your cybersecurity journey with foundational concepts.</p>
+            <div class="lessons-grid">
+                <div class="lesson-card" onclick="openLesson('password-security')">
+                    <i class="fas fa-key"></i>
+                    <h3>what is Security basics</h3>
+                    <p>How to create and manage strong passwords.</p>
+                    <span class="xp-reward">+50 XP</span>
+                </div>
+                <div class="lesson-card" onclick="openLesson('password-security')">
+                    <i class="fas fa-key"></i>
+                    <h3>cyberSecurity principles</h3>
+                    <p>How to create and manage strong passwords.</p>
+                    <span class="xp-reward">+50 XP</span>
+                </div>
+                <div class="lesson-card" onclick="openLesson('password-security')">
+                    <i class="fas fa-key"></i>
+                    <h3>Phishing Detection</h3>
+                    <p>How to create and manage strong passwords.</p>
+                    <span class="xp-reward">+50 XP</span>
+                </div>
+                <div class="lesson-card" onclick="openLesson('password-security')">
+                    <i class="fas fa-key"></i>
+                    <h3>Malware</h3>
+                    <p>How to create and manage strong passwords.</p>
+                    <span class="xp-reward">+50 XP</span>
+                </div>
+                <div class="lesson-card" onclick="openLesson('phishing-awareness')">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Phishing Awareness</h3>
+                    <p>Detect and avoid phishing attacks.</p>
+                    <span class="xp-reward">+60 XP</span>
+                </div>
+                <div class="lesson-card locked">
+                    <i class="fas fa-lock"></i>
+                    <h3>Securing Social Media</h3>
+                    <p>Unlock after completing Phishing Awareness.</p>
+                    <span class="xp-reward">🔒</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Intermediate Level -->
+        <section id="intermediate" class="lesson-section">
+            <h2>⚡ Intermediate Level</h2>
+            <p>Dive deeper into cybersecurity with advanced topics.</p>
+            <div class="lessons-grid">
+                <div class="lesson-card" onclick="openLesson('malware-defense')">
+                    <i class="fas fa-bug"></i>
+                    <h3>Malware Defense</h3>
+                    <p>Identify malware threats and mitigation techniques.</p>
+                    <span class="xp-reward">+80 XP</span>
+                </div>
+                <div class="lesson-card" onclick="openLesson('network-security')">
+                    <i class="fas fa-wifi"></i>
+                    <h3>Network Security</h3>
+                    <p>Secure your home and business networks.</p>
+                    <span class="xp-reward">+90 XP</span>
+                </div>
+                <div class="lesson-card locked">
+                    <i class="fas fa-lock"></i>
+                    <h3>Social Engineering</h3>
+                    <p>Unlock after completing Malware Defense.</p>
+                    <span class="xp-reward">🔒</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advanced Level -->
+        <section id="advanced" class="lesson-section">
+            <h2>🚀 Advanced Level</h2>
+            <p>Master cybersecurity and protect organizations.</p>
+            <div class="lessons-grid">
+                <div class="lesson-card" onclick="openLesson('ransomware-protection')">
+                    <i class="fas fa-lock"></i>
+                    <h3>Ransomware Protection</h3>
+                    <p>Understand ransomware threats and responses.</p>
+                    <span class="xp-reward">+120 XP</span>
+                </div>
+                <div class="lesson-card" onclick="openLesson('ethical-hacking')">
+                    <i class="fas fa-user-secret"></i>
+                    <h3>Ethical Hacking</h3>
+                    <p>Learn how security professionals test systems.</p>
+                    <span class="xp-reward">+150 XP</span>
+                </div>
+            </div>
+        </section>
+<!-- Floating Back Button -->
+<button id="back-button">
+    <i class="fas fa-arrow-left"></i> Back
+</button>
+    </main>
+<script>
+
+document.getElementById("back-button").addEventListener("click", () => {
+        window.history.back();
+    });
+document.addEventListener("DOMContentLoaded", function () {
+    let currentXP = 20;  // Example user XP
+    let maxXP = 100;      // XP required for next level
+    let level = 1;        // Current Level
+
+    const xpFill = document.getElementById("xp-progress");
+    const levelNumber = document.getElementById("level-number");
+    const xpNext = document.getElementById("xp-next");
+    const xpTooltip = document.querySelector(".xp-tooltip");
+
+    const levelButtons = document.querySelectorAll(".level-btn");
+    const sections = document.querySelectorAll(".lesson-section"); // Select all lesson sections
+
+    // Function to switch between levels
+    levelButtons.forEach((button) => {
+        button.addEventListener("click", function () {
+            // Remove active state from all buttons
+            levelButtons.forEach((btn) => btn.classList.remove("active"));
+            this.classList.add("active");
+
+            // Get level from clicked button
+            let selectedLevel = this.getAttribute("data-level");
+
+            // Hide all sections
+            sections.forEach((section) => {
+                section.style.display = "none";
+            });
+
+            // Show only the selected level
+            document.getElementById(selectedLevel).style.display = "block";
+        });
+    });
+
+    // Function to update XP bar
+    function updateXPBar() {
+        let percentage = (currentXP / maxXP) * 100;
+        xpFill.style.width = percentage + "%";
+        xpTooltip.textContent = `${currentXP} XP / ${maxXP} XP`;
+
+        if (percentage >= 100) {
+            level++;
+            currentXP = 0;
+            maxXP += 50; // Each level requires more XP
+            levelNumber.textContent = level;
+            xpNext.textContent = maxXP + " XP";
+            xpFill.style.width = "0%";
+        }
+    }
+
+    updateXPBar();
+
+    // Initially show Beginner section and hide others
+    document.getElementById("beginner").style.display = "block";
+    document.getElementById("intermediate").style.display = "none";
+    document.getElementById("advanced").style.display = "none";
+});
+function startLesson(lesson) {
+    alert(`Starting ${lesson} lesson!`);
+    
+    // Simulate unlocking next lesson
+    if (lesson === 'phishing-awareness') {
+        document.querySelector(".lesson-card.locked").classList.remove("locked");
+    }
+}
+
+
+</script>
+</body>
+</html>

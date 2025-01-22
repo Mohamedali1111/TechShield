@@ -45,6 +45,11 @@ exports.LoadScore=(req,res)=>{
 }
 
 
+exports.LoadLearning=(req,res)=>{
+  res.render('learningHub');
+}
+
+
 
 
 const FakeMail = require('../Models/Mails');
