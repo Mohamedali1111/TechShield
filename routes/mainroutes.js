@@ -15,7 +15,6 @@ router.get('/', MainController.LoadHome);
 router.get('/mailPhishing', MainController.loadMailPhishing);
 
 
-
 router.get('/instructions', MainController.LoadInstrucions);
 
 // router.get('/principles', MainController.LoadPrinciples);

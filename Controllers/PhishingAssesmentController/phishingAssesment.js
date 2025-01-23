@@ -261,7 +261,7 @@ const checkQuizTime = async (req,res,next) => {
     });
   } else {
     console.log(`Quiz is still within the time limit.`);
-  next();
+  return next();
   }
 };
 
