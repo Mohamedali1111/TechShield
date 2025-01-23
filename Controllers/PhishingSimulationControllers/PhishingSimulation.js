@@ -192,12 +192,12 @@ const checkSimulationTime = async (req,res,next) => {
   const timeElapsed = currentTime - startTime;
 
   if (timeElapsed > timeLimitInMillis) {
-    console.log(`Quiz ${req.session.phishing.id} time has expired.`);
+   
     return res.status(400).json({ 
       warning: 'Time limit has expired..' 
     });
   } else {
-    console.log(`Quiz is still within the time limit.`);
+    
   next();
   }
 };
