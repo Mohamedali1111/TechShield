@@ -187,7 +187,7 @@ const checkSimulationTime = async (req,res,next) => {
   const currentSimulation =await PhishingSimulation.findById(req.session.phishing.id);
   const currentTime = new Date(); 
   const startTime = currentSimulation.date; 
-  const timeLimitInMillis = 60 * 1000; //time limit is one hour for every simulation 
+  const timeLimitInMillis = 60 * 60 * 1000; //time limit is one hour for every simulation 
 
   const timeElapsed = currentTime - startTime;
 

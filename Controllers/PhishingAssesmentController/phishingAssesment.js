@@ -197,7 +197,7 @@ if(count >=3){
   }
   //iterate over every question and compare the save answer with the right answer if true +4.16 else +0 
   //save the total accuracy again for the principle by summing up all the questions scores
-   //calculate the main accuracy by iterate over the 8 principles again and summing all the accuracies then use Math.Floor()
+   //calculate the main accuracy by iterate over the 8 principles again and summing all the accuracies then use Math.round()
   let overall_score=0; 
   for(const CurrentPrinciple of quiz.principlesAccuracy){
     
@@ -208,15 +208,62 @@ if(count >=3){
     }
     overall_score+=CurrentPrinciple.accuracy;
   }
-  overall_score=Math.floor(overall_score);
+  overall_score=Math.round(overall_score);
  
   quiz.overallAccuracy=overall_score;
 
   //save the new updates 
   await quiz.save();
  
-
 }
+
+async function getQuizSummary(req,res){
+  try{
+    if(!res.session||!res.session.PhishQuiz){
+      res.status(400).json({message:"Error Bad Request Unvalid Quiz "});
+      return;
+    }
+    const quiz = await quizModel.findById(req.session.PhishQuiz.id);
+      //get all the principles scores in the format of 100 
+    //get the overall accuracy in terms of 100 
+    let QuizReport= quiz.principlesAccuracy.map(handleQuizPrinciples);
+    res.status(200).json({Report:QuizReport,TotalScore:quiz.overallAccuracy});
+    return ;
+  
+  }catch (error ){
+    console.log(`An Error happened During Fetch the quiz summary : ${error.stack}`);
+    res.status(500).json({message:"Internal Server Error "});
+  }
+ 
+}
+
+function handleQuizPrinciples(principle){
+  let obj={"principle":principle.principle,
+  "score":Math.round(principle.accuracy*8)
+};
+
+  return obj;
+}
+
+
+const checkQuizTime = async (req,res,next) => {
+  const currentQuiz =await quizModel.findById(req.session.PhishQuiz.id);
+  const currentTime = new Date(); 
+  const startTime = currentQuiz.date;
+  const timeLimitInMillis = 60 *60* 1000; //time limit is one hour for every simulation 
+
+  const timeElapsed = currentTime - startTime;
+
+  if (timeElapsed > timeLimitInMillis) {
+    console.log(`Quiz ${req.session.PhishQuiz.id} time has expired.`);
+    return res.status(400).json({ 
+      warning: 'Time limit has expired..' 
+    });
+  } else {
+    console.log(`Quiz is still within the time limit.`);
+  next();
+  }
+};
 
 
   
@@ -225,5 +272,7 @@ if(count >=3){
     module.exports={
 createQuiz,
 GetQuizQuestion,
-submitQuizAnswer
+submitQuizAnswer,
+getQuizSummary,
+checkQuizTime
     };

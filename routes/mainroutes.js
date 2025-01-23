@@ -22,7 +22,7 @@ router.get('/instructions', MainController.LoadInstrucions);
 
 router.get('/profile', MainController.LoadProfile);
 
-router.get('/quiz', PhishingAssesmentController.createQuiz,MainController.LoadQuiz);
+router.get('/quiz', (req,res)=>res.redirect('/SimulatePhishing/startquiz'));
 
 router.get('/result', MainController.LoadResult);
 
