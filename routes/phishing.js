@@ -83,5 +83,6 @@ router.get('/chats/MediumLevel',(req,res)=>{
   router.get('/chats/HardLevel',(req,res)=>{
     ChatController.GenerateLevel(req,res,"hard");
     })
+    router.post('/chats/submitanswer',ChatController.SaveResponse);
 
 module.exports = router;
