@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
   <title>Results Summary</title>
   <link rel="stylesheet" href="/css/result.css">
@@ -10,92 +10,106 @@
 <body>
   <main class="container">
     <div class="dashboard">
-        <h1 class="dashboard__header">Your Result</h1>
-        <div class="dashboard__score">
-          <h2 id="score-number" class="score-number"><%= result.score %></h2>
-          <p class="score-text">of 100</p>
+      <h1 class="dashboard__header">Your Result</h1>
+      <div class="dashboard__score">
+        <h2 id="score-number" class="score-number">Loading...</h2>
+        <p class="score-text">of 100</p>
+      </div>
+      <div class="dashboard__grade">
+        <h2 id="grade-text" class="grade-text">Loading...</h2>
+        <h3 id="grade-description" class="grade-description">Please wait while we calculate your performance.</h3>
+        <div class="star-rating">
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
         </div>
-        <div class="dashboard__grade">
-          <h2 class="grade-text">
-            <%= result.score >= 80 ? 'Excellent' : result.score >= 50 ? 'Great' : 'Keep Trying' %>
-          </h2>
-          <h3 class="grade-description">
-            You scored higher than <%= result.percentile %>% of the people who have taken these tests.
-          </h3>
-
-          <div class="star-rating">
-            <span class="star" id="star1">&#9733;</span>
-            <span class="star" id="star2">&#9733;</span>
-            <span class="star" id="star3">&#9733;</span>
-            <span class="star" id="star4">&#9733;</span>
-            <span class="star" id="star5">&#9733;</span>
-          </div>
-          
-        </div>
+      </div>
     </div>
     <div class="summary">
       <h1 class="summary__header">Summary</h1>
-      <div id="summary__category">
-        <% result.categories.forEach(category => { %>
-          <div class="summary__item 
-            <% if (category.score < 50) { %> red-bg 
-            <% } else if (category.score >= 50 && category.score < 80) { %> orange-bg 
-            <% } else { %> green-bg <% } %>">
-            <h4 class="category-name"><%= category.name %></h4>
-            <p class="category-score"><%= category.score %> / 100</p>
-          </div>
-        <% }); %>
-      </div>      
+      <div id="summary__category" class="summary__category">
+        <p>Loading categories...</p>
+      </div>
       <button class="continue" type="button" onclick="location.href='/home'">Continue</button>
     </div>
   </main>
+
   <script>
-    document.querySelectorAll('.summary__item').forEach(item => {
-  const score = parseInt(item.querySelector('.category-score').innerText.split('/')[0].trim(), 10);
+    async function fetchQuizSummary() {
+      try {
+        const response = await fetch("/SimulatePhishing/phishquiz/getsummary", { method: "GET", credentials: "include" });
+        const data = await response.json();
 
-  if (score < 50) {
-    item.classList.add('red-bg');
-  } else if (score >= 50 && score < 80) {
-    item.classList.add('orange-bg');
-  } else {
-    item.classList.add('green-bg');
-  }
-});
+        console.log("Fetched data:", data); // Log data to check structure
 
+        if (response.ok) {
+          // Check if the response contains the expected fields
+          if (!data || !data.overallAccuracy || !data.principlesAccuracy) {
+            console.error("Unexpected API response format:", data);
+            return;
+          }
 
+          // Update total score
+          document.getElementById("score-number").textContent = data.overallAccuracy;
 
+          // Update grade and description
+          const gradeText = document.getElementById("grade-text");
+          const gradeDescription = document.getElementById("grade-description");
 
+          if (data.overallAccuracy >= 80) {
+            gradeText.textContent = "Excellent";
+            gradeDescription.textContent = "You scored exceptionally well!";
+          } else if (data.overallAccuracy >= 50) {
+            gradeText.textContent = "Great";
+            gradeDescription.textContent = "Good job! Keep improving.";
+          } else {
+            gradeText.textContent = "Keep Trying";
+            gradeDescription.textContent = "Practice makes perfect. You can do it!";
+          }
 
+          // Update summary categories
+          const summaryCategory = document.getElementById("summary__category");
+          summaryCategory.innerHTML = ""; // Clear existing content
 
+          data.principlesAccuracy.forEach(category => {
+            const categoryDiv = document.createElement("div");
+            categoryDiv.className = `summary__item ${
+              category.score < 50
+                ? "red-bg"
+                : category.score >= 50 && category.score < 80
+                ? "orange-bg"
+                : "green-bg"
+            }`;
 
+            categoryDiv.innerHTML = `
+              <h4 class="category-name">${category.principle || "Unknown"}</h4>
+              <p class="category-score">${category.score || 0} / 100</p>
+            `;
 
+            // Dynamic border width based on score
+            const borderWidth =
+              category.score < 50
+                ? `${Math.min(category.score, 30)}px`
+                : category.score >= 50 && category.score < 80
+                ? `${Math.min(category.score - 50, 70)}px`
+                : `${Math.min(category.score - 80, 30)}px`;
+            categoryDiv.style.borderLeftWidth = borderWidth;
 
+            summaryCategory.appendChild(categoryDiv);
+          });
 
-
-
-
-
-document.querySelectorAll('.summary__item').forEach(item => {
-    const score = parseInt(item.querySelector('.category-score').innerText.split('/')[0].trim(), 10);
-
-    let borderWidth;
-    let borderColorClass;
-    if (score < 50) {
-        borderWidth = `${Math.min(score, 30)}px`; 
-        borderColorClass = 'red-bg';
-    } else if (score >= 50 && score < 80) {
-        borderWidth = `${Math.min(score - 50, 70)}px`; 
-        borderColorClass = 'orange-bg';
-    } else {
-        borderWidth = `${Math.min(score - 80, 30)}px`; 
-        borderColorClass = 'green-bg';
+        } else {
+          console.error("Error fetching quiz summary:", data.message);
+        }
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
     }
 
-    // Add class and dynamically set style
-    item.classList.add(borderColorClass);
-    item.style.borderLeftWidth = borderWidth;
-});
-
+    // Fetch and update the summary on page load
+    document.addEventListener("DOMContentLoaded", fetchQuizSummary);
   </script>
 </body>
 </html>
