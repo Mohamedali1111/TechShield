@@ -76,13 +76,37 @@
           // Populate summary section
           const summaryContainer = document.getElementById("summary__category");
           summaryContainer.innerHTML = ""; // Clear existing content
-          data.Report.forEach(principle => {
-            const categoryElement = document.createElement("div");
-            categoryElement.classList.add("summary__item");
-            categoryElement.innerHTML = `
-              <p><strong>${principle.principle}</strong>: ${principle.score}/100</p>
+
+          data.Report.forEach(category => {
+            const categoryDiv = document.createElement("div");
+            categoryDiv.classList.add("summary__item");
+
+            // Add dynamic background color based on the score
+            const score = category.score || 0;
+            if (score < 50) {
+              categoryDiv.classList.add("red-bg");
+            } else if (score >= 50 && score < 80) {
+              categoryDiv.classList.add("orange-bg");
+            } else {
+              categoryDiv.classList.add("green-bg");
+            }
+
+            // Add category information
+            categoryDiv.innerHTML = `
+              <h4 class="category-name">${category.principle || "Unknown"}</h4>
+              <p class="category-score">${score} / 100</p>
             `;
-            summaryContainer.appendChild(categoryElement);
+
+            // Dynamic border width based on score
+            const borderWidth =
+              score < 50
+                ? `${Math.min(score, 30)}px`
+                : score >= 50 && score < 80
+                ? `${Math.min(score - 50, 70)}px`
+                : `${Math.min(score - 80, 30)}px`;
+            categoryDiv.style.borderLeftWidth = borderWidth;
+
+            summaryContainer.appendChild(categoryDiv);
           });
         } else {
           console.error("Failed to fetch quiz summary:", data.message);
