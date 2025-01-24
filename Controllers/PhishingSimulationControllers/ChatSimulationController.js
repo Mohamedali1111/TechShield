@@ -27,9 +27,13 @@ await newMessageSimulation.save();
 req.session.ChatSimulation={
     id:newMessageSimulation._id.toString()
 }
+const content ={
+    data:SimulationContent
+}
 
+res.render("chatPhishing",content);
     //test the end points with chats 
-    res.status(200).json({message:"new simulation has been created ",data:SimulationContent});
+    // res.status(200).json({message:"new simulation has been created ",data:SimulationContent});
 }
 function CreateChatsInSimulation(content){
     return content.map(value=>{
@@ -97,7 +101,6 @@ async function SaveResponse(req,res){
     let score =0;
     
     Answers.forEach(answer=>{
-      
         if(Message.violatedPrinciples.includes(answer)){
         score+=5;
     }

@@ -18,20 +18,22 @@
             <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
         </div>
         <ul class="chat-list">
-            <li class="chat-item active" onclick="loadChat('John Doe')">
+            <li class="chat-item active" onclick="loadChat('<%= data[0]._id %>')">
                 <div class="chat-info">
-                    <h3>John Doe</h3>
-                    <p>Hey, did you see this link? 🤔</p>
+                    <h3><%= data[0].sender %></h3>
+                    <p><%= data[0].beforeUrl+data[0].url+data[0].afterUrl %></p>
                 </div>
-                <span class="chat-time">12:30 PM</span>
+                <span class="chat-time">Just Now 🔥</span>
             </li>
-            <li class="chat-item" onclick="loadChat('Alice')">
+            <% for (let i=1;i<data.length;i++){ %>
+            <li class="chat-item" onclick="loadChat('<%= data[i]._id %>')">
                 <div class="chat-info">
-                    <h3>Alice</h3>
-                    <p>Check this out! 🔥</p>
+                    <h3><%= data[i].sender %></h3>
+                    <p><%= data[i].beforeUrl+data[i].url+data[i].afterUrl %></p>
                 </div>
-                <span class="chat-time">11:15 AM</span>
+                <span class="chat-time"><%=`${i} minutes ago `%> </span>
             </li>
+            <% } %>
         </ul>
     </nav>
 
