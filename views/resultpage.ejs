@@ -42,73 +42,57 @@
         const response = await fetch("/SimulatePhishing/phishquiz/getsummary", { method: "GET", credentials: "include" });
         const data = await response.json();
 
-        console.log("Fetched data:", data); // Log data to check structure
+        console.log("Fetched data:", data); // Debugging log
 
         if (response.ok) {
-          // Check if the response contains the expected fields
-          if (!data || !data.overallAccuracy || !data.principlesAccuracy) {
+          // Validate response structure
+          if (!data || !data.TotalScore || !data.Report) {
             console.error("Unexpected API response format:", data);
             return;
           }
 
           // Update total score
-          document.getElementById("score-number").textContent = data.overallAccuracy;
+          document.getElementById("score-number").textContent = data.TotalScore;
 
-          // Update grade and description
-          const gradeText = document.getElementById("grade-text");
-          const gradeDescription = document.getElementById("grade-description");
-
-          if (data.overallAccuracy >= 80) {
-            gradeText.textContent = "Excellent";
-            gradeDescription.textContent = "You scored exceptionally well!";
-          } else if (data.overallAccuracy >= 50) {
-            gradeText.textContent = "Great";
-            gradeDescription.textContent = "Good job! Keep improving.";
+          // Update grade text and description
+          let gradeText = "";
+          let gradeDescription = "";
+          if (data.TotalScore >= 80) {
+            gradeText = "Excellent";
+            gradeDescription = "Great job! You have a strong understanding of phishing threats.";
+          } else if (data.TotalScore >= 60) {
+            gradeText = "Good";
+            gradeDescription = "You're doing well, but there's room for improvement.";
+          } else if (data.TotalScore >= 40) {
+            gradeText = "Average";
+            gradeDescription = "You need more practice recognizing phishing attempts.";
           } else {
-            gradeText.textContent = "Keep Trying";
-            gradeDescription.textContent = "Practice makes perfect. You can do it!";
+            gradeText = "Needs Improvement";
+            gradeDescription = "Be careful! Review phishing tactics and stay vigilant.";
           }
+          document.getElementById("grade-text").textContent = gradeText;
+          document.getElementById("grade-description").textContent = gradeDescription;
 
-          // Update summary categories
-          const summaryCategory = document.getElementById("summary__category");
-          summaryCategory.innerHTML = ""; // Clear existing content
-
-          data.principlesAccuracy.forEach(category => {
-            const categoryDiv = document.createElement("div");
-            categoryDiv.className = `summary__item ${
-              category.score < 50
-                ? "red-bg"
-                : category.score >= 50 && category.score < 80
-                ? "orange-bg"
-                : "green-bg"
-            }`;
-
-            categoryDiv.innerHTML = `
-              <h4 class="category-name">${category.principle || "Unknown"}</h4>
-              <p class="category-score">${category.score || 0} / 100</p>
+          // Populate summary section
+          const summaryContainer = document.getElementById("summary__category");
+          summaryContainer.innerHTML = ""; // Clear existing content
+          data.Report.forEach(principle => {
+            const categoryElement = document.createElement("div");
+            categoryElement.classList.add("summary__item");
+            categoryElement.innerHTML = `
+              <p><strong>${principle.principle}</strong>: ${principle.score}/100</p>
             `;
-
-            // Dynamic border width based on score
-            const borderWidth =
-              category.score < 50
-                ? `${Math.min(category.score, 30)}px`
-                : category.score >= 50 && category.score < 80
-                ? `${Math.min(category.score - 50, 70)}px`
-                : `${Math.min(category.score - 80, 30)}px`;
-            categoryDiv.style.borderLeftWidth = borderWidth;
-
-            summaryCategory.appendChild(categoryDiv);
+            summaryContainer.appendChild(categoryElement);
           });
-
         } else {
-          console.error("Error fetching quiz summary:", data.message);
+          console.error("Failed to fetch quiz summary:", data.message);
         }
       } catch (error) {
-        console.error("Error fetching data:", error);
+        console.error("Error fetching quiz summary:", error);
       }
     }
 
-    // Fetch and update the summary on page load
+    // Fetch summary data when the page loads
     document.addEventListener("DOMContentLoaded", fetchQuizSummary);
   </script>
 </body>
