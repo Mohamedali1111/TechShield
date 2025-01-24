@@ -219,7 +219,7 @@ if(count >=3){
 
 async function getQuizSummary(req,res){
   try{
-    if(!res.session||!res.session.PhishQuiz){
+    if(!req.session||!req.session.PhishQuiz){
       res.status(400).json({message:"Error Bad Request Unvalid Quiz "});
       return;
     }
