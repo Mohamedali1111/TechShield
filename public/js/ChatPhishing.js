@@ -2,6 +2,9 @@
 const ChatMessagesbu = new Map();
 const ChatMessagesu =new Map();
 const ChatMessagesau =new Map();
+let selectedPrinciples=[];
+
+let CurrentChat=null;
 
 function sendMessage() {
     let message = document.getElementById("messageInput").value;
@@ -33,14 +36,75 @@ function endSimulation() {
     window.location.href = "/home";
 }
 
-function submitReport(emailId, isPhishing = true) {
-    alert(`Report submitted for Email ID: ${emailId}, Phishing: ${isPhishing}`);
-    closeReportPopup();
+async function submitReport(empty) {
+    if(CurrentChat!==null){
+
+    
+    // Example API endpoint
+const apiUrl = '/SimulatePhishing/chats/submitanswer';
+
+   // Send the POST request
+   const response = await fetch(apiUrl, {
+    method: 'POST', 
+    headers: {
+      'Content-Type': 'application/json' 
+    },
+    body: JSON.stringify({MessageId:CurrentChat,Answers:empty?[]:selectedPrinciples}) 
+  });
+
+  // Check if the response is OK (status code 200-299)
+  if (!response.ok) {
+
+    displaySuccessMessage("An Error Happened ","red");
+  }else{
+    displaySuccessMessage("Submitted Successfully ","#4CAF50");
+    
+  }
+    }else{
+        displaySuccessMessage("Please select chat ","red");
+    }
+
+    
+}
+
+function displaySuccessMessage(text,color) {
+    const successMessage = document.createElement("div");
+    successMessage.textContent = text;
+    successMessage.style.position = "fixed";
+    successMessage.style.bottom = "20px";
+    successMessage.style.left = "50%";
+    successMessage.style.transform = "translateX(-50%)";
+    successMessage.style.backgroundColor = color;
+    successMessage.style.color = "white";
+    successMessage.style.padding = "10px 20px";
+    successMessage.style.borderRadius = "5px";
+    successMessage.style.boxShadow = "0px 4px 6px rgba(0, 0, 0, 0.1)";
+    successMessage.style.zIndex = "1000";
+    document.body.appendChild(successMessage);
+
+    setTimeout(() => {
+        successMessage.remove();
+    }, 3000);
 }
 
 function limitSelection() {
 const checkboxes = document.querySelectorAll('input[name="reason"]');
 const checkedCheckboxes = Array.from(checkboxes).filter(checkbox => checkbox.checked);
+
+
+if(checkedCheckboxes.length<=4){
+    selectedPrinciples=[];
+    
+    for (let i =0;i<checkedCheckboxes.length;i++){
+        
+     selectedPrinciples.push(checkedCheckboxes[i].value);
+       
+    }
+    
+}
+   
+
+
 const submitButton = document.getElementById("submitReportBtn");
 const statusMessage = document.getElementById("selectionStatus");
 
@@ -62,13 +126,14 @@ function loadChat(user,sender) {
     const chatTitle = document.getElementById("chat-title");
     const chatMessages = document.getElementById("chat-messages");
     chatTitle.textContent = sender;
+    CurrentChat=user;
 
    
     chatMessages.innerHTML = '';
     
         chatMessages.innerHTML = `
             <div class="message received">
-                <p>${ChatMessagesbu.get(user)} <a href="http://fake-bank.com" class="phishing-link">${ChatMessagesu.get(user)} </a> <span>${ChatMessagesau.get(user)} </span> </p>
+                <p>${ChatMessagesbu.get(user)} <a href="javascript:void(0)" class="phishing-link">${ChatMessagesu.get(user)} </a> <span>${ChatMessagesau.get(user)} </span> </p>
                
             </div>
          

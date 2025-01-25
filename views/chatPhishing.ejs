@@ -17,15 +17,7 @@
             <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
         </div>
         <ul class="chat-list">
-            <li class="chat-item active" onclick="loadChat('<%= data[0]._id %>','<%= data[0].sender %>')">
-                
-                <div class="chat-info">
-                    <h3><%= data[0].sender %></h3>
-                    <p><%= data[0].beforeUrl+data[0].url+data[0].afterUrl %></p>
-                </div>
-                <span class="chat-time">Just Now 🔥</span>
-            </li>
-            <% for (let i=1;i<data.length;i++){ %>
+            <% for (let i=0;i<data.length;i++){ %>
             <li class="chat-item" onclick="loadChat('<%= data[i]._id %>','<%= data[i].sender %>')">
          
                 <div class="chat-info">
@@ -48,21 +40,14 @@
         </div>
 
         <div class="chat-messages" id="chat-messages">
-            <div class="message received">
-                <p>Hey, did you see this? <a href="http://fake-bank.com" class="phishing-link">http://fake-bank.com</a></p>
-                <span class="timestamp">12:30 PM</span>
-            </div>
-            <div class="message sent">
-                <p>What is this about? 🤔</p>
-                <span class="timestamp">12:31 PM</span>
-            </div>
+     
         </div>
 
         <div class="chat-footer">
             <button class="report-btn" onclick="openReportPopup()">
                 <ion-icon name="alert-circle-outline"></ion-icon> Report Phishing
             </button>
-            <button class="report-btn not-phishing-btn" onclick="">
+            <button class="report-btn not-phishing-btn" onclick="submitReport(true)">
                 <ion-icon name="checkmark-circle-outline"></ion-icon>Not Phishing
             </button>
         
@@ -115,7 +100,7 @@
 
             <p id="selectionStatus" class="selection-status"></p>
             <div class="button-group">
-                <button id="submitReportBtn" class="btn" onclick="submitReport()" disabled>Submit</button>
+                <button id="submitReportBtn" class="btn" onclick="submitReport(false)" disabled>Submit</button>
                 <button onclick="closeReportPopup()" class="cancel-btn">Cancel</button>
             </div>
         </div>
