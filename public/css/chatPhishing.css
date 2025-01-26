@@ -1742,3 +1742,61 @@ body {
 .not-phishing-btn:hover {
     background: #009b88;
 }
+
+.chat-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Center aligns the chat title */
+    padding: 12px 20px;
+    background: #011c22;
+    border-bottom: 2px solid #00c7a9;
+}
+
+/* Back button always on the left */
+.back-btn {
+    position: absolute;
+    left: 20px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #00c7a9;
+    cursor: pointer;
+}
+
+/* Timer always on the right */
+.timer-container {
+    background: #011c22;
+    border: 2px solid #00c7a9;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #00c7a9;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Ensure responsiveness */
+@media (max-width: 768px) {
+    .chat-header {
+        padding: 10px;
+    }
+
+    .back-btn {
+        left: 10px;
+        font-size: 1.2rem;
+    }
+
+    .timer-container {
+        font-size: 0.85rem;
+        padding: 6px 12px;
+        right: 10px;
+    }
+}
