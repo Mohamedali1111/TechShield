@@ -67,10 +67,10 @@ async function createphishingacc(){
       
     return accuracyByPrinciple;
 }
-  async function createQuiz(req,res) {
+  async function createQuiz(req,res,next) {
     try {
  
-      const randomQuestions = await getRandomQuestionsForPrinciples();
+     const randomQuestions = await getRandomQuestionsForPrinciples();
 
      const accuracyByPrinciple=await createphishingacc();
 
@@ -96,8 +96,9 @@ async function createphishingacc(){
       req.session.PhishQuiz={
         id:newQuiz._id
       }
-      res.status(200).json({"message":`the quiz has been created successfully for the user ${req.session.user.email} And quiz : 
-      ${newQuiz._id}`});
+      return next();
+      // res.status(200).json({"message":`the quiz has been created successfully for the user ${req.session.user.email} And quiz : 
+      // ${newQuiz._id}`});
     } catch (error) {
       console.error('Error creating new phishing quiz:', error);
     }
@@ -105,7 +106,7 @@ async function createphishingacc(){
   async function GetQuizQuestion(req, res) {
     try {
         // Find the quiz by its ID
-        const quizId = "67529cd99896793c02b5a48a"; // Static quiz ID
+        const quizId = req.session.PhishQuiz.id; 
         const quiz = await quizModel.findById(quizId);
 
         if (!quiz) {
@@ -115,6 +116,8 @@ async function createphishingacc(){
         // Fetch questions using their IDs from the database
         const questionIds = quiz.questions.map((q) => q.questionId);
         const questions = await questionModel.find({ _id: { $in: questionIds } });
+      
+
 
         // Return the questions as a response
         res.status(200).json({ questions });
@@ -123,6 +126,144 @@ async function createphishingacc(){
         res.status(500).json({ message: "Internal Server Error" });
     }
 }
+async function submitQuizAnswer(req,res){
+  try{
+
+  const {questionID,Answer}=req.body;
+  if(!questionID||!Answer){
+    res.status(400).json({message:"Bad Request incorrect parameters "});
+    return ; 
+  }
+  //first fetch the question from the question model
+  const question = await questionModel.findById(questionID); 
+  //check if the question is in the quiz or not 
+  const currentquiz= await quizModel.findById(req.session.PhishQuiz.id);
+
+  const idExists = currentquiz.questions.some(obj => {
+   
+    return obj.questionId.equals(question._id)});
+
+  if(!idExists){
+    res.status(400).json({message:"Bad Request Incorrect question id "});
+    return;
+  }
+  //save the new answer in the question 
+
+  let questionInQuiz =currentquiz.questions.find(item=> item.questionId.equals(question._id));
+  questionInQuiz.answer=Answer;
+  //save the answer to the question firstly 
+    await currentquiz.save();
+    //calculate the new overall score and the principle score 
+    await calaculateAccuracy(currentquiz,question)
+    res.status(200).json({message:"The Answer has been saved successfully "});
+  
+  }catch (error){
+    res.status(500).json({message : "Internal Server Error "});
+    console.log(`An error happened during the submission of the answer for the phishing assesment ${error.stack}`);
+  }
+
+
+}
+
+async function calaculateAccuracy(quiz,Sendedquestion){
+let accuracy=0 ; 
+
+  //get the current question principle 
+  const principle=Sendedquestion.targetedPrinciple;
+  const questionIds = quiz.questions.map(question => question.questionId);
+  const questions = await questionModel.find({ _id: { $in: questionIds } });
+  const questionsMap = questions.reduce((map, question) => {
+    map[question._id.toString()] = question; // Use `toString()` to ensure the key is a string
+    return map;
+  }, {});
+  //get All the principle questions 
+  //compare between the quiz answers and the rest of the answers
+  let count=0; 
+  for(let ques of quiz.questions){
+const Question =questionsMap[ques.questionId.toString()];
+
+if(Question.targetedPrinciple===principle){
+ count++;
+  if(ques.answer===Question.rightChoice){
+accuracy+=4.16
+  }
+}
+
+if(count >=3){
+  
+  break;
+}
+
+  }
+  //iterate over every question and compare the save answer with the right answer if true +4.16 else +0 
+  //save the total accuracy again for the principle by summing up all the questions scores
+   //calculate the main accuracy by iterate over the 8 principles again and summing all the accuracies then use Math.round()
+  let overall_score=0; 
+  for(const CurrentPrinciple of quiz.principlesAccuracy){
+    
+    if(CurrentPrinciple.principle===principle){
+      CurrentPrinciple.accuracy=accuracy;
+      
+     
+    }
+    overall_score+=CurrentPrinciple.accuracy;
+  }
+  overall_score=Math.round(overall_score);
+ 
+  quiz.overallAccuracy=overall_score;
+
+  //save the new updates 
+  await quiz.save();
+ 
+}
+
+async function getQuizSummary(req,res){
+  try{
+    if(!req.session||!req.session.PhishQuiz){
+      res.status(400).json({message:"Error Bad Request Unvalid Quiz "});
+      return;
+    }
+    const quiz = await quizModel.findById(req.session.PhishQuiz.id);
+      //get all the principles scores in the format of 100 
+    //get the overall accuracy in terms of 100 
+    let QuizReport= quiz.principlesAccuracy.map(handleQuizPrinciples);
+    res.status(200).json({Report:QuizReport,TotalScore:quiz.overallAccuracy});
+    return ;
+  
+  }catch (error ){
+    console.log(`An Error happened During Fetch the quiz summary : ${error.stack}`);
+    res.status(500).json({message:"Internal Server Error "});
+  }
+ 
+}
+
+function handleQuizPrinciples(principle){
+  let obj={"principle":principle.principle,
+  "score":Math.round(principle.accuracy*8)
+};
+
+  return obj;
+}
+
+
+const checkQuizTime = async (req,res,next) => {
+  const currentQuiz =await quizModel.findById(req.session.PhishQuiz.id);
+  const currentTime = new Date(); 
+  const startTime = currentQuiz.date;
+  const timeLimitInMillis = 60 * 60 * 1000; //time limit is one hour for every simulation 
+
+  const timeElapsed = currentTime - startTime;
+
+  if (timeElapsed > timeLimitInMillis) {
+    
+    return res.status(400).json({ 
+      warning: 'Time limit has expired..' 
+    });
+  } else {
+   
+  return next();
+  }
+};
 
 
   
@@ -130,5 +271,8 @@ async function createphishingacc(){
 
     module.exports={
 createQuiz,
-GetQuizQuestion
+GetQuizQuestion,
+submitQuizAnswer,
+getQuizSummary,
+checkQuizTime
     };

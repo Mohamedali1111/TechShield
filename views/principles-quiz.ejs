@@ -33,7 +33,7 @@
             <div id="quiz-content">
                 <div class="question"></div>
                 <div class="options"></div>
-             
+
                 <div id="hint-container" class="hint-container" style="display: none;">
                     <img id="hint-image" src="" alt="Hint Image">
                 </div>
@@ -130,24 +130,47 @@
         }
 
         // Select an option
-        function selectOption(e) {
+        async function selectOption(e) {
             const selectedButton = e.target;
             const selectedAnswer = selectedButton.textContent;
+            const questionID = questions[currentQuestionIndex]._id;  
 
-            // Remove previously selected state
+            // Highlight the selected button
             Array.from(optionsContainer.children).forEach((button) => {
                 button.classList.remove("selected");
             });
-
-            // Mark the selected answer
             selectedButton.classList.add("selected");
 
-            // Store the selected answer in userAnswers
-            userAnswers[currentQuestionIndex] = selectedAnswer;
+            // Call the backend endpoint
+            try {
+                const response = await fetch('/SimulatePhishing/phishquiz/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        questionID,
+                        Answer: selectedAnswer
+                    }),
+                });
 
-            // Enable Next button
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Answer submitted successfully:', data.message);
+                    // Optionally mark the button green to indicate success
+                    selectedButton.classList.add("success");
+                } else {
+                    console.error('Failed to submit answer');
+                    window.location.href="/home"
+                }
+            } catch (error) {
+                console.error('Error submitting answer:', error);
+            }
+
+            // Enable the Next button
             nextButton.style.display = "inline-block";
         }
+
 
         // Go to next question
         function nextQuestion() {
@@ -209,7 +232,7 @@
         nextButton.addEventListener("click", nextQuestion);
 
         // Event listener for the Hints button
-        hintsButton.addEventListener("click", function() {
+        hintsButton.addEventListener("click", function () {
             if (hintCount > 0) {
                 hintCount--;
                 hintsButton.textContent = `Hints (${hintCount})`;
@@ -229,7 +252,7 @@
         // Load the questions on page load
         fetchQuestions();
 
-        let totalTime = 60 * 60; 
+        let totalTime = 60 * 60;
         const timerElement = document.createElement("div");
         timerElement.id = "quiz-timer";
 
@@ -241,22 +264,22 @@
             function updateTimer() {
                 const minutes = Math.floor(totalTime / 60);
                 const seconds = totalTime % 60;
-                document.getElementById("time-remaining").textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
-                
+                document.getElementById("time-remaining").textContent =
+                    `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
                 if (totalTime <= 0) {
                     clearInterval(timerInterval);
                     alert("Time's up! Submitting your quiz.");
-                    showSummary(); 
+                    showSummary();
                 } else {
                     totalTime--;
                 }
             }
-            updateTimer(); 
+            updateTimer();
             const timerInterval = setInterval(updateTimer, 1000);
         }
 
         fetchQuestions().then(() => startTimer());
-
     </script>
 </body>
 

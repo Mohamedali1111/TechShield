@@ -187,17 +187,17 @@ const checkSimulationTime = async (req,res,next) => {
   const currentSimulation =await PhishingSimulation.findById(req.session.phishing.id);
   const currentTime = new Date(); 
   const startTime = currentSimulation.date; 
-  const timeLimitInMillis = 60 * 1000; //time limit is one hour for every simulation 
+  const timeLimitInMillis = 60 * 60 * 1000; //time limit is one hour for every simulation 
 
   const timeElapsed = currentTime - startTime;
 
   if (timeElapsed > timeLimitInMillis) {
-    console.log(`Quiz ${req.session.phishing.id} time has expired.`);
+   
     return res.status(400).json({ 
       warning: 'Time limit has expired..' 
     });
   } else {
-    console.log(`Quiz is still within the time limit.`);
+    
   next();
   }
 };

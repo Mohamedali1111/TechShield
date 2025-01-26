@@ -29,6 +29,7 @@ exports.LoadProfile=(req,res)=>{
 
 
 exports.LoadQuiz=(req,res)=>{
+
   res.render('principles-quiz');
 }
 
@@ -151,3 +152,5 @@ exports.LoadResult = (req, res) => {
 
   res.render('resultpage', { title: 'Results Summary', result: resultData });
 };
+
+

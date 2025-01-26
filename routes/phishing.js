@@ -5,6 +5,7 @@ const principleController = require('../Controllers/PhishingSimulationController
 const PhishingAssesmentController = require('../Controllers/PhishingAssesmentController/phishingAssesment');
 const AuthenticationController = require('../Controllers/AuthenticationControllers/AuthController');
 const MainController =require ('../Controllers/MainController')
+const ChatController=require("../Controllers/PhishingSimulationControllers/ChatSimulationController")
 
 
 router.use((req, res, next) => {
@@ -64,7 +65,24 @@ router.post('/submitResponse',SimulationController.checkSimulationTime, async (r
 
 //--------------------------------- Assesment Routes --------------------------------------------------------
 
-router.get('/startquiz', PhishingAssesmentController.createQuiz);
-router.get('/phishquiz/questions', PhishingAssesmentController.GetQuizQuestion);
+router.get('/startquiz', PhishingAssesmentController.createQuiz,MainController.LoadQuiz);
+router.get('/phishquiz/questions',PhishingAssesmentController.checkQuizTime, PhishingAssesmentController.GetQuizQuestion);
+router.post('/phishquiz/submit',PhishingAssesmentController.checkQuizTime,PhishingAssesmentController.submitQuizAnswer);
+router.get('/phishquiz/getsummary',PhishingAssesmentController.getQuizSummary);
+
+
+//----------------------------------Chat Simulation Routes -------------------------
+router.get('/chats/EasyLevel',(req,res)=>{
+ChatController.GenerateLevel(req,res,"easy");
+})
+
+router.get('/chats/MediumLevel',(req,res)=>{
+  ChatController.GenerateLevel(req,res,"medium");
+  })
+
+  router.get('/chats/HardLevel',(req,res)=>{
+    ChatController.GenerateLevel(req,res,"hard");
+    })
+    router.post('/chats/submitanswer',ChatController.SaveResponse);
 
 module.exports = router;
