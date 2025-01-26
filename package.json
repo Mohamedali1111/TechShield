@@ -18,6 +18,7 @@
     "mongoose": "^7.0.0",
     "nodemon": "^3.1.9",
     "openai": "^4.80.1",
+    "sqlite3": "^5.1.7",
     "techshield": "file:"
   }
 }
