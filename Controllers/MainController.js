@@ -56,6 +56,9 @@ exports.LoadContact=(req,res)=>{
   res.render('contactUs');
 }
 
+exports.LoadAbout=(req,res)=>{
+  res.render('aboutUs');
+}
 
 const FakeMail = require('../Models/Mails');
 
