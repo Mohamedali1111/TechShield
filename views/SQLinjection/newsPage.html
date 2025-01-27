@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global News Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+    /* 🌐 General Styling */
+body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #021B2D, #06283D);
+    color: #e1e8ed;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* 📰 Navigation Bar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(0, 0, 0, 0.6);
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.2);
+}
+
+.logo {
+    font-size: 1.7rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+.search-bar {
+    width: 40%;
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: #e1e8ed;
+}
+
+.search-btn {
+    background: #FFA500;
+    color: #021B2D;
+    font-size: 1rem;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 4px 10px rgba(255, 165, 0, 0.5);
+}
+
+.search-btn:hover {
+    box-shadow: 0 0 15px rgba(255, 165, 0, 0.7);
+}
+
+/* 🎤 Featured News */
+.featured {
+    padding: 30px;
+    background: rgba(255, 165, 0, 0.2);
+    margin-top: 20px;
+}
+
+.featured h1 {
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px rgba(255, 165, 0, 0.7);
+}
+
+/* 🔥 Trending News */
+.news-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 40px auto;
+}
+
+.news-card {
+    background: rgba(255, 165, 0, 0.2);
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 165, 0, 0.3);
+}
+
+.news-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255, 165, 0, 0.5);
+}
+
+.news-card h2 {
+    font-size: 1.5rem;
+}
+
+.news-card input {
+    width: 90%;
+    padding: 8px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e1e8ed;
+}
+
+/* 📩 Newsletter */
+.newsletter {
+    margin: 40px auto;
+    padding: 20px;
+    background: rgba(255, 165, 0, 0.2);
+    width: 60%;
+    border-radius: 10px;
+}
+
+.newsletter input {
+    width: 80%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e1e8ed;
+}
+
+/* 🎯 Button Styling */
+.btn {
+    background: #FFA500;
+    color: #021B2D;
+    font-size: 1rem;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 4px 15px rgba(255, 165, 0, 0.2);
+    transition: all 0.3s ease-in-out;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 165, 0, 0.5);
+}
+
+</style>
+<body>
+
+    <!-- 📰 Navigation Bar -->
+    <nav>
+        <div class="logo">🌍 Global News Hub</div>
+        <input type="text" class="search-bar" placeholder="Search latest news...">
+        <button class="search-btn">🔍</button>
+    </nav>
+
+    <!-- 🎤 Featured News Section -->
+    <header class="featured">
+        <h1>🌟 Breaking News & Top Stories</h1>
+        <p>Stay informed with real-time updates from around the world.</p>
+    </header>
+
+    <!-- 🔥 Trending News Section -->
+    <section class="news-container">
+        
+        <div class="news-card">
+            <h2>🏛️ World Politics: UN Summit on Climate Change</h2>
+            <p>World leaders meet to discuss urgent environmental actions...</p>
+            <input type="text" placeholder="Enter email for updates">
+            <button class="btn">Read More</button>
+        </div>
+
+        <div class="news-card">
+            <h2>⚽ Sports: FIFA World Cup 2026 Updates</h2>
+            <p>Exciting new changes for the next football championship...</p>
+            <input type="text" placeholder="Enter phone for notifications">
+            <button class="btn">View Match Details</button>
+        </div>
+
+        <div class="news-card">
+            <h2>📱 Tech: AI Breakthrough in Healthcare</h2>
+            <p>How artificial intelligence is transforming medical diagnostics...</p>
+            <input type="text" placeholder="Enter your name">
+            <button class="btn">See Full Report</button>
+        </div>
+
+        <div class="news-card">
+            <h2>🎬 Entertainment: Upcoming Hollywood Blockbusters</h2>
+            <p>Top movies releasing this year and their box office predictions...</p>
+            <input type="text" placeholder="Share your thoughts...">
+            <button class="btn">Join Discussion</button>
+        </div>
+
+    </section>
+
+    <!-- 📩 Newsletter Signup -->
+    <section class="newsletter">
+        <h2>📢 Stay Updated with Daily News</h2>
+        <p>Subscribe to receive the latest headlines directly in your inbox.</p>
+        <input type="email" placeholder="Enter your email">
+        <button class="btn">Subscribe</button>
+    </section>
+
+</body>
+</html>
