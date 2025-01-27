@@ -707,3 +707,408 @@ body {
     color: #00c7a9;
   }
   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* Fixing Progress Bar Styles */
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #011c22;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 8px;
+    position: relative;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(135deg, #00c7a9, #009b88);
+    transition: width 0.5s ease-in-out;
+}
+.summary {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #01272e;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+.dashboard__header {
+    font-size: 1.8rem;
+}
+.grade-text {
+    font-size: 1.6rem;
+    text-transform: uppercase;
+}
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .dashboard {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.container {
+    display: flex;
+    align-items: center; /* Centers both sections */
+    justify-content: space-between;
+    gap: 20px; /* Adds spacing between sections */
+}
+
+.dashboard {
+    flex: 1; /* Allows it to expand evenly */
+    min-width: 45%; /* Ensures a balanced width */
+}
+
+.summary {
+    flex: 1; /* Matches the result section */
+    min-width: 45%;
+}
+
+.summary__category {
+    max-height: 350px; /* Ensures it doesn’t stretch */
+    overflow-y: auto; /* Scroll if needed */
+}
+
+/* Progress Bar Enhancements */
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #011c22;
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(135deg, #00c7a9, #009b88);
+    transition: width 0.5s ease-in-out;
+    border-radius: 5px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .dashboard, .summary {
+        min-width: 100%;
+        text-align: center;
+    }
+}
+.summary {
+    max-height: 400px;
+    overflow-y: auto;
+}
+.summary__header {
+    font-size: 1.5rem; /* Reduce font size */
+}
+
+.summary__item {
+    padding: 12px 16px;
+    font-size: 0.9rem; /* Adjust readability */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Scrollbar Styling */
+.summary__category {
+    max-height: 350px; /* Controls height */
+    overflow-y: auto; /* Enables scrolling */
+    scrollbar-width: thin; /* Firefox support */
+    scrollbar-color: #00c7a9 #011c22; /* Thumb & track */
+}
+
+/* Chrome, Edge, Safari */
+.summary__category::-webkit-scrollbar {
+    width: 6px; /* Slim width */
+}
+
+.summary__category::-webkit-scrollbar-track {
+    background: #011c22; /* Blends with background */
+    border-radius: 10px;
+}
+
+.summary__category::-webkit-scrollbar-thumb {
+    background: #00c7a9; /* Matches theme */
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+.summary__category::-webkit-scrollbar-thumb:hover {
+    background: #009b88; /* Slightly darker on hover */
+}
+
+/* Adds smooth scrolling */
+.summary__category {
+    scroll-behavior: smooth;
+}
+
+/* Hide scrollbar unless hovered */
+.summary__category:hover::-webkit-scrollbar {
+    display: block;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 🌟 SUMMARY SECTION ENHANCEMENTS */
+.summary {
+    flex: 1 1 40%;
+    background: #01272e;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* 🔹 Summary Header - Smaller & Aligned */
+.summary__header {
+    font-size: 1.6rem; /* Reduce size */
+    color: #00c7a9;
+    margin-bottom: 15px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+/* 🔹 Summary Items - More Compact & Balanced */
+.summary__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: #011c22;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    margin-bottom: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Reduce font size for better balance */
+.summary__item h4 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #e1e8ed;
+}
+
+/* 🔹 Progress Bar - More Compact */
+.progress-bar {
+    height: 5px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00c7a9, #009b88);
+    transition: width 1s ease-in-out;
+    border-radius: 8px;
+}
+
+/* 🔹 Adjust Score Text */
+.category-score {
+    font-size: 0.9rem;
+    color: #c1c7ce;
+    font-weight: 500;
+}
+
+/* 🔹 Continue Button */
+.continue {
+    display: block;
+    background: #00c7a9;
+    color: #01272e;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    text-align: center;
+    margin: 15px auto 0;
+    width: 100%;
+    max-width: 250px;
+}
+
+.continue:hover {
+    background: #009b88;
+    transform: translateY(-3px);
+}
+
+/* 📱 Mobile Optimizations */
+@media (max-width: 768px) {
+    .summary {
+        padding: 20px;
+    }
+
+    .summary__header {
+        font-size: 1.4rem;
+    }
+
+    .summary__item h4 {
+        font-size: 1rem;
+    }
+
+    .category-score {
+        font-size: 0.85rem;
+    }
+
+    .progress-bar {
+        height: 4px;
+    }
+
+    .continue {
+        font-size: 1rem;
+        padding: 10px 20px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
