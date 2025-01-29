@@ -27,6 +27,11 @@ const userSchema = new mongoose.Schema({
     type: Date,
     required: true,
   },
+  interests: {
+    type: String,
+    enum: ["movies", "gaming", "traveling", "football"], // Restrict possible values
+    required: true
+  },
 });
 
 // Compare password to the hashed one method

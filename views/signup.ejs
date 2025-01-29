@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,97 +10,101 @@
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
     <%- include('partials/head') %>
 </head>
+
 <body>
     <%- include('partials/navbar') %>
     <section class="formSection">
         <div class="login-box">
             <form id="signupForm">
                 <div class="form-step active">
-                <h2>Sign Up</h2>
-                <div class="input-box">
-                    <span class="icon"><ion-icon name="person"></ion-icon></span>
-                    <input type="text" id="username" name="name" required>
-                    <label>Username</label>
-                </div>
-                <div class="input-box">
-                    <span class="icon"><ion-icon name="mail"></ion-icon></span>
-                    <input type="email" id="email" name="email" required>
-                    <label>Email</label>
-                </div>
-                <div class="input-box">
-                    <span class="icon"><ion-icon name="call"></ion-icon></span>
-                    <input type="tel" id="phoneNumber" name="phoneNumber" required>
-                    <label>Phone Number</label>
-                </div>
-                <div class="input-box">
-                    <span class="icon"><ion-icon name="calendar-outline"></ion-icon></span>
-                    <input type="date" id="birthDate" name="birthDate" required>
-                    <label>Birthdate</label>
-                </div>
-                <div class="input-box">
-                    <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
-                    <input type="password" id="password" name="password" required>
-                    <label>Password</label>
-                </div>
-                <div class="input-box">
-                    <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
-                    <input type="password" id="confirmPassword" required>
-                    <label>Confirm Password</label>
-                </div>
-                <button type="button" class="next-btn">Next</button>
-                <div class="register-link">
-                    <p>Already have an account?<a href="/home/signin">Login</a></p>
-                </div>
+                    <h2>Sign Up</h2>
+                    <div class="input-box">
+                        <span class="icon">
+                            <ion-icon name="person"></ion-icon>
+                        </span>
+                        <input type="text" id="username" name="name" required>
+                        <label>Username</label>
+                    </div>
+                    <div class="input-box">
+                        <span class="icon">
+                            <ion-icon name="mail"></ion-icon>
+                        </span>
+                        <input type="email" id="email" name="email" required>
+                        <label>Email</label>
+                    </div>
+                    <div class="input-box">
+                        <span class="icon">
+                            <ion-icon name="call"></ion-icon>
+                        </span>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" required>
+                        <label>Phone Number</label>
+                    </div>
+                    <div class="input-box">
+                        <span class="icon">
+                            <ion-icon name="calendar-outline"></ion-icon>
+                        </span>
+                        <input type="date" id="birthDate" name="birthDate" required>
+                        <label>Birthdate</label>
+                    </div>
+                    <div class="input-box">
+                        <span class="icon">
+                            <ion-icon name="lock-closed"></ion-icon>
+                        </span>
+                        <input type="password" id="password" name="password" required>
+                        <label>Password</label>
+                    </div>
+                    <div class="input-box">
+                        <span class="icon">
+                            <ion-icon name="lock-closed"></ion-icon>
+                        </span>
+                        <input type="password" id="confirmPassword" required>
+                        <label>Confirm Password</label>
+                    </div>
+                    <button type="button" class="next-btn">Next</button>
+                    <div class="register-link">
+                        <p>Already have an account?<a href="/home/signin">Login</a></p>
+                    </div>
                 </div>
 
-                   <!-- Step 2 -->
-                   <div class="form-step" id="q2">
+                <!-- Step 2 -->
+                <div class="form-step" id="q2">
                     <h2>Tell us about your interests</h2>
-                
+
                     <div class="input-box">
-                        <label>Which type of movies do you enjoy?</label>
-                        <select name="movies" required>
+                        <label>What do you enjoy in your free time?</label>
+                        <select name="freeTimeActivity" required>
                             <option value="">-- Select an option --</option>
-                            <option value="action">Action</option>
-                            <option value="comedy">Comedy</option>
-                            <option value="drama">Drama</option>
-                        </select>
-                    </div>
-                
-                    <div class="input-box">
-                        <label>What is your favorite activity?</label>
-                        <select name="hobby" required>
-                            <option value="">-- Select an option --</option>
-                            <option value="reading">Reading</option>
-                            <option value="sports">Sports</option>
                             <option value="gaming">Gaming</option>
+                            <option value="movies">Watching Movies</option>
+                            <option value="traveling">Traveling</option>
+                            <option value="football">Playing Football</option>
                         </select>
                     </div>
-                
+
                     <div class="input-box">
-                        <label>What is your preferred travel destination?</label>
-                        <select name="travel" required>
+                        <label>Which platform do you use the most?</label>
+                        <select name="platform" required>
                             <option value="">-- Select an option --</option>
-                            <option value="beach">Beach</option>
-                            <option value="mountains">Mountains</option>
-                            <option value="city">City</option>
+                            <option value="steam">Steam</option>
+                            <option value="netflix">Netflix</option>
+                            <option value="booking">Booking.com</option>
+                            <option value="fifa">FIFA App</option>
                         </select>
                     </div>
-                
+
                     <div class="input-box">
-                        <label>Which sport do you follow?</label>
-                        <select name="sport" required>
+                        <label>What type of content do you follow?</label>
+                        <select name="contentType" required>
                             <option value="">-- Select an option --</option>
-                            <option value="football">Football</option>
-                            <option value="basketball">Basketball</option>
-                            <option value="tennis">Tennis</option>
+                            <option value="esports">Esports</option>
+                            <option value="film_reviews">Film Reviews</option>
+                            <option value="travel_vlogs">Travel Vlogs</option>
+                            <option value="sports_news">Sports News</option>
                         </select>
                     </div>
-                
+
                     <button type="button" class="prev-btn">Back</button>
                     <button type="submit">Submit</button>
-                </div>
-                
                 </div>
             </form>
         </div>
@@ -108,7 +113,8 @@
 
 
     <%- include('partials/scripts') %>
-   
-    <script src="/js/signup.js"></script> 
+
+    <script src="/js/signup.js"></script>
 </body>
+
 </html>
