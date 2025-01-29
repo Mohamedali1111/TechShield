@@ -42,11 +42,13 @@
         const response = await fetch("/SimulatePhishing/phishquiz/getsummary", { method: "GET", credentials: "include" });
         const data = await response.json();
 
-        console.log("Fetched data:", data); // Debugging log
+        console.log("Fetched data:", data);// Debugging log
+
+    
 
         if (response.ok) {
           // Validate response structure
-          if (!data || !data.TotalScore || !data.Report) {
+          if (!data || data.TotalScore===undefined||data.TotalScore===null || !data.Report) {
             console.error("Unexpected API response format:", data);
             return;
           }

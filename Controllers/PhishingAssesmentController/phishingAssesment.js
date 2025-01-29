@@ -68,8 +68,16 @@ async function createphishingacc(){
     return accuracyByPrinciple;
 }
   async function createQuiz(req,res,next) {
+
     try {
- 
+     const QuizExist= await checkCurrentQuiz(req);
+     if(QuizExist.status){ //ensures that the user will resume his last attempt 
+      req.session.PhishQuiz={
+        id:QuizExist.id
+      }
+      return next();
+     }
+
      const randomQuestions = await getRandomQuestionsForPrinciples();
 
      const accuracyByPrinciple=await createphishingacc();
@@ -103,6 +111,9 @@ async function createphishingacc(){
       console.error('Error creating new phishing quiz:', error);
     }
   }
+
+
+
   async function GetQuizQuestion(req, res) {
     try {
         // Find the quiz by its ID
@@ -125,6 +136,25 @@ async function createphishingacc(){
         console.error("Error fetching quiz questions:", error);
         res.status(500).json({ message: "Internal Server Error" });
     }
+}
+
+async function checkCurrentQuiz(req){
+  if(req.session.PhishQuiz){
+    const Quiz =await quizModel.findById(req.session.PhishQuiz.id);
+    const currentTime = new Date(); 
+    const startTime = Quiz.date;
+    const timeLimitInMillis = 30 * 60 * 1000; //time limit is half hour for every simulation 
+  
+    const timeElapsed = currentTime - startTime;
+    if(timeElapsed>timeLimitInMillis){
+      return {status :false };
+    }else{
+      return {status :true , id:req.session.PhishQuiz.id};
+    }
+
+  }else{
+    return {status:false};
+  }
 }
 async function submitQuizAnswer(req,res){
   try{
@@ -227,6 +257,7 @@ async function getQuizSummary(req,res){
       //get all the principles scores in the format of 100 
     //get the overall accuracy in terms of 100 
     let QuizReport= quiz.principlesAccuracy.map(handleQuizPrinciples);
+    delete req.session.PhishQuiz;
     res.status(200).json({Report:QuizReport,TotalScore:quiz.overallAccuracy});
     return ;
   
@@ -250,20 +281,26 @@ const checkQuizTime = async (req,res,next) => {
   const currentQuiz =await quizModel.findById(req.session.PhishQuiz.id);
   const currentTime = new Date(); 
   const startTime = currentQuiz.date;
-  const timeLimitInMillis = 60 * 60 * 1000; //time limit is one hour for every simulation 
+  const timeLimitInMillis = 30 * 60 * 1000; //time limit is half hour for every simulation 
 
   const timeElapsed = currentTime - startTime;
 
   if (timeElapsed > timeLimitInMillis) {
-    
+    delete req.session.PhishQuiz; //remove the current quiz from the session as it ended 
     return res.status(400).json({ 
       warning: 'Time limit has expired..' 
     });
+   
   } else {
    
   return next();
   }
 };
+
+function EndQuiz(req,res){
+  delete req.session.PhishQuiz;
+  res.redirect()
+}
 
 
   
