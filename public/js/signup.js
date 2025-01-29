@@ -1,5 +1,5 @@
 document.getElementById("signupForm").addEventListener("submit", async (event) => {
-    event.preventDefault(); // Prevent the default form submission
+    event.preventDefault();
 
     // Get form values
     const name = document.getElementById("username").value;
@@ -9,33 +9,49 @@ document.getElementById("signupForm").addEventListener("submit", async (event) =
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
+    // Get interest-related values
+    const freeTimeActivity = document.querySelector('select[name="freeTimeActivity"]').value;
+    const platform = document.querySelector('select[name="platform"]').value;
+    const contentType = document.querySelector('select[name="contentType"]').value;
+
     if (password !== confirmPassword) {
         alert("Passwords do not match.");
         return;
     }
 
-    // Prepare data to send to the server
-    const userData = { name, email, phoneNumber, birthDate, password };
+    const userData = {
+        name,
+        email,
+        phoneNumber,
+        birthDate,
+        password,
+        freeTimeActivity,
+        platform,
+        contentType
+    };
 
     try {
         const response = await fetch("http://localhost:3000/auth/signup", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json"
+            },
             body: JSON.stringify(userData),
         });
 
         const result = await response.json();
         if (response.ok) {
-            alert(result.message); 
+            alert(`User registered successfully! Predicted Interest: ${result.interest}`);
             window.location.href = "/home/signin";
         } else {
-            alert(result.message); 
+            alert(result.message);
         }
     } catch (error) {
         console.error("Error during signup:", error);
         alert("An error occurred. Please try again.");
     }
 });
+
 
 
 
