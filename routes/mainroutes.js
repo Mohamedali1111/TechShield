@@ -31,4 +31,5 @@ router.get('/scores', MainController.LoadScore);
 router.get('/learning', MainController.LoadLearning);
 router.get('/contact', MainController.LoadContact);
 router.get('/about', MainController.LoadAbout);
+router.get('/dashboard', MainController.LoadDashboard);
 module.exports = router;

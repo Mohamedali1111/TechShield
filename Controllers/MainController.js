@@ -60,6 +60,10 @@ exports.LoadAbout=(req,res)=>{
   res.render('aboutUs');
 }
 
+exports.LoadDashboard=(req,res)=>{
+  res.render('dashboard');
+}
+
 const FakeMail = require('../Models/Mails');
 
 exports.loadMailPhishing = async (req, res) => {
