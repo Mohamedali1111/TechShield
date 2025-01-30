@@ -1718,3 +1718,63 @@ html {
 }
 
 
+
+
+
+
+
+
+
+
+
+/* Fixed Hobbies Section */
+.hobbies-group {
+    width: 100%;
+    margin-top: 20px;
+}
+
+#hobbies-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.hobby-tag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #011c22;
+    color: #00c7a9;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: 2px solid #00c7a9;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Removed the icon styling since no icons exist */
+
+.hobby-tag:hover {
+    background: #00c7a9;
+    color: #01272e;
+    transform: scale(1.05);
+}
+
+/* Responsive Fix */
+@media (max-width: 768px) {
+    .profile-container {
+        width: 90%;
+    }
+
+    .form-container {
+        flex-direction: column;
+    }
+
+    .input-group {
+        width: 100%;
+    }
+}
