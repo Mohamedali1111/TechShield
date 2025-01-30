@@ -131,45 +131,54 @@
 
         // Select an option
         async function selectOption(e) {
-            const selectedButton = e.target;
-            const selectedAnswer = selectedButton.textContent;
-            const questionID = questions[currentQuestionIndex]._id;  
+    const selectedButton = e.target;
+    const selectedAnswer = selectedButton.textContent;
+    const questionID = questions[currentQuestionIndex]._id;  
 
-            // Highlight the selected button
-            Array.from(optionsContainer.children).forEach((button) => {
-                button.classList.remove("selected");
-            });
-            selectedButton.classList.add("selected");
+    // Disable all buttons to prevent multiple clicks
+    Array.from(optionsContainer.children).forEach((button) => {
+        button.classList.remove("selected");
+        button.disabled = true;
+    });
+    selectedButton.classList.add("selected");
 
-            // Call the backend endpoint
-            try {
-                const response = await fetch('/SimulatePhishing/phishquiz/submit', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        questionID,
-                        Answer: selectedAnswer
-                    }),
-                });
+    // Show a loading spinner 
+    nextButton.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Loading...`;
+    nextButton.style.display = "inline-block";
+    nextButton.disabled = true;
 
-                if (response.ok) {
-                    const data = await response.json();
-                    console.log('Answer submitted successfully:', data.message);
-                    // Optionally mark the button green to indicate success
-                    selectedButton.classList.add("success");
-                } else {
-                    console.error('Failed to submit answer');
-                    window.location.href="/home"
-                }
-            } catch (error) {
-                console.error('Error submitting answer:', error);
-            }
+    // Call the backend endpoint
+    try {
+        const response = await fetch('/SimulatePhishing/phishquiz/submit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                questionID,
+                Answer: selectedAnswer
+            }),
+        });
 
-            // Enable the Next button
-            nextButton.style.display = "inline-block";
+        if (response.ok) {
+            const data = await response.json();
+            console.log('Answer submitted successfully:', data.message);
+            selectedButton.classList.add("success");
+        } else {
+            console.error('Failed to submit answer');
+            window.location.href = "/home";
         }
+    } catch (error) {
+        console.error('Error submitting answer:', error);
+    }
+
+    // Restore the "Next" button after a short delay
+    setTimeout(() => {
+        nextButton.innerHTML = "Next";
+        nextButton.disabled = false;
+    }, 1000); 
+}
+
 
 
         // Go to next question
