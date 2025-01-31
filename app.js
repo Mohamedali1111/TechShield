@@ -11,6 +11,7 @@ const session = require('express-session');
 const crypto = require('crypto');
 const path = require('path');
 const simulationModel= require ('./Models/PhishingSimulation')
+const sqlsimulationRoute=require('./routes/Sql_injection')
 
 // Generate a secure random secret key
 const secretKey = crypto.randomBytes(64).toString('hex');
@@ -42,6 +43,8 @@ app.use('/home',mainRoutes)
  
 //phishing simulation route 
 app.use('/SimulatePhishing',PhishingRoute)
+
+app.use('/sqlsimulation',sqlsimulationRoute)
 
 
 
