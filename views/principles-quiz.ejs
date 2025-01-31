@@ -164,6 +164,8 @@
             const data = await response.json();
             console.log('Answer submitted successfully:', data.message);
             selectedButton.classList.add("success");
+            nextButton.innerHTML = "Next";
+            nextButton.disabled = false;
         } else {
             console.error('Failed to submit answer');
             window.location.href = "/home";
@@ -172,11 +174,7 @@
         console.error('Error submitting answer:', error);
     }
 
-    // Restore the "Next" button after a short delay
-    setTimeout(() => {
-        nextButton.innerHTML = "Next";
-        nextButton.disabled = false;
-    }, 1000); 
+ 
 }
 
 

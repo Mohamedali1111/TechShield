@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const MainController = require('../Controllers/MainController');
 const PhishingAssesmentController = require('../Controllers/PhishingAssesmentController/phishingAssesment')
+const path = require('path');
 
 // GET route for sign-up
 router.get('/signup', MainController.LoadSignUp);
@@ -32,4 +33,7 @@ router.get('/learning', MainController.LoadLearning);
 router.get('/contact', MainController.LoadContact);
 router.get('/about', MainController.LoadAbout);
 router.get('/dashboard', MainController.LoadDashboard);
+router.get('/sql',(req,res)=>{
+    res.sendFile(path.join(__dirname, '../views/SQLinjection', 'newsPage.html'));
+})
 module.exports = router;
