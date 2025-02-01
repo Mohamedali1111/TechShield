@@ -4,5 +4,6 @@ const EasyLevelController=require("../Controllers/SqlInjectionControllers/EasyLe
 
 router.get("/EasyLevel",EasyLevelController.CreateSimulation);
 router.post("/EasyLevel/Submit",EasyLevelController.PushSignupData);
+router.post("/EasyLevel/signin",EasyLevelController.Signin)
 
 module.exports=router

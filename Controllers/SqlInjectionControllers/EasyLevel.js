@@ -1,6 +1,6 @@
 
 const SimulationSchema=require ("../../Models/SqlSimulation")
-const sqlite3 = require('sqlite3').verbose();
+const pool = require ("../../Databases/Mysql")
 const path = require('path');
 const fs = require('fs');
 
@@ -11,7 +11,7 @@ async function CreateSimulation(req,res){
     const Simulation =new SimulationSchema({userId:req.session.user.id,date:Date.now(),duration:1800,flag:null,level:"easy"});
     await Simulation.save();
     //create the database 
-    CreateNewDatabase(req);
+    await CreateNewDatabase(req);
     //save the current simulation id in the session 
     req.session.SqlSimulation={
         id:Simulation._id
@@ -28,62 +28,130 @@ async function CreateSimulation(req,res){
 
 }
 
-function CreateNewDatabase(req){
-    const dbPath = path.join(__dirname, '../../Databases', `${req.session.user.id}.db`);
- 
-    const db = new sqlite3.Database(dbPath, (err) => {
-        if (err) {
-            console.error('Error creating database:', err.message);
-           return;
-        }
-        db.run(`CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            username TEXT ,
-            email TEXT ,
-            password TEXT ,
-            address TEXT
-        )`);
-        //delete the database automatically after 30 minutes 
-        setTimeout(()=>{DeleteDb(dbPath)},1800000);
+async function CreateNewDatabase(req){
+    const dbName = `user_${req.session.user.id}`;
+ try{
+    const db = await pool.getConnection();
+    //delete the existing one 
+    await db.query(`DROP DATABASE IF EXISTS \`${dbName}\``);
+    //create new one 
+    await db.query(`CREATE DATABASE \`${dbName}\``);
+
+     // Select the new database
+     await db.query(`USE \`${dbName}\``);
+         // Create the users table
+         await db.query(`
+         CREATE TABLE users (
+             id INT AUTO_INCREMENT PRIMARY KEY,
+             username VARCHAR(255),
+             email VARCHAR(255),
+             password VARCHAR(255),
+             address TEXT
+         )
+     `);
+
+     console.log(`Created users table in ${dbName}`);
+
+     setTimeout(() => {
+        DeleteDb(dbName);
+     }, 1800000);
+
+     // Release the connection back to the pool
+     db.release();
+ }catch(error){
+    console.log(`An error Happened in function CreateNewDatabase : ${error.message}`);
+ }
+   
+
+
+
+}
+
+
+async function DeleteDb(dbName){
+  try{
+    const db = await pool.getConnection();
+    await db.query(`DROP DATABASE IF EXISTS \`${dbName}\``);
+    db.release();
+  }catch(error){
+    console.log(`An error happened while deleting the database : ${error.message}`)
+  }
+
+}
+
+
+async function checkDatabaseExists(dbName) {
+    try {
+        const db = await pool.getConnection();
+        const [rows] = await db.query(`SHOW DATABASES LIKE ?`, [dbName]);
+    
+        return rows.length > 0; // Returns true if database exists, false otherwise
        
-        db.close();
-        
-    });
+    } catch (error) {
+        console.error('Error checking database:', error);
+        db.release();
+        return false;
+    }
 }
 
+ async function PushSignupData(req,res){
+    try{
 
-function DeleteDb(DbPath){
-    if(fs.existsSync(DbPath)){
-        fs.unlinkSync(DbPath);
-    }
-
-}
-
-async function PushSignupData(req,res){
-    const {UserName,Email,Password,Address}=req.body;
-    const dbPath = path.join(__dirname, '../../Databases', `${req.session.user.id}.db`);
-    if(!fs.existsSync(dbPath)){
-        res.status(404).json({message : "Database For The current simulation not founded "});
-    }
-    const db = new sqlite3.Database(dbPath, (err) => {
-        if (err) {
-            console.error('Error opening database:', err.message);
-           return;
+        const {UserName,Email,Password,Address}=req.body;
+        const dbName = `user_${req.session.user.id}`;
+        if(! await checkDatabaseExists(dbName)){
+            res.status(404).json({message : "Database For The current simulation not founded "});
+            return ;
         }
-        const query = `INSERT INTO users (username, email,password,address) VALUES (?, ?,?,?)`;
-        db.run(query, [UserName, Email,Password,Address], function (err) {
-            if (err) {
-                console.error('Insert Error:', err.message);
-                return res.status(500).json({ error: 'Failed to insert data', details: err.message });
-            }
+
+        const db = await pool.getConnection();
+        await db.query(`USE \`${dbName}\``);
+        await db.query(`INSERT INTO users (username,password,email,address) VALUES ('${UserName}','${Password}','${Email}','${Address}')`);
+        res.status(200).json({message : "User has been inserted successfully "});
+    }catch(error){
+        console.log(`An error happened during adding new user : ${error.message}`);
+        res.status(500).json({message:"Internal Server Error "});
+    }
+
+
+
+}
+
+function CheckQuerySafety(query){
+  //Avoid The user From Deleting or Drop the db 
+  const isSafeQuery = () => {
+    const dangerousKeywords = ['DROP', 'DELETE'];
+    return !dangerousKeywords.some(keyword => query.toUpperCase().includes(keyword));
+};
+return isSafeQuery;
+}
+
+async function Signin(req,res){
+    try{
+        const {UserName,Password} =req.body;
+        if(!CheckQuerySafety(UserName)||!CheckQuerySafety(Password)){
+            res.status(400).json({message:"Bad Request , User Trying to perform Dangerous Actions on Database "});
+            return ;
+        }
+        const db = await pool.getConnection();
+        const dbName = `user_${req.session.user.id}`;
+        await db.query(`USE \`${dbName}\``);
+       
+        if(!await checkDatabaseExists(dbName)){
+            res.status(404).json({message : "Database For The current simulation not founded "});
+            return ; 
+        }
     
-        
-            res.json({ message: 'User inserted successfully'});
     
-            db.close();
-        });
-        
-    });
+        const [rows] = await db.query(`SELECT * FROM users WHERE username='${UserName}' AND password = '${Password}'`);
+        res.status(200).json({data:rows})
+    }catch(error){
+        console.log(`An error happened during the retrieval : ${error.message}`);
+        res.status(500).json({message:"Interal Sever Error "});
+
+    }
+
+  
 
 
 }
@@ -92,5 +160,6 @@ async function PushSignupData(req,res){
 
 module.exports={
     CreateSimulation,
-    PushSignupData
+    PushSignupData,
+    Signin
 }
