@@ -30,12 +30,19 @@ async function CreateSimulation(req,res){
 
 function CreateNewDatabase(req){
     const dbPath = path.join(__dirname, '../../Databases', `${req.session.user.id}.db`);
-    console.log(dbPath)
+ 
     const db = new sqlite3.Database(dbPath, (err) => {
         if (err) {
             console.error('Error creating database:', err.message);
            return;
         }
+        db.run(`CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT ,
+            email TEXT ,
+            password TEXT ,
+            address TEXT
+        )`);
         //delete the database automatically after 30 minutes 
         setTimeout(()=>{DeleteDb(dbPath)},1800000);
        
@@ -44,6 +51,7 @@ function CreateNewDatabase(req){
     });
 }
 
+
 function DeleteDb(DbPath){
     if(fs.existsSync(DbPath)){
         fs.unlinkSync(DbPath);
@@ -51,8 +59,38 @@ function DeleteDb(DbPath){
 
 }
 
+async function PushSignupData(req,res){
+    const {UserName,Email,Password,Address}=req.body;
+    const dbPath = path.join(__dirname, '../../Databases', `${req.session.user.id}.db`);
+    if(!fs.existsSync(dbPath)){
+        res.status(404).json({message : "Database For The current simulation not founded "});
+    }
+    const db = new sqlite3.Database(dbPath, (err) => {
+        if (err) {
+            console.error('Error opening database:', err.message);
+           return;
+        }
+        const query = `INSERT INTO users (username, email,password,address) VALUES (?, ?,?,?)`;
+        db.run(query, [UserName, Email,Password,Address], function (err) {
+            if (err) {
+                console.error('Insert Error:', err.message);
+                return res.status(500).json({ error: 'Failed to insert data', details: err.message });
+            }
+    
+        
+            res.json({ message: 'User inserted successfully'});
+    
+            db.close();
+        });
+        
+    });
+
+
+}
+
 
 
 module.exports={
-    CreateSimulation
+    CreateSimulation,
+    PushSignupData
 }
