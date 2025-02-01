@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Training Modules</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<style>
+
+
+/* 🌍 Apply Dashboard Colors */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #01272e; /* Matches your dashboard */
+    color: #ffffff; /* Text color for readability */
+    margin: 0;
+    padding: 20px;
+}
+
+/* 📌 Page Title */
+h1 {
+    font-size: 2.8rem;
+    color: #00C7A9; /* Primary Color */
+    margin-bottom: 20px;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+    margin-left: 17rem; /* Align to the right of the sidebar */
+}
+
+/* 🎯 Training Modules Section */
+.training-modules {
+    display: flex;
+    justify-content: flex-start; /* Align modules properly */
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px;
+    margin-left: 16rem; /* Adjusted for sidebar */
+    max-width: 82%;
+}
+
+/* 🎛 Module Cards */
+.module-card {
+    background: #011c22; /* Matches dashboard card color */
+    padding: 1.8rem;
+    border-radius: 1.2rem;
+    width: 30%;
+    text-align: center;
+    box-shadow: 0 2rem 3rem rgba(132, 139, 200, 0.18);
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    border: 2px solid #00C7A9; /* Cyan border */
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 🖱️ Hover Effect */
+.module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 255, 255, 0.3);
+}
+
+/* 📊 Training Performance Section */
+.performance {
+    background: #011c22;
+    padding: 1.8rem;
+    border-radius: 1.2rem;
+    box-shadow: 0 2rem 3rem rgba(132, 139, 200, 0.18);
+    width: 82%;
+    margin: 30px auto;
+    margin-left: 16rem;
+}
+
+/* 📋 Performance Table */
+.performance table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.performance th, .performance td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.performance th {
+    color: #00C7A9; /* Primary color for headers */
+    font-size: 1rem;
+}
+
+/* 🏆 Leaderboard */
+.leaderboard {
+    background: #011c22;
+    padding: 1.8rem;
+    border-radius: 1.2rem;
+    box-shadow: 0 2rem 3rem rgba(132, 139, 200, 0.18);
+    width: 82%;
+    margin: 30px auto;
+    margin-left: 16rem;
+}
+
+.leaderboard h2 {
+    color: #00C7A9;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+/* 🏅 Leaderboard List */
+.leaderboard ul {
+    list-style: none;
+    padding: 0;
+}
+
+.leaderboard li {
+    font-size: 1.1rem;
+    color: #ffffff;
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+}
+
+/* 🔘 Manage Button */
+.manage-btn {
+    padding: 10px 15px;
+    background: #00C7A9;
+    color: #01272e;
+    font-size: 1rem;
+    border-radius: 0.8rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.manage-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+}
+
+/* 🎛 Action Buttons */
+.view-btn {
+    padding: 8px 12px;
+    background: #00C7A9;
+    color: #01272e;
+    font-size: 0.9rem;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.view-btn:hover {
+    transform: scale(1.05);
+    background: #41f1b6;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+/* 📏 Responsive Fix */
+@media (max-width: 1200px) {
+    .training-modules {
+        max-width: 900px;
+    }
+}
+
+@media (max-width: 992px) {
+    .training-modules {
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .module-card {
+        width: 48%;
+    }
+}
+
+@media (max-width: 768px) {
+    .training-modules {
+        max-width: 100%;
+        margin-left: 0;
+    }
+
+    .module-card {
+        width: 90%;
+    }
+}
+
+
+
+
+
+
+
+/* 🌍 Apply Dashboard Colors */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #01272e; /* Matches your dashboard */
+    color: #ffffff;
+    margin: 0;
+    padding: 20px;
+}
+
+/* 📌 Page Title */
+h1 {
+    font-size: 2.8rem;
+    color: #00C7A9; /* Primary Color */
+    margin-bottom: 20px;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+    margin-left: 17rem; /* Aligns with sidebar */
+}
+
+/* 🎯 Training Modules Section */
+.training-modules {
+    display: flex;
+    justify-content: center; /* Centered properly */
+    gap: 25px;
+    padding: 20px;
+    margin-left: 15rem; /* Adjusted for sidebar */
+    max-width: 82%;
+}
+
+/* 🎛 Module Cards */
+.module-card {
+    background: #011c22; /* Matches dashboard card color */
+    padding: 1.8rem;
+    border-radius: 1.2rem;
+    width: 300px; /* Fixed width for consistency */
+    text-align: center;
+    box-shadow: 0 2rem 3rem rgba(132, 139, 200, 0.18);
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    border: 2px solid #00C7A9; /* Cyan border */
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 🖱️ Hover Effect */
+.module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 255, 255, 0.3);
+}
+
+/* 📊 Training Performance Section */
+.performance {
+    background: #011c22;
+    padding: 1.8rem;
+    border-radius: 1.2rem;
+    box-shadow: 0 2rem 3rem rgba(132, 139, 200, 0.18);
+    width: 82%;
+    margin-top: 30px;
+    margin-left: 15rem; /* Matches training modules */
+}
+
+/* 📋 Performance Table */
+.performance table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.performance th, .performance td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.performance th {
+    color: #00C7A9; /* Primary color for headers */
+    font-size: 1rem;
+}
+
+/* 🏆 Leaderboard */
+.leaderboard {
+    background: #011c22;
+    padding: 1.8rem;
+    border-radius: 1.2rem;
+    box-shadow: 0 2rem 3rem rgba(132, 139, 200, 0.18);
+    width: 82%;
+    margin-top: 30px;
+    margin-left: 15rem;
+}
+
+.leaderboard h2 {
+    color: #00C7A9;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+/* 🏅 Leaderboard List */
+.leaderboard ul {
+    list-style: none;
+    padding: 0;
+}
+
+.leaderboard li {
+    font-size: 1.1rem;
+    color: #ffffff;
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+}
+
+/* 🔘 Manage Button */
+.manage-btn {
+    padding: 10px 15px;
+    background: #00C7A9;
+    color: #01272e;
+    font-size: 1rem;
+    border-radius: 0.8rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.manage-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+}
+
+/* 🎛 Action Buttons */
+.view-btn {
+    padding: 8px 12px;
+    background: #00C7A9;
+    color: #01272e;
+    font-size: 0.9rem;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.view-btn:hover {
+    transform: scale(1.05);
+    background: #41f1b6;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+/* 📏 Responsive Fix */
+@media (max-width: 1200px) {
+    .training-modules {
+        max-width: 900px;
+    }
+}
+
+@media (max-width: 992px) {
+    .training-modules {
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .module-card {
+        width: 48%;
+    }
+}
+
+@media (max-width: 768px) {
+    .training-modules {
+        max-width: 100%;
+        margin-left: 0;
+    }
+
+    .module-card {
+        width: 90%;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 📌 Main Content Adjustments */
+.main-content {
+    width: 86%; /* Expanding main content area */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers content */
+    justify-content: flex-start;
+    height: 100vh;
+    padding: 10px;
+}
+
+/* 📌 Title Alignment */
+h1 {
+    font-size: 2.4rem;
+    color: #00C7A9;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* 🎯 Training Modules Fix */
+.training-modules {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    height: 30vh;
+}
+
+/* 🎛 Training Module Cards */
+.module-card {
+    background: #011c22;
+    padding: 1.2rem;
+    border-radius: 1rem;
+    width: 30%;
+    text-align: center;
+    box-shadow: 0 1rem 2rem rgba(0, 255, 255, 0.15);
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    border: 2px solid #00C7A9;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* 🎯 Performance & Leaderboard Fix */
+.bottom-sections {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    height: 40vh;
+}
+
+/* 📊 Training Performance */
+.performance {
+    background: #011c22;
+    padding: 1rem;
+    border-radius: 1rem;
+    width: 60%;
+    height: 100%;
+    box-shadow: 0 1rem 2rem rgba(0, 255, 255, 0.2);
+    overflow-y: auto;
+}
+
+/* 📋 Performance Table */
+.performance table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.performance th, .performance td {
+    padding: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.performance th {
+    color: #00C7A9;
+}
+
+/* 🏆 Leaderboard */
+.leaderboard {
+    background: #011c22;
+    padding: 1rem;
+    border-radius: 1rem;
+    width: 35%;
+    height: 100%;
+    box-shadow: 0 1rem 2rem rgba(0, 255, 255, 0.2);
+    overflow-y: auto;
+}
+
+/* 🔳 Action Buttons */
+.view-btn {
+    padding: 6px 10px;
+    background: #00C7A9;
+    color: #01272e;
+    font-size: 0.8rem;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.view-btn:hover {
+    transform: scale(1.05);
+    background: #41f1b6;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+}
+
+/* 📏 Responsive Fixes */
+@media (max-width: 1200px) {
+    .training-modules {
+        height: 25vh;
+    }
+
+    .bottom-sections {
+        height: 40vh;
+        flex-direction: column;
+    }
+
+    .performance, .leaderboard {
+        width: 100%;
+        height: 50%;
+    }
+}
+
+@media (max-width: 768px) {
+    .training-modules {
+        flex-direction: column;
+        align-items: center;
+        height: auto;
+    }
+
+    .module-card {
+        width: 90%;
+        height: auto;
+    }
+
+    .bottom-sections {
+        height: auto;
+        flex-direction: column;
+    }
+}
+
+
+
+
+/* 📌 Main Content */
+.main-content {
+    width: 84%;
+    margin-left: 16%; /* To avoid overlapping with sidebar */
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 📌 Page Title */
+h1 {
+    font-size: 2.8rem;
+    color: #00C7A9;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* 🎯 Training Modules Section */
+.training-modules {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    padding-bottom: 20px;
+}
+
+/* 🎛 Training Module Cards */
+.module-card {
+    background: #011c22;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    width: 30%;
+    text-align: center;
+    box-shadow: 0 1rem 2rem rgba(0, 255, 255, 0.2);
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    border: 2px solid #00C7A9;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* 🔳 Manage Button */
+button.manage-btn {
+    padding: 12px 18px;
+    background: #00C7A9;
+    color: #01272e;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease-in-out;
+}
+
+button.manage-btn:hover {
+    transform: scale(1.05);
+    background: #41f1b6;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+/* 📊 Performance & Leaderboard - Expanded */
+.bottom-sections {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
+}
+
+/* 📊 Training Performance */
+.performance {
+    background: #011c22;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    width: 100%;
+    box-shadow: 0 1rem 2rem rgba(0, 255, 255, 0.2);
+}
+
+/* 📋 Performance Table */
+.performance table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 1rem;
+}
+
+.performance th, .performance td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.performance th {
+    color: #00C7A9;
+    font-size: 1.1rem;
+}
+
+/* 🏆 Leaderboard */
+.leaderboard {
+    background: #011c22;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    width: 100%;
+    box-shadow: 0 1rem 2rem rgba(0, 255, 255, 0.2);
+}
+
+/* 🔳 Action Buttons */
+.view-btn {
+    padding: 10px 14px;
+    background: #00C7A9;
+    color: #01272e;
+    font-size: 0.9rem;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.view-btn:hover {
+    transform: scale(1.05);
+    background: #41f1b6;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+}
+
+/* 📏 Responsive Fixes */
+@media (max-width: 1200px) {
+    .training-modules {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .module-card {
+        width: 90%;
+    }
+
+    .performance, .leaderboard {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 20%;
+    }
+
+    .main-content {
+        width: 80%;
+        margin-left: 20%;
+    }
+
+    .training-modules {
+        flex-direction: column;
+    }
+
+    .module-card {
+        width: 100%;
+    }
+
+    .performance, .leaderboard {
+        width: 100%;
+    }
+}
+
+
+
+.btn1{
+    
+    padding: 8px 14px;
+    background: #00C7A9;
+    color: #01272e;
+    font-size: 0.9rem;
+    border-radius: 0.2rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease-in-out;
+    display: inline-block;
+    width: 80px; /* Set a fixed width */
+    text-align: center;
+}
+
+
+
+
+
+.btn1:hover{
+
+transform: scale(1.05);
+    background: #41f1b6;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+
+
+}
+
+
+
+
+
+
+
+
+/* 📌 Fix the Main Content Alignment */
+.container {
+    display: grid;
+    width: 94%; /* Reduce width slightly */
+    gap: 1.5rem; /* Reduce spacing */
+    grid-template-columns: 13rem auto; /* Adjust sidebar width */
+    margin: 0 auto;
+}
+
+/* 📌 Adjust Main Content to Move Closer */
+main {
+    margin-left: 0rem; /* Remove extra left margin */
+    padding-left: 1rem; /* Add small padding for balance */
+    width: 100%;
+}
+
+/* 📌 Reduce Spacing Between Sections */
+.training-modules,
+.performance,
+.leaderboard {
+    margin-left: 0;
+    padding-left: 0.5rem; /* Slight padding for readability */
+    width: 98%; /* Expand width */
+}
+
+
+
+/* 📌 Ensure the Content Doesn't Overlap */
+.content {
+    margin-left: 14rem; /* Align with sidebar width */
+    padding: 1.5rem;
+}
+/* Move Training Modules title closer to the sidebar */
+main h1 {
+    text-align: left;  /* Keep it aligned left */
+    margin-left: 30px; /* Adjust spacing closer to sidebar */
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #ffffff;
+}
+
+
+</style>
+<body>
+    <div class="container">
+    <%- include('partials/adminSidebar') %>
+
+    
+
+        <!-- Main Content -->
+        <main>
+            <h1>Training Modules</h1>
+
+            <!-- Training Modules Section -->
+            <div class="training-modules">
+                <div class="module-card" onclick="location.href='phishing-module.html'">
+                    <h2>📧 Phishing Simulation</h2>
+                    <p>Includes Email & Chat-based phishing attacks.</p>
+                    <p>🧑‍💻 Users Enrolled: <strong>150</strong></p>
+                    <button class="view-btn">Manage</button>
+                </div>
+
+                <div class="module-card" onclick="location.href='malware-module.html'">
+                    <h2>🦠 Malware Training</h2>
+                    <p>Interactive malware prevention and removal exercises.</p>
+                    <p>🧑‍💻 Users Enrolled: <strong>120</strong></p>
+                    <button class="view-btn">Manage</button>
+                </div>
+
+                <div class="module-card" onclick="location.href='sql-injection-module.html'">
+                    <h2>💻 SQL Injection Challenge</h2>
+                    <p>SQL security training for database vulnerabilities.</p>
+                    <p>🧑‍💻 Users Enrolled: <strong>180</strong></p>
+                    <button class="view-btn">Manage</button>
+                </div>
+            </div>
+
+            <!-- Performance & Leaderboard -->
+            <div class="module-dashboard">
+                <div class="performance">
+                    <h2>📊 Training Performance</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Module</th>
+                                <th>Avg Score</th>
+                                <th>Completion Rate</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Phishing</td>
+                                <td>85%</td>
+                                <td>92%</td>
+                                <td><button class="btn1">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>Malware</td>
+                                <td>78%</td>
+                                <td>88%</td>
+                                <td><button class="btn1">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>SQL Injection</td>
+                                <td>82%</td>
+                                <td>95%</td>
+                                <td><button class="btn1">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="leaderboard">
+                    <h2>🏆 Leaderboard - Top Performers</h2>
+                    <ul>
+                        <li>🥇 <strong>Ali Ahmed</strong> - 98%</li>
+                        <li>🥈 <strong>Sara Khalid</strong> - 95%</li>
+                        <li>🥉 <strong>Mohamed Tarek</strong> - 92%</li>
+                    </ul>
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

@@ -64,6 +64,11 @@ exports.LoadDashboard=(req,res)=>{
   res.render('dashboard');
 }
 
+exports.LoadModules=(req,res)=>{
+  res.render('trainingModules');
+}
+
+
 const FakeMail = require('../Models/Mails');
 
 exports.loadMailPhishing = async (req, res) => {

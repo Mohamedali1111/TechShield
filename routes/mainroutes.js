@@ -27,6 +27,10 @@ router.get('/quiz', (req,res)=>res.redirect('/SimulatePhishing/startquiz'));
 router.get('/result', MainController.LoadResult);
 
 
+router.get('/modules', MainController.LoadModules);
+
+
+
 router.get('/chat', MainController.LoadChat);
 router.get('/scores', MainController.LoadScore);
 router.get('/learning', MainController.LoadLearning);
