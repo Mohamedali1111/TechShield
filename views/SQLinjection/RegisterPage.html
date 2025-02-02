@@ -186,7 +186,7 @@
             <h2>🛒 E-Commerce Register</h2>
             <p class="warning-text">⚠️ This page simulates a **SQL Injection Attack** for cybersecurity training.</p>
 
-            <form id="loginForm">
+            <form id="SignupForm">
                 <label for="username">Username</label>
                 <input type="text" id="username" placeholder="Enter Username" required>
 
@@ -213,14 +213,15 @@
     <!-- Popup Modal -->
     <div class="modal" id="hintModal">
         <div class="modal-content">
-            <p>🛡️ SQL Injection Hint</p>
-            <p>Use: <code>' OR '1'='1</code> to bypass authentication.</p>
+       
+            <p id="Response"></p>
             <button class="close-btn" onclick="closeModal()">Close</button>
         </div>
     </div>
 
     <script>
-        function showHint() {
+        function showHint(text) {
+            document.getElementById("Response").innerHTML=text;
             document.getElementById('hintText').style.display = 'block';
             document.getElementById('hintModal').style.display = 'flex';
         }
@@ -228,6 +229,14 @@
         function closeModal() {
             document.getElementById('hintModal').style.display = 'none';
         }
+        document.getElementById('SignupForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            signup();
+            
+        
+            
+          });
     </script>
+    <script src="/js/sqlscript.js"></script>
 </body>
 </html>

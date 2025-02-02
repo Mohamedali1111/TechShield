@@ -29,7 +29,13 @@ app.use(session({
 app.use(express.json()); 
 
 //serve static files 
-app.use(express.static('public'));
+app.use(express.static('public', {
+  setHeaders: (res, path) => {
+      if (path.endsWith('.js')) {
+          res.set('Content-Type', 'application/javascript');
+      }
+  }
+}));
 
 // Set EJS as the view engine
 app.set('view engine', 'ejs');

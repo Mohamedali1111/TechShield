@@ -38,7 +38,7 @@ router.get('/contact', MainController.LoadContact);
 router.get('/about', MainController.LoadAbout);
 router.get('/dashboard', MainController.LoadDashboard);
 router.get('/sql',(req,res)=>{
-    res.sendFile(path.join(__dirname, '../views/SQLinjection', 'LoginPage.html'));
+    res.sendFile(path.join(__dirname, '../views/SQLinjection', 'RegisterPage.html'));
 })
 
 

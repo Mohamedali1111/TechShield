@@ -96,23 +96,30 @@ async function checkDatabaseExists(dbName) {
 }
 
  async function PushSignupData(req,res){
-    try{
-
-        const {UserName,Email,Password,Address}=req.body;
+    try {
+        const { UserName, Email, Password, Address } = req.body;
         const dbName = `user_${req.session.user.id}`;
-        if(! await checkDatabaseExists(dbName)){
-            res.status(404).json({message : "Database For The current simulation not founded "});
-            return ;
+    
+        if (!await checkDatabaseExists(dbName)) {
+            return res.status(404).json({ message: "Database for the current simulation not found" });
         }
-
+    
         const db = await pool.getConnection();
         await db.query(`USE \`${dbName}\``);
-        await db.query(`INSERT INTO users (username,password,email,address) VALUES ('${UserName}','${Password}','${Email}','${Address}')`);
-        res.status(200).json({message : "User has been inserted successfully "});
-    }catch(error){
-        console.log(`An error happened during adding new user : ${error.message}`);
-        res.status(500).json({message:"Internal Server Error "});
+    
+        // Use a parameterized query to prevent SQL injection in this part 
+        const sql = `INSERT INTO users (username, password, email, address) VALUES (?, ?, ?, ?)`;
+        const values = [UserName, Password, Email, Address];
+    
+        await db.query(sql, values);
+    
+        res.status(200).json({ message: "User has been inserted successfully" });
+    
+    } catch (error) {
+        console.error(`An error happened during adding a new user: ${error.message}`);
+        res.status(500).json({ message: "Internal Server Error" });
     }
+    
 
 
 
@@ -167,7 +174,7 @@ function isWithinLast30Minutes(targetDate) {
 }
 
 async function CheckSimulationTime(req,res,next){
-    console.log("on check simulation time ")
+   
     if(!req.session||!req.session.SqlSimulation){
         res.status(400).json({message:"Bad Request No Simulation Are founded "});
         return ;

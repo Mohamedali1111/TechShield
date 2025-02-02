@@ -205,7 +205,7 @@
             <h2>🔐 Login Simulation</h2>
             <p class="warning-text">⚠️ This page simulates a **SQL Injection Attack** for cybersecurity training.</p>
 
-            <form id="loginForm">
+            <form id="loginForm" >
                 <label for="username">Username</label>
                 <input type="text" id="username" placeholder="Enter Username" required>
 
@@ -230,20 +230,21 @@
     <!-- Popup Modal -->
     <div class="modal" id="hintModal">
         <div class="modal-content">
-            <p>💡 SQL Injection Hint</p>
-            <p>Use: <code>' OR '1'='1</code> to bypass login.</p>
+            <p id="Response"></p>
             <button class="close-btn" onclick="closeModal()">Close</button>
         </div>
     </div>
 
     <script>
+
         let seconds = 0;
         let timer = setInterval(() => {
             document.getElementById('timer').textContent = `Time: ${Math.floor(seconds / 60)}:${seconds % 60}`;
             seconds++;
         }, 1000);
 
-        function showHint() {
+        function showHint(text) {
+            document.getElementById("Response").innerHTML=text;
             document.getElementById('hintText').style.display = 'block';
             document.getElementById('hintModal').style.display = 'flex';
         }
@@ -256,6 +257,13 @@
             clearInterval(timer);
             document.getElementById('timer').textContent += " (Simulation Ended)";
         }
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            Login();
+        
+            
+          });
     </script>
+    <script src="/js/sqlscript.js"></script>
 </body>
 </html>
