@@ -3,6 +3,7 @@ const SimulationSchema=require ("../../Models/SqlSimulation")
 const pool = require ("../../Databases/Mysql")
 const path = require('path');
 const fs = require('fs');
+const Simulation = require("../../Models/SqlSimulation");
 
 async function CreateSimulation(req,res){
     try{
@@ -118,13 +119,14 @@ async function checkDatabaseExists(dbName) {
 }
 
 function CheckQuerySafety(query){
-  //Avoid The user From Deleting or Drop the db 
-  const isSafeQuery = () => {
+  
+
     const dangerousKeywords = ['DROP', 'DELETE'];
     return !dangerousKeywords.some(keyword => query.toUpperCase().includes(keyword));
-};
-return isSafeQuery;
+
+
 }
+
 
 async function Signin(req,res){
     try{
@@ -156,10 +158,33 @@ async function Signin(req,res){
 
 }
 
+function isWithinLast30Minutes(targetDate) {
+    const now = new Date();
+    const diffInMs = now - targetDate; 
+    const diffInMinutes = diffInMs / (1000 * 60); 
+
+    return diffInMinutes >= 0 && diffInMinutes <= 30;
+}
+
+async function CheckSimulationTime(req,res,next){
+    if(!req.session||!req.session.SqlSimulation){
+        res.status(400).json({message:"Bad Request No Simulation Are founded "});
+        return ;
+    }
+    const CurrentSimulation= await Simulation.findById(req.session.SqlSimulation.id);
+    const isWithinLimit = isWithinLast30Minutes(CurrentSimulation.date);
+    if(isWithinLimit){
+        return next();
+    }else{
+        res.status(400).json({message:"The Simulation Time Has Ended "});
+        return ;
+    }
+}
 
 
 module.exports={
     CreateSimulation,
     PushSignupData,
-    Signin
+    Signin,
+    CheckSimulationTime
 }
