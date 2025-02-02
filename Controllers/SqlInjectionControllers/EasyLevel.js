@@ -167,6 +167,7 @@ function isWithinLast30Minutes(targetDate) {
 }
 
 async function CheckSimulationTime(req,res,next){
+    console.log("on check simulation time ")
     if(!req.session||!req.session.SqlSimulation){
         res.status(400).json({message:"Bad Request No Simulation Are founded "});
         return ;

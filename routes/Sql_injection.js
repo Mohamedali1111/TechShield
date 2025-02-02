@@ -1,10 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const EasyLevelController=require("../Controllers/SqlInjectionControllers/EasyLevel")
+const AuthenticationController = require ("../Controllers/AuthenticationControllers/AuthController")
 
 //check for signin before user Peform Any Action 
 router.use((req, res, next) => {
-
     AuthenticationController.checkSignIn(req, res, next);
   });
 router.get("/EasyLevel",EasyLevelController.CreateSimulation);
