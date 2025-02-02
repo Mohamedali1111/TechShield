@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= securityData.title %></title>
+  <link rel="stylesheet" href="/css/principles-information.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar Toggle Button -->
+    <button class="toggle-btn" onclick="toggleSidebar()">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+      <h2><%= securityData.title %></h2>
+      <ul>
+        <% securityData.sections.forEach((section, index) => { %>
+          <li class="<%= index === 0 ? 'active' : '' %>" data-target="section-<%= index %>">
+            <a href="#"><%= section.title %></a>
+          </li>
+        <% }); %>
+      </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="content">
+      <section class="intro-section">
+        <h1><%= securityData.title %></h1>
+        <p class="intro-text"><%= securityData.intro %></p>
+        <p class="xp-reward">Reward: <strong><%= securityData.xpReward %></strong></p>
+      </section>
+
+      <% securityData.sections.forEach((section, index) => { %>
+        <section id="section-<%= index %>" class="section <%= index === 0 ? 'active' : '' %>">
+          <h2><%= section.title %></h2>
+          <p><%= section.content %></p>
+          
+          <% if (section.examples && section.examples.length) { %>
+            <h3>Examples</h3>
+            <div class="additional-info">
+              <% section.examples.forEach(example => { %>
+                <div class="info-card">
+                  <h4><%= example.title %></h4>
+                  <p><%= example.description %></p>
+                </div>
+              <% }); %>
+            </div>
+          <% } %>
+          
+          <% if (section.resources && section.resources.length) { %>
+            <h3>Additional Resources</h3>
+            <ul class="resource-list">
+              <% section.resources.forEach(resource => { %>
+                <li>
+                  <a href="<%= resource.link %>" target="_blank" rel="noopener noreferrer">
+                    <%= resource.title %>
+                  </a>
+                </li>
+              <% }); %>
+            </ul>
+          <% } %>
+        </section>
+      <% }); %>
+      
+      
+    </main>
+  </div>
+
+  <!-- JavaScript for Sidebar and Section Toggle -->
+  <script>
+    function toggleSidebar() {
+      document.querySelector('.sidebar').classList.toggle('active');
+    }
+
+    // Sidebar navigation logic: when a sidebar item is clicked, show the corresponding section.
+    const menuItems = document.querySelectorAll('.sidebar ul li');
+    const sections = document.querySelectorAll('.section');
+
+    menuItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        // Remove active classes from all items and sections
+        menuItems.forEach((menuItem) => menuItem.classList.remove('active'));
+        sections.forEach((section) => section.classList.remove('active'));
+
+        // Set active state on the clicked item and show the target section
+        item.classList.add('active');
+        const target = item.getAttribute('data-target');
+        document.getElementById(target).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

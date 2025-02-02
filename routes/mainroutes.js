@@ -40,4 +40,10 @@ router.get('/dashboard', MainController.LoadDashboard);
 router.get('/sql',(req,res)=>{
     res.sendFile(path.join(__dirname, '../views/SQLinjection', 'LoginPage.html'));
 })
+
+
+router.get('/security-basics', MainController.LoadSecurityBasics);
+
+
+
 module.exports = router;
