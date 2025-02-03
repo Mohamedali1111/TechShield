@@ -138,49 +138,55 @@
         margin-top: 10px;
     }
 
-    /* Modal Popup */
-    .modal {
-        display: none;
-        position: fixed;
-        z-index: 1;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.6);
-        justify-content: center;
-        align-items: center;
-    }
+   /* 📌 Enhanced Modal Popup */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    max-width: 800px;  /* Expands but remains responsive */
+    max-height: 80vh;  /* Ensures it doesn’t overflow screen */
+    background: rgba(0, 20, 30, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 12px 25px rgba(0, 255, 255, 0.2);
+    padding: 20px;
+    overflow-y: auto; /* Allows scrolling if content is too long */
+}
 
-    .modal-content {
-        background-color: #01272e;
-        padding: 20px;
-        border-radius: 10px;
-        box-shadow: 0 12px 25px rgba(0, 255, 255, 0.2);
-        text-align: center;
-        width: 300px;
-    }
+/* 📜 Modal Content (For Large Responses) */
+.modal-content {
+    padding: 15px;
+    color: #00c7a9;
+    font-size: 1rem;
+    text-align: left;
+    max-height: 60vh;
+    overflow-y: auto;
+    word-wrap: break-word;
+    white-space: pre-wrap; /* Ensures long lines wrap properly */
+}
 
-    .modal-content p {
-        color: #00c7a9;
-        font-size: 1rem;
-    }
+/* ❌ Close Button */
+.close-btn {
+    display: block;
+    margin: 15px auto;
+    padding: 10px 20px;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+}
 
-    .close-btn {
-        margin-top: 15px;
-        padding: 8px 15px;
-        font-size: 0.9rem;
-        background: #ff4444;
-        color: white;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-    }
-
-    .close-btn:hover {
-        background: #cc0000;
-    }
-
+.close-btn:hover {
+    background: #cc0000;
+    transform: scale(1.05);
+}
     /* End Simulation Button */
     .end-btn {
         margin-top: 15px;
@@ -197,6 +203,48 @@
         from { opacity: 0; transform: translateY(-20px); }
         to { opacity: 1; transform: translateY(0); }
     }
+
+
+
+
+
+
+    
+
+ /* 📌 Top-Right Buttons */
+.top-right-buttons {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.top-right-buttons button {
+    padding: 10px 15px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+}
+
+.proceed-btn {
+    background: #41f1b6;
+    color: #01272e;
+}
+
+.end-sim-btn {
+    background: #ff4d4d;
+    color: white;
+}
+
+.top-right-buttons button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
+}
+
 </style>
 
 <body>
@@ -223,18 +271,22 @@
             <!-- Hidden Hint -->
             <p class="hidden-hint" id="hintText">Try using: <code>' OR '1'='1</code> to bypass authentication.</p>
 
-            <button class="end-btn" onclick="endSimulation()">End Simulation</button>
         </div>
     </div>
 
     <!-- Popup Modal -->
-    <div class="modal" id="hintModal">
-        <div class="modal-content">
-            <p id="Response"></p>
-            <button class="close-btn" onclick="closeModal()">Close</button>
-        </div>
+<div class="modal" id="hintModal">
+    <div class="modal-content">
+        <h3>Server Response:</h3>
+        <p id="Response"></p>
+        <button class="close-btn" onclick="closeModal()">Close</button>
     </div>
-
+</div>
+<!-- Buttons in the top-right corner -->
+<div class="top-right-buttons">
+    <button class="proceed-btn" onclick="proceedToLogin()">Back to Register</button>
+    <button class="end-sim-btn" onclick="endSimulation()">End Simulation</button>
+</div>
     <script>
 
         let seconds = 0;
