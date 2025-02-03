@@ -7,4 +7,5 @@ router.post('/signup', authController.signUp);
 
 router.post('/signin', authController.signIn);
 
+router.get('/verifyemail/:id',authController.VerifyMail)
 module.exports = router;

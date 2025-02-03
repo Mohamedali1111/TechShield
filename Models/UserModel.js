@@ -32,6 +32,10 @@ const userSchema = new mongoose.Schema({
     enum: ["movies", "gaming", "traveling", "football"], // Restrict possible values
     required: true
   },
+  verified:{
+    type:Boolean,
+    required:true
+  }
 });
 
 // Compare password to the hashed one method

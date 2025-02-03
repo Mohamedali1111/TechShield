@@ -1,5 +1,9 @@
 const User = require('../../Models/UserModel'); // Import the User model
 const bcrypt = require('bcrypt');
+const nodemailer=require ("nodemailer");
+
+
+require('dotenv').config({ path: __dirname + '/../../.env' });
 
 
 function determineInterest(freeTimeActivity, platform, contentType) {
@@ -92,7 +96,9 @@ exports.signUp = async (req, res) => {
           password: hashedPassword,
           phoneNumber,
           birthDate: dateOnly,
-          interests: predictedInterest // Store the predicted interest
+          interests: predictedInterest ,// Store the predicted interest
+          verified:false
+          
       });
 
       // Save the user to the database
@@ -104,6 +110,8 @@ exports.signUp = async (req, res) => {
           interest: predictedInterest,
           redirect: "/home/signin"
       });
+
+      this.SendVerificationMail(newUser.email,newUser._id);
 
   } catch (error) {
       if (error.code === 11000 && error.keyPattern?.phoneNumber) {
@@ -130,14 +138,18 @@ exports.signIn = async (req, res) => {
       email
     });
     if (!user) return res.status(400).json({
-      message: 'Invalid email or password'
+      message: 'Invalid email or password or not verified account'
     });
 
     // Validate the password
     const isMatch = await user.isValidPassword(password);
     if (!isMatch) return res.status(400).json({
-      message: 'Invalid email or password'
+      message: 'Invalid email or password or not verified account'
     });
+
+    if(!user.verified){
+      return res.status(400).json({message:"Invalid email or password or not verified account"})
+    }
 
     // Store user data in session
     req.session.user = {
@@ -163,5 +175,58 @@ exports.checkSignIn = (req, res, next) => {
   } else {
     res.redirect("/home/signin");
   }
+}
+
+exports.SendVerificationMail= (mail,id)=>{
+
+  const emailContent = `
+  <!DOCTYPE html>
+  <html>
+  <head>
+      <style>
+          body { font-family: Arial, sans-serif; }
+          .button { padding: 10px 20px; background: blue; color: white; text-decoration: none; }
+      </style>
+  </head>
+  <body>
+      <h2>Confirm Your Email</h2>
+      <p>Click the button below to verify your account:</p>
+      <a href="http://localhost:3000/auth/verifyemail/${id}" class="button">Verify My Account</a>
+      <p>If the button doesn't work, use this link:</p>
+      <p><a href="http://localhost:3000/auth/verifyemail/${id}">http://localhost:3000/auth/verifyemail/${id}</a></p>
+  </body>
+  </html>`;
+
+
+  const transporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: {
+        user: 'techshieldauth@gmail.com',  
+        pass:   process.env.GoogleAppPassword    
+    }
+});
+
+const mailOptions = {
+  from: 'techshieldauth@gmail.com',      
+  to: mail, 
+  subject: 'Welcome to TechShield ',
+ html:emailContent
+};
+
+// Send the email
+transporter.sendMail(mailOptions, (error, info) => {
+  if (error) {
+      console.error('Error sending email:', error);
+  } else {
+      console.log('Email sent:', info.response);
+  }
+})
+
+}
+exports.VerifyMail=async (req,res)=>{
+  const user=await User.findById(req.params.id);
+  user.verified=true;
+  await user.save();
+  res.redirect("/home");
 }
 
