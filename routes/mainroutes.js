@@ -43,6 +43,7 @@ router.get('/manage', MainController.LoadManagement);
 
 
 router.get('/security-basics', MainController.LoadSecurityBasics);
+router.get('/cyberPrincibles', MainController.LoadcyberPrinciples);
 
 
 
