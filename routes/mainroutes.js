@@ -38,9 +38,8 @@ router.get('/contact', MainController.LoadContact);
 router.get('/about', MainController.LoadAbout);
 router.get('/dashboard', MainController.LoadDashboard);
 router.get('/manage', MainController.LoadManagement);
-router.get('/sql',(req,res)=>{
-    res.sendFile(path.join(__dirname, '../views/SQLinjection', 'RegisterPage.html'));
-})
+
+
 
 
 router.get('/security-basics', MainController.LoadSecurityBasics);

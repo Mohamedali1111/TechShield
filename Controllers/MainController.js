@@ -73,6 +73,10 @@ exports.LoadManagement=(req,res)=>{
   res.render('ModuleManagement');
 }
 
+exports.LoadSqlInstructions=(req,res)=>{
+  res.render("SQLinstructions");
+}
+
 const FakeMail = require('../Models/Mails');
 
 exports.loadMailPhishing = async (req, res) => {

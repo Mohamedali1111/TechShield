@@ -15,11 +15,13 @@ async function CreateSimulation(req,res){
     await CreateNewDatabase(req);
     //save the current simulation id in the session 
     req.session.SqlSimulation={
-        id:Simulation._id
+        id:Simulation._id,
+        level:"easy"
     }
     
-    //response with the page or success message 
-    res.status(200).json({message:`the sql injection simulation has been created successfully with the id : ${req.session.SqlSimulation.id} `});
+    //response with the Registeration Page  
+    res.redirect("/sqlsimulation/EasyLevel/register");
+
     }catch(error){
         console.log(`An error Happened : ${error.message}`);
         res.satus(500).message({message :"Internal Server Error "});
@@ -189,10 +191,20 @@ async function CheckSimulationTime(req,res,next){
     }
 }
 
+function checkIfSimulation(req,res,next){
+    if(!req.session||!req.session.SqlSimulation||req.session.SqlSimulation.level!=="easy"){
+        res.redirect("/sqlsimulation/instructions");
+        return;
+    }
+    return next();
+
+}
+
 
 module.exports={
     CreateSimulation,
     PushSignupData,
     Signin,
-    CheckSimulationTime
+    CheckSimulationTime,
+    checkIfSimulation
 }
