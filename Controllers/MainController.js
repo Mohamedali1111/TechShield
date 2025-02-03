@@ -69,6 +69,9 @@ exports.LoadModules=(req,res)=>{
   res.render('trainingModules');
 }
 
+exports.LoadManagement=(req,res)=>{
+  res.render('ModuleManagement');
+}
 
 const FakeMail = require('../Models/Mails');
 

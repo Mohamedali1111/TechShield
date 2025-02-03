@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module Management</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/moduleManagement.css">
+    <script src="/js/moduleManagement.js" defer></script>
+</head>
+<style>
+
+
+
+
+
+</style>
+<body>
+    <div class="container">
+        <%- include('partials/adminSidebar') %>
+        <!-- 📌 Main Content -->
+        <main>
+            <h1 id="module-title">Module Management - <span id="module-name">Phishing Simulation</span></h1>
+
+
+            <div class="quick-actions">
+                <h2>⚡ Quick Actions</h2>
+                <button class="action-btn" id="manage-users-btn">Manage Users</button>
+                <button class="action-btn" id="grade-quizzes-btn">Grade Quizzes</button>
+                <button class="action-btn" id="send-announcement-btn">Send Announcement</button>
+            </div>
+    
+
+            <!-- 📊 Module Overview -->
+            <div class="module-overview">
+                <div class="overview-card">
+                    <h3>👥 Users Enrolled</h3>
+                    <p id="user-count">150</p>
+                </div>
+                <div class="overview-card">
+                    <h3>📑 Total Lessons</h3>
+                    <p id="lesson-count">12</p>
+                </div>
+                <div class="overview-card">
+                    <h3>📝 Quizzes Available</h3>
+                    <p id="quiz-count">5</p>
+                </div>
+            </div>
+
+            <!-- 📌 Levels & User Management -->
+            <div class="levels-section">
+                <h2>📌 Manage Levels & Users</h2>
+                <div id="levels-list">
+                    <div class="level-card">
+                        <h3>Level 1: Introduction</h3>
+                        <p>Users Enrolled: <strong>50</strong></p>
+                        <button class="manage-btn">Manage Users</button>
+                    </div>
+                    <div class="level-card">
+                        <h3>Level 2: Advanced Attacks</h3>
+                        <p>Users Enrolled: <strong>60</strong></p>
+                        <button class="manage-btn">Manage Users</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 📌 Quizzes & Lessons Management -->
+            <div class="management-section">
+                <h2>📌 Manage Quizzes & Lessons</h2>
+                <div class="management-buttons">
+                    <button id="add-quiz-btn">➕ Add Quiz</button>
+                    <button id="add-lesson-btn">📖 Add Lesson</button>
+                </div>
+                <div class="quiz-list">
+                    <h3>Existing Quizzes</h3>
+                    <ul id="quiz-list">
+                        <li>Phishing Basics - <button class="edit-btn">Edit</button> <button class="delete-btn">Delete</button></li>
+                        <li>Email Security - <button class="edit-btn">Edit</button> <button class="delete-btn">Delete</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            
+    <div class="progress-section">
+        <h2>📊 User Progress Overview</h2>
+        <div class="progress-cards">
+            <div class="progress-card">
+                <h3>Level 1: Introduction</h3>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 75%"></div>
+                </div>
+                <p>75% Completion</p>
+            </div>
+            <div class="progress-card">
+                <h3>Level 1: Introduction</h3>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 75%"></div>
+                </div>
+                <p>75% Completion</p>
+            </div>
+            <div class="progress-card">
+                <h3>Level 2: Advanced Attacks</h3>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 60%"></div>
+                </div>
+                <p>60% Completion</p>
+            </div>
+        </div>
+    </div>
+        </main>
+    </div>
+
+
+
+   
+            
+</body>
+<script>
+   document.addEventListener('DOMContentLoaded', () => {
+    // Manage Users Button
+    document.querySelector('#manage-users-btn').addEventListener('click', () => {
+        alert("Feature Coming Soon: Manage Users");
+    });
+
+    // Grade Quizzes Button
+    document.querySelector('#grade-quizzes-btn').addEventListener('click', () => {
+        alert("Feature Coming Soon: Grade Quizzes");
+    });
+
+    // Send Announcement Button
+    document.querySelector('#send-announcement-btn').addEventListener('click', () => {
+        alert("Feature Coming Soon: Send Announcement");
+    });
+
+    // User Promotion/Demotion
+    document.querySelectorAll('.small-btn').forEach(button => {
+        button.addEventListener('click', (event) => {
+            if (button.classList.contains('danger')) {
+                event.target.closest('tr').remove();
+            } else {
+                alert("Feature Coming Soon: Change User Role");
+            }
+        });
+    });
+});
+
+
+</script>
+</html>
