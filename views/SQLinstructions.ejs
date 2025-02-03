@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Injection Training</title>
+    <link rel="stylesheet" href="/css/SQLinstructions.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- 🏆 Page Title -->
+        <h1>🛡 SQL Injection Training</h1>
+        <p class="intro-text">Learn about SQL Injection vulnerabilities and how to prevent them.</p>
+
+        <!-- 🔐 Level Selection -->
+        <div class="levels">
+            <div class="level-card unlocked" id="level1">
+                <h2>🔰 Level 1: Basics</h2>
+                <p>Understand how SQL Injection works with simple examples.</p>
+                <button class="start-btn" onclick="startLevel(1)">Start</button>
+            </div>
+
+            <div class="level-card locked" id="level2">
+                <h2>⚠ Level 2: Advanced Queries</h2>
+                <p>Dive deeper into SQL queries and learn about error-based injections.</p>
+                <button class="start-btn" disabled>Locked</button>
+            </div>
+
+            <div class="level-card locked" id="level3">
+                <h2>🚀 Level 3: Blind SQL Injection</h2>
+                <p>Learn about time-based and boolean-based blind SQL Injection.</p>
+                <button class="start-btn" disabled>Locked</button>
+            </div>
+        </div>
+
+        <!-- 📜 Instructions -->
+        <div class="instructions">
+            <h2>📜 Training Instructions</h2>
+            <p>Welcome to the <strong>SQL Injection Training Module</strong>. This training will guide you through the fundamentals of SQL Injection vulnerabilities, how attackers exploit them, and how you can protect against them.</p>
+            
+            <h3>🔰 Level 1: SQL Injection Basics</h3>
+            <p>In this level, you will learn:</p>
+            <ul>
+                <li>✔ What is SQL Injection?</li>
+                <li>✔ How SQL queries interact with databases.</li>
+                <li>✔ The common entry points for SQL Injection attacks.</li>
+                <li>✔ Hands-on practice with simple SQL Injection queries.</li>
+            </ul>
+            <p><strong>Example:</strong> A basic SQL Injection attack might involve modifying a query like:</p>
+            <pre>
+            SELECT * FROM users WHERE username = 'admin' AND password = 'password';
+            -- Attacker Input:
+            ' OR '1'='1
+            -- This bypasses authentication!
+            </pre>
+        
+            <h3>⚠ Level 2: Advanced SQL Injection</h3>
+            <p>Now that you understand the basics, this level introduces:</p>
+            <ul>
+                <li>✔ Error-Based SQL Injection: Using database error messages to extract information.</li>
+                <li>✔ Union-Based SQL Injection: Retrieving multiple datasets from the database.</li>
+                <li>✔ Advanced query manipulations for data extraction.</li>
+            </ul>
+            <p><strong>Example:</strong> Using <code>UNION SELECT</code> to extract hidden data:</p>
+            <pre>
+            SELECT username, password FROM users WHERE id = 1 
+            UNION SELECT credit_card, cvv FROM payments;
+            </pre>
+        
+            <h3>🚀 Level 3: Blind SQL Injection</h3>
+            <p>This level covers the most dangerous form of SQL Injection:</p>
+            <ul>
+                <li>✔ Time-Based SQL Injection: Extracting data without error messages.</li>
+                <li>✔ Boolean-Based SQL Injection: Exploiting True/False logic in SQL queries.</li>
+                <li>✔ Mitigation Techniques: Preventing SQL Injection using parameterized queries.</li>
+            </ul>
+            <p><strong>Example:</strong> A Time-Based SQL Injection attack:</p>
+            <pre>
+            SELECT * FROM users WHERE username = 'admin' AND IF(1=1, SLEEP(5), 0);
+            -- If the response is delayed, the injection worked!
+            </pre>
+        
+            <h3>🔒 Secure Coding Practices</h3>
+            <p>To prevent SQL Injection, always:</p>
+            <ul>
+                <li>✔ Use <strong>prepared statements</strong> and <strong>parameterized queries</strong>.</li>
+                <li>✔ Avoid dynamic SQL queries that concatenate user input.</li>
+                <li>✔ Implement <strong>input validation</strong> and allow only expected values.</li>
+                <li>✔ Use <strong>principle of least privilege</strong> to limit database access.</li>
+            </ul>
+            <p><strong>Example of Secure Code:</strong> Using a prepared statement in Python:</p>
+            <pre>
+            cursor.execute("SELECT * FROM users WHERE username = ? AND password = ?", (user, password))
+            </pre>
+        </div>
+        
+    <script>
+        let currentLevel = 1;
+
+        function startLevel(level) {
+            if (level !== currentLevel) return;
+            alert('Starting Level ' + level);
+            
+            if (level < 3) {
+                setTimeout(() => {
+                    currentLevel++;
+                    document.getElementById('level' + currentLevel).classList.remove('locked');
+                    document.getElementById('level' + currentLevel).classList.add('unlocked');
+                    document.getElementById('level' + currentLevel).querySelector('button').disabled = false;
+                    
+                    // Update progress bar
+                    let progressPercentage = (currentLevel / 3) * 100;
+                    document.getElementById('progressFill').style.width = progressPercentage + "%";
+                    document.getElementById('progressText').innerText = `Level ${currentLevel}: In Progress`;
+                }, 2000); // Simulating completion after 2s
+            }
+        }
+    </script>
+
+</body>
+</html>
