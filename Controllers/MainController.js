@@ -2,6 +2,7 @@ const path = require('path');
 const phishingSimulation = require("../Models/PhishingSimulation");
 const securityBasicsData = require('../data/securityBasics');
 const cyberPrinciplesData = require('../data/cyberPrinciples');
+const malwareData = require('../data/malware');
 
 exports.LoadSignUp=(req,res)=>{
     res.render('signup');
@@ -186,4 +187,7 @@ exports.LoadSecurityBasics = (req, res) => {
 
 exports.LoadcyberPrinciples = (req, res) => {
   res.render('topics/security-basics', { securityData: cyberPrinciplesData });
+};
+exports.LoadmalwareData = (req, res) => {
+  res.render('topics/security-basics', { securityData: malwareData });
 };
