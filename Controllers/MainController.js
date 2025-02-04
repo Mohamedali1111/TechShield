@@ -3,6 +3,7 @@ const phishingSimulation = require("../Models/PhishingSimulation");
 const securityBasicsData = require('../data/securityBasics');
 const cyberPrinciplesData = require('../data/cyberPrinciples');
 const malwareData = require('../data/malware');
+const SocialEngineeringData = require('../data/SocialEngineering');
 
 exports.LoadSignUp=(req,res)=>{
     res.render('signup');
@@ -190,4 +191,7 @@ exports.LoadcyberPrinciples = (req, res) => {
 };
 exports.LoadmalwareData = (req, res) => {
   res.render('topics/security-basics', { securityData: malwareData });
+};
+exports.LoadSocialEngineeringData = (req, res) => {
+  res.render('topics/security-basics', { securityData: SocialEngineeringData });
 };
