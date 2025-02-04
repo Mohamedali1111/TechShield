@@ -139,7 +139,46 @@ async function UpdateMessageAccuracy(MessageId,accuracy,CurrentSimulation){
 return CurrentSimulation;
 
 }
+
+
+async function getTopScoresByLevel(req) {
+    try {
+        const allLevels = ['easy', 'medium', 'hard'];
+        const userId = req.session.user.id;
+
+        const topScores = await ChatSimulation.aggregate([
+            { $match: { userId: new mongoose.Types.ObjectId(userId) } },
+            { $sort: { totalScore: -1, date: -1 } },
+            {
+                $group: {
+                    _id: "$simulationLevel",
+                    topScore: { $first: "$totalScore" },
+                    date: { $first: "$date" },
+                },
+            },
+            { $project: { _id: 0, simulationLevel: "$_id", topScore: 1, date: 1 } },
+        ]);
+
+        const resultsWithNullLevels = allLevels.map((level) => {
+            const result = topScores.find((score) => score.simulationLevel === level);
+            return result
+                ? { ...result, date: formatDate(result.date) }
+                : { simulationLevel: level, topScore: null, date: null };
+        });
+
+        return { success: true, resultsWithNullLevels };
+    } catch (error) {
+        console.error("Error fetching top scores with formatted date:", error);
+        throw error;
+    }
+}
+
+function formatDate(date) {
+    const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+    return new Intl.DateTimeFormat('en-GB', options).format(date);
+  }
 module.exports={
     GenerateLevel,
     SaveResponse,
+    getTopScoresByLevel
 }

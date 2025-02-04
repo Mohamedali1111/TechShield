@@ -58,17 +58,17 @@
                 <div class="level-card">
                     <h2>Beginner</h2>
                     <p>Simple phishing examples with clear signs. Great for beginners.</p>
-                    <button id="beginner-btn" disabled onclick="window.location.href='/SimulatePhishing/EasyLevel'">Select Beginner</button>
+                    <button id="beginner-btn" disabled onclick="window.location.href='<%=level1%>'">Select Beginner</button>
                 </div>
                 <div class="level-card">
                     <h2>Intermediate</h2>
                     <p>More realistic phishing emails with subtle clues. Suitable for users with some experience.</p>
-                    <button id="intermediate-btn" disabled onclick="window.location.href='/SimulatePhishing/MediumLevel'">Select Intermediate</button>
+                    <button id="intermediate-btn" disabled onclick="window.location.href='<%=level2%>'">Select Intermediate</button>
                 </div>
                 <div class="level-card">
                     <h2>Advanced</h2>
                     <p>Complex phishing scenarios that closely resemble real-world attacks. Ideal for advanced users.</p>
-                    <button id="advanced-btn" disabled onclick="window.location.href='/SimulatePhishing/HardLevel'">Select Advanced</button>
+                    <button id="advanced-btn" disabled onclick="window.location.href='<%=level3%>'">Select Advanced</button>
                 </div>
             </div>
             <input type="hidden" id="topScores" value='<%= JSON.stringify(topScores).replace(/'/g, "&#39;") %>' />

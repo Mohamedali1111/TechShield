@@ -162,6 +162,7 @@ exports.signIn = async (req, res) => {
       user: req.session.user
     });
   } catch (err) {
+    console.log(err.message)
     //handle server errors 
     res.status(500).json({
       message: 'Internal Server error'

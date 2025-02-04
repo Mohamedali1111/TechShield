@@ -33,9 +33,14 @@ router.get('/mailBody', MainController.LoadMailBody);
 
 router.post('/submit', SimulationController.checkSimulationTime,SimulationController.SaveResponse);
 
-router.get('/highScores', async (req, res) => {
+router.get('/highScores/:type', async (req, res) => {
   try {
-    const scoresData = await SimulationController.getTopScoresByLevel(req);
+    const type =req.params.type;
+    if(type!=="chat"&&type!=="mails"){
+      res.redirect("/home");
+      return;
+    }
+    const scoresData =  type==="mails"? await SimulationController.getTopScoresByLevel(req): await ChatController.getTopScoresByLevel(req);
 
     const unlockedLevels = scoresData.resultsWithNullLevels
       .filter(score => score.topScore !== null)
@@ -46,6 +51,11 @@ router.get('/highScores', async (req, res) => {
     res.render('phishing-instructions', {
       topScores: scoresData.resultsWithNullLevels,
       lastUnlockedLevel: lastUnlockedLevel,
+      level1:`${type!=="chat"?"/SimulatePhishing/EasyLevel":"/SimulatePhishing/chats/EasyLevel"}`,
+      level2:`${type!=="chat"?"/SimulatePhishing/MediumLevel":"/SimulatePhishing/chats/MediumLevel"}`,
+      level3:`${type!=="chat"?"/SimulatePhishing/HardLevel":"/SimulatePhishing/chats/HardLevel"}`
+
+
     });
   } catch (error) {
     console.error('Error loading instructions page:', error);
