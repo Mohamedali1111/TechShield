@@ -47,6 +47,8 @@ router.get('/cyberPrincibles', MainController.LoadcyberPrinciples);
 router.get('/malware', MainController.LoadmalwareData);
 router.get('/SocialEngineering', MainController.LoadSocialEngineeringData);
 router.get('/NetworkSecurity', MainController.LoadNetworkSecurityData);
+router.get('/Firewall', MainController.LoadFirewallData);
+router.get('/Ransomware', MainController.LoadRansomwareData);
 
 
 
