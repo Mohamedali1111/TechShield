@@ -4,6 +4,7 @@ const securityBasicsData = require('../data/securityBasics');
 const cyberPrinciplesData = require('../data/cyberPrinciples');
 const malwareData = require('../data/malware');
 const SocialEngineeringData = require('../data/SocialEngineering');
+const NetworkSecurityData = require('../data/NetworkSecurity');
 
 exports.LoadSignUp=(req,res)=>{
     res.render('signup');
@@ -194,4 +195,7 @@ exports.LoadmalwareData = (req, res) => {
 };
 exports.LoadSocialEngineeringData = (req, res) => {
   res.render('topics/security-basics', { securityData: SocialEngineeringData });
+};
+exports.LoadNetworkSecurityData = (req, res) => {
+  res.render('topics/security-basics', { securityData: NetworkSecurityData });
 };
