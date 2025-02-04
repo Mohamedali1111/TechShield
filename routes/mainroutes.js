@@ -49,6 +49,7 @@ router.get('/SocialEngineering', MainController.LoadSocialEngineeringData);
 router.get('/NetworkSecurity', MainController.LoadNetworkSecurityData);
 router.get('/Firewall', MainController.LoadFirewallData);
 router.get('/Ransomware', MainController.LoadRansomwareData);
+router.get('/EthicalHacking', MainController.LoadEthicalHackingData);
 
 
 
