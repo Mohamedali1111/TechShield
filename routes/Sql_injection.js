@@ -24,6 +24,18 @@ router.get('/EasyLevel/signin',EasyLevelController.checkIfSimulation,(req,res)=>
 })
 //--------------------------------------------------- End Routes For EasyLevel ----------------------------------------------
 
+//--------------------------------------- Start Medium Level Routes --------------------------
+
+router.get("/MediumLevel/");//start new simulation 
+router.get("/MeidumLevel/getnews");//search for news 
+router.post("/MediumLevel/submitmail");//politics mails news 
+router.get("/MediumLevel/fifaupdates")//search for fifa match updates 
+router.post("/MeidumLevel/join-entertainment");//join entertainment by email 
+router.get("/MediumLevel/ai-medical-report");//search with in ai medical reports 
+router.post("/MediumLevel/subscribe-daily-news");//subscribe in the daily news 
+
+
+
 router.get("/instructions",MainController.LoadSqlInstructions);
 
 module.exports=router
