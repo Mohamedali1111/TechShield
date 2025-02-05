@@ -28,7 +28,7 @@ router.get('/EasyLevel/signin',EasyLevelController.checkIfSimulation,(req,res)=>
 //--------------------------------------- Start Medium Level Routes --------------------------
 
 router.get("/MediumLevel/",MediumLevelController.createsimulation);//start new simulation 
-router.get("/MeidumLevel/getnews");//search for news 
+router.post("/MediumLevel/getnews",MediumLevelController.GetNews);//search for news 
 router.post("/MediumLevel/submitmail");//politics mails news 
 router.get("/MediumLevel/fifaupdates")//search for fifa match updates 
 router.post("/MeidumLevel/join-entertainment");//join entertainment by email 

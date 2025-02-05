@@ -207,5 +207,7 @@ module.exports={
     Signin,
     CheckSimulationTime,
     checkIfSimulation,
-    DeleteDb
+    DeleteDb,
+    CheckQuerySafety,
+    checkDatabaseExists
 }

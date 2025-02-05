@@ -1,7 +1,8 @@
 const simulationModel=require("../../Models/SqlSimulation");
 const pool =require ("../../Databases/Mysql");
 const EasyLevelController=require ("./EasyLevel")
-const path =require ("path")
+const path =require ("path");
+const { search } = require("../../routes/mainroutes");
 async function createsimulation(req,res){
         try{
         //create the new 
@@ -54,6 +55,11 @@ async function CreateNewDatabase(req){
             date DATE
             
         );
+        CREATE TABLE political_news_subscribers (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            mail VARCHAR(255),
+            
+        );
         CREATE TABLE fifa_news (
             id INT AUTO_INCREMENT PRIMARY KEY,
             title VARCHAR(255),
@@ -80,11 +86,17 @@ async function CreateNewDatabase(req){
             rate INT 
             
         );
+    
         CREATE TABLE DailyNews (
             id INT AUTO_INCREMENT PRIMARY KEY,
             title VARCHAR(255),
             description VARCHAR(255),
             date DATE
+            
+        );
+        CREATE TABLE DailyNewsSubscribers (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            mail VARCHAR(255),
             
         );
      `);
@@ -163,6 +175,48 @@ async function CreateNewDatabase(req){
 
 
 }
+
+async function GetNews(req, res) {
+    //------------This is Not Parameterized SQL Query, So It Is Open to SQL Injection ------------------------
+    const dbName = `user_${req.session.user.id}`;
+
+    try {
+        const db = await pool.getConnection();
+
+        // Extract the user input from the request body
+        const { SearchString } = req.body;
+
+        // Check if the SearchString is safe (this is intentionally bypassed for vulnerability)
+        if (!EasyLevelController.CheckQuerySafety(SearchString)) {
+            res.status(400).json({ message: "The user is trying to perform dangerous actions on the database." });
+            return;
+        }
+
+        // Check if the database exists
+        if (!(await EasyLevelController.checkDatabaseExists(dbName))) {
+            res.status(400).json({ message: "The database for this simulation is not found. Please start a new simulation!" });
+            return;
+        }
+
+        // Switch to the user's database
+        await db.query(`USE \`${dbName}\``);
+
+
+        // Execute the vulnerable query
+        const [rows] = await db.query(`SELECT * FROM global_news WHERE title ='${SearchString}'`);
+
+        // Respond with the data
+        res.status(200).json({ message: "Data fetched successfully", data: rows });
+
+    } catch (error) {
+        // Log the error and respond with a 500 status
+        console.log(`An error occurred in the GetNews function in the Medium Level Controller: ${error.message}`);
+        res.status(500).json({ message: "Internal Server Error" });
+    }
+}
+
+
 module.exports={
-    createsimulation
+    createsimulation,
+    GetNews
 }
