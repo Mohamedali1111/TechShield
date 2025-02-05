@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Badges & Competitions Management</title>
+    <link rel="stylesheet" href="/css/Badges&comptitions.css">
+    <style>
+
+    </style>
+</head>
+<body>
+    <div class="container">
+            <%- include('../partials/adminSidebar') %>
+            <div class="container1">
+        <h1 id="module-title">Badges & Competitions Management</h1>
+        <div class="header-buttons">
+            <button class="header-button active" onclick="showSection('competitions')">Competitions</button>
+            <button class="header-button" onclick="showSection('badges')">Badges</button>
+        </div>
+        <div id="competitions" class="section active">
+            <h2>Competitions</h2>
+            <div class="filter-section">
+                <label for="competitionCategory">Filter by Category:</label>
+                <select id="competitionCategory" onchange="filterCompetitions()">
+                    <option value="all">All Categories</option>
+                    <option value="Cybersecurity">Cybersecurity</option>
+                    <option value="Coding">Coding</option>
+                    <option value="Bug Bounty">Bug Bounty</option>
+                </select>
+            </div>
+            <div class="add-btn-container">
+                <button class="btn btn-add add-competition-btn" onclick="addCompetition()">➕ Add New Competition</button>
+            </div>
+            <div class="competitions-container" id="competitionsContainer">
+            </div>
+        </div>
+        <div id="badges" class="section">
+            <h2>Badges</h2>
+            <div class="filter-section">
+                <label for="badgeCategory">Filter by Category:</label>
+                <select id="badgeCategory" onchange="filterBadges()">
+                    <option value="all">All Categories</option>
+                    <option value="Cybersecurity">Cybersecurity</option>
+                    <option value="Phishing Awareness">Phishing Awareness</option>
+                    <option value="Security Mastery">Security Mastery</option>
+                </select>
+            </div>
+            <div class="add-btn-container">
+                <button class="btn btn-add add-badge-btn" onclick="addBadge()">➕ Add New Badge</button>
+            </div>
+            <div class="badges-container" id="badgesContainer">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let badges = [
+            { 
+                name: "Cyber Champion", 
+                description: "Completed 10 challenges", 
+                category: "Cybersecurity", 
+                progress: 100, 
+                earnedBy: 250, 
+                image: "https://cdn-icons-png.flaticon.com/512/847/847969.png" 
+            },
+            { 
+                name: "Quick Thinker", 
+                description: "Identified phishing in under 10s", 
+                category: "Phishing Awareness", 
+                progress: 60, 
+                earnedBy: 180, 
+                image: "https://cdn-icons-png.flaticon.com/512/847/847969.png" 
+            },
+            { 
+                name: "Shield Expert", 
+                description: "Scored 90% in security quizzes", 
+                category: "Security Mastery", 
+                progress: 30, 
+                earnedBy: 120, 
+                image: "https://cdn-icons-png.flaticon.com/512/847/847969.png" 
+            },
+            { 
+                name: "Shield Expert", 
+                description: "Scored 90% in security quizzes", 
+                category: "Security Mastery", 
+                progress: 30, 
+                earnedBy: 120, 
+                image: "https://cdn-icons-png.flaticon.com/512/847/847969.png" 
+            },
+            
+            { 
+                name: "Quick Thinker", 
+                description: "Identified phishing in under 10s", 
+                category: "Phishing Awareness", 
+                progress: 60, 
+                earnedBy: 180, 
+                image: "https://cdn-icons-png.flaticon.com/512/847/847969.png" 
+            }
+        ];
+
+        let competitions = [
+            { name: "Cyber Defense Challenge", date: "15 Dec 2024", participants: 150, image: "https://cdn-icons-png.flaticon.com/512/847/847969.png" },
+            { name: "Cyber Defense Challenge", date: "15 Dec 2024", participants: 150, image: "https://cdn-icons-png.flaticon.com/512/847/847969.png" },
+            { name: "Secure Coding Sprint", date: "10 Jan 2025", participants: 200, image: "https://cdn-icons-png.flaticon.com/512/847/847969.png" },
+            { name: "Bug Bounty Blitz", date: "25 Feb 2025", participants: 300, image: "https://cdn-icons-png.flaticon.com/512/847/847969.png" }
+        ];
+
+        function loadBadges() {
+            const container = document.getElementById("badgesContainer");
+            container.innerHTML = "";
+            badges.forEach((badge, index) => {
+                container.innerHTML += `
+                    <div class="badge-card">
+                        <img src="${badge.image}" alt="Badge Image">
+                        <h3>${badge.name}</h3>
+                        <p><strong>Category:</strong> ${badge.category}</p>
+                        <p>${badge.description}</p>
+                        <p><strong>Earned by:</strong> ${badge.earnedBy} users</p>
+                        <div class="progress-bar"><div class="progress-fill" style="width: ${badge.progress}%"></div></div>
+                        <div class="action-buttons"> <!-- 🔹 Added Flexbox Wrapper -->
+                            <button class="btn btn-edit" onclick="editBadge(${index})">✏️ Edit</button>
+                            <button class="btn btn-delete" onclick="deleteBadge(${index})">🗑️ Delete</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function loadCompetitions() {
+            const container = document.getElementById("competitionsContainer");
+            container.innerHTML = "";
+            competitions.forEach((comp, index) => {
+                container.innerHTML += `
+                    <div class="competition-card">
+                        <img src="${comp.image}" alt="Competition Image">
+                        <h3>${comp.name}</h3>
+                        <p>Start Date: ${comp.date}</p>
+                        <p>Participants: ${comp.participants}+</p>
+                        <div class="action-buttons"> <!-- 🔹 Added Flexbox Wrapper -->
+                            <button class="btn btn-edit" onclick="editCompetition(${index})">✏️ Edit</button>
+                            <button class="btn btn-delete" onclick="deleteCompetition(${index})">🗑️ Delete</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            document.querySelectorAll('.header-button').forEach(button => {
+                button.classList.remove('active');
+            });
+
+            document.getElementById(sectionId).classList.add('active');
+
+            document.querySelector(`.header-button[onclick="showSection('${sectionId}')"]`).classList.add('active');
+        }
+
+        loadBadges();
+        loadCompetitions();
+    </script>
+</body>
+</html>

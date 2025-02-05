@@ -80,6 +80,10 @@ exports.LoadManagement=(req,res)=>{
   res.render('dashboard/ModuleManagement');
 }
 
+exports.LoadBadges=(req,res)=>{
+  res.render('dashboard/Badges&competitions');
+}
+
 exports.LoadSqlInstructions=(req,res)=>{
   res.render("SQLinstructions");
 }
