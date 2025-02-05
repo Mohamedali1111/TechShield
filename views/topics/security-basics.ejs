@@ -210,6 +210,25 @@ body {
         width: 100%;
     }
 }
+.done-button-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .done-button {
+      background-color: #00c7a9;
+      color: #01272e;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1.2em;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .done-button:hover {
+      background-color: #009b88;
+    }
 
 </style>
 <body>
@@ -271,6 +290,9 @@ body {
         </section>
       <% }); %>
       
+      <div class="done-button-container">
+        <button class="done-button" onclick="window.location.href='/learning-hub'">Done</button>
+      </div>
       
     </main>
   </div>
