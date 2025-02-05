@@ -69,15 +69,15 @@ exports.LoadAbout=(req,res)=>{
 }
 
 exports.LoadDashboard=(req,res)=>{
-  res.render('dashboard');
+  res.render('dashboard/dashboard');
 }
 
 exports.LoadModules=(req,res)=>{
-  res.render('trainingModules');
+  res.render('dashboard/trainingModules');
 }
 
 exports.LoadManagement=(req,res)=>{
-  res.render('ModuleManagement');
+  res.render('dashboard/ModuleManagement');
 }
 
 exports.LoadSqlInstructions=(req,res)=>{
