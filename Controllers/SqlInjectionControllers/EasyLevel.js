@@ -206,5 +206,6 @@ module.exports={
     PushSignupData,
     Signin,
     CheckSimulationTime,
-    checkIfSimulation
+    checkIfSimulation,
+    DeleteDb
 }

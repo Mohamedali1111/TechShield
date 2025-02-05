@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const EasyLevelController=require("../Controllers/SqlInjectionControllers/EasyLevel")
 const AuthenticationController = require ("../Controllers/AuthenticationControllers/AuthController")
+const MediumLevelController= require ("../Controllers/SqlInjectionControllers/MediumLevel")
 const MainController =require("../Controllers/MainController")
 const path =require("path")
 
@@ -26,7 +27,7 @@ router.get('/EasyLevel/signin',EasyLevelController.checkIfSimulation,(req,res)=>
 
 //--------------------------------------- Start Medium Level Routes --------------------------
 
-router.get("/MediumLevel/");//start new simulation 
+router.get("/MediumLevel/",MediumLevelController.createsimulation);//start new simulation 
 router.get("/MeidumLevel/getnews");//search for news 
 router.post("/MediumLevel/submitmail");//politics mails news 
 router.get("/MediumLevel/fifaupdates")//search for fifa match updates 
