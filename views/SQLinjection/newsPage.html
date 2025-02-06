@@ -8,7 +8,7 @@
 </head>
 <style>
     /* 🌐 General Styling */
-body {
+    body {
     font-family: 'Nunito', sans-serif;
     background: linear-gradient(135deg, #021B2D, #06283D);
     color: #e1e8ed;
@@ -459,7 +459,7 @@ nav {
     font-size: 1rem;
 }
 
-
+/* 🔘 Input Fields */
 .name-input {
     width: 80%;
     padding: 10px;
@@ -471,7 +471,7 @@ nav {
     font-size: 1rem;
 }
 
-
+/* ➕ Add Another Button */
 .add-btn {
     padding: 8px 12px;
     background: #00c7a9;
@@ -492,7 +492,7 @@ nav {
     transform: scale(1.05);
 }
 
-
+/* 🗑️ Delete Button */
 .delete-btn {
     padding: 6px 10px;
     background: #ff4d4d;
@@ -510,6 +510,7 @@ nav {
     transform: scale(1.05);
 }
 
+/* ❌ Close Button */
 .close-btn {
     display: block;
     margin: 15px auto;
@@ -529,7 +530,7 @@ nav {
     transform: scale(1.05);
 }
 
-
+/* ✅ Submit Button */
 .submit-btn {
     padding: 10px 15px;
     background: #41f1b6;
@@ -568,17 +569,18 @@ nav {
 
 
 
-
-/* 📜 Modal Content Alignment */
+/* 📜 Modal Content Styling */
 .modal-content {
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: 20px;
+    max-height: 80vh; /* Prevents overflow */
+    overflow-y: auto; /* Enables scrolling when needed */
 }
 
-/* 🔲 Input Field & Delete Button Alignment */
+/* 🔲 Input Field & Delete Button Styling */
 .name-list {
     width: 100%;
     display: flex;
@@ -587,6 +589,7 @@ nav {
     gap: 12px;
 }
 
+/* Input container for text field and delete button */
 .name-input-container {
     display: flex;
     align-items: center;
@@ -648,9 +651,9 @@ nav {
     align-items: center;
     gap: 8px;
     font-weight: bold;
-    margin-top: 15px;
     width: 80%;
     justify-content: center;
+    margin-bottom: 15px; /* Adds space before submit/cancel buttons */
 }
 
 .add-btn:hover {
@@ -662,12 +665,11 @@ nav {
 /* 📜 Submit & Cancel Buttons Alignment */
 .modal-buttons {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     gap: 10px;
     width: 80%;
-    margin-top: 15px;
+    margin-top: 10px;
 }
-
 
 
 </style>
@@ -762,10 +764,12 @@ nav {
 
         <button class="add-btn" onclick="addNameInput()">➕ Add Another</button>
 
-     
-            <button class="submit-btn">Submit</button>
-            <button class="close-btn">Cancel</button>
-    </div>
+       <!-- ✅ Submit Button -->
+       <button class="submit-btn" onclick="submitNames()">✅ Submit</button>
+
+       <!-- ❌ Close Button -->
+       <button class="close-btn" onclick="closeEndSimulationPopup()">Cancel</button>
+   </div>
 </div>
 
 <script>
