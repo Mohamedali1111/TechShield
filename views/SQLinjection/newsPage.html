@@ -678,7 +678,7 @@ nav {
     <!-- 📰 Navigation Bar -->
     <nav>
         <div class="logo">🌍 Global News Hub</div>
-        <input type="text" class="search-bar" placeholder="Search latest news...">
+        <input type="text" id="latest_news_input" class="search-bar" placeholder="Search latest news...">
         <button class="search-btn">🔍</button>
     </nav>
 
@@ -803,6 +803,8 @@ function showHintPopup() {
     document.getElementById("hintModal").style.display = "block";
 }
 
+
+
 // ❌ Close Hint Popup
 function closeHintPopup() {
     document.getElementById("hintModal").style.display = "none";
@@ -876,5 +878,6 @@ function closeEndSimulationPopup() {
 
 
 </script>
+<script src="/js/Level2sql.js"></script>
 </body>
 </html>
