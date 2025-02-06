@@ -407,6 +407,269 @@ nav {
     color: #41f1b6;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 📜 Popup Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 40%;
+    background: rgba(0, 20, 30, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 12px 25px rgba(0, 255, 255, 0.2);
+    padding: 20px;
+    text-align: center;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+/* 📜 Modal Content */
+.modal-content {
+    padding: 15px;
+    color: #00c7a9;
+    font-size: 1rem;
+}
+
+
+.name-input {
+    width: 80%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #00c7a9;
+    background: rgba(0, 255, 255, 0.1);
+    color: white;
+    font-size: 1rem;
+}
+
+
+.add-btn {
+    padding: 8px 12px;
+    background: #00c7a9;
+    color: #01272e;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.add-btn:hover {
+    background: #00e6b1;
+    transform: scale(1.05);
+}
+
+
+.delete-btn {
+    padding: 6px 10px;
+    background: #ff4d4d;
+    color: white;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    margin-left: 5px;
+}
+
+.delete-btn:hover {
+    background: #cc0000;
+    transform: scale(1.05);
+}
+
+.close-btn {
+    display: block;
+    margin: 15px auto;
+    padding: 10px 20px;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+}
+
+.close-btn:hover {
+    background: #cc0000;
+    transform: scale(1.05);
+}
+
+
+.submit-btn {
+    padding: 10px 15px;
+    background: #41f1b6;
+    color: #01272e;
+    border-radius: 6px;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    margin-top: 15px;
+}
+
+.submit-btn:hover {
+    background: #00e6b1;
+    transform: scale(1.05);
+}
+
+/* 📜 Flexbox for Input Fields */
+.name-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 📜 Modal Content Alignment */
+.modal-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* 🔲 Input Field & Delete Button Alignment */
+.name-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.name-input-container {
+    display: flex;
+    align-items: center;
+    width: 80%;
+    position: relative;
+}
+
+.name-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #00c7a9;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.name-input:focus {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #41f1b6;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+}
+
+/* 🗑️ Delete Button */
+.delete-btn {
+    position: absolute;
+    right: -45px;
+    padding: 10px;
+    background: #ff4d4d;
+    color: white;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-btn:hover {
+    background: #cc0000;
+    transform: scale(1.1);
+}
+
+/* ➕ Add Another Button */
+.add-btn {
+    padding: 12px 18px;
+    background: #00c7a9;
+    color: #01272e;
+    border-radius: 6px;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    margin-top: 15px;
+    width: 80%;
+    justify-content: center;
+}
+
+.add-btn:hover {
+    background: #00e6b1;
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
+}
+
+/* 📜 Submit & Cancel Buttons Alignment */
+.modal-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    width: 80%;
+    margin-top: 15px;
+}
+
+
+
 </style>
 <body>
 
@@ -463,12 +726,11 @@ nav {
         <input type="email" placeholder="Enter your email">
         <button class="btn">Subscribe</button>
     </section>
-<!-- ⏳ Timer & Buttons Container -->
+
 <div class="simulation-controls">
     <!-- 💡 Show Hint Button -->
     <button class="sim-btn hint-btn" onclick="showHintPopup()">💡 Show Hint</button>
 
-    <!-- 🛑 End Simulation Button -->
     <button class="sim-btn end-sim-btn" onclick="showEndSimulationPopup()">🛑 End Simulation</button>
 
     <!-- ⏳ Timer Box -->
@@ -477,7 +739,6 @@ nav {
     </div>
 </div>
 
-<!-- 💡 Hint Modal -->
 <div class="modal" id="hintModal">
     <div class="modal-content">
         <h3>Hint:</h3>
@@ -486,13 +747,24 @@ nav {
     </div>
 </div>
 
-<!-- 🛑 End Simulation Modal -->
+
 <div class="modal" id="endSimModal">
     <div class="modal-content">
         <h3>Are you sure you want to end the simulation?</h3>
-        <p>This will take you back to the instructions page.</p>
-        <button class="close-btn" onclick="closeEndSimulationPopup()">Cancel</button>
-        <button class="end-sim-btn" onclick="window.location.href='/sqlsimulation/instructions'">Confirm</button>
+        <p>Enter the names of participants before submitting.</p>
+
+        <div class="name-list" id="nameList">
+            <div class="name-input-container">
+                <input type="text" class="name-input" placeholder="Enter name" />
+                <button class="delete-btn" onclick="removeNameInput(this)">🗑️</button>
+            </div>
+        </div>
+
+        <button class="add-btn" onclick="addNameInput()">➕ Add Another</button>
+
+     
+            <button class="submit-btn">Submit</button>
+            <button class="close-btn">Cancel</button>
     </div>
 </div>
 
@@ -528,6 +800,61 @@ function closeHintPopup() {
     document.getElementById("hintModal").style.display = "none";
 }
 
+// Function to add a new name input field
+function addNameInput() {
+    const nameList = document.getElementById("nameList");
+    
+    // Create a container for the input and delete button
+    const div = document.createElement("div");
+    div.classList.add("name-input-container");
+
+    // Create input field
+    const input = document.createElement("input");
+    input.type = "text";
+    input.classList.add("name-input");
+    input.placeholder = "Enter name";
+
+    // Create delete button
+    const deleteBtn = document.createElement("button");
+    deleteBtn.classList.add("delete-btn");
+    deleteBtn.innerHTML = "🗑️";
+    deleteBtn.onclick = function () {
+        removeNameInput(deleteBtn);
+    };
+
+    // Append input and delete button to the container
+    div.appendChild(input);
+    div.appendChild(deleteBtn);
+    
+    // Append to the list
+    nameList.appendChild(div);
+}
+
+// Function to remove a name input field
+function removeNameInput(button) {
+    button.parentElement.remove();
+}
+
+// Function to handle submit (You can modify this for backend integration)
+function submitNames() {
+    const nameInputs = document.querySelectorAll(".name-input");
+    let names = [];
+    
+    nameInputs.forEach(input => {
+        if (input.value.trim() !== "") {
+            names.push(input.value.trim());
+        }
+    });
+
+    if (names.length === 0) {
+        alert("Please enter at least one name.");
+        return;
+    }
+
+    alert("Submitted Names: " + names.join(", "));
+    closeEndSimulationPopup(); // Close modal after submission
+}
+
 // 🛑 Show End Simulation Popup
 function showEndSimulationPopup() {
     document.getElementById("endSimModal").style.display = "block";
@@ -537,6 +864,7 @@ function showEndSimulationPopup() {
 function closeEndSimulationPopup() {
     document.getElementById("endSimModal").style.display = "none";
 }
+
 
 
 </script>
