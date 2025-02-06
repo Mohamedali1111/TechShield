@@ -5,11 +5,16 @@ const path =require ("path");
 const { search } = require("../../routes/mainroutes");
 async function createsimulation(req,res){
         try{
+            const result =await checkLatestSimulations(req);
         //create the new 
         //create the new object with the data 
-        const Simulation =new simulationModel({userId:req.session.user.id,date:Date.now(),duration:1800,flag:null,level:"medium"});
-        await Simulation.save();
-        //create the database 
+
+        const Simulation =!result?new simulationModel({userId:req.session.user.id,date:Date.now(),duration:1800,flag:null,level:"medium"}):result;
+        if(!result){
+            await Simulation.save();
+        }
+       
+        //create the database  
         await CreateNewDatabase(req);
         //save the current simulation id in the session 
         req.session.SqlSimulation={
@@ -57,7 +62,7 @@ async function CreateNewDatabase(req){
         );
         CREATE TABLE political_news_subscribers (
             id INT AUTO_INCREMENT PRIMARY KEY,
-            mail VARCHAR(255),
+            mail VARCHAR(255)
             
         );
         CREATE TABLE fifa_news (
@@ -96,7 +101,7 @@ async function CreateNewDatabase(req){
         );
         CREATE TABLE DailyNewsSubscribers (
             id INT AUTO_INCREMENT PRIMARY KEY,
-            mail VARCHAR(255),
+            mail VARCHAR(255)
             
         );
      `);
@@ -213,6 +218,18 @@ async function GetNews(req, res) {
         console.log(`An error occurred in the GetNews function in the Medium Level Controller: ${error.message}`);
         res.status(500).json({ message: "Internal Server Error" });
     }
+}
+
+async function checkLatestSimulations(req){
+    const thirtyMinutesAgo = new Date(Date.now() - 30 * 60 * 1000);
+
+    const result = await simulationModel.findOne({
+        userId:req.session.user.id,
+        date: { $gte: thirtyMinutesAgo } ,
+        level:"medium"
+    });
+    
+  return result;
 }
 
 

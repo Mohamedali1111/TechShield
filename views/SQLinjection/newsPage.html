@@ -743,8 +743,8 @@ nav {
 
 <div class="modal" id="hintModal">
     <div class="modal-content">
-        <h3>Hint:</h3>
-        <p>Consider SQL injection techniques like using <code>' OR '1'='1</code> in input fields.</p>
+        <h3 id="Modal_Title">Hint:</h3>
+        <p id ="Modal_Body"></p>
         <button class="close-btn" onclick="closeHintPopup()">Close</button>
     </div>
 </div>
@@ -796,6 +796,10 @@ updateTimer();
 
 // 💡 Show Hint Popup
 function showHintPopup() {
+    document.getElementById("Modal_Title").innerHTML="Hint : ";
+    document.getElementById("Modal_Body").innerHTML=`Latest News Search retrieves all columns <b>(*)</b> from the targeted table where the title exactly matches the given SearchString. 
+    <br><br>If no rows match the provided title, the result will be empty. <br><br>
+    ** Note that this query performs an exact match, meaning it is case-sensitive and will not return partial matches.`;
     document.getElementById("hintModal").style.display = "block";
 }
 
