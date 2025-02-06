@@ -4,14 +4,23 @@ body {
     color: white;
     font-family: 'Nunito', sans-serif;
     text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 /* 📌 Main Container */
+.container {
+    display: flex;
+    flex: 1;
+}
+
 .container1 {
-    width: 90%;
+    width: 100%;
     max-width: 1100px;
     margin: 40px auto;
     padding: 20px;
+    flex-grow: 1;
 }
 
 /* 🎯 Page Title */
@@ -58,6 +67,7 @@ h1 {
     padding: 25px;
     border-radius: 12px;
     box-shadow: 0 5px 12px rgba(0, 255, 255, 0.2);
+    min-height: 60vh; /* Ensure sections take up more vertical space */
 }
 
 .section.active {
@@ -220,3 +230,5 @@ h1 {
 .modal-close:hover {
     background: #e60000;
 }
+
+

@@ -6,71 +6,67 @@
     <title>Manage Users & Organizations</title>
     <link rel="stylesheet" href="/css/manageusers.css">
 </head>
-
-<style>
-
-</style>
-
 <body>
     <div class="container">
         <%- include('../partials/adminSidebar') %>
         <div class="container1">
-        <h1>👥 Manage Users & Organizations</h1>
+            <h1 id="module-title">👥 Manage Users & Organizations</h1>
 
-        <!-- 🏆 Toggle Buttons -->
-        <div class="toggle-header">
-            <button class="toggle-btn active" onclick="showSection('users')">Users</button>
-            <button class="toggle-btn" onclick="showSection('organizations')">Organizations</button>
-        </div>
-
-        <!-- 👥 Users Section -->
-        <div id="users" class="section active">
-            <div class="user-controls">
-                <input type="text" id="searchUser" placeholder="🔍 Search User by Name or Email">
-                <select id="levelFilter">
-                    <option value="all">All Levels</option>
-                    <option value="Level 1">Level 1 - Introduction</option>
-                    <option value="Level 2">Level 2 - Advanced Attacks</option>
-                    <option value="Level 3">Level 3 - Expert Defense</option>
-                </select>
+            <!-- 🏆 Toggle Buttons -->
+            <div class="toggle-header">
+                <button class="toggle-btn active" onclick="showSection('users')">Users</button>
+                <button class="toggle-btn" onclick="showSection('organizations')">Organizations</button>
             </div>
 
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>User</th>
-                        <th>Email</th>
-                        <th>Level</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="userList"></tbody>
-            </table>
-        </div>
+            <!-- 👥 Users Section -->
+            <div id="users" class="section active">
+                <div class="user-controls">
+                    <input type="text" id="searchUser" placeholder="🔍 Search User by Name or Email">
+                    <select id="levelFilter">
+                        <option value="all">All Levels</option>
+                        <option value="Level 1">Level 1 - Introduction</option>
+                        <option value="Level 2">Level 2 - Advanced Attacks</option>
+                        <option value="Level 3">Level 3 - Expert Defense</option>
+                    </select>
+                </div>
 
-        <!-- 🏢 Organizations Section -->
-        <div id="organizations" class="section">
-            <div class="org-controls">
-                <input type="text" id="searchOrg" placeholder="🔍 Search Organization by Name or Industry">
-                <select id="industryFilter">
-                    <option value="all">All Industries</option>
-                    <option value="Cybersecurity">Cybersecurity</option>
-                    <option value="Data Security">Data Security</option>
-                    <option value="Software Development">Software Development</option>
-                </select>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Email</th>
+                            <th>Level</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userList"></tbody>
+                </table>
             </div>
 
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>Organization</th>
-                        <th>Industry</th>
-                        <th>Size</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="orgList"></tbody>
-            </table>
+            <!-- 🏢 Organizations Section -->
+            <div id="organizations" class="section">
+                <div class="org-controls">
+                    <input type="text" id="searchOrg" placeholder="🔍 Search Organization by Name or Industry">
+                    <select id="industryFilter">
+                        <option value="all">All Industries</option>
+                        <option value="Cybersecurity">Cybersecurity</option>
+                        <option value="Data Security">Data Security</option>
+                        <option value="Software Development">Software Development</option>
+                    </select>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Organization</th>
+                            <th>Industry</th>
+                            <th>Size</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orgList"></tbody>
+                </table>
+            </div>
         </div>
     </div>
 
