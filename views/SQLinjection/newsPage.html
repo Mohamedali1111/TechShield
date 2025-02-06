@@ -701,8 +701,8 @@ nav {
         <div class="news-card">
             <h2>⚽ Sports: FIFA World Cup 2026 Updates</h2>
             <p>Exciting new changes for the next football championship...</p>
-            <input type="text" placeholder="Enter phone for notifications">
-            <button class="btn">View Match Details</button>
+            <input type="text" placeholder="Enter Title For Search " id="fifa_title">
+            <button class="btn" onclick="SearchFifaMatches()">View Match Details</button>
         </div>
 
         <div class="news-card">
@@ -744,7 +744,7 @@ nav {
 <div class="modal" id="hintModal">
     <div class="modal-content">
         <h3 id="Modal_Title">Hint:</h3>
-        <p id ="Modal_Body"></p>
+        <p id ="Modal_Body" style="padding: 20px;"></p>
         <button class="close-btn" onclick="closeHintPopup()">Close</button>
     </div>
 </div>

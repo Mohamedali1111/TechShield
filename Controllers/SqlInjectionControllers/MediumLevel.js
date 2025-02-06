@@ -247,15 +247,37 @@ async function submitPoliticsMail(req,res){
         );
         res.status(200).json({message:"user inserted successfully ",data:result});
     }catch(error ){
-        console.log(`An Erro happened in function submitPoliticsMail in SqlMediumLevel Controller : ${error.message} `);
+        console.log(`An Error happened in function submitPoliticsMail in SqlMediumLevel Controller : ${error.message} `);
         res.status(500).json({message:"Internal Sever Error "});
     }
    
 }
 
+async function SearchFifaMatches(req,res){
+    try{ 
+        const db = await pool.getConnection();
+        
+        const dbName = `user_${req.session.user.id}`;
+      
+        const title=req.query.title;
+      
+        await db.query(`USE \`${dbName}\``);
+        const result = await db.query(
+            'SELECT * FROM fifa_news WHERE title LIKE ?',
+            [`%${title}%`]  
+        );
+        console.log(result)
+        
+        res.status(200).json({message:"Data Fetched successfully ",data:result});
+    }catch(error ){
+        console.log(`An Error happened in function SearchFifaMatches in SqlMediumLevel Controller : ${error.message} `);
+        res.status(500).json({message:"Internal Sever Error "});
+    }
+}
 
 module.exports={
     createsimulation,
     GetNews,
-    submitPoliticsMail
+    submitPoliticsMail,
+    SearchFifaMatches
 }

@@ -36,13 +36,25 @@ async function submitPoliticalMail(){
     });
 const obj=await result.json();
 showResponsePopup(obj);
+ 
 
+} 
 
+async function SearchFifaMatches(){
+    const title =document.getElementById("fifa_title").value;
+
+    const result=await fetch(`/sqlsimulation/MediumLevel/fifaupdates?title=${title}`,{
+        method:"get"
+    });
+const obj=await result.json();
+showResponsePopup(obj);
 }
 
+
  async function showResponsePopup(response) {
+    console.log(response)
    
     document.getElementById("Modal_Title").innerHTML="Server Response : ";
-    document.getElementById("Modal_Body").innerHTML=` Message : ${response.message} <br><br> Data :  ${response.data.length>0?JSON.stringify(response.data):"Empty"} `;
+    document.getElementById("Modal_Body").innerHTML=` Message : ${response.message} <br><br> Data :  ${response.data.length>0?JSON.stringify(response.data[0]):"Empty"} `;
     document.getElementById("hintModal").style.display = "block";
 }
