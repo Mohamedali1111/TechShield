@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const EasyLevelController=require("../Controllers/SqlInjectionControllers/EasyLevel")
 const AuthenticationController = require ("../Controllers/AuthenticationControllers/AuthController")
+const MediumLevelController= require ("../Controllers/SqlInjectionControllers/MediumLevel")
 const MainController =require("../Controllers/MainController")
 const path =require("path")
 
@@ -23,6 +24,18 @@ router.get('/EasyLevel/signin',EasyLevelController.checkIfSimulation,(req,res)=>
     res.sendFile(path.join(__dirname, '../views/SQLinjection', 'loginPage.html'));
 })
 //--------------------------------------------------- End Routes For EasyLevel ----------------------------------------------
+
+//--------------------------------------- Start Medium Level Routes --------------------------
+
+router.get("/MediumLevel/",MediumLevelController.createsimulation);//start new simulation 
+router.post("/MediumLevel/getnews",MediumLevelController.GetNews);//search for news 
+router.post("/MediumLevel/submitmail");//politics mails news 
+router.get("/MediumLevel/fifaupdates")//search for fifa match updates 
+router.post("/MeidumLevel/join-entertainment");//join entertainment by email 
+router.get("/MediumLevel/ai-medical-report");//search with in ai medical reports 
+router.post("/MediumLevel/subscribe-daily-news");//subscribe in the daily news 
+
+
 
 router.get("/instructions",MainController.LoadSqlInstructions);
 
