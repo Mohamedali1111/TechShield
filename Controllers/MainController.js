@@ -84,6 +84,9 @@ exports.LoadBadges=(req,res)=>{
   res.render('dashboard/Badges&competitions');
 }
 
+exports.LoadUsers=(req,res)=>{
+  res.render('dashboard/manageUsers');
+}
 exports.LoadSqlInstructions=(req,res)=>{
   res.render("SQLinstructions");
 }
