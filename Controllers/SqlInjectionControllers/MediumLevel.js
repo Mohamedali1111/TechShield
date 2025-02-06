@@ -104,6 +104,8 @@ async function CreateNewDatabase(req){
             mail VARCHAR(255)
             
         );
+
+
      `);
 
            // Insert into global_news
@@ -231,9 +233,29 @@ async function checkLatestSimulations(req){
     
   return result;
 }
+async function submitPoliticsMail(req,res){
+    //-------This is parametrized query which is safe --------------//
+    try{ 
+        const db = await pool.getConnection();
+        
+        const dbName = `user_${req.session.user.id}`;
+        const {mail}=req.body;
+        await db.query(`USE \`${dbName}\``);
+        const result = await db.query(
+            'INSERT INTO political_news_subscribers (mail) VALUES (?)',
+            [mail]  
+        );
+        res.status(200).json({message:"user inserted successfully ",data:result});
+    }catch(error ){
+        console.log(`An Erro happened in function submitPoliticsMail in SqlMediumLevel Controller : ${error.message} `);
+        res.status(500).json({message:"Internal Sever Error "});
+    }
+   
+}
 
 
 module.exports={
     createsimulation,
-    GetNews
+    GetNews,
+    submitPoliticsMail
 }

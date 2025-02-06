@@ -21,6 +21,22 @@ const obj=await result.json();
     //display the response 
     showResponsePopup(obj);
    
+}
+
+
+
+async function submitPoliticalMail(){
+    const mail =document.getElementById("politics_mail").value;
+    const result=await fetch("/sqlsimulation/MediumLevel/submitmail",{
+        method:"post",
+        body:JSON.stringify({mail:mail}),
+        headers: {
+            "Content-Type": "application/json"  // Important: Tells server it's JSON
+        }
+    });
+const obj=await result.json();
+showResponsePopup(obj);
+
 
 }
 
