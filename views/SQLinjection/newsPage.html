@@ -229,6 +229,184 @@ nav {
     box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+/* 🔄 Timer & Buttons Container */
+.simulation-controls {
+    position: absolute;
+    top: 15px; /* Adjust for perfect alignment */
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Adds spacing between buttons */
+}
+
+/* ⏳ Timer Box - Styled for a Clean UI */
+.timer-container {
+    background: rgba(0, 255, 255, 0.15);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #00c7a9;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+    border: 1px solid #00c7a9;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 140px;
+}
+
+/* 🕰️ Timer Icon */
+.timer-container::before {
+    content: "⏳"; /* Clock emoji for visual effect */
+    font-size: 1.2rem;
+}
+
+/* ⏱️ Timer Text */
+#timer {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #41f1b6;
+}
+
+/* 🚀 Simulation Buttons */
+.sim-btn {
+    padding: 10px 15px;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* 💡 Show Hint Button */
+.hint-btn {
+    background: #00c7a9;
+    color: #01272e;
+    border: 2px solid #00e6b1;
+}
+
+.hint-btn:hover {
+    background: #00e6b1;
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
+}
+
+/* 🛑 End Simulation Button */
+.end-sim-btn {
+    background: #ff4d4d;
+    color: white;
+    border: 2px solid #ff6b6b;
+}
+
+.end-sim-btn:hover {
+    background: #ff6b6b;
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(255, 0, 0, 0.3);
+}
+
+/* 📜 Popup Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 50%;
+    background: rgba(0, 20, 30, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 12px 25px rgba(0, 255, 255, 0.2);
+    padding: 20px;
+    text-align: center;
+}
+
+/* 📜 Modal Content */
+.modal-content {
+    padding: 15px;
+    color: #00c7a9;
+    font-size: 1rem;
+}
+
+/* ❌ Close Button */
+.close-btn {
+    display: block;
+    margin: 15px auto;
+    padding: 10px 20px;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+}
+
+.close-btn:hover {
+    background: #cc0000;
+    transform: scale(1.05);
+}
+
+/* 🔄 Timer & Buttons Container */
+.simulation-controls {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Spacing between buttons */
+}
+
+/* ⏳ Timer Box - Positioned at Bottom Right */
+.timer-container {
+    position: fixed;
+    bottom: 20px;  /* Moves it to bottom */
+    right: 20px;  /* Moves it to right */
+    background: rgba(0, 255, 255, 0.2);
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #00c7a9;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+    border: 2px solid #00c7a9;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 140px;
+    z-index: 999; /* Keeps it above other elements */
+    transition: all 0.3s ease-in-out;
+}
+
+/* 🕰️ Timer Icon */
+.timer-container::before {
+    content: "⏳";
+    font-size: 1.2rem;
+}
+
+/* ⏱️ Timer Text */
+#timer {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #41f1b6;
+}
+
 </style>
 <body>
 
@@ -285,6 +463,82 @@ nav {
         <input type="email" placeholder="Enter your email">
         <button class="btn">Subscribe</button>
     </section>
+<!-- ⏳ Timer & Buttons Container -->
+<div class="simulation-controls">
+    <!-- 💡 Show Hint Button -->
+    <button class="sim-btn hint-btn" onclick="showHintPopup()">💡 Show Hint</button>
 
+    <!-- 🛑 End Simulation Button -->
+    <button class="sim-btn end-sim-btn" onclick="showEndSimulationPopup()">🛑 End Simulation</button>
+
+    <!-- ⏳ Timer Box -->
+    <div class="timer-container">
+        Time Remaining: <span id="timer">30:00</span>
+    </div>
+</div>
+
+<!-- 💡 Hint Modal -->
+<div class="modal" id="hintModal">
+    <div class="modal-content">
+        <h3>Hint:</h3>
+        <p>Consider SQL injection techniques like using <code>' OR '1'='1</code> in input fields.</p>
+        <button class="close-btn" onclick="closeHintPopup()">Close</button>
+    </div>
+</div>
+
+<!-- 🛑 End Simulation Modal -->
+<div class="modal" id="endSimModal">
+    <div class="modal-content">
+        <h3>Are you sure you want to end the simulation?</h3>
+        <p>This will take you back to the instructions page.</p>
+        <button class="close-btn" onclick="closeEndSimulationPopup()">Cancel</button>
+        <button class="end-sim-btn" onclick="window.location.href='/sqlsimulation/instructions'">Confirm</button>
+    </div>
+</div>
+
+<script>
+ // 🕰️ Countdown Timer (30 Minutes)
+let timeLeft = 30 * 60; // 30 minutes in seconds
+let timerElement = document.getElementById("timer");
+
+function updateTimer() {
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+    timerElement.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+    
+    if (timeLeft > 0) {
+        timeLeft--;
+        setTimeout(updateTimer, 1000);
+    } else {
+        alert("⏳ Time's up! The simulation has ended.");
+        window.location.href = "/sqlsimulation/instructions";
+    }
+}
+
+// Start the Timer
+updateTimer();
+
+// 💡 Show Hint Popup
+function showHintPopup() {
+    document.getElementById("hintModal").style.display = "block";
+}
+
+// ❌ Close Hint Popup
+function closeHintPopup() {
+    document.getElementById("hintModal").style.display = "none";
+}
+
+// 🛑 Show End Simulation Popup
+function showEndSimulationPopup() {
+    document.getElementById("endSimModal").style.display = "block";
+}
+
+// ❌ Close End Simulation Popup
+function closeEndSimulationPopup() {
+    document.getElementById("endSimModal").style.display = "none";
+}
+
+
+</script>
 </body>
 </html>

@@ -245,6 +245,37 @@
     box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
 }
 
+
+/* ⏳ Timer Container - Positioned for Perfection */
+.timer-container {
+    position: absolute;
+    top: 80px; /* Adjust for proper spacing */
+    right: 20px; /* Align with buttons */
+    background: rgba(0, 255, 255, 0.1);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #00c7a9;
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
+    border: 1px solid #00c7a9;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 🕰️ Timer Icon */
+.timer-container::before {
+    content: "⏳"; /* Clock icon */
+    font-size: 1.2rem;
+}
+
+/* ⏱️ Timer Text */
+#timer {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #41f1b6;
+}
 </style>
 
 <body>
@@ -263,7 +294,6 @@
                 <button type="submit">Login</button>
             </form>
 
-            <p class="timer" id="timer">Time: 00:00</p>
 
             <!-- Hint Button -->
             <button class="hint-btn" onclick="showHint()">Show Hint</button>
@@ -282,6 +312,10 @@
         <button class="close-btn" onclick="closeModal()">Close</button>
     </div>
 </div>
+<!-- Timer Display (Under the Buttons) -->
+<div class="timer-container">
+    <p>⏳ Time Remaining: <span id="timer">30:00</span></p>
+</div>
 <!-- Buttons in the top-right corner -->
 <div class="top-right-buttons">
     
@@ -290,12 +324,7 @@
 </div>
     <script>
 
-        let seconds = 0;
-        let timer = setInterval(() => {
-            document.getElementById('timer').textContent = `Time: ${Math.floor(seconds / 60)}:${seconds % 60}`;
-            seconds++;
-        }, 1000);
-
+  
         function showHint(text) {
             document.getElementById("Response").innerHTML=text;
             document.getElementById('hintText').style.display = 'block';
@@ -316,6 +345,34 @@
         
             
           });
+
+
+
+          
+
+
+    // 🎯 30-Minute Timer (30:00)
+    let totalTime = 30 * 60; // 30 minutes in seconds
+    const timerElement = document.getElementById("timer");
+
+    function updateTimer() {
+        let minutes = Math.floor(totalTime / 60);
+        let seconds = totalTime % 60;
+        timerElement.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+        totalTime--;
+
+        if (totalTime < 0) {
+            clearInterval(timerInterval);
+            endSimulation(); // Auto-end simulation when time runs out
+        }
+    }
+
+    const timerInterval = setInterval(updateTimer, 1000);
+
+    function endSimulation() {
+        alert("⏳ Time is up! The simulation has ended.");
+        window.location.href = "/sqlsimulation/instructions"; // Redirect when time expires
+    }
     </script>
     <script src="/js/sqlscript.js"></script>
 </body>
