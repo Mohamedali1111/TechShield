@@ -328,11 +328,35 @@ async function SearchMovie(req,res){
     }
 }
 
+async function subscribeInDailyNews(req,res){
+    try{
+        const {mail}=req.body;
+        const db = await pool.getConnection();
+        const dbName = `user_${req.session.user.id}`;
+        await db.query(`USE \`${dbName}\``);
+        console.log(`INSERT INTO DailyNewsSubscribers (mail) VALUES ('${mail}')`)
+        const result = await db.query(
+            `INSERT INTO DailyNewsSubscribers (mail) VALUES ('${mail}')` 
+        );
+       
+        res.status(200).json({message:"user inserted successfully ",data:result});
+        db.release();
+
+
+    }catch(error){
+        if(!error.code){
+            console.log(`An Error Happened in Function joinEntertainmentNews in sql injection medium level controller :${error.message}`);
+        }
+        res.status(500).json({message:"Internal Sever Error ",data :error.message});
+    }
+}
+
 module.exports={
     createsimulation,
     GetNews,
     submitPoliticsMail,
     SearchFifaMatches,
     SearchAiMedicalReports,
-    SearchMovie
+    SearchMovie,
+    subscribeInDailyNews
 }
