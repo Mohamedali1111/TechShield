@@ -262,16 +262,6 @@
     background: #01272e;
 }
 
-
-
-
-
-
-
-
-
-
-/* 🏷 Fix Label Overlapping with Dropdown */
 #q2 .input-box {
     position: relative;
     width: 100%;
@@ -279,10 +269,9 @@
     text-align: left;
 }
 
-/* 🚀 Fix Label Positioning for Select Fields */
 #q2 .input-box label {
     position: absolute;
-    top: -15px; /* Moves label above select */
+    top: -15px;
     left: 5px;
     font-size: 1rem;
     color: #ffffff;
@@ -291,7 +280,6 @@
     transition: 0.3s ease-in-out;
 }
 
-/* 🔽 Styling for Select Dropdown */
 #q2 .input-box select {
     width: 100%;
     height: 45px;
@@ -307,7 +295,6 @@
     transition: 0.3s ease-in-out;
 }
 
-/* 🔽 Dropdown Arrow Fix */
 #q2 .input-box::after {
     content: '\25BC';
     position: absolute;
@@ -319,14 +306,12 @@
     font-size: 1.2rem;
 }
 
-/* 🎨 Hover & Focus Effects */
 #q2 .input-box select:hover,
 #q2 .input-box select:focus {
     border: 2px solid #00e6b1;
     box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
 }
 
-/* 🎭 Dropdown Options */
 #q2 .input-box select option {
     background: #01151a;
     color: #fff;
