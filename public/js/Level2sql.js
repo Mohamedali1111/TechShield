@@ -17,9 +17,10 @@ async function searchLatestNews(){
     });
 const obj=await result.json();
 
+
     
     //display the response 
-    showResponsePopup(obj);
+    showResponsePopup(obj.message,!result.ok?obj.data:JSON.stringify(obj.data,null,2));
    
 }
 
@@ -35,7 +36,7 @@ async function submitPoliticalMail(){
         }
     });
 const obj=await result.json();
-showResponsePopup(obj);
+showResponsePopup(obj.message,JSON.stringify(obj.data,null,2));
  
 
 } 
@@ -47,40 +48,38 @@ async function SearchFifaMatches(){
         method:"get"
     });
 const obj=await result.json();
-showResponsePopup(obj);
+showResponsePopup(obj.message,obj.data.length>0?JSON.stringify(obj.data[0],null,2):"Empty");
 }
 
 
- async function showResponsePopup(response) {
-    console.log(response)
+//  async function showResponsePopup(response) {
+//     console.log(response)
    
-    document.getElementById("Modal_Title").innerHTML="Server Response : ";
-    document.getElementById("Modal_Body").innerHTML=` Message : ${response.message} <br><br> Data :  ${response.data.length>0?JSON.stringify(response.data[0]):"Empty"} `;
-    document.getElementById("hintModal").style.display = "block";
+//     document.getElementById("Modal_Title").innerHTML="Server Response : ";
+//     document.getElementById("Modal_Body").innerHTML=` Message : ${response.message} <br><br> Data :  ${response.data.length>0?JSON.stringify(response.data[0]):"Empty"} `;
+//     document.getElementById("hintModal").style.display = "block";
+// }
+
+
+
+
+function showResponsePopup(message,data) {
+
+
+    // Set the response message
+    document.getElementById("response-message").innerHTML = `Message: ${message}`;
+
+    // Format JSON data properly
+    // let formattedData = response.data.length > 0 ? JSON.stringify(response.data[0], null, 2) : "No Data Available";
+
+    // Insert formatted JSON into the response box
+    document.getElementById("serverResponseBox").innerHTML = `<pre>${data}</pre>`;
+
+    // Show the modal
+    document.getElementById("serverResponseModal").style.display = "block";
 }
 
-
-
-
-
-
-// function showResponsePopup(response) {
-//     console.log(response);
-
-//     // Set the response message
-//     document.getElementById("response-message").innerHTML = `Message: ${response.message}`;
-
-//     // Format JSON data properly
-//     let formattedData = response.data.length > 0 ? JSON.stringify(response.data[0], null, 2) : "No Data Available";
-
-//     // Insert formatted JSON into the response box
-//     document.getElementById("serverResponseBox").innerHTML = `<pre>${formattedData}</pre>`;
-
-//     // Show the modal
-//     document.getElementById("serverResponseModal").style.display = "block";
-// }
-
-// // Close Modal Function
-// function closeServerResponsePopup() {
-//     document.getElementById("serverResponseModal").style.display = "none";
-// }
+// Close Modal Function
+function closeServerResponsePopup() {
+    document.getElementById("serverResponseModal").style.display = "none";
+}
