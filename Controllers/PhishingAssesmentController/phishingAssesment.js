@@ -23,7 +23,10 @@ async function getRandomQuestionsForPrinciples() {
  
       for (const principle of principles) {
        
-        const questions = await questionModel.find({ targetedPrinciple: principle });
+        const questions = await questionModel.find({
+          targetedPrinciple: principle,
+          hintpath: { $exists: true, $ne: null } // Ensures `hintpath` exists and is not null
+        });
   
         
         if (questions.length < 3) {
