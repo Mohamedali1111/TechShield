@@ -52,13 +52,15 @@ showResponsePopup(obj.message,obj.data.length>0?JSON.stringify(obj.data[0],null,
 }
 
 
-//  async function showResponsePopup(response) {
-//     console.log(response)
-   
-//     document.getElementById("Modal_Title").innerHTML="Server Response : ";
-//     document.getElementById("Modal_Body").innerHTML=` Message : ${response.message} <br><br> Data :  ${response.data.length>0?JSON.stringify(response.data[0]):"Empty"} `;
-//     document.getElementById("hintModal").style.display = "block";
-// }
+async function SearchMedical(){
+    
+    const name =document.getElementById("ai_input").value;
+    const result=await fetch(`/sqlsimulation/MediumLevel/ai-medical-report?name=${name}`,{
+        method:"get"
+    });
+    const obj=await result.json();
+showResponsePopup(obj.message,obj.data.length>0?JSON.stringify(obj.data,null,2):"Empty");
+}
 
 
 
