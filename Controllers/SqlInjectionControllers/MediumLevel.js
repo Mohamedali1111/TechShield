@@ -218,7 +218,7 @@ async function GetNews(req, res) {
     } catch (error) {
         // Log the error and respond with a 500 status
         console.log(`An error occurred in the GetNews function in the Medium Level Controller: ${error.message}`);
-        res.status(500).json({ message: "Internal Server Error" });
+        res.status(500).json({message:"Internal Sever Error ",data :error.message});
     }
 }
 
@@ -266,12 +266,14 @@ async function SearchFifaMatches(req,res){
             'SELECT * FROM fifa_news WHERE title LIKE ?',
             [`%${title}%`]  
         );
-        console.log(result)
+      
         
         res.status(200).json({message:"Data Fetched successfully ",data:result});
     }catch(error ){
-        console.log(`An Error happened in function SearchFifaMatches in SqlMediumLevel Controller : ${error.message} `);
-        res.status(500).json({message:"Internal Sever Error "});
+        if(!error.code){ //prove that its not sql error 
+            console.log(`An Error happened in function SearchFifaMatches in SqlMediumLevel Controller : ${error.message} `);
+        }
+        res.status(500).json({message:"Internal Sever Error ",data :error.message});
     }
 }
 
