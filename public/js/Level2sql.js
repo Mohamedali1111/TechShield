@@ -58,3 +58,29 @@ showResponsePopup(obj);
     document.getElementById("Modal_Body").innerHTML=` Message : ${response.message} <br><br> Data :  ${response.data.length>0?JSON.stringify(response.data[0]):"Empty"} `;
     document.getElementById("hintModal").style.display = "block";
 }
+
+
+
+
+
+
+// function showResponsePopup(response) {
+//     console.log(response);
+
+//     // Set the response message
+//     document.getElementById("response-message").innerHTML = `Message: ${response.message}`;
+
+//     // Format JSON data properly
+//     let formattedData = response.data.length > 0 ? JSON.stringify(response.data[0], null, 2) : "No Data Available";
+
+//     // Insert formatted JSON into the response box
+//     document.getElementById("serverResponseBox").innerHTML = `<pre>${formattedData}</pre>`;
+
+//     // Show the modal
+//     document.getElementById("serverResponseModal").style.display = "block";
+// }
+
+// // Close Modal Function
+// function closeServerResponsePopup() {
+//     document.getElementById("serverResponseModal").style.display = "none";
+// }
