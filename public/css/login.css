@@ -16,7 +16,7 @@
 
 } */
 
-.formSection{
+.formSection {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -25,7 +25,7 @@
     background: url("../images/background.JPG") no-repeat;
     background-size: cover;
     background-position: center;
-    animation: animateBg 5s linear infinite ;
+    animation: animateBg 5s linear infinite;
     filter: brightness(80%);
 }
 /* @keyframes animateBg{
@@ -34,146 +34,40 @@
     }
 } */
 
-
-.formSection h2{
+.formSection h2 {
     font-size: 2em;
     color: #fff;
     text-align: center;
 }
 
-.formSection .input-box{
+.formSection .input-box {
     position: relative;
     width: 310px;
-    margin:30px 0;
+    margin: 30px 0;
     border-bottom: 2px solid #fff;
-
 }
 
-.formSection .input-box label{
+.formSection .input-box label {
     position: absolute;
     top: 50%;
     left: 5px;
     transform: translateY(-50%);
-font-size: 1em;
-color: #fff;
-pointer-events: none;
-transition: .5s;
-
-
+    font-size: 1em;
+    color: #fff;
+    pointer-events: none;
+    transition: .5s;
 }
 
 .formSection .input-box input:focus~label,
-.formSection .input-box input:valid~label{
+.formSection .input-box input:valid~label,
+.formSection .input-box input[type="date"]:not(:placeholder-shown)~label,
+.formSection .input-box input[type="date"]:focus~label {
     top: -5px;
-
-
-}
-.formSection .input-box input{
-
-    width: 100%;
-    height: 50px;
-    background: transparent;
-    border: none;
-    outline: none;
-    font-size: 1em;
     color: #fff;
-    padding:0 35px 0 5px ;
-
+    font-size: 0.8em;
 }
 
-.formSection .input-box .icon {
-    position: absolute;
-    right: 8px;
-    color: #fff;
-    font-size: 1.2em;
-    line-height: 57px;
-
-
-}
-
-.formSection .remember-forgot{
-    margin: -15px 0 15px;
-    font-size: .9em;
-    color: #fff;
-    display: flex;
-    justify-content: space-between;
-
-
-}
-
-.formSection .remember-forgot label input{
-    margin-right: 3px;
-
-
-}
-
-.formSection .remember-forgot a{
-    color: #fff;
-    text-decoration: none;
-
-}
-
-.formSection .remember-forgot a:hover{
-    text-decoration: underline;
-}
-
-.formSection button{
-    width: 100%;
-    height: 40px;
-    background: #fff;
-    border: none;
-    outline: none;
-    border-radius: 40px;
-    cursor: pointer;
-    font-size: 1em;
-    color: #000;
-    font-weight: 500;
-
-
-}
-
-.formSection .register-link{
-    font-size: .9em;
-    color: #fff;
-    text-align: center;
-    margin: 25px 0 10px;
-
-}
-.formSection button:hover{
-    background-color: #00C7A9;
-}
-
-.formSection .register-link p a{
-    color: #fff;
-    text-decoration: none;
-    font-weight: 600;
-
-}
-
-.formSection .register-link p a:hover{
-    text-decoration: underline;
-}
-
-@media (max-width:360px){
-    .formSection .login-box{
-        width: 100%;
-        height: 100vh;
-        border: none;
-        border-radius: 0;
-    }
-    .formSection .input-box{
-        width: 290px;
-    }
-}
-
-
-
-.formSection .input-box input[type="date"]::-webkit-calendar-picker-indicator {
-    display: none;
-}
-
-
-.formSection .input-box input[type="date"] {
+.formSection .input-box input {
     width: 100%;
     height: 50px;
     background: transparent;
@@ -185,7 +79,6 @@ transition: .5s;
     appearance: none;
 }
 
-
 .formSection .input-box .icon {
     position: absolute;
     right: 8px;
@@ -195,34 +88,83 @@ transition: .5s;
     pointer-events: none;
 }
 
-.formSection .input-box input[type="date"]:focus {
-    outline: none;
-    border-color: transparent;
-}
-
-
-.formSection .input-box input[type="date"]:not(:placeholder-shown) ~ label,
-.formSection .input-box input[type="date"]:focus ~ label {
-    top: -5px;
+.formSection .remember-forgot {
+    margin: -15px 0 15px;
+    font-size: .9em;
     color: #fff;
-    font-size: 0.8em;
+    display: flex;
+    justify-content: space-between;
 }
 
+.formSection .remember-forgot label input {
+    margin-right: 3px;
+}
 
+.formSection .remember-forgot a {
+    color: #fff;
+    text-decoration: none;
+}
 
-.formSection .login-box{
+.formSection .remember-forgot a:hover {
+    text-decoration: underline;
+}
+
+.formSection button {
+    width: 100%;
+    height: 40px;
+    background: #fff;
+    border: none;
+    outline: none;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 1em;
+    color: #000;
+    font-weight: 500;
+}
+
+.formSection button:hover {
+    background-color: #00C7A9;
+}
+
+.formSection .register-link {
+    font-size: .9em;
+    color: #fff;
+    text-align: center;
+    margin: 25px 0 10px;
+}
+
+.formSection .register-link p a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.formSection .register-link p a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 360px) {
+    .formSection .login-box {
+        width: 100%;
+        height: 100vh;
+        border: none;
+        border-radius: 0;
+    }
+    .formSection .input-box {
+        width: 290px;
+    }
+}
+
+.formSection .login-box {
     position: relative;
     width: 400px;
     height: 450px;
-    background: rgba(0, 0, 0, 0.6); 
+    background: rgba(0, 0, 0, 0.6);
     border: 2px solid rgba(255, 255, 255, .5);
     border-radius: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
     backdrop-filter: blur(25px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
-
-
-
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }

@@ -1,357 +1,55 @@
-    *{
-    margin:0;
+* {
+    margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'poppins', sans-serif;
+    font-family: 'Poppins', sans-serif;
 }
 
-body{
-    background-color: rgb(255, 255, 255);
-    overflow-x: hidden;
-}
-
-.contactus
-{
-  position: relative;
-  width: 100%;
-  padding: 40px 100px;  
-}
-
-.contactus .title
-{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 2em;
-    padding-top: 50px;
-    
-}
-
-
-.contactus .title h2
-{
-  color:rgb(0, 0, 0);
-  font-weight: 500;
-
-}
-
-.form{
-    grid-area: form;
-}
-.info
-{
-    grid-area: info;
-}
-.map
-{
-    grid-area: map;
-}
-.contact
-{
-    padding:40px ;
-    background: white;
-    box-shadow: 0 5px 35px rgba(0, 0, 0, 0.15);
-}
-.box
-{
-    position: relative;
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    grid-template-rows: 5fr 4fr;
-    grid-template-areas:
-    "form info" 
-    "form map";
-    grid-gap: 20px;
-    margin-top: 20px;
-}
-.contact h3
-{
-color:rgb(3, 3, 102);
-font-weight: 500;
-font-size: 1.4em;
-margin-bottom: 10px;
-}
-.formbox
-{
-   position: relative;
-   width: 100%; 
-}
-.formbox .row50
-{
-    display: flex;
-    gap: 20px;
-}
-.inputbox
-{
-   display: flex; 
-   flex-direction: column;
-   margin-bottom: 10px;
-   width:50%
-}
-.formbox .row100 .inputbox
-{
-   width: 100%; 
-}
-.inputbox span 
-{
-    color:#18b7ff;
-    margin-top: 10px;
-    margin-bottom: 5px;
-    font-weight: 500;
-}
-.inputbox input{
-   padding: 10px;
-   font-size: 1.1em;
-   outline:none;
-   border: 1px solid #333; 
-}
-.inputbox textarea
-{
-    padding: 10px;
-    font-size: 1.1em;
-    outline:none;
-    border: 1px solid #333;
-    resize: none;
-    min-height: 220px;
-    margin-bottom: 10px;
-}
-.inputbox input[type="submit"]
-{
-    background-color: grey;   
-    border: none;
-    font-size: 1.1em;
-    max-height: 120px;
-    font-weight: 500;
-    cursor: pointer;
-    padding: 14px 15px;
-}
-.inputbox input[type="submit"]:hover {
-    background-color: rgb(0, 208, 97);
-  }
-.inputbox ::placeholder
-{
-    color: #999;
-
-}
-
-.info
-{
-    background: rgb(45, 45, 140) ;
-}
-.info h3
-{
-    color: white;
-}
-.info .infobox div
-{
-    display: flex;
-    align-items: center;
-    margin-bottom: 10px;
-}
-.info .infobox div span
-{
-    min-width: 40px;
-    height: 40px;
-    color: white;
-    background: #18b7ff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 1.5em;
-    border-radius: 50%;
-    margin-right: 15px;
-}
-.info .infobox div p
-{
-    color: white;
-    font-size:1.1em ;
-}
-.info .infobox div a
-{
-    color: white;
-    text-decoration: none;
-    font-size:1.1em ;
-}
-.sci 
-{
-    margin-top: 40px;
-    display: flex;
-}
-.sci li 
-{
-    list-style: none;
-    margin-right: 15px;
-}
-.sci li a
-{
-    color:#fff;
-    font-size: 2em;
-    color: #ccc;
-}
-.sci li a:hover
-{
-    color: white;
-}
-.map
-{
-    padding: 0;
-}
-.map iframe
-{
-    width:100%;
-    height:100%;
-}
-/*responsive design*/
-
-@media(max-width:991px)
-{
-    body
-    {
-        background-color: #18b7ff;
-    }
-    .contactus
-    {
-        padding: 20px;
-    }
-    .box
-    {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto;
-        grid-template-areas: 
-        "form"
-        "info"
-        "map";
-    }
-
-    .formbox .row50
-    {
-        display: flex;
-        gap:0;
-        flex-direction: column;
-    }
-    .inputbox
-    {
-        width: 100%;
-    }
-    .contact
-    {
-        padding: 30px;
-    }
-    .map
-    {
-        min-height: 300px;
-        padding: 0;
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* 🌙 Dark Themed Contact Page */
 body {
     background-color: #011c22;
     color: #e1e8ed;
+    overflow-x: hidden;
 }
 
-/* 🏷️ Contact Box - Styled */
 .contactus {
+    position: relative;
+    width: 100%;
     padding: 40px 80px;
 }
 
-.contact {
-    background: #01272e;
-    border-radius: 10px;
-    padding: 40px;
-    box-shadow: 0 4px 15px rgba(0, 199, 169, 0.2);
+.contactus .title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8em;
+    padding-top: 50px;
+    margin-bottom: 20px;
+    text-align: center;
 }
 
-/* 📝 Contact Title */
 .contactus .title h2 {
-    font-size: 2.2em;
     color: #00c7a9;
     font-weight: bold;
 }
 
-/* 🔳 Box Layout Adjustments */
-.box {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    grid-template-rows: auto auto;
-    grid-template-areas:
-        "form info"
-        "form map";
-    gap: 25px;
+.form {
+    grid-area: form;
 }
 
-/* ✍️ Form Styling */
-.inputbox span {
-    color: #00c7a9;
-    font-size: 1.1em;
-    font-weight: 600;
-}
-
-.inputbox input,
-.inputbox textarea {
-    background: #01151a;
-    color: #e1e8ed;
-    border: 1px solid #00c7a9;
-    padding: 12px;
-    font-size: 1.1em;
-    border-radius: 5px;
-    transition: all 0.3s;
-}
-
-.inputbox input:focus,
-.inputbox textarea:focus {
-    border-color: #00e6b1;
-    box-shadow: 0 0 10px rgba(0, 199, 169, 0.5);
-}
-
-/* ✉️ Submit Button */
-.inputbox input[type="submit"] {
-    background: linear-gradient(135deg, #00c7a9, #009b88);
-    color: #01272e;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-    border-radius: 5px;
-}
-
-.inputbox input[type="submit"]:hover {
-    background: linear-gradient(135deg, #009b88, #00c7a9);
-    box-shadow: 0 0 10px rgba(0, 199, 169, 0.8);
-}
-
-/* 📍 Contact Info Box */
 .info {
+    grid-area: info;
     background: #011c22;
     border-left: 3px solid #00c7a9;
-    padding: 25px;
-    border-radius: 10px;
+    padding: 20px;
+    border-radius: 8px;
 }
 
 .info h3 {
     color: #00c7a9;
-    font-size: 1.5em;
+    font-size: 1.4em;
     font-weight: bold;
 }
 
-/* 📞 Contact Details */
 .info .infobox div {
     display: flex;
     align-items: center;
@@ -370,28 +68,27 @@ body {
     color: #01272e;
 }
 
-/* 📍 Map Section */
-.map iframe {
-    border-radius: 10px;
-    border: 3px solid #00c7a9;
-    transition: all 0.3s;
+.info .infobox div p,
+.info .infobox div a {
+    color: white;
+    font-size: 1.1em;
+    text-decoration: none;
 }
 
-.map iframe:hover {
-    box-shadow: 0 0 15px rgba(0, 199, 169, 0.5);
-}
-
-/* 🔗 Social Icons */
 .sci {
     margin-top: 20px;
     display: flex;
-    gap: 15px;
+    gap: 12px;
+}
+
+.sci li {
+    list-style: none;
 }
 
 .sci li a {
-    font-size: 2rem;
+    font-size: 1.8rem;
     color: #00c7a9;
-    transition: all 0.3s ease;
+    transition: all 0.3s;
 }
 
 .sci li a:hover {
@@ -399,7 +96,114 @@ body {
     transform: scale(1.1);
 }
 
-/* 📱 Responsive Design */
+.map {
+    grid-area: map;
+    padding: 0;
+}
+
+.map iframe {
+    width: 100%;
+    height: 200px;
+    border-radius: 8px;
+    border: 2px solid #00c7a9;
+    transition: all 0.3s;
+}
+
+.map iframe:hover {
+    box-shadow: 0 0 15px rgba(0, 199, 169, 0.5);
+}
+
+.contact {
+    padding: 30px;
+    background: #01272e;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 199, 169, 0.2);
+}
+
+.contact h3 {
+    color: #00c7a9;
+    font-size: 1.4em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.box {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+        "form info"
+        "form map";
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.formbox {
+    position: relative;
+    width: 100%;
+}
+
+.formbox .row50 {
+    display: flex;
+    gap: 20px;
+}
+
+.inputbox {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+    width: 50%;
+}
+
+.formbox .row100 .inputbox {
+    width: 100%;
+}
+
+.inputbox span {
+    color: #00c7a9;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.inputbox input,
+.inputbox textarea {
+    background: #01151a;
+    color: #e1e8ed;
+    border: 1px solid #00c7a9;
+    padding: 10px;
+    font-size: 1.1em;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.inputbox input:focus,
+.inputbox textarea:focus {
+    border-color: #00e6b1;
+    box-shadow: 0 0 8px rgba(0, 199, 169, 0.5);
+}
+
+.inputbox textarea {
+    resize: none;
+    min-height: 220px;
+}
+
+.inputbox input[type="submit"] {
+    background: #00c7a9;
+    color: #01272e;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 12px;
+    transition: all 0.3s ease-in-out;
+}
+
+.inputbox input[type="submit"]:hover {
+    background: #009b88;
+    box-shadow: 0 0 10px rgba(0, 199, 169, 0.8);
+}
+
 @media (max-width: 991px) {
     .contactus {
         padding: 20px;
@@ -413,112 +217,23 @@ body {
             "info"
             "map";
     }
+
+    .formbox .row50 {
+        display: flex;
+        gap: 0;
+        flex-direction: column;
+    }
+
+    .inputbox {
+        width: 100%;
+    }
+
+    .contact {
+        padding: 30px;
+    }
+
+    .map {
+        min-height: 300px;
+        padding: 0;
+    }
 }
-/* 🌟 Improve Page Simplicity */
-.contactus .title h2 {
-    font-size: 1.8em; /* Reduced from 2.2em */
-    color: #00c7a9;
-    font-weight: bold;
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-/* 📦 Contact Box - More Compact */
-.contact {
-    background: #01272e;
-    padding: 30px; /* Reduced padding */
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 199, 169, 0.2);
-}
-
-/* 📩 Form Fields - Cleaner Look */
-.inputbox input,
-.inputbox textarea {
-    background: #01151a;
-    color: #e1e8ed;
-    border: 1px solid #00c7a9;
-    padding: 10px;
-    font-size: 1em;
-    border-radius: 4px;
-}
-
-/* 🎨 Hover & Focus Effects */
-.inputbox input:focus,
-.inputbox textarea:focus {
-    border-color: #00e6b1;
-    box-shadow: 0 0 8px rgba(0, 199, 169, 0.5);
-}
-
-/* ✉️ Submit Button - More Simple */
-.inputbox input[type="submit"] {
-    background: #00c7a9;
-    color: #01272e;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 5px;
-    padding: 12px;
-}
-
-.inputbox input[type="submit"]:hover {
-    background: #009b88;
-    box-shadow: 0 0 10px rgba(0, 199, 169, 0.8);
-}
-
-/* 📞 Contact Info Box - Compact */
-.info {
-    background: #011c22;
-    padding: 20px; /* Reduced padding */
-    border-radius: 8px;
-    border-left: 3px solid #00c7a9;
-}
-
-.info h3 {
-    font-size: 1.4em; /* Reduced font size */
-    color: #00c7a9;
-    font-weight: bold;
-}
-
-/* 📍 Map Section */
-.map iframe {
-    border-radius: 8px;
-    border: 2px solid #00c7a9;
-    width: 100%;
-    height: 200px; /* Reduced height */
-}
-
-/* 🔗 Social Icons */
-.sci {
-    display: flex;
-    gap: 12px;
-}
-
-.sci li a {
-    font-size: 1.8rem; /* Reduced size */
-    color: #00c7a9;
-    transition: all 0.3s;
-}
-
-.sci li a:hover {
-    color: #00e6b1;
-    transform: scale(1.1);
-}
-
-.contact h3 {
-    color: #00c7a9 !important; /* Ensures the correct color */
-    font-size: 1.4em;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
