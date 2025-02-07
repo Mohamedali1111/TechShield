@@ -73,6 +73,21 @@ showResponsePopup(obj.message,obj.data.length>0?JSON.stringify( result.ok?obj.da
     
     
 }
+async function submitDailyNewsMail(){
+    const mail =document.getElementById("daily_mail").value+" ";
+    
+    const result=await fetch("/sqlsimulation/MediumLevel/subscribe-daily-news",{
+        method:"post",
+        body:JSON.stringify({mail:mail}),
+        headers: {
+            "Content-Type": "application/json"  // Important: Tells server it's JSON
+        }
+    });
+const obj=await result.json();
+showResponsePopup(obj.message,JSON.stringify(obj.data,null,2));
+ 
+
+} 
 
 
 
