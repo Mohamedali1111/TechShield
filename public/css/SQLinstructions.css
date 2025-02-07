@@ -1,4 +1,3 @@
-/* 🌍 General Styles */
 body {
     background: #01272e;
     color: white;
@@ -8,14 +7,12 @@ body {
     padding: 0;
 }
 
-/* 📌 Main Container */
 .container {
     width: 85%;
     max-width: 1000px;
     margin: 40px auto;
 }
 
-/* 🎯 Title */
 h1 {
     font-size: 2.5rem;
     color: #00C7A9;
@@ -23,14 +20,12 @@ h1 {
     text-shadow: 2px 2px 5px rgba(0, 255, 255, 0.3);
 }
 
-/* 📖 Intro Text */
 .intro-text {
     font-size: 1.2rem;
     margin-bottom: 30px;
     line-height: 1.5;
 }
 
-/* 🎯 Levels */
 .levels {
     display: flex;
     justify-content: space-between;
@@ -62,7 +57,6 @@ h1 {
     box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
 }
 
-/* 🚀 Start Button */
 .start-btn {
     padding: 12px 18px;
     background: #00C7A9;
@@ -85,7 +79,6 @@ h1 {
     box-shadow: 0 0 14px rgba(0, 255, 255, 0.5);
 }
 
-/* 📜 Instructions */
 .instructions {
     background: #011c22;
     padding: 25px;
@@ -114,7 +107,6 @@ h1 {
     margin-bottom: 12px;
 }
 
-/* 📝 Bullet List */
 .instructions ul {
     list-style: none;
     padding: 0;
@@ -125,7 +117,6 @@ h1 {
     padding: 5px;
 }
 
-/* 🔍 Code Block */
 .instructions pre {
     background: #012d35;
     padding: 12px;
@@ -139,7 +130,6 @@ h1 {
     box-shadow: 0 2px 6px rgba(0, 255, 255, 0.2);
 }
 
-/* ✅ Progress */
 .progress {
     margin-top: 30px;
 }
@@ -161,7 +151,6 @@ h1 {
     transition: width 0.5s ease-in-out;
 }
 
-/* 📏 Responsive Fix */
 @media (max-width: 768px) {
     .levels {
         flex-direction: column;
@@ -175,4 +164,3 @@ h1 {
         padding: 20px;
     }
 }
-

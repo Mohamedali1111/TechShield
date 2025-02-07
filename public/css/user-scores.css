@@ -1,278 +1,3 @@
-    /* General Page Styles */
-    body {
-        font-family: 'Poppins', sans-serif;
-        background-color: #011c22;
-        color: #e1e8ed;
-        text-align: center;
-        padding: 20px;
-    }
-    
-    /* Header */
-    header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: linear-gradient(135deg, #011c22, #01272e);
-        padding: 20px;
-        border-bottom: 2px solid #00c7a9;
-    }
-    
-    header h1 {
-        margin: 0;
-        font-size: 2rem;
-    }
-    
-    .back-btn {
-        background: none;
-        border: none;
-        color: #00c7a9;
-        font-size: 1.2rem;
-        cursor: pointer;
-    }
-    
-    .back-btn:hover {
-        color: #009b88;
-    }
-    
-    /* Scores Grid */
-    .scores-container {
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        flex-wrap: wrap;
-        padding: 20px;
-    }
-    
-    .score-card {
-        background: linear-gradient(135deg, #01272e, #011c22);
-        padding: 20px;
-        border-radius: 15px;
-        border: 1px solid #00c7a9;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-        transition: transform 0.3s ease-in-out;
-        min-width: 180px;
-    }
-    
-    .score-card:hover {
-        transform: scale(1.05);
-    }
-    
-    /* Leaderboard */
-    .leaderboard {
-        margin-top: 40px;
-        text-align: left;
-    }
-    
-    .leaderboard h2 {
-        color: #00c7a9;
-    }
-    
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 20px;
-    }
-    
-    th, td {
-        border: 1px solid #00c7a9;
-        padding: 10px;
-        text-align: center;
-    }
-    
-    th {
-        background-color: #01272e;
-    }
-    
-    tr:nth-child(odd) {
-        background-color: #011c22;
-    }
-    
-    tr:hover {
-        background-color: #00c7a9;
-        color: black;
-    }
-    
-        /* General Styles */
-    body {
-        font-family: 'Poppins', sans-serif;
-        background-color: #011c22;
-        color: #e1e8ed;
-        text-align: center;
-        padding: 20px;
-    }
-    
-    /* Header */
-    header {
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        background: linear-gradient(135deg, #011c22, #01272e);
-        padding: 20px;
-        border-bottom: 2px solid #00c7a9;
-    }
-    
-    header h1 {
-        margin: auto;
-        font-size: 2rem;
-    }
-    
-    /* Back Button */
-    .back-btn {
-        background: none;
-        border: none;
-        color: #00c7a9;
-        font-size: 1.2rem;
-        cursor: pointer;
-    }
-    
-    .back-btn:hover {
-        color: #009b88;
-    }
-    
-    /* Score Summary Grid */
-    .scores-container {
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        flex-wrap: wrap;
-        padding: 20px;
-    }
-    
-    .score-card {
-        background: linear-gradient(135deg, #01272e, #011c22);
-        padding: 20px;
-        border-radius: 15px;
-        border: 1px solid #00c7a9;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-        transition: transform 0.3s ease-in-out;
-        min-width: 180px;
-    }
-    
-    .score-card:hover {
-        transform: scale(1.05);
-    }
-    
-    /* Score Progress Chart */
-    .score-progress {
-        margin-top: 40px;
-        width: 80%;
-        margin: auto;
-    }
-    
-    canvas {
-        max-width: 100%;
-        height: 300px;
-    }
-    
-    /* Achievements Section */
-    .achievements {
-        margin-top: 40px;
-    }
-    
-    .achievement-list {
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        flex-wrap: wrap;
-    }
-    
-    .achievement-card {
-        background: linear-gradient(135deg, #01272e, #011c22);
-        padding: 15px;
-        border-radius: 10px;
-        border: 1px solid #00c7a9;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-        min-width: 180px;
-    }
-    
-    
-    
-    /* Score History Table */
-    .score-history {
-        margin-top: 40px;
-        text-align: center;
-    }
-    
-    .score-history h2 {
-        color: #00c7a9;
-        font-size: 1.8rem;
-        margin-bottom: 20px;
-    }
-    
-    table {
-        width: 90%;
-        margin: auto;
-        border-collapse: collapse;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-    }
-    
-    th, td {
-        padding: 12px;
-        text-align: center;
-        border-bottom: 1px solid #00c7a9;
-    }
-    
-    th {
-        background-color: #01272e;
-        color: #e1e8ed;
-        font-size: 1.2rem;
-    }
-    
-    td {
-        background-color: #011c22;
-        color: #c1c7ce;
-    }
-    
-    tr:hover {
-        background-color: #00c7a9;
-        color: black;
-        transition: 0.3s;
-    }
-    
-    /* Trend Emoji Color */
-    td:nth-child(5) {
-        font-size: 1.2rem;
-        font-weight: bold;
-    }
-    
-    /* Responsive Design */
-    @media (max-width: 768px) {
-        table {
-            font-size: 0.9rem;
-        }
-        th, td {
-            padding: 8px;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    /* ===== General Page Styles ===== */
 body {
     font-family: 'Poppins', sans-serif;
     background-color: #011c22;
@@ -281,11 +6,10 @@ body {
     padding: 20px;
 }
 
-/* ===== Header Styling ===== */
 header {
     display: flex;
+    justify-content: flex-start;
     align-items: center;
-    justify-content: flex-start; /* Aligns back button properly */
     background: linear-gradient(135deg, #011c22, #01272e);
     padding: 20px;
     border-bottom: 2px solid #00c7a9;
@@ -294,7 +18,11 @@ header {
     z-index: 1000;
 }
 
-/* Back Button */
+header h1 {
+    margin: auto;
+    font-size: 2rem;
+}
+
 .back-btn {
     background: none;
     border: none;
@@ -312,7 +40,6 @@ header {
     transform: translateX(-5px);
 }
 
-/* ===== Score Summary Grid ===== */
 .scores-container {
     display: flex;
     justify-content: center;
@@ -321,7 +48,6 @@ header {
     padding: 20px;
 }
 
-/* Score Cards */
 .score-card {
     background: linear-gradient(135deg, #01272e, #011c22);
     padding: 20px;
@@ -340,7 +66,6 @@ header {
     box-shadow: 0 6px 20px rgba(0, 199, 169, 0.5);
 }
 
-/* ===== Score Progress Chart ===== */
 .score-progress {
     margin-top: 40px;
     width: 80%;
@@ -348,63 +73,11 @@ header {
     animation: fadeIn 1s ease-in-out;
 }
 
-/* Score History Table */
-.score-history {
-    margin-top: 40px;
-    text-align: center;
-    animation: fadeIn 1s ease-in-out;
+canvas {
+    max-width: 100%;
+    height: 300px;
 }
 
-.score-history h2 {
-    color: #00c7a9;
-    font-size: 1.8rem;
-    margin-bottom: 20px;
-}
-
-/* ===== Leaderboard Table ===== */
-table {
-    width: 90%;
-    margin: auto;
-    border-collapse: collapse;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-    overflow: hidden;
-    border-radius: 10px;
-}
-
-th, td {
-    padding: 12px;
-    text-align: center;
-    border-bottom: 1px solid #00c7a9;
-}
-
-th {
-    background-color: #01272e;
-    color: #e1e8ed;
-    font-size: 1.2rem;
-    text-transform: uppercase;
-    font-weight: bold;
-}
-
-td {
-    background-color: #011c22;
-    color: #c1c7ce;
-    font-size: 1rem;
-}
-
-/* Hover Effect on Rows */
-tr:hover {
-    background-color: #00c7a9;
-    color: black;
-    transition: background 0.3s ease-in-out;
-}
-
-/* Emoji for Score Trends */
-td:nth-child(5) {
-    font-size: 1.3rem;
-    font-weight: bold;
-}
-
-/* ===== Achievements Section ===== */
 .achievements {
     margin-top: 40px;
 }
@@ -416,7 +89,6 @@ td:nth-child(5) {
     flex-wrap: wrap;
 }
 
-/* Individual Achievement Cards */
 .achievement-card {
     background: linear-gradient(135deg, #01272e, #011c22);
     padding: 15px;
@@ -433,33 +105,18 @@ td:nth-child(5) {
     box-shadow: 0 6px 20px rgba(0, 199, 169, 0.5);
 }
 
-/* ===== Animations ===== */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.score-history {
+    margin-top: 40px;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
 }
 
-/* ===== Responsive Design ===== */
-@media (max-width: 768px) {
-    table {
-        font-size: 0.9rem;
-    }
-
-    th, td {
-        padding: 8px;
-    }
-
-    .score-card {
-        min-width: 160px;
-    }
+.score-history h2 {
+    color: #00c7a9;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
 }
-/* ===== Table Container ===== */
+
 .table-container {
     width: 90%;
     margin: auto;
@@ -472,7 +129,6 @@ td:nth-child(5) {
     animation: fadeIn 1s ease-in-out;
 }
 
-/* ===== Search Bar ===== */
 .table-search {
     margin-bottom: 15px;
     text-align: right;
@@ -494,7 +150,6 @@ td:nth-child(5) {
     box-shadow: 0 4px 10px rgba(0, 199, 169, 0.4);
 }
 
-/* ===== Table Styling ===== */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -502,15 +157,21 @@ table {
     border-radius: 12px;
     overflow: hidden;
     animation: fadeIn 1s ease-in-out;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
 }
 
-/* ===== Table Headers ===== */
+th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #00c7a9;
+}
+
 th {
     background: #00c7a9;
     color: #011c22;
     font-size: 1.2rem;
-    padding: 15px;
     text-transform: uppercase;
+    font-weight: bold;
     cursor: pointer;
     transition: background 0.3s ease-in-out;
 }
@@ -519,14 +180,12 @@ th:hover {
     background: #009b88;
 }
 
-/* ===== Table Rows ===== */
-td, th {
-    padding: 12px;
-    text-align: center;
-    border-bottom: 1px solid #00c7a9;
+td {
+    background-color: #011c22;
+    color: #c1c7ce;
+    font-size: 1rem;
 }
 
-/* Alternating Row Colors */
 tr:nth-child(odd) {
     background-color: #01272e;
 }
@@ -535,40 +194,17 @@ tr:nth-child(even) {
     background-color: #011c22;
 }
 
-/* Hover Effect for Rows */
 tr:hover {
     background-color: #00c7a9;
     color: black;
     transition: background 0.3s ease-in-out;
 }
 
-/* Trend Emoji Styling */
 td:nth-child(5) {
     font-size: 1.3rem;
     font-weight: bold;
 }
 
-/* ===== Responsive Table for Mobile ===== */
-@media (max-width: 768px) {
-    .table-container {
-        width: 100%;
-        padding: 15px;
-    }
-
-    table {
-        font-size: 0.9rem;
-    }
-
-    th, td {
-        padding: 10px;
-    }
-
-    .table-search {
-        text-align: center;
-    }
-}
-
-/* ===== Fade-In Animation ===== */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -577,5 +213,28 @@ td:nth-child(5) {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    table {
+        font-size: 0.9rem;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+
+    .score-card {
+        min-width: 160px;
+    }
+
+    .table-container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .table-search {
+        text-align: center;
     }
 }

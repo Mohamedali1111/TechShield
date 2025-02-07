@@ -1,395 +1,3 @@
-
-
-
-/* 📌 Main Container */
-.container {
-    display: flex;
-}
-
-/* 📌 Module Title */
-#module-title {
-    font-size: 2.5rem;
-    color: #00C7A9;
-    text-align: left;
-    margin-bottom: 1.5rem;
-    padding-left: 2rem;
-}
-
-/* 📊 Module Overview */
-.module-overview {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 2rem;
-    padding-left: 2rem;
-}
-
-.overview-card {
-    background: #011c22;
-    padding: 1.5rem;
-    border-radius: 0.8rem;
-    text-align: center;
-    flex: 1;
-    box-shadow: 0 4px 10px rgba(0, 255, 255, 0.2);
-    transition: all 0.3s ease-in-out;
-}
-
-.overview-card:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
-}
-
-.overview-card h3 {
-    color: #00C7A9;
-    font-size: 1.2rem;
-    margin-bottom: 10px;
-}
-
-.overview-card p {
-    font-size: 2rem;
-    color: #ffffff;
-    font-weight: bold;
-}
-
-/* 📌 Levels & Users Section */
-.levels-section {
-    padding-left: 2rem;
-    margin-bottom: 2rem;
-}
-
-.levels-section h2 {
-    color: #00C7A9;
-    font-size: 1.6rem;
-    margin-bottom: 1rem;
-}
-
-.level-card {
-    background: #011c22;
-    padding: 1.2rem;
-    border-radius: 0.8rem;
-    margin-bottom: 1rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 3px 8px rgba(0, 255, 255, 0.2);
-    transition: all 0.3s ease-in-out;
-}
-
-.level-card:hover {
-    transform: scale(1.02);
-    box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
-}
-
-.level-card h3 {
-    color: #00C7A9;
-    font-size: 1.3rem;
-}
-
-/* 🖱️ Manage Buttons */
-.manage-btn {
-    padding: 10px 15px;
-    background: #00C7A9;
-    color: #01272e;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-    border: none;
-}
-
-.manage-btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
-}
-
-/* 📌 Quizzes & Lessons */
-.management-section {
-    padding-left: 2rem;
-}
-
-.management-section h2 {
-    color: #00C7A9;
-    font-size: 1.6rem;
-    margin-bottom: 1rem;
-}
-
-/* 🛠️ Buttons */
-.management-buttons {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 1rem;
-}
-
-#add-quiz-btn,
-#add-lesson-btn {
-    padding: 12px 15px;
-    background: #00C7A9;
-    color: #01272e;
-    font-size: 1rem;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-    border: none;
-}
-
-#add-quiz-btn:hover,
-#add-lesson-btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
-}
-
-/* 📋 Quiz List */
-.quiz-list {
-    background: #011c22;
-    padding: 1.5rem;
-    border-radius: 0.8rem;
-    margin-bottom: 2rem;
-    box-shadow: 0 4px 10px rgba(0, 255, 255, 0.2);
-}
-
-.quiz-list h3 {
-    color: #00C7A9;
-    font-size: 1.3rem;
-    margin-bottom: 1rem;
-}
-
-#quiz-list {
-    list-style: none;
-    padding: 0;
-}
-
-#quiz-list li {
-    font-size: 1rem;
-    color: #ffffff;
-    margin-bottom: 10px;
-    padding: 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 0.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: all 0.3s ease-in-out;
-}
-
-#quiz-list li:hover {
-    background: rgba(0, 255, 255, 0.1);
-}
-
-/* 🖱️ Quiz Action Buttons */
-.edit-btn,
-.delete-btn {
-    padding: 8px 12px;
-    background: #00C7A9;
-    color: #01272e;
-    font-size: 0.9rem;
-    border-radius: 0.4rem;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-    border: none;
-}
-
-.edit-btn:hover,
-.delete-btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
-}
-
-/* 📏 Responsive Fix */
-@media (max-width: 1200px) {
-    .module-overview {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .levels-section,
-    .management-section {
-        padding-left: 0;
-    }
-}
-
-@media (max-width: 768px) {
-    .container {
-        flex-direction: column;
-    }
-
-    .module-overview {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .levels-section,
-    .management-section {
-        padding-left: 0;
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
-/* 🎯 Progress Section */
-.progress-section {
-    margin: 2rem 0;
-    padding-left: 2rem;
-}
-
-.progress-cards {
-    display: flex;
-    gap: 20px;
-}
-
-.progress-card {
-    background: #011c22;
-    padding: 1.5rem;
-    border-radius: 0.8rem;
-    flex: 1;
-    text-align: center;
-    box-shadow: 0 4px 10px rgba(0, 255, 255, 0.2);
-}
-
-.progress-card h3 {
-    color: #00C7A9;
-    font-size: 1.2rem;
-    margin-bottom: 10px;
-}
-
-/* 📊 Progress Bar */
-.progress-bar {
-    width: 100%;
-    height: 12px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 8px;
-    overflow: hidden;
-    margin-bottom: 8px;
-}
-
-.progress {
-    height: 100%;
-    background: #00C7A9;
-    transition: width 0.5s ease-in-out;
-}
-
-/* 🎯 Quick Actions */
-.quick-actions {
-    margin: 2rem 0;
-    padding-left: 2rem;
-}
-
-.action-btn {
-    padding: 12px 18px;
-    background: #00C7A9;
-    color: #01272e;
-    font-size: 1rem;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-    margin-right: 10px;
-}
-
-.action-btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
-}
-
-/* 👥 User Management Table */
-.user-management {
-    padding-left: 2rem;
-    margin-bottom: 2rem;
-}
-
-.user-management h2 {
-    color: #00C7A9;
-    font-size: 1.6rem;
-    margin-bottom: 1rem;
-}
-
-.user-management table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.user-management th, .user-management td {
-    padding: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-}
-
-.user-management th {
-    color: #00C7A9;
-    font-size: 1rem;
-}
-
-/* 🖱️ User Action Buttons */
-.small-btn {
-    padding: 8px 12px;
-    background: #00C7A9;
-    color: #01272e;
-    font-size: 0.9rem;
-    border-radius: 0.4rem;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-    border: none;
-}
-
-.small-btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
-}
-
-.small-btn.danger {
-    background: #ff4d4d;
-}
-
-.small-btn.danger:hover {
-    background: #ff1a1a;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* 🌍 General Styles */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Nunito', sans-serif;
-}
-
-body {
-    background: #01272e;
-    color: white;
-}
-
-/* 📌 Main Container */
 .container {
     display: flex;
     gap: 1rem;
@@ -397,7 +5,6 @@ body {
     margin: 0 auto;
 }
 
-/* 📌 Module Title */
 #module-title {
     font-size: 2.8rem;
     color: #00C7A9;
@@ -405,7 +12,6 @@ body {
     margin-bottom: 1.5rem;
 }
 
-/* 📊 Module Overview */
 .module-overview {
     display: flex;
     justify-content: space-between;
@@ -441,19 +47,11 @@ body {
     font-weight: bold;
 }
 
-/* 📌 Levels & Users Section */
 .levels-section {
     margin-bottom: 2rem;
 }
 
 .levels-section h2 {
-    color: #00C7A9;
-    font-size: 1.8rem;
-    margin-bottom: 1rem;
-}
-
-
-h2 {
     color: #00C7A9;
     font-size: 1.8rem;
     margin-bottom: 1rem;
@@ -481,7 +79,6 @@ h2 {
     font-size: 1.3rem;
 }
 
-/* 🎯 Manage Buttons */
 .manage-btn {
     padding: 10px 18px;
     background: #00C7A9;
@@ -497,14 +94,12 @@ h2 {
     box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
 }
 
-/* 📌 Quizzes & Lessons */
 .management-section h2 {
     color: #00C7A9;
     font-size: 1.8rem;
     margin-bottom: 1rem;
 }
 
-/* 🛠️ Buttons */
 .management-buttons {
     display: flex;
     gap: 15px;
@@ -529,7 +124,6 @@ h2 {
     box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
 }
 
-/* 📋 Quiz List */
 .quiz-list {
     background: #011c22;
     padding: 1.5rem;
@@ -566,7 +160,6 @@ h2 {
     background: rgba(0, 255, 255, 0.1);
 }
 
-/* 🖱️ Quiz Action Buttons */
 .edit-btn,
 .delete-btn {
     padding: 10px 14px;
@@ -585,7 +178,6 @@ h2 {
     box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
 }
 
-/* 📏 Responsive Fix */
 @media (max-width: 1200px) {
     .module-overview {
         flex-direction: column;
@@ -609,7 +201,6 @@ h2 {
     }
 }
 
-
 .progress-cards {
     display: flex;
     gap: 20px;
@@ -617,11 +208,14 @@ h2 {
 
 .progress-card {
     background: #011c22;
-    padding: 1.5rem;
+    padding: 1.2rem;
     border-radius: 1rem;
     flex: 1;
     text-align: center;
     box-shadow: 0 4px 10px rgba(0, 255, 255, 0.2);
+    transition: all 0.3s ease-in-out;
+    min-width: 250px;
+    max-width: 300px;
 }
 
 .progress-card h3 {
@@ -630,12 +224,11 @@ h2 {
     margin-bottom: 10px;
 }
 
-/* 📊 Progress Bar */
 .progress-bar {
     width: 100%;
-    height: 14px;
+    height: 12px;
     background: rgba(255, 255, 255, 0.2);
-    border-radius: 8px;
+    border-radius: 6px;
     overflow: hidden;
     margin-bottom: 8px;
 }
@@ -645,7 +238,7 @@ h2 {
     background: #00C7A9;
     transition: width 0.5s ease-in-out;
 }
-/* 🎯 Quick Actions Section */
+
 .quick-actions {
     display: flex;
     justify-content: space-between;
@@ -657,7 +250,6 @@ h2 {
     box-shadow: 0 4px 10px rgba(0, 255, 255, 0.2);
 }
 
-/* 🔘 Quick Actions Buttons */
 .quick-actions .action-btn {
     padding: 12px 20px;
     background: #00C7A9;
@@ -677,49 +269,88 @@ h2 {
     box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
 }
 
-/* 🏆 User Progress Section */
-.module-overview {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
+.user-management {
+    padding-left: 2rem;
     margin-bottom: 2rem;
 }
 
-/* 📊 Overview Cards (User Stats) */
-.overview-card {
-    background: #011c22;
-    padding: 1.8rem;
-    border-radius: 1rem;
-    text-align: center;
-    flex: 1;
-    box-shadow: 0 5px 15px rgba(0, 255, 255, 0.2);
-    transition: all 0.3s ease-in-out;
-}
-
-.overview-card h3 {
+.user-management h2 {
     color: #00C7A9;
-    font-size: 1.3rem;
-    margin-bottom: 8px;
-    text-align: left;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
 }
 
-.overview-card p {
-    font-size: 2.2rem;
-    color: #ffffff;
-    font-weight: bold;
-    text-align: left;
-}
-
-/* 🏆 Alignment Fix */
-.quick-actions,
-.module-overview {
+.user-management table {
     width: 100%;
-    max-width: 1200px;
-  
+    border-collapse: collapse;
+}
+
+.user-management th, .user-management td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.user-management th {
+    color: #00C7A9;
+    font-size: 1rem;
+}
+
+.small-btn {
+    padding: 8px 12px;
+    background: #00C7A9;
+    color: #01272e;
+    font-size: 0.9rem;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    border: none;
+}
+
+.small-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+}
+
+.small-btn.danger {
+    background: #ff4d4d;
+}
+
+.small-btn.danger:hover {
+    background: #ff1a1a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+}
+
+body {
+    background: #01272e;
+    color: white;
+}
+
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+h1, h2, h3 {
+    text-align: center;
 }
 
 @media (max-width: 992px) {
+    .progress-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .progress-card {
+        width: 90%;
+    }
+
     .quick-actions {
         flex-direction: column;
         align-items: center;
@@ -734,85 +365,3 @@ h2 {
         flex-direction: column;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* 📌 Prevent Horizontal Scroll */
-html, body {
-    overflow-x: hidden; /* Ensures the page doesn't scroll sideways */
-    width: 100%;
-}
-
-
-
-
-
-/* 🎛 Progress Card */
-.progress-card {
-    background: #011c22;
-    padding: 1.2rem;
-    border-radius: 1rem;
-    flex: 1;
-    text-align: center;
-    box-shadow: 0 4px 10px rgba(0, 255, 255, 0.2);
-    transition: all 0.3s ease-in-out;
-    min-width: 250px;
-    max-width: 300px; /* Prevents expansion beyond a reasonable width */
-}
-
-/* 📊 Progress Bar */
-.progress-bar {
-    width: 100%;
-    height: 12px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 6px;
-    overflow: hidden;
-    margin-bottom: 8px;
-}
-
-/* 📊 Progress Fill */
-.progress {
-    height: 100%;
-    background: #00C7A9;
-    transition: width 0.5s ease-in-out;
-}
-
-/* 📏 Responsive Design Fix */
-@media (max-width: 992px) {
-    .progress-cards {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .progress-card {
-        width: 90%; /* Makes sure it fits the screen properly */
-    }
-}
-
-
-
-
-
-
-/* 🎯 Center All Titles */
-h1, h2, h3 {
-    text-align: center;
-}/* 📊 Progress Cards */

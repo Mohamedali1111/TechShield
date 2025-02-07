@@ -1,28 +1,26 @@
-
-
-
-/* 🎯 Training Modules Section */
 .training-modules {
     display: flex;
-    justify-content: flex-start; /* Align modules properly */
+    justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 25px;
+    gap: 20px;
     padding: 20px;
-    margin-left: 16rem; /* Adjusted for sidebar */
-    max-width: 82%;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
-/* 🎛 Module Cards */
 .module-card {
-    background: #011c22; /* Matches dashboard card color */
-    padding: 1.8rem;
-    border-radius: 1.2rem;
-    width: 30%;
+    background: #011c22;
+    padding: 25px;
+    border-radius: 15px;
+    flex: 1;
     text-align: center;
-    box-shadow: 0 2rem 3rem rgba(132, 139, 200, 0.18);
-    transition: all 0.3s ease-in-out;
+    box-shadow: 0 5px 15px rgba(0, 255, 255, 0.2);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
     cursor: pointer;
-    border: 2px solid #00C7A9; /* Cyan border */
+    border: 2px solid #00c7a9;
+    max-width: 350px;
     min-height: 230px;
     display: flex;
     flex-direction: column;
@@ -30,24 +28,21 @@
     align-items: center;
 }
 
-/* 🖱️ Hover Effect */
 .module-card:hover {
-    transform: translateY(-5px);
+    transform: scale(1.05);
     box-shadow: 0 12px 30px rgba(0, 255, 255, 0.3);
 }
 
-/* 📊 Training Performance Section */
 .performance {
     background: #011c22;
     padding: 1.8rem;
     border-radius: 1.2rem;
     box-shadow: 0 2rem 3rem rgba(132, 139, 200, 0.18);
-    width: 82%;
+    width: 100%;
+    max-width: 1100px;
     margin: 30px auto;
-    margin-left: 16rem;
 }
 
-/* 📋 Performance Table */
 .performance table {
     width: 100%;
     border-collapse: collapse;
@@ -61,28 +56,26 @@
 }
 
 .performance th {
-    color: #00C7A9; /* Primary color for headers */
+    color: #00c7a9;
     font-size: 1rem;
 }
 
-/* 🏆 Leaderboard */
 .leaderboard {
     background: #011c22;
     padding: 1.8rem;
     border-radius: 1.2rem;
     box-shadow: 0 2rem 3rem rgba(132, 139, 200, 0.18);
-    width: 82%;
+    width: 100%;
+    max-width: 1100px;
     margin: 30px auto;
-    margin-left: 16rem;
 }
 
 .leaderboard h2 {
-    color: #00C7A9;
+    color: #00c7a9;
     font-size: 1.5rem;
     margin-bottom: 15px;
 }
 
-/* 🏅 Leaderboard List */
 .leaderboard ul {
     list-style: none;
     padding: 0;
@@ -96,10 +89,9 @@
     align-items: center;
 }
 
-/* 🔘 Manage Button */
 .manage-btn {
     padding: 10px 15px;
-    background: #00C7A9;
+    background: #00c7a9;
     color: #01272e;
     font-size: 1rem;
     border-radius: 0.8rem;
@@ -113,10 +105,9 @@
     box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
 }
 
-/* 🎛 Action Buttons */
 .view-btn {
-    padding: 8px 12px;
-    background: #00C7A9;
+    padding: 10px 14px;
+    background: #00c7a9;
     color: #01272e;
     font-size: 0.9rem;
     border-radius: 0.4rem;
@@ -128,13 +119,21 @@
 .view-btn:hover {
     transform: scale(1.05);
     background: #41f1b6;
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
 }
 
-/* 📏 Responsive Fix */
 @media (max-width: 1200px) {
     .training-modules {
-        max-width: 900px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .module-card {
+        width: 90%;
+    }
+
+    .performance, .leaderboard {
+        width: 100%;
     }
 }
 
@@ -159,358 +158,20 @@
     .module-card {
         width: 90%;
     }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* 📌 Main Content */
-.main-content {
-    width: 84%;
-    margin-left: 16%; /* To avoid overlapping with sidebar */
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-/* 📌 Page Title */
-h1 {
-    font-size: 2.8rem;
-    color: #00C7A9;
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-/* 🎯 Training Modules Section */
-.training-modules {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    width: 100%;
-    padding-bottom: 20px;
-}
-
-/* 🎛 Training Module Cards */
-.module-card {
-    background: #011c22;
-    padding: 1.5rem;
-    border-radius: 1rem;
-    width: 30%;
-    text-align: center;
-    box-shadow: 0 1rem 2rem rgba(0, 255, 255, 0.2);
-    transition: all 0.3s ease-in-out;
-    cursor: pointer;
-    border: 2px solid #00C7A9;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-/* 🔳 Manage Button */
-button.manage-btn {
-    padding: 12px 18px;
-    background: #00C7A9;
-    color: #01272e;
-    font-size: 1rem;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    border: none;
-    transition: all 0.3s ease-in-out;
-}
-
-button.manage-btn:hover {
-    transform: scale(1.05);
-    background: #41f1b6;
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
-}
-
-/* 📊 Performance & Leaderboard - Expanded */
-.bottom-sections {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    gap: 20px;
-}
-
-/* 📊 Training Performance */
-.performance {
-    background: #011c22;
-    padding: 1.5rem;
-    border-radius: 1rem;
-    width: 100%;
-    box-shadow: 0 1rem 2rem rgba(0, 255, 255, 0.2);
-}
-
-/* 📋 Performance Table */
-.performance table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-    font-size: 1rem;
-}
-
-.performance th, .performance td {
-    padding: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-}
-
-.performance th {
-    color: #00C7A9;
-    font-size: 1.1rem;
-}
-
-/* 🏆 Leaderboard */
-.leaderboard {
-    background: #011c22;
-    padding: 1.5rem;
-    border-radius: 1rem;
-    width: 100%;
-    box-shadow: 0 1rem 2rem rgba(0, 255, 255, 0.2);
-}
-
-/* 🔳 Action Buttons */
-.view-btn {
-    padding: 10px 14px;
-    background: #00C7A9;
-    color: #01272e;
-    font-size: 0.9rem;
-    border-radius: 0.4rem;
-    cursor: pointer;
-    border: none;
-    transition: all 0.3s ease-in-out;
-}
-
-.view-btn:hover {
-    transform: scale(1.05);
-    background: #41f1b6;
-    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
-}
-
-/* 📏 Responsive Fixes */
-@media (max-width: 1200px) {
-    .training-modules {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .module-card {
-        width: 90%;
-    }
 
     .performance, .leaderboard {
         width: 100%;
     }
-}
 
-@media (max-width: 768px) {
- 
     .main-content {
         width: 80%;
         margin-left: 20%;
     }
-
-    .training-modules {
-        flex-direction: column;
-    }
-
-    .module-card {
-        width: 100%;
-    }
-
-    .performance, .leaderboard {
-        width: 100%;
-    }
 }
 
-
-
-.btn1{
-    
-    padding: 8px 14px;
-    background: #00C7A9;
-    color: #01272e;
-    font-size: 0.9rem;
-    border-radius: 0.2rem;
-    cursor: pointer;
-    border: none;
-    transition: all 0.3s ease-in-out;
-    display: inline-block;
-    width: 80px; /* Set a fixed width */
-    text-align: center;
-}
-
-
-
-
-
-.btn1:hover{
-
-transform: scale(1.05);
-    background: #41f1b6;
-    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
-
-
-}
-
-
-
-
-
-
-
-
-/* 📌 Fix the Main Content Alignment */
-.container {
-    display: grid;
-    width: 94%; /* Reduce width slightly */
-    gap: 1.5rem; /* Reduce spacing */
-    grid-template-columns: 13rem auto; /* Adjust sidebar width */
-    margin: 0 auto;
-}
-
-/* 📌 Adjust Main Content to Move Closer */
-main {
-    margin-left: 0rem; /* Remove extra left margin */
-    padding-left: 1rem; /* Add small padding for balance */
-    width: 100%;
-}
-
-/* 📌 Reduce Spacing Between Sections */
-.training-modules,
-.performance,
-.leaderboard {
-    margin-left: 0;
-    padding-left: 0.5rem; /* Slight padding for readability */
-    width: 98%; /* Expand width */
-}
-
-
-
-/* 📌 Ensure the Content Doesn't Overlap */
-.content {
-    margin-left: 14rem; /* Align with sidebar width */
-    padding: 1.5rem;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* Align Training Modules with Performance Table */
-.training-modules {
-    display: flex;
-    justify-content: space-between; /* Ensures equal spacing */
-    align-items: center;
-    gap: 20px; /* Spacing between cards */
-    padding: 20px;
-    width: 100%; /* Makes it take full width */
-    max-width: 1100px; /* Adjust this based on your layout */
-    margin: 0 auto; /* Centers the modules */
-}
-
-/* Ensure same width for module cards */
-.module-card {
-    background: #011c22; /* Dark theme */
-    padding: 25px;
-    border-radius: 15px;
-    flex: 1;
-    text-align: center;
-    box-shadow: 0 5px 15px rgba(0, 255, 255, 0.2);
-    transition: transform 0.3s ease-in-out;
-    border: 2px solid #00c7a9;
-    max-width: 350px; /* Matches the table width */
-}
-
-/* Align the Performance Table */
-.performance {
-    width: 100%;
-    max-width: 1100px; /* Matches the width of training modules */
-    margin: 0 auto; /* Centers the table */
-}
-
-/* Ensure buttons align with table width */
-.performance table {
-    width: 100%;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.training-modules, .performance, .leaderboard {
-    width: 90%;
-    margin-left: auto;
-    margin-right: auto;
-}
-.module-card {
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-}
-
-.module-card:hover {
-    transform: scale(1.05);
-    box-shadow: 0px 12px 30px rgba(0, 255, 255, 0.3);
-}
 .btn1 {
     padding: 8px 12px;
-    background: #00C7A9;
+    background: #00c7a9;
     color: #01272e;
     font-size: 0.9rem;
     border-radius: 6px;
@@ -530,4 +191,52 @@ main {
 .btn1:hover {
     background: #41f1b6;
     transform: scale(1.1);
+}
+
+.main-content {
+    width: 84%;
+    margin-left: 16%;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 2.8rem;
+    color: #00c7a9;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.bottom-sections {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
+}
+
+.container {
+    display: grid;
+    width: 94%;
+    gap: 1.5rem;
+    grid-template-columns: 13rem auto;
+    margin: 0 auto;
+}
+
+main {
+    margin-left: 0;
+    padding-left: 1rem;
+    width: 100%;
+}
+
+.training-modules, .performance, .leaderboard {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.content {
+    margin-left: 14rem;
+    padding: 1.5rem;
 }

@@ -21,13 +21,11 @@ body {
     text-align: center;
 }
 
-
 .instructions-section h1 {
     font-size: 2.5em;
     color: #00c7a9;
     margin-bottom: 20px;
 }
-
 
 .instructions-section p.intro-text {
     color: #a8b3c1;
@@ -35,10 +33,7 @@ body {
     margin-bottom: 40px;
 }
 
-
-
 .instructions-section .how-it-works,
-
 .instructions-section .instructions {
     background: #001D23;
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -49,42 +44,32 @@ body {
     text-align: left;
 }
 
-
 .instructions-section .how-it-works h2,
-
 .instructions-section .instructions h2 {
     color: #00c7a9;
     font-size: 1.8em;
     margin-bottom: 10px;
 }
 
-
 .instructions-section .how-it-works p,
-
 .instructions-section .instructions p {
     font-size: 1em;
     color: #a8b3c1;
     margin-bottom: 10px;
 }
 
-
 .instructions-section .how-it-works ul,
-
 .instructions-section .instructions ol {
     margin: 15px 0;
     padding-left: 20px;
 }
 
-
 .instructions-section .how-it-works li,
-
 .instructions-section .instructions li {
     font-size: 1em;
     color: #e1e8ed;
     margin: 8px 0;
 }
-
-
 
 .instructions-section .level-cards {
     display: flex;
@@ -92,7 +77,6 @@ body {
     gap: 20px;
     flex-wrap: wrap;
 }
-
 
 .instructions-section .level-card {
     background: rgba(0, 0, 0, 0.6);
@@ -109,12 +93,10 @@ body {
     flex: 1;
 }
 
-
 .instructions-section .level-card:hover {
     transform: scale(1.05);
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
 }
-
 
 .instructions-section .level-card h2 {
     color: #00c7a9;
@@ -122,13 +104,11 @@ body {
     margin-bottom: 10px;
 }
 
-
 .instructions-section .level-card p {
     font-size: 1em;
     color: #a8b3c1;
     margin-bottom: 20px;
 }
-
 
 .instructions-section .level-card button {
     padding: 10px 20px;
@@ -141,71 +121,53 @@ body {
     transition: background-color 0.3s;
 }
 
-
 .instructions-section .level-card button:hover {
     background-color: #009b88;
 }
 
-/* Responsive Design */
 @media (max-width: 768px) {
-   
-.instructions-section .instructions-section {
+    .instructions-section {
         padding: 20px;
     }
 
-   
-.instructions-section .how-it-works,
-   
-.instructions-section .instructions {
+    .instructions-section .how-it-works,
+    .instructions-section .instructions {
         padding: 15px;
     }
 
-   
-.instructions-section h1 {
+    .instructions-section h1 {
         font-size: 2em;
     }
 
-   
-.instructions-section .level-cards {
+    .instructions-section .level-cards {
         flex-direction: column;
         gap: 15px;
     }
 
-   
-.instructions-section .level-card {
+    .instructions-section .level-card {
         width: 100%;
     }
 }
 
 @media (max-width: 480px) {
-   
-.instructions-section h1 {
+    .instructions-section h1 {
         font-size: 1.8em;
     }
 
-   
-.instructions-section .how-it-works h2,
-   
-.instructions-section .instructions h2,
-   
-.instructions-section .level-card h2 {
+    .instructions-section .how-it-works h2,
+    .instructions-section .instructions h2,
+    .instructions-section .level-card h2 {
         font-size: 1.5em;
     }
 
-   
-.instructions-section .intro-text {
+    .instructions-section .intro-text {
         font-size: 1em;
     }
 
-   
-.instructions-section .level-card p {
+    .instructions-section .level-card p {
         font-size: 0.9em;
     }
 }
-
-
-
-
 
 .instructions-section .latest-attempts {
     margin: 20px 0;
@@ -217,20 +179,17 @@ body {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-
 .instructions-section .level-card button:disabled {
     background-color: #ccc;
     color: #666;
     cursor: not-allowed;
 }
 
-
 .instructions-section .level-card button:enabled {
     background-color: var(--primary);
     color: var(--light);
     cursor: pointer;
 }
-
 
 .instructions-section .level-card button:hover:enabled {
     background-color: #019582;
