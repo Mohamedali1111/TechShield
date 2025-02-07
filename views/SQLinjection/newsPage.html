@@ -678,7 +678,7 @@ nav {
     <!-- 📰 Navigation Bar -->
     <nav>
         <div class="logo">🌍 Global News Hub</div>
-        <input type="text" class="search-bar" placeholder="Search latest news...">
+        <input type="text" id="latest_news_input" class="search-bar" placeholder="Search latest news...">
         <button class="search-btn">🔍</button>
     </nav>
 
@@ -694,15 +694,15 @@ nav {
         <div class="news-card">
             <h2>🏛️ World Politics: UN Summit on Climate Change</h2>
             <p>World leaders meet to discuss urgent environmental actions...</p>
-            <input type="text" placeholder="Enter email for updates">
-            <button class="btn">Read More</button>
+            <input type="text" placeholder="Enter email for updates" id="politics_mail">
+            <button class="btn" onclick="submitPoliticalMail()">Subscribe</button>
         </div>
 
         <div class="news-card">
             <h2>⚽ Sports: FIFA World Cup 2026 Updates</h2>
             <p>Exciting new changes for the next football championship...</p>
-            <input type="text" placeholder="Enter phone for notifications">
-            <button class="btn">View Match Details</button>
+            <input type="text" placeholder="Enter Title For Search " id="fifa_title">
+            <button class="btn" onclick="SearchFifaMatches()">View Match Details</button>
         </div>
 
         <div class="news-card">
@@ -743,8 +743,8 @@ nav {
 
 <div class="modal" id="hintModal">
     <div class="modal-content">
-        <h3>Hint:</h3>
-        <p>Consider SQL injection techniques like using <code>' OR '1'='1</code> in input fields.</p>
+        <h3 id="Modal_Title">Hint:</h3>
+        <p id ="Modal_Body" style="padding: 20px;"></p>
         <button class="close-btn" onclick="closeHintPopup()">Close</button>
     </div>
 </div>
@@ -796,8 +796,14 @@ updateTimer();
 
 // 💡 Show Hint Popup
 function showHintPopup() {
+    document.getElementById("Modal_Title").innerHTML="Hint : ";
+    document.getElementById("Modal_Body").innerHTML=`Latest News Search retrieves all columns <b>(*)</b> from the targeted table where the title exactly matches the given SearchString. 
+    <br><br>If no rows match the provided title, the result will be empty. <br><br>
+    ** Note that this query performs an exact match, meaning it is case-sensitive and will not return partial matches.`;
     document.getElementById("hintModal").style.display = "block";
 }
+
+
 
 // ❌ Close Hint Popup
 function closeHintPopup() {
@@ -872,5 +878,6 @@ function closeEndSimulationPopup() {
 
 
 </script>
+<script src="/js/Level2sql.js"></script>
 </body>
 </html>

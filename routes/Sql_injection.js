@@ -29,8 +29,8 @@ router.get('/EasyLevel/signin',EasyLevelController.checkIfSimulation,(req,res)=>
 
 router.get("/MediumLevel/",MediumLevelController.createsimulation);//start new simulation 
 router.post("/MediumLevel/getnews",MediumLevelController.GetNews);//search for news 
-router.post("/MediumLevel/submitmail");//politics mails news 
-router.get("/MediumLevel/fifaupdates")//search for fifa match updates 
+router.post("/MediumLevel/submitmail",MediumLevelController.submitPoliticsMail);//politics mails news 
+router.get("/MediumLevel/fifaupdates",MediumLevelController.SearchFifaMatches)//search for fifa match updates 
 router.post("/MeidumLevel/join-entertainment");//join entertainment by email 
 router.get("/MediumLevel/ai-medical-report");//search with in ai medical reports 
 router.post("/MediumLevel/subscribe-daily-news");//subscribe in the daily news 

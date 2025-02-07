@@ -5,11 +5,16 @@ const path =require ("path");
 const { search } = require("../../routes/mainroutes");
 async function createsimulation(req,res){
         try{
+            const result =await checkLatestSimulations(req);
         //create the new 
         //create the new object with the data 
-        const Simulation =new simulationModel({userId:req.session.user.id,date:Date.now(),duration:1800,flag:null,level:"medium"});
-        await Simulation.save();
-        //create the database 
+
+        const Simulation =!result?new simulationModel({userId:req.session.user.id,date:Date.now(),duration:1800,flag:null,level:"medium"}):result;
+        if(!result){
+            await Simulation.save();
+        }
+       
+        //create the database  
         await CreateNewDatabase(req);
         //save the current simulation id in the session 
         req.session.SqlSimulation={
@@ -57,7 +62,7 @@ async function CreateNewDatabase(req){
         );
         CREATE TABLE political_news_subscribers (
             id INT AUTO_INCREMENT PRIMARY KEY,
-            mail VARCHAR(255),
+            mail VARCHAR(255)
             
         );
         CREATE TABLE fifa_news (
@@ -96,9 +101,11 @@ async function CreateNewDatabase(req){
         );
         CREATE TABLE DailyNewsSubscribers (
             id INT AUTO_INCREMENT PRIMARY KEY,
-            mail VARCHAR(255),
+            mail VARCHAR(255)
             
         );
+
+
      `);
 
            // Insert into global_news
@@ -215,8 +222,62 @@ async function GetNews(req, res) {
     }
 }
 
+async function checkLatestSimulations(req){
+    const thirtyMinutesAgo = new Date(Date.now() - 30 * 60 * 1000);
+
+    const result = await simulationModel.findOne({
+        userId:req.session.user.id,
+        date: { $gte: thirtyMinutesAgo } ,
+        level:"medium"
+    });
+    
+  return result;
+}
+async function submitPoliticsMail(req,res){
+    //-------This is parametrized query which is safe --------------//
+    try{ 
+        const db = await pool.getConnection();
+        
+        const dbName = `user_${req.session.user.id}`;
+        const {mail}=req.body;
+        await db.query(`USE \`${dbName}\``);
+        const result = await db.query(
+            'INSERT INTO political_news_subscribers (mail) VALUES (?)',
+            [mail]  
+        );
+        res.status(200).json({message:"user inserted successfully ",data:result});
+    }catch(error ){
+        console.log(`An Error happened in function submitPoliticsMail in SqlMediumLevel Controller : ${error.message} `);
+        res.status(500).json({message:"Internal Sever Error "});
+    }
+   
+}
+
+async function SearchFifaMatches(req,res){
+    try{ 
+        const db = await pool.getConnection();
+        
+        const dbName = `user_${req.session.user.id}`;
+      
+        const title=req.query.title;
+      
+        await db.query(`USE \`${dbName}\``);
+        const result = await db.query(
+            'SELECT * FROM fifa_news WHERE title LIKE ?',
+            [`%${title}%`]  
+        );
+        console.log(result)
+        
+        res.status(200).json({message:"Data Fetched successfully ",data:result});
+    }catch(error ){
+        console.log(`An Error happened in function SearchFifaMatches in SqlMediumLevel Controller : ${error.message} `);
+        res.status(500).json({message:"Internal Sever Error "});
+    }
+}
 
 module.exports={
     createsimulation,
-    GetNews
+    GetNews,
+    submitPoliticsMail,
+    SearchFifaMatches
 }
