@@ -7,30 +7,29 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <style>
-    /* 🌐 General Styling */
-    body {
+body {
     font-family: 'Nunito', sans-serif;
-    background: linear-gradient(135deg, #021B2D, #06283D);
-    color: #e1e8ed;
+    background: linear-gradient(135deg, #1a1a2e, #0b1a2d);
+    color: #ffffff;
     text-align: center;
     margin: 0;
     padding: 0;
 }
 
-/* 📰 Navigation Bar */
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 15px 20px;
-    background: rgba(0, 0, 0, 0.6);
-    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.2);
+    background: rgba(10, 25, 47, 0.8);
+    box-shadow: 0 4px 10px rgba(0, 255, 255, 0.3);
 }
 
 .logo {
     font-size: 1.7rem;
     font-weight: bold;
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+    color: #00c7a9;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
 }
 
 .search-bar {
@@ -39,37 +38,37 @@ nav {
     border-radius: 5px;
     border: none;
     background: rgba(255, 255, 255, 0.2);
-    color: #e1e8ed;
+    color: #ffffff;
 }
 
 .search-btn {
-    background: #FFA500;
-    color: #021B2D;
+    background: #00c7a9;
+    color: #0b1a2d;
     font-size: 1rem;
     padding: 8px 15px;
     border-radius: 5px;
     cursor: pointer;
     border: none;
-    box-shadow: 0 4px 10px rgba(255, 165, 0, 0.5);
+    box-shadow: 0 4px 10px rgba(0, 255, 255, 0.5);
+    margin-left: 10px;
 }
 
 .search-btn:hover {
-    box-shadow: 0 0 15px rgba(255, 165, 0, 0.7);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.7);
 }
 
-/* 🎤 Featured News */
 .featured {
     padding: 30px;
-    background: rgba(255, 165, 0, 0.2);
+    background: rgba(0, 255, 255, 0.15);
     margin-top: 20px;
 }
 
 .featured h1 {
     font-size: 2.5rem;
-    text-shadow: 0 0 10px rgba(255, 165, 0, 0.7);
+    color: #00c7a9;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
 }
 
-/* 🔥 Trending News */
 .news-container {
     display: flex;
     flex-wrap: wrap;
@@ -79,22 +78,23 @@ nav {
 }
 
 .news-card {
-    background: rgba(255, 165, 0, 0.2);
+    background: rgba(0, 255, 255, 0.1);
     padding: 20px;
     border-radius: 10px;
     width: 300px;
     transition: transform 0.3s, box-shadow 0.3s;
     cursor: pointer;
-    box-shadow: 0 0 15px rgba(255, 165, 0, 0.3);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
 }
 
 .news-card:hover {
     transform: scale(1.05);
-    box-shadow: 0 0 25px rgba(255, 165, 0, 0.5);
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
 }
 
 .news-card h2 {
     font-size: 1.5rem;
+    color: #00c7a9;
 }
 
 .news-card input {
@@ -104,14 +104,13 @@ nav {
     border-radius: 5px;
     border: none;
     background: rgba(255, 255, 255, 0.1);
-    color: #e1e8ed;
+    color: #ffffff;
 }
 
-/* 📩 Newsletter */
 .newsletter {
     margin: 40px auto;
     padding: 20px;
-    background: rgba(255, 165, 0, 0.2);
+    background: rgba(0, 255, 255, 0.15);
     width: 60%;
     border-radius: 10px;
 }
@@ -123,261 +122,39 @@ nav {
     border-radius: 5px;
     border: none;
     background: rgba(255, 255, 255, 0.1);
-    color: #e1e8ed;
+    color: #ffffff;
 }
 
-/* 🎯 Button Styling */
 .btn {
-    background: #FFA500;
-    color: #021B2D;
+    background: #00c7a9;
+    color: #0b1a2d;
     font-size: 1rem;
     padding: 10px 15px;
     border-radius: 8px;
     cursor: pointer;
     border: none;
-    box-shadow: 0 4px 15px rgba(255, 165, 0, 0.2);
+    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
     transition: all 0.3s ease-in-out;
 }
 
 .btn:hover {
     transform: scale(1.05);
-    box-shadow: 0 0 15px rgba(255, 165, 0, 0.5);
-}
-
-
-
-
-/* 🌐 General Styling */
-body {
-    background: linear-gradient(135deg, #1a1a2e, #0b1a2d);
-    color: #ffffff;
-}
-
-/* 📰 Navigation Bar */
-nav {
-    background: rgba(10, 25, 47, 0.8);
-    box-shadow: 0 4px 10px rgba(0, 255, 255, 0.3);
-}
-
-.logo {
-    color: #00c7a9;
-    text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
-}
-
-.search-bar {
-    background: rgba(255, 255, 255, 0.2);
-    color: #ffffff;
-}
-
-.search-btn {
-    background: #00c7a9;
-    color: #0b1a2d;
-    box-shadow: 0 4px 10px rgba(0, 255, 255, 0.5);
-}
-
-.search-btn:hover {
-    box-shadow: 0 0 15px rgba(0, 255, 255, 0.7);
-}
-
-/* 🎤 Featured News */
-.featured {
-    background: rgba(0, 255, 255, 0.15);
-}
-
-.featured h1 {
-    color: #00c7a9;
-    text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
-}
-
-/* 🔥 News Cards */
-.news-card {
-    background: rgba(0, 255, 255, 0.1);
-    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
-}
-
-.news-card:hover {
-    box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
-}
-
-.news-card h2 {
-    color: #00c7a9;
-}
-
-.news-card input {
-    background: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-}
-
-/* 📩 Newsletter */
-.newsletter {
-    background: rgba(0, 255, 255, 0.15);
-}
-
-.newsletter input {
-    background: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-}
-
-/* 🎯 Buttons */
-.btn {
-    background: #00c7a9;
-    color: #0b1a2d;
-    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
-}
-
-.btn:hover {
     box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-/* 🔄 Timer & Buttons Container */
-.simulation-controls {
-    position: absolute;
-    top: 15px; /* Adjust for perfect alignment */
-    right: 20px;
-    display: flex;
-    align-items: center;
-    gap: 15px; /* Adds spacing between buttons */
-}
-
-/* ⏳ Timer Box - Styled for a Clean UI */
-.timer-container {
-    background: rgba(0, 255, 255, 0.15);
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: bold;
-    color: #00c7a9;
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
-    border: 1px solid #00c7a9;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 140px;
-}
-
-/* 🕰️ Timer Icon */
-.timer-container::before {
-    content: "⏳"; /* Clock emoji for visual effect */
-    font-size: 1.2rem;
-}
-
-/* ⏱️ Timer Text */
-#timer {
-    font-size: 1.3rem;
-    font-weight: bold;
-    color: #41f1b6;
-}
-
-/* 🚀 Simulation Buttons */
-.sim-btn {
-    padding: 10px 15px;
-    font-size: 0.95rem;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: all 0.3s ease-in-out;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-/* 💡 Show Hint Button */
-.hint-btn {
-    background: #00c7a9;
-    color: #01272e;
-    border: 2px solid #00e6b1;
-}
-
-.hint-btn:hover {
-    background: #00e6b1;
-    transform: scale(1.05);
-    box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
-}
-
-/* 🛑 End Simulation Button */
-.end-sim-btn {
-    background: #ff4d4d;
-    color: white;
-    border: 2px solid #ff6b6b;
-}
-
-.end-sim-btn:hover {
-    background: #ff6b6b;
-    transform: scale(1.05);
-    box-shadow: 0 0 12px rgba(255, 0, 0, 0.3);
-}
-
-/* 📜 Popup Modal */
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 50%;
-    background: rgba(0, 20, 30, 0.95);
-    border-radius: 12px;
-    box-shadow: 0 12px 25px rgba(0, 255, 255, 0.2);
-    padding: 20px;
-    text-align: center;
-}
-
-/* 📜 Modal Content */
-.modal-content {
-    padding: 15px;
-    color: #00c7a9;
-    font-size: 1rem;
-}
-
-/* ❌ Close Button */
-.close-btn {
-    display: block;
-    margin: 15px auto;
-    padding: 10px 20px;
-    background: #ff4d4d;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: bold;
-    transition: all 0.3s ease-in-out;
-}
-
-.close-btn:hover {
-    background: #cc0000;
-    transform: scale(1.05);
-}
-
-/* 🔄 Timer & Buttons Container */
 .simulation-controls {
     position: absolute;
     top: 15px;
     right: 20px;
     display: flex;
     align-items: center;
-    gap: 15px; /* Spacing between buttons */
+    gap: 15px;
 }
 
-/* ⏳ Timer Box - Positioned at Bottom Right */
 .timer-container {
     position: fixed;
-    bottom: 20px;  /* Moves it to bottom */
-    right: 20px;  /* Moves it to right */
+    bottom: 20px;
+    right: 20px;
     background: rgba(0, 255, 255, 0.2);
     padding: 12px 20px;
     border-radius: 10px;
@@ -390,51 +167,21 @@ nav {
     align-items: center;
     gap: 8px;
     min-width: 140px;
-    z-index: 999; /* Keeps it above other elements */
+    z-index: 999;
     transition: all 0.3s ease-in-out;
 }
 
-/* 🕰️ Timer Icon */
 .timer-container::before {
     content: "⏳";
     font-size: 1.2rem;
 }
 
-/* ⏱️ Timer Text */
 #timer {
     font-size: 1.4rem;
     font-weight: bold;
     color: #41f1b6;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* 📜 Popup Modal */
 .modal {
     display: none;
     position: fixed;
@@ -442,7 +189,8 @@ nav {
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 40%;
+    width: 50%;
+    max-width: 700px;
     background: rgba(0, 20, 30, 0.95);
     border-radius: 12px;
     box-shadow: 0 12px 25px rgba(0, 255, 255, 0.2);
@@ -452,265 +200,13 @@ nav {
     overflow-y: auto;
 }
 
-/* 📜 Modal Content */
-.modal-content {
-    padding: 15px;
-    color: #00c7a9;
-    font-size: 1rem;
-}
-
-/* 🔘 Input Fields */
-.name-input {
-    width: 80%;
-    padding: 10px;
-    margin: 8px 0;
-    border-radius: 8px;
-    border: 1px solid #00c7a9;
-    background: rgba(0, 255, 255, 0.1);
-    color: white;
-    font-size: 1rem;
-}
-
-/* ➕ Add Another Button */
-.add-btn {
-    padding: 8px 12px;
-    background: #00c7a9;
-    color: #01272e;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    border: none;
-    cursor: pointer;
-    transition: 0.3s ease-in-out;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 10px;
-}
-
-.add-btn:hover {
-    background: #00e6b1;
-    transform: scale(1.05);
-}
-
-/* 🗑️ Delete Button */
-.delete-btn {
-    padding: 6px 10px;
-    background: #ff4d4d;
-    color: white;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    border: none;
-    cursor: pointer;
-    transition: 0.3s ease-in-out;
-    margin-left: 5px;
-}
-
-.delete-btn:hover {
-    background: #cc0000;
-    transform: scale(1.05);
-}
-
-/* ❌ Close Button */
-.close-btn {
-    display: block;
-    margin: 15px auto;
-    padding: 10px 20px;
-    background: #ff4d4d;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: bold;
-    transition: all 0.3s ease-in-out;
-}
-
-.close-btn:hover {
-    background: #cc0000;
-    transform: scale(1.05);
-}
-
-/* ✅ Submit Button */
-.submit-btn {
-    padding: 10px 15px;
-    background: #41f1b6;
-    color: #01272e;
-    border-radius: 6px;
-    font-size: 1rem;
-    border: none;
-    cursor: pointer;
-    transition: 0.3s ease-in-out;
-    margin-top: 15px;
-}
-
-.submit-btn:hover {
-    background: #00e6b1;
-    transform: scale(1.05);
-}
-
-/* 📜 Flexbox for Input Fields */
-.name-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* 📜 Modal Content Styling */
-.modal-content {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px;
-    max-height: 80vh; /* Prevents overflow */
-    overflow-y: auto; /* Enables scrolling when needed */
-}
-
-/* 🔲 Input Field & Delete Button Styling */
-.name-list {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-}
-
-/* Input container for text field and delete button */
-.name-input-container {
-    display: flex;
-    align-items: center;
-    width: 80%;
-    position: relative;
-}
-
-.name-input {
-    width: 100%;
-    padding: 12px;
-    border-radius: 6px;
-    border: 1px solid #00c7a9;
-    background: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-    font-size: 1rem;
-    outline: none;
-    transition: all 0.3s ease-in-out;
-}
-
-.name-input:focus {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: #41f1b6;
-    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
-}
-
-/* 🗑️ Delete Button */
-.delete-btn {
-    position: absolute;
-    right: -45px;
-    padding: 10px;
-    background: #ff4d4d;
-    color: white;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.delete-btn:hover {
-    background: #cc0000;
-    transform: scale(1.1);
-}
-
-/* ➕ Add Another Button */
-.add-btn {
-    padding: 12px 18px;
-    background: #00c7a9;
-    color: #01272e;
-    border-radius: 6px;
-    font-size: 1rem;
-    border: none;
-    cursor: pointer;
-    transition: 0.3s ease-in-out;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: bold;
-    width: 80%;
-    justify-content: center;
-    margin-bottom: 15px; /* Adds space before submit/cancel buttons */
-}
-
-.add-btn:hover {
-    background: #00e6b1;
-    transform: scale(1.05);
-    box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
-}
-
-/* 📜 Submit & Cancel Buttons Alignment */
-.modal-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    width: 80%;
-    margin-top: 10px;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* 📜 Server Response Modal */
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 50%;
-    max-width: 700px; 
-    background: rgba(0, 20, 30, 0.95);
-    border-radius: 12px;
-    box-shadow: 0 12px 25px rgba(0, 255, 255, 0.2);
-    padding: 20px;
-    text-align: center;
-}
-
 .modal-content {
     padding: 20px;
     color: #00c7a9;
     font-size: 1rem;
     max-height: 60vh;
-    overflow-y: auto; 
-    text-align: center;
+    overflow-y: auto;
 }
-
 
 .server-response {
     background: rgba(0, 255, 255, 0.1);
@@ -718,10 +214,10 @@ nav {
     border-radius: 8px;
     color: #ffffff;
     font-size: 0.9rem;
-    text-align: left; 
-    max-height: 40vh; 
-    overflow-y: auto; 
-    word-wrap: break-word; 
+    text-align: left;
+    max-height: 40vh;
+    overflow-y: auto;
+    word-wrap: break-word;
     white-space: pre-wrap;
     border: 1px solid #00c7a9;
     box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
@@ -747,7 +243,140 @@ nav {
     transform: scale(1.05);
 }
 
+.name-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
 
+.name-input-container {
+    display: flex;
+    align-items: center;
+    width: 80%;
+    position: relative;
+}
+
+.name-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #00c7a9;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.name-input:focus {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #41f1b6;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+}
+
+.delete-btn {
+    position: absolute;
+    right: -45px;
+    padding: 10px;
+    background: #ff4d4d;
+    color: white;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-btn:hover {
+    background: #cc0000;
+    transform: scale(1.1);
+}
+
+.add-btn {
+    padding: 12px 18px;
+    background: #00c7a9;
+    color: #01272e;
+    border-radius: 6px;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    width: 80%;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.add-btn:hover {
+    background: #00e6b1;
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 80%;
+    margin-top: 10px;
+}
+
+.submit-btn {
+    padding: 10px 15px;
+    background: #41f1b6;
+    color: #01272e;
+    border-radius: 6px;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    margin-top: 15px;
+}
+
+.submit-btn:hover {
+    background: #00e6b1;
+    transform: scale(1.05);
+}
+
+.hint-btn {
+    background: #00c7a9;
+    color: #01272e;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+}
+
+.hint-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+.end-sim-btn {
+    background: #ff4d4d;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+}
+
+.end-sim-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
 </style>
 <body>
 
