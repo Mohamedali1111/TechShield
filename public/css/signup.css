@@ -7,16 +7,7 @@
     font-family: 'Poppins', sans-serif;
 }
 
-/* body{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background: #000;
-
-} */
-
-.formSection{
+.formSection {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -25,51 +16,43 @@
     background: url("../images/background.JPG") no-repeat;
     background-size: cover;
     background-position: center;
-    animation: animateBg 5s linear infinite ;
+    animation: animateBg 5s linear infinite;
     filter: brightness(80%);
 }
-/* @keyframes animateBg{
-    100%{
-        filter: hue-rotate(360deg);
-    }
-} */
 
-
-.formSection h2{
+.formSection h2 {
     font-size: 2em;
     color: #fff;
     text-align: center;
 }
 
-.formSection .input-box{
+.formSection .input-box {
     position: relative;
     width: 310px;
-    margin:30px 0;
+    margin: 30px 0;
     border-bottom: 2px solid #fff;
-
 }
 
-.formSection .input-box label{
+.formSection .input-box label {
     position: absolute;
     top: 50%;
     left: 5px;
     transform: translateY(-50%);
-font-size: 1em;
-color: #fff;
-pointer-events: none;
-transition: .5s;
-
-
+    font-size: 1em;
+    color: #fff;
+    pointer-events: none;
+    transition: .5s;
 }
 
 .formSection .input-box input:focus~label,
-.formSection .input-box input:valid~label{
+.formSection .input-box input:valid~label,
+.formSection .input-box select:focus~label,
+.formSection .input-box select:valid~label {
     top: -5px;
-
-
 }
-.formSection .input-box input{
 
+.formSection .input-box input,
+.formSection .input-box select {
     width: 100%;
     height: 50px;
     background: transparent;
@@ -77,8 +60,8 @@ transition: .5s;
     outline: none;
     font-size: 1em;
     color: #fff;
-    padding:0 35px 0 5px ;
-
+    padding: 0 35px 0 5px;
+    appearance: none;
 }
 
 .formSection .input-box .icon {
@@ -87,37 +70,30 @@ transition: .5s;
     color: #fff;
     font-size: 1.2em;
     line-height: 57px;
-
-
 }
 
-.formSection .remember-forgot{
+.formSection .remember-forgot {
     margin: -15px 0 15px;
     font-size: .9em;
     color: #fff;
     display: flex;
     justify-content: space-between;
-
-
 }
 
-.formSection .remember-forgot label input{
+.formSection .remember-forgot label input {
     margin-right: 3px;
-
-
 }
 
-.formSection .remember-forgot a{
+.formSection .remember-forgot a {
     color: #fff;
     text-decoration: none;
-
 }
 
-.formSection .remember-forgot a:hover{
+.formSection .remember-forgot a:hover {
     text-decoration: underline;
 }
 
-.formSection button{
+.formSection button {
     width: 100%;
     height: 40px;
     background: #00c7a9;
@@ -129,50 +105,44 @@ transition: .5s;
     margin-top: 20px;
     cursor: pointer;
     transition: background 0.3s ease;
-
-
 }
 
-.formSection .register-link{
+.formSection button:hover {
+    background: #019582;
+}
+
+.formSection .register-link {
     font-size: .9em;
     color: #fff;
     text-align: center;
     margin: 25px 0 10px;
-
-}
-.formSection button:hover{
-    background: #019582;
 }
 
-.formSection .register-link p a{
+.formSection .register-link p a {
     color: #fff;
     text-decoration: none;
     font-weight: 600;
-
 }
 
-.formSection .register-link p a:hover{
+.formSection .register-link p a:hover {
     text-decoration: underline;
 }
 
-@media (max-width:360px){
-    .formSection .login-box{
+@media (max-width: 360px) {
+    .formSection .login-box {
         width: 100%;
         height: 100vh;
         border: none;
         border-radius: 0;
     }
-    .formSection .input-box{
+    .formSection .input-box {
         width: 290px;
     }
 }
 
-
-
 .formSection .input-box input[type="date"]::-webkit-calendar-picker-indicator {
     display: none;
 }
-
 
 .formSection .input-box input[type="date"] {
     width: 100%;
@@ -186,51 +156,32 @@ transition: .5s;
     appearance: none;
 }
 
-
-.formSection .input-box .icon {
-    position: absolute;
-    right: 8px;
-    color: #fff;
-    font-size: 1.2em;
-    line-height: 57px;
-    pointer-events: none;
-}
-
 .formSection .input-box input[type="date"]:focus {
     outline: none;
     border-color: transparent;
 }
 
-
-.formSection .input-box input[type="date"]:not(:placeholder-shown) ~ label,
-.formSection .input-box input[type="date"]:focus ~ label {
+.formSection .input-box input[type="date"]:not(:placeholder-shown)~label,
+.formSection .input-box input[type="date"]:focus~label {
     top: -5px;
     color: #fff;
     font-size: 0.8em;
 }
 
-
-
 .formSection .login-box {
     position: relative;
     width: 400px;
-    height: 750px;
-    background: rgba(0, 0, 0, 0.6); 
+    height: auto;
+    background: rgba(0, 0, 0, 0.6);
     border: 2px solid rgba(255, 255, 255, 0.5);
     border-radius: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
-    backdrop-filter: blur(25px); 
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+    backdrop-filter: blur(25px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 20px;
 }
-
-
-
-
-
-
-
 
 .form-step {
     display: none;
@@ -240,21 +191,22 @@ transition: .5s;
     display: block;
 }
 
-
-#q2 button.next-btn,
-#q2 button.prev-btn {
-    padding: 10px 20px;
-    background: #00c7a9;
-    color: #fff;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 20px;
+#q2 .input-box {
+    position: relative;
+    width: 310px;
+    margin: 30px 0;
+    border-bottom: 2px solid #fff;
 }
 
-#q2 button.next-btn:hover,
-#q2 button.prev-btn:hover {
-    background: #019582;
+#q2 .input-box label {
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    font-size: 1em;
+    color: #fff;
+    pointer-events: none;
+    transition: .5s;
 }
 
 #q2 .input-box select {
@@ -262,22 +214,20 @@ transition: .5s;
     height: 50px;
     background: transparent;
     border: none;
-    border-bottom: 2px solid #fff;
     outline: none;
     font-size: 1em;
     color: #fff;
-    padding: 0 10px;
-    appearance: none; 
-    cursor: pointer;
+    padding: 0 35px 0 5px;
+    appearance: none;
 }
 
-#q2 .input-box select::-ms-expand {
-    display: none; 
+#q2 .input-box select option {
+    background: #01151a;
+    color: #fff;
 }
-
 
 #q2 .input-box::after {
-    content: '\25BC'; 
+    content: '\25BC';
     position: absolute;
     right: 15px;
     top: 50%;
@@ -285,14 +235,6 @@ transition: .5s;
     color: #fff;
     pointer-events: none;
 }
-
-
-#q2 .input-box select option {
-    background: #01151a;
-    color: #fff;
-}
-
-
 
 #q2 button.next-btn,
 #q2 button.prev-btn,
@@ -316,72 +258,77 @@ transition: .5s;
     background: #019582;
 }
 
-
-#q2 button.prev-btn{
+#q2 button.prev-btn {
     background: #01272e;
 }
 
 
+
+
+
+
+
+
+
+
+/* 🏷 Fix Label Overlapping with Dropdown */
 #q2 .input-box {
     position: relative;
-    margin-bottom: 30px;
-    padding-top: 10px;
+    width: 100%;
+    margin-bottom: 20px;
+    text-align: left;
 }
 
+/* 🚀 Fix Label Positioning for Select Fields */
+#q2 .input-box label {
+    position: absolute;
+    top: -15px; /* Moves label above select */
+    left: 5px;
+    font-size: 1rem;
+    color: #ffffff;
+    font-weight: 500;
+    pointer-events: none;
+    transition: 0.3s ease-in-out;
+}
 
+/* 🔽 Styling for Select Dropdown */
 #q2 .input-box select {
     width: 100%;
-    height: 50px;
-    background: transparent;
-    border: none;
-    border-bottom: 2px solid #fff;
+    height: 45px;
+    background: rgba(0, 255, 255, 0.15);
+    border: 2px solid #00c7a9;
+    border-radius: 8px;
     outline: none;
-    font-size: 1em;
+    font-size: 1rem;
     color: #fff;
-    padding: 5px 35px 5px 5px;
-    appearance: none; 
+    padding: 10px;
+    appearance: none;
     cursor: pointer;
-    z-index: 1;
-    position: relative;
+    transition: 0.3s ease-in-out;
 }
 
+/* 🔽 Dropdown Arrow Fix */
+#q2 .input-box::after {
+    content: '\25BC';
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #00c7a9;
+    pointer-events: none;
+    font-size: 1.2rem;
+}
 
+/* 🎨 Hover & Focus Effects */
+#q2 .input-box select:hover,
+#q2 .input-box select:focus {
+    border: 2px solid #00e6b1;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+/* 🎭 Dropdown Options */
 #q2 .input-box select option {
     background: #01151a;
     color: #fff;
+    padding: 10px;
 }
-
-
-#q2 .input-box select:focus,
-#q2 .input-box select:hover {
-    border-bottom: 2px solid #00c7a9;
-}
-
-#q2 .input-box label {
-    position: absolute;
-    top: 0;
-    left: 5px;
-    font-size: 1em;
-    color: #fff;
-    pointer-events: none;
-    transition: all 0.3s ease;
-    z-index: 0;
-}
-
-
-#q2 .input-box select:focus ~ label,
-#q2 .input-box select:not([value=""]) ~ label {
-    top: -25px; 
-    font-size: 0.9em;
-    color: #00c7a9;
-}
-
-#q2 .input-box select:focus,
-#q2 .input-box select:not([value=""]) {
-    z-index: 2; 
-}
-
-
-
-
-
