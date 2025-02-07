@@ -31,7 +31,7 @@ router.get("/MediumLevel/",MediumLevelController.createsimulation);//start new s
 router.post("/MediumLevel/getnews",MediumLevelController.GetNews);//search for news 
 router.post("/MediumLevel/submitmail",MediumLevelController.submitPoliticsMail);//politics mails news 
 router.get("/MediumLevel/fifaupdates",MediumLevelController.SearchFifaMatches)//search for fifa match updates 
-router.post("/MeidumLevel/join-entertainment");//join entertainment by email 
+router.get("/MediumLevel/SearchMovie",MediumLevelController.SearchMovie);//join entertainment by email 
 router.get("/MediumLevel/ai-medical-report",MediumLevelController.SearchAiMedicalReports);//search with in ai medical reports 
 router.post("/MediumLevel/subscribe-daily-news");//subscribe in the daily news 
 

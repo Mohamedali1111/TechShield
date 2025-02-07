@@ -59,7 +59,19 @@ async function SearchMedical(){
         method:"get"
     });
     const obj=await result.json();
-showResponsePopup(obj.message,obj.data.length>0?JSON.stringify(obj.data,null,2):"Empty");
+    showResponsePopup(obj.message,obj.data.length>0?JSON.stringify( result.ok?obj.data[0]:obj.data,null,2):"Empty");
+}
+
+async function SearchMovie(){
+    const name =document.getElementById("Movie_name").value;
+    const result=await fetch(`/sqlsimulation/MediumLevel/SearchMovie?name=${name}`,{
+        method:"get"
+    });
+    const obj=await result.json();
+showResponsePopup(obj.message,obj.data.length>0?JSON.stringify( result.ok?obj.data[0]:obj.data,null,2):"Empty");
+    
+    
+    
 }
 
 

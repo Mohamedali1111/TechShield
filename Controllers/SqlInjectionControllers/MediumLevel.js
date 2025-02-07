@@ -92,6 +92,7 @@ async function CreateNewDatabase(req){
             
         );
     
+    
         CREATE TABLE DailyNews (
             id INT AUTO_INCREMENT PRIMARY KEY,
             title VARCHAR(255),
@@ -176,6 +177,7 @@ async function CreateNewDatabase(req){
      db.release();
  }catch(error){
     console.log(`An error Happened in function CreateNewDatabase : ${error.message}`);
+    db.release();
  }
    
 
@@ -214,11 +216,13 @@ async function GetNews(req, res) {
 
         // Respond with the data
         res.status(200).json({ message: "Data fetched successfully", data: rows });
+        db.release();
 
     } catch (error) {
         // Log the error and respond with a 500 status
         console.log(`An error occurred in the GetNews function in the Medium Level Controller: ${error.message}`);
         res.status(500).json({message:"Internal Sever Error ",data :error.message});
+        db.release();
     }
 }
 
@@ -246,9 +250,11 @@ async function submitPoliticsMail(req,res){
             [mail]  
         );
         res.status(200).json({message:"user inserted successfully ",data:result});
+        db.release();
     }catch(error ){
         console.log(`An Error happened in function submitPoliticsMail in SqlMediumLevel Controller : ${error.message} `);
         res.status(500).json({message:"Internal Sever Error ",data :error.message});
+      
     }
    
 }
@@ -269,11 +275,13 @@ async function SearchFifaMatches(req,res){
       
         
         res.status(200).json({message:"Data Fetched successfully ",data:result});
+        db.release();
     }catch(error ){
         if(!error.code){ //prove that its not sql error 
             console.log(`An Error happened in function SearchFifaMatches in SqlMediumLevel Controller : ${error.message} `);
         }
         res.status(500).json({message:"Internal Sever Error ",data :error.message});
+    
     }
 }
 
@@ -285,6 +293,7 @@ async function SearchAiMedicalReports(req,res){
         await db.query(`USE \`${dbName}\``);
         const result = await db.query( `SELECT * FROM AiMedicalReports WHERE patientname = '${name}'`);
         res.status(200).json({message:"Data fetched successfully ",data:result});
+        db.release();
 
 
     }catch(error){
@@ -292,6 +301,29 @@ async function SearchAiMedicalReports(req,res){
             console.log(`An Error Happened in function SearchAiMedicalReports in Medium Level Controller for sql injection : ${error.message}`);
         }
        
+        res.status(500).json({message:"Internal Sever Error ",data :error.message});
+      
+    }
+}
+
+async function SearchMovie(req,res){
+    try{
+        const name=decodeURIComponent(req.query.name);
+        const db = await pool.getConnection();
+        const dbName = `user_${req.session.user.id}`;
+        await db.query(`USE \`${dbName}\``);
+        const result = await db.query(
+            'SELECT * FROM EntertainmentNews WHERE filmname LIKE (?)',
+            [`%${name}%`]  
+        );
+        res.status(200).json({message:"Data fetched successfully ",data:result});
+        db.release();
+
+
+    }catch(error){
+        if(!error.code){
+            console.log(`An Error Happened in Function joinEntertainmentNews in sql injection medium level controller :${error.message}`);
+        }
         res.status(500).json({message:"Internal Sever Error ",data :error.message});
     }
 }
@@ -301,5 +333,6 @@ module.exports={
     GetNews,
     submitPoliticsMail,
     SearchFifaMatches,
-    SearchAiMedicalReports
+    SearchAiMedicalReports,
+    SearchMovie
 }
