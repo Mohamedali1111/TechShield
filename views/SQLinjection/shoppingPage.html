@@ -8,7 +8,6 @@
     <script src="script.js" defer></script>
 </head>
 <style>
-    /* General Styling */
 body {
     font-family: 'Nunito', sans-serif;
     background: linear-gradient(135deg, #01151a, #01272e);
@@ -17,7 +16,6 @@ body {
     text-align: center;
 }
 
-/* Header */
 header {
     display: flex;
     justify-content: space-between;
@@ -25,11 +23,16 @@ header {
     padding: 15px 40px;
     background: rgba(0, 20, 30, 0.9);
     box-shadow: 0 12px 25px rgba(0, 255, 255, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 h1 {
     color: #00c7a9;
     font-size: 2rem;
+    display: flex;
+    align-items: center;
 }
 
 .cart {
@@ -44,432 +47,29 @@ h1 {
     color: #00c7a9;
 }
 
-/* Search Bar */
 .search-container {
+    display: flex;
+    justify-content: center;
     margin: 20px;
 }
 
 .search-container input {
-    width: 60%;
-    padding: 10px;
-    font-size: 1rem;
-    border-radius: 5px;
-    border: none;
-    text-align: center;
-    background: rgba(255, 255, 255, 0.1);
-    color: #e1e8ed;
-}
-
-/* Product Grid */
-.product-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-    padding: 20px;
-}
-
-/* Product Card */
-.product-card {
-    background: rgba(0, 20, 30, 0.9);
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 12px 25px rgba(0, 255, 255, 0.15);
-    text-align: center;
-    transition: transform 0.3s ease-in-out;
-}
-
-.product-card:hover {
-    transform: scale(1.05);
-}
-
-.product-card img {
-    width: 100%;
-    border-radius: 10px;
-}
-
-.product-card h3 {
-    color: #00c7a9;
-    margin: 10px 0;
-}
-
-.product-card p {
-    color: #c1c7ce;
-    font-size: 0.9rem;
-}
-
-.product-card input {
-    width: 60%;
-    padding: 5px;
-    margin-top: 10px;
-    border-radius: 5px;
-    border: none;
-    background: rgba(255, 255, 255, 0.1);
-    color: #e1e8ed;
-    text-align: center;
-}
-
-.product-card button {
-    padding: 8px;
-    font-size: 1rem;
-    border: none;
-    background: #00c7a9;
-    color: #01272e;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: all 0.3s ease-in-out;
-}
-
-.product-card button:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
-}
-
-/* Checkout Section */
-.checkout-container {
-    background: rgba(0, 20, 30, 0.9);
-    padding: 20px;
-    border-radius: 10px;
     width: 50%;
-    margin: 20px auto;
-}
-
-.checkout-container h2 {
-    color: #00c7a9;
-}
-
-#cart-items {
-    margin-bottom: 15px;
-}
-
-#total-price {
-    font-size: 1.2rem;
-    color: #00c7a9;
-}
-
-.checkout-container input {
-    display: block;
-    width: 80%;
-    padding: 10px;
-    margin: 10px auto;
-    border: none;
-    border-radius: 5px;
-    background: rgba(255, 255, 255, 0.1);
-    color: #e1e8ed;
-    text-align: center;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* General Styling */
-body {
-    font-family: 'Nunito', sans-serif;
-    background: linear-gradient(135deg, #01151a, #01272e);
-    color: #e1e8ed;
-    margin: 0;
-    text-align: center;
-}
-
-/* 🔷 Navbar */
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 40px;
-    background: rgba(0, 20, 30, 0.9);
-    box-shadow: 0 12px 25px rgba(0, 255, 255, 0.15);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-/* 🛍️ Store Name */
-h1 {
-    color: #00c7a9;
-    font-size: 2rem;
-}
-
-/* 🔍 Search Bar */
-header input {
-    width: 40%;
-    padding: 8px;
+    padding: 12px;
     font-size: 1rem;
-    border-radius: 5px;
+    border-radius: 10px;
     border: none;
+    text-align: center;
     background: rgba(255, 255, 255, 0.1);
     color: #e1e8ed;
-    text-align: center;
-}
-
-/* 🛒 Cart Icon */
-.cart {
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: #e1e8ed;
-    transition: transform 0.3s ease-in-out;
-}
-
-.cart:hover {
-    transform: scale(1.1);
-    color: #00c7a9;
-}
-
-/* 🛍️ Product Grid */
-.product-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-    padding: 20px;
-}
-
-/* 🎁 Product Card */
-.product-card {
-    background: rgba(0, 20, 30, 0.9);
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 12px 25px rgba(0, 255, 255, 0.15);
-    text-align: center;
-    transition: transform 0.3s ease-in-out;
-}
-
-.product-card:hover {
-    transform: scale(1.05);
-}
-
-.product-card img {
-    width: 100%;
-    border-radius: 10px;
-}
-
-.product-card h3 {
-    color: #00c7a9;
-    margin: 10px 0;
-}
-
-.product-card p {
-    color: #c1c7ce;
-    font-size: 0.9rem;
-}
-
-/* 📦 Product Quantity Input */
-.product-card input {
-    width: 60%;
-    padding: 5px;
-    margin-top: 10px;
-    border-radius: 5px;
-    border: none;
-    background: rgba(255, 255, 255, 0.1);
-    color: #e1e8ed;
-    text-align: center;
-}
-
-/* 🛒 Add to Cart Button */
-.product-card button {
-    padding: 8px;
-    font-size: 1rem;
-    border: none;
-    background: #00c7a9;
-    color: #01272e;
-    cursor: pointer;
-    border-radius: 5px;
     transition: all 0.3s ease-in-out;
 }
 
-.product-card button:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
-}
-
-/* 🛒 Checkout Section */
-.checkout-container {
-    background: rgba(0, 20, 30, 0.9);
-    padding: 20px;
-    border-radius: 10px;
-    width: 50%;
-    margin: 20px auto;
-}
-
-.checkout-container h2 {
-    color: #00c7a9;
-}
-
-#cart-items {
-    margin-bottom: 15px;
-}
-
-#total-price {
-    font-size: 1.2rem;
-    color: #00c7a9;
-}
-
-.checkout-container input {
-    display: block;
-    width: 80%;
-    padding: 10px;
-    margin: 10px auto;
-    border: none;
-    border-radius: 5px;
-    background: rgba(255, 255, 255, 0.1);
-    color: #e1e8ed;
-    text-align: center;
-}
-/* 🔳 Checkout Button */
-button {
-    background: linear-gradient(135deg, #00c7a9, #009b88);
-    color: #01272e;
-    font-size: 1rem;
-    padding: 10px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-    border: none;
-    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
-}
-
-button:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
-}
-
-/* 🛑 SQL Injection Hint Box */
-.hint {
-    background: rgba(255, 0, 0, 0.1);
-    padding: 10px;
-    border-radius: 5px;
-    font-size: 0.9rem;
-    color: #ff4d4d;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 15px;
-    border-left: 5px solid #ff4d4d;
-    text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
-}
-
-/* 🖊️ Input Fields */
-input {
-    background: rgba(255, 255, 255, 0.1);
-    padding: 10px;
-    font-size: 1rem;
-    border-radius: 5px;
-    border: none;
-    color: #e1e8ed;
-    width: 80%;
-    margin: 10px auto;
-    display: block;
-    text-align: center;
-    transition: all 0.3s ease-in-out;
-}
-
-input:focus {
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+.search-container input:focus {
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
     outline: none;
 }
 
-/* 🛍️ Align Checkout Section */
-.checkout-container {
-    width: 50%;
-    margin: 20px auto;
-    background: rgba(0, 20, 30, 0.9);
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 12px 25px rgba(0, 255, 255, 0.15);
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* 🌐 General Styling */
-body {
-    font-family: 'Nunito', sans-serif;
-    background: linear-gradient(135deg, #01151a, #01272e);
-    color: #e1e8ed;
-    margin: 0;
-    text-align: center;
-}
-
-/* 🔷 Navbar */
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 40px;
-    background: rgba(0, 20, 30, 0.9);
-    box-shadow: 0 12px 25px rgba(0, 255, 255, 0.15);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-/* 🛍️ Store Name */
-h1 {
-    color: #00c7a9;
-    font-size: 2rem;
-    flex: 1;
-    text-align: left;
-}
-
-/* 🔍 Search Bar */
-header input {
-    width: 40%;
-    padding: 10px;
-    font-size: 1rem;
-    border-radius: 5px;
-    border: none;
-    background: rgba(255, 255, 255, 0.1);
-    color: #e1e8ed;
-    text-align: center;
-    outline: none;
-}
-
-/* 🛒 Cart Icon */
-.cart {
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: #e1e8ed;
-    transition: transform 0.3s ease-in-out;
-}
-
-.cart:hover {
-    transform: scale(1.1);
-    color: #00c7a9;
-}
-
-/* 🕒 Timer */
 .timer {
     font-size: 1.2rem;
     font-weight: bold;
@@ -478,7 +78,6 @@ header input {
     margin: 15px;
 }
 
-/* 🛍️ Product Grid */
 .product-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -488,7 +87,6 @@ header input {
     align-items: center;
 }
 
-/* 🎁 Product Card */
 .product-card {
     background: rgba(0, 20, 30, 0.9);
     padding: 20px;
@@ -518,7 +116,6 @@ header input {
     font-size: 1rem;
 }
 
-/* 📦 Product Quantity Input */
 .product-card input {
     width: 60%;
     padding: 8px;
@@ -530,7 +127,6 @@ header input {
     text-align: center;
 }
 
-/* 🛒 Add to Cart Button */
 .product-card button {
     padding: 10px;
     font-size: 1rem;
@@ -549,7 +145,6 @@ header input {
     box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
 }
 
-/* 🛑 SQL Injection Hint Box */
 .hint-toggle {
     color: #ff4d4d;
     font-size: 1rem;
@@ -578,7 +173,6 @@ header input {
     display: flex;
 }
 
-/* 🛍️ Checkout Modal */
 .overlay {
     position: fixed;
     top: 0;
@@ -617,7 +211,6 @@ header input {
     color: #00c7a9;
 }
 
-/* Checkout Inputs */
 .checkout-modal input {
     display: block;
     width: 90%;
@@ -630,7 +223,6 @@ header input {
     text-align: center;
 }
 
-/* 🔳 Checkout Button */
 button.confirm {
     background: linear-gradient(135deg, #00c7a9, #009b88);
     color: #01272e;
@@ -650,7 +242,6 @@ button.confirm:hover {
     box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
 }
 
-/* ✖ Close Button */
 .close {
     position: absolute;
     top: 10px;
@@ -665,556 +256,10 @@ button.confirm:hover {
     transform: scale(1.2);
 }
 
-/* 🔄 Fade-in Animation */
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(-10px); }
     to { opacity: 1; transform: translateY(0); }
 }
-
-
-
-
-/* 🌌 General Styling */
-body {
-    font-family: 'Nunito', sans-serif;
-    background: linear-gradient(135deg, #01151a, #01272e);
-    color: #e1e8ed;
-    margin: 0;
-    text-align: center;
-}
-
-/* 🏪 Header & Navbar */
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 40px;
-    background: rgba(0, 20, 30, 0.9);
-    box-shadow: 0 12px 25px rgba(0, 255, 255, 0.15);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-h1 {
-    color: #00c7a9;
-    font-size: 2rem;
-    display: flex;
-    align-items: center;
-}
-
-.cart {
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: #e1e8ed;
-    transition: transform 0.3s ease-in-out;
-}
-
-.cart:hover {
-    transform: scale(1.1);
-    color: #00c7a9;
-}
-
-/* 🔍 Search Bar */
-.search-container {
-    display: flex;
-    justify-content: center;
-    margin: 20px;
-}
-
-.search-container input {
-    width: 50%;
-    padding: 12px;
-    font-size: 1rem;
-    border-radius: 10px;
-    border: none;
-    text-align: center;
-    background: rgba(255, 255, 255, 0.1);
-    color: #e1e8ed;
-    transition: all 0.3s ease-in-out;
-}
-
-.search-container input:focus {
-    box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
-    outline: none;
-}
-
-/* ⏳ Timer */
-.timer {
-    font-size: 1.2rem;
-    font-weight: bold;
-    margin-top: 10px;
-    color: #ff4d4d;
-}
-
-/* 🛒 Product Grid */
-.product-container {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    flex-wrap: wrap;
-    padding: 20px;
-}
-
-/* 🎁 Product Card */
-.product-card {
-    background: rgba(0, 20, 30, 0.9);
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 12px 25px rgba(0, 255, 255, 0.2);
-    text-align: center;
-    width: 300px;
-    transition: transform 0.3s ease-in-out;
-}
-
-.product-card:hover {
-    transform: scale(1.05);
-}
-
-.product-card img {
-    width: 80%;
-    border-radius: 10px;
-}
-
-.product-card h3 {
-    color: #00c7a9;
-    margin: 12px 0;
-}
-
-.product-card p {
-    color: #c1c7ce;
-    font-size: 1rem;
-    margin-bottom: 10px;
-}
-
-/* 📦 Quantity Input */
-.product-card input {
-    width: 100%;
-    padding: 8px;
-    margin-top: 8px;
-    border-radius: 5px;
-    border: none;
-    background: rgba(255, 255, 255, 0.15);
-    color: #e1e8ed;
-    text-align: center;
-    transition: all 0.3s ease-in-out;
-}
-
-.product-card input:focus {
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
-    outline: none;
-}
-
-/* 🛒 Add to Cart Button */
-.product-card button {
-    padding: 10px;
-    font-size: 1rem;
-    border: none;
-    width: 100%;
-    background: #00c7a9;
-    color: #01272e;
-    cursor: pointer;
-    border-radius: 5px;
-    margin-top: 10px;
-    transition: all 0.3s ease-in-out;
-}
-
-.product-card button:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
-}
-
-/* 🛍️ Checkout Section */
-.checkout-container {
-    background: rgba(0, 20, 30, 0.9);
-    padding: 20px;
-    border-radius: 10px;
-    width: 50%;
-    margin: 30px auto;
-    box-shadow: 0 12px 25px rgba(0, 255, 255, 0.15);
-}
-
-.checkout-container h2 {
-    color: #00c7a9;
-    font-size: 1.8rem;
-    margin-bottom: 10px;
-}
-
-#cart-items {
-    margin-bottom: 15px;
-}
-
-#total-price {
-    font-size: 1.4rem;
-    color: #00c7a9;
-    font-weight: bold;
-}
-
-/* 🛒 Checkout Inputs */
-.checkout-container input {
-    display: block;
-    width: 90%;
-    padding: 10px;
-    margin: 12px auto;
-    border: none;
-    border-radius: 5px;
-    background: rgba(255, 255, 255, 0.15);
-    color: #e1e8ed;
-    text-align: center;
-}
-
-/* ✅ Checkout Button */
-button.checkout-btn {
-    background: linear-gradient(135deg, #00c7a9, #009b88);
-    color: #01272e;
-    font-size: 1rem;
-    padding: 12px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    border: none;
-    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
-    transition: all 0.3s ease-in-out;
-    width: 100%;
-}
-
-button.checkout-btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
-}
-
-/* ⚠️ SQL Injection Hint */
-.hint {
-    background: rgba(255, 0, 0, 0.1);
-    padding: 12px;
-    border-radius: 8px;
-    font-size: 1rem;
-    color: #ff4d4d;
-    display: none;
-    text-align: center;
-    margin-top: 15px;
-    border-left: 5px solid #ff4d4d;
-    text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
-    transition: all 0.3s ease-in-out;
-}
-
-.hint.show {
-    display: block;
-    opacity: 1;
-}
-
-/* 🔳 Overlay for Checkout */
-.overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    display: none;
-    z-index: 999;
-}
-
-.checkout-modal {
-    background: rgba(0, 30, 40, 0.95);
-    padding: 20px;
-    border-radius: 10px;
-    width: 400px;
-    text-align: center;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    box-shadow: 0 12px 25px rgba(0, 255, 255, 0.2);
-    display: none;
-    z-index: 1000;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* 🌌 General Styling */
-body {
-    font-family: 'Nunito', sans-serif;
-    background: linear-gradient(135deg, #01151a, #01272e);
-    color: #e1e8ed;
-    margin: 0;
-    text-align: center;
-}
-
-/* 🏪 Navbar & Header */
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 40px;
-    background: rgba(0, 20, 30, 0.9);
-    box-shadow: 0 5px 15px rgba(0, 255, 255, 0.15);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    height: 60px;
-}
-
-/* 🔷 Logo & Title */
-h1 {
-    color: #00c7a9;
-    font-size: 1.7rem;
-    display: flex;
-    align-items: center;
-    margin: 0;
-}
-
-/* 🛒 Cart Icon */
-.cart {
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: #e1e8ed;
-    transition: transform 0.3s ease-in-out;
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-.cart:hover {
-    transform: scale(1.1);
-    color: #00c7a9;
-}
-
-/* 🔍 Search Bar */
-.search-container {
-    display: flex;
-    justify-content: center;
-    margin: 10px auto;
-    width: 100%;
-}
-
-.search-container input {
-    width: 35%;
-    padding: 10px;
-    font-size: 1rem;
-    border-radius: 10px;
-    border: none;
-    text-align: center;
-    background: rgba(255, 255, 255, 0.1);
-    color: #e1e8ed;
-    transition: all 0.3s ease-in-out;
-}
-
-.search-container input:focus {
-    box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
-    outline: none;
-}
-
-/* ⏳ Timer */
-.timer {
-    font-size: 1rem;
-    font-weight: bold;
-    margin: 5px auto;
-    color: #ff4d4d;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    position: relative;
-    top: -5px;
-}
-
-/* 🛒 Product Grid */
-.product-container {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    padding: 20px;
-}
-
-/* 🎁 Product Card */
-.product-card {
-    background: rgba(0, 20, 30, 0.9);
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0, 255, 255, 0.2);
-    text-align: center;
-    width: 270px;
-    transition: transform 0.3s ease-in-out;
-}
-
-.product-card:hover {
-    transform: scale(1.05);
-}
-
-.product-card img {
-    width: 100%;
-    border-radius: 10px;
-}
-
-.product-card h3 {
-    color: #00c7a9;
-    margin: 10px 0;
-}
-
-.product-card p {
-    color: #c1c7ce;
-    font-size: 0.9rem;
-    margin-bottom: 10px;
-}
-
-/* 📦 Quantity Input */
-.product-card input {
-    width: 90%;
-    padding: 5px;
-    margin-top: 5px;
-    border-radius: 5px;
-    border: none;
-    background: rgba(255, 255, 255, 0.15);
-    color: #e1e8ed;
-    text-align: center;
-    transition: all 0.3s ease-in-out;
-}
-
-.product-card input:focus {
-    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
-    outline: none;
-}
-
-/* 🛒 Add to Cart Button */
-.product-card button {
-    padding: 10px;
-    font-size: 1rem;
-    border: none;
-    background: #00c7a9;
-    color: #01272e;
-    cursor: pointer;
-    border-radius: 5px;
-    margin-top: 10px;
-    width: 100%;
-    transition: all 0.3s ease-in-out;
-}
-
-.product-card button:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
-}
-
-/* 🛍️ Checkout Section */
-.checkout-container {
-    background: rgba(0, 20, 30, 0.9);
-    padding: 20px;
-    border-radius: 10px;
-    width: 40%;
-    margin: 20px auto;
-    box-shadow: 0 5px 15px rgba(0, 255, 255, 0.15);
-}
-
-.checkout-container h2 {
-    color: #00c7a9;
-    font-size: 1.6rem;
-    margin-bottom: 10px;
-}
-
-#cart-items {
-    margin-bottom: 15px;
-}
-
-#total-price {
-    font-size: 1.4rem;
-    color: #00c7a9;
-    font-weight: bold;
-}
-
-/* 🛒 Checkout Button */
-button.checkout-btn {
-    background: linear-gradient(135deg, #00c7a9, #009b88);
-    color: #01272e;
-    font-size: 1rem;
-    padding: 12px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    border: none;
-    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
-    transition: all 0.3s ease-in-out;
-    width: 100%;
-}
-
-button.checkout-btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
-}
-
-/* ⚠️ SQL Injection Hint */
-.hint {
-    background: rgba(255, 0, 0, 0.1);
-    padding: 12px;
-    border-radius: 8px;
-    font-size: 1rem;
-    color: #ff4d4d;
-    display: none;
-    text-align: center;
-    margin-top: 15px;
-    border-left: 5px solid #ff4d4d;
-    text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
-    transition: all 0.3s ease-in-out;
-}
-
-.hint.show {
-    display: block;
-    opacity: 1;
-}
-
-/* 🔳 Overlay for Checkout */
-.overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    display: none;
-    z-index: 999;
-}
-
-.checkout-modal {
-    background: rgba(0, 30, 40, 0.95);
-    padding: 20px;
-    border-radius: 10px;
-    width: 400px;
-    text-align: center;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    box-shadow: 0 5px 15px rgba(0, 255, 255, 0.2);
-    display: none;
-    z-index: 1000;
-}
-
-
 </style>
 <body>
 
@@ -1222,7 +267,6 @@ button.checkout-btn:hover {
     <!-- 🔷 Navbar -->
     <header>
         <h1>🛒 SecureTech Store</h1>
-        <input type="text" id="search" placeholder="🔍 Search for products..." oninput="searchProducts()">
         <div class="cart" onclick="openCheckout()">
             <i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span>
         </div>
