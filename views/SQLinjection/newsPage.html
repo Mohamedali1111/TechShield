@@ -50,7 +50,7 @@ nav {
     cursor: pointer;
     border: none;
     box-shadow: 0 4px 10px rgba(0, 255, 255, 0.5);
-    margin-left: 10px;
+    margin-left: -60px;
 }
 
 .search-btn:hover {
@@ -385,6 +385,10 @@ nav {
         <div class="logo">🌍 Global News Hub</div>
         <input type="text" id="latest_news_input" class="search-bar" placeholder="Search latest news...">
         <button class="search-btn">🔍</button>
+        <div class="innerr"></div>
+        <button class="sim-btn hint-btn" onclick="showHintPopup()">💡 Show Hint</button>
+
+        <button class="sim-btn end-sim-btn" onclick="showEndSimulationPopup()">🛑 End Simulation</button>
     </nav>
 
     <!-- 🎤 Featured News Section -->
@@ -436,9 +440,7 @@ nav {
 
 <div class="simulation-controls">
     <!-- 💡 Show Hint Button -->
-    <button class="sim-btn hint-btn" onclick="showHintPopup()">💡 Show Hint</button>
-
-    <button class="sim-btn end-sim-btn" onclick="showEndSimulationPopup()">🛑 End Simulation</button>
+  
 
     <!-- ⏳ Timer Box -->
     <div class="timer-container">
