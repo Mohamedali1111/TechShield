@@ -79,6 +79,20 @@ router.get('/startquiz', PhishingAssesmentController.createQuiz,MainController.L
 router.get('/phishquiz/questions',PhishingAssesmentController.checkQuizTime, PhishingAssesmentController.GetQuizQuestion);
 router.post('/phishquiz/submit',PhishingAssesmentController.checkQuizTime,PhishingAssesmentController.submitQuizAnswer);
 router.get('/phishquiz/getsummary',PhishingAssesmentController.getQuizSummary);
+router.get('/testquestion', async (req, res) => {
+  try {
+    // Replace with your specific question ID
+    const question = await questionModel.findById("6750abce56644c1dce79017d");
+    if (!question) {
+      return res.status(404).send("Question not found");
+    }
+    // Render an EJS view called 'testquestion' and pass the question data
+    res.render("testquestion", { question });
+  } catch (error) {
+    console.error("Error fetching the test question:", error);
+    res.status(500).send("Internal Server Error");
+  }
+});
 
 
 //----------------------------------Chat Simulation Routes -------------------------

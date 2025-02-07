@@ -33,6 +33,8 @@ const PrinciplesQuestionSchema = new mongoose.Schema({
     ], 
     message: 'Targeted principle must be a valid principle.',
   },
+  hintImage: { type: String } // URL or path to your pre-generated hint image
+
 });
 
 
