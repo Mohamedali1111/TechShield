@@ -34,7 +34,6 @@
                 <div class="question"></div>
                 <div class="options"></div>
 
-
                 <div id="hint-container" class="hint-container">
                     <button class="close-hint-btn" onclick="closeHint()">✖ Close</button>
                     <img id="hint-image" src="" alt="Hint Image">
@@ -62,6 +61,7 @@
         let score = 0;
         let userAnswers = [];
         let hintCount = 5; // Initialize hint count
+        let viewedHints = new Set(); // Track viewed hints
 
         // UI Elements
         const questionCountElement = document.querySelector(".question-count");
@@ -130,57 +130,59 @@
             nextButton.style.display = currentQuestionIndex === questions.length - 1 ? "inline-block" : "none";
             nextButton.textContent = currentQuestionIndex === questions.length - 1 ? "Submit" : "Next";
             hintContainer.style.display = "none";
+
+            // Enable all buttons for the new question
+            Array.from(optionsContainer.children).forEach((button) => {
+                button.disabled = false;
+                button.classList.remove("selected", "success");
+            });
         }
 
         // Select an option
         async function selectOption(e) {
-    const selectedButton = e.target;
-    const selectedAnswer = selectedButton.textContent;
-    const questionID = questions[currentQuestionIndex]._id;  
+            const selectedButton = e.target;
+            const selectedAnswer = selectedButton.textContent;
+            const questionID = questions[currentQuestionIndex]._id;  
 
-    // Disable all buttons to prevent multiple clicks
-    Array.from(optionsContainer.children).forEach((button) => {
-        button.classList.remove("selected");
-        button.disabled = true;
-    });
-    selectedButton.classList.add("selected");
+            // Disable all buttons to prevent multiple clicks
+            Array.from(optionsContainer.children).forEach((button) => {
+                button.classList.remove("selected");
+                button.disabled = true;
+            });
+            selectedButton.classList.add("selected");
 
-    // Show a loading spinner 
-    nextButton.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Loading...`;
-    nextButton.style.display = "inline-block";
-    nextButton.disabled = true;
+            // Show a loading spinner 
+            nextButton.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Loading...`;
+            nextButton.style.display = "inline-block";
+            nextButton.disabled = true;
 
-    // Call the backend endpoint
-    try {
-        const response = await fetch('/SimulatePhishing/phishquiz/submit', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                questionID,
-                Answer: selectedAnswer
-            }),
-        });
+            // Call the backend endpoint
+            try {
+                const response = await fetch('/SimulatePhishing/phishquiz/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        questionID,
+                        Answer: selectedAnswer
+                    }),
+                });
 
-        if (response.ok) {
-            const data = await response.json();
-            console.log('Answer submitted successfully:', data.message);
-            selectedButton.classList.add("success");
-            nextButton.innerHTML = "Next";
-            nextButton.disabled = false;
-        } else {
-            console.error('Failed to submit answer');
-            window.location.href = "/home";
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Answer submitted successfully:', data.message);
+                    selectedButton.classList.add("success");
+                    nextButton.innerHTML = "Next";
+                    nextButton.disabled = false;
+                } else {
+                    console.error('Failed to submit answer');
+                    window.location.href = "/home";
+                }
+            } catch (error) {
+                console.error('Error submitting answer:', error);
+            }
         }
-    } catch (error) {
-        console.error('Error submitting answer:', error);
-    }
-
- 
-}
-
-
 
         // Go to next question
         function nextQuestion() {
@@ -243,16 +245,19 @@
 
         // Event listener for the Hints button
         hintsButton.addEventListener("click", function () {
-            if (hintCount > 0) {
-                hintCount--;
-                hintsButton.textContent = `Hints (${hintCount})`;
-                displayHint();
-            } else {
-                alert("No more hints available.");
+            if (!viewedHints.has(currentQuestionIndex)) {
+                if (hintCount > 0) {
+                    hintCount--;
+                    hintsButton.textContent = `Hints (${hintCount})`;
+                    viewedHints.add(currentQuestionIndex);
+                } else {
+                    alert("No more hints available.");
+                    return;
+                }
             }
+            displayHint();
         });
 
-    
         // Load the questions on page load
         fetchQuestions();
 
@@ -285,18 +290,15 @@
 
         fetchQuestions().then(() => startTimer());
 
-
-
         function displayHint() {
-    const currentQuestion = questions[currentQuestionIndex];
-    hintImage.src = currentQuestion.hintImage; 
-    hintContainer.style.display = "block";
-}
+            const currentQuestion = questions[currentQuestionIndex];
+            hintImage.src = currentQuestion.hintImage; 
+            hintContainer.style.display = "block";
+        }
 
-function closeHint() {
-    hintContainer.style.display = "none";
-}
-
+        function closeHint() {
+            hintContainer.style.display = "none";
+        }
     </script>
 </body>
 
