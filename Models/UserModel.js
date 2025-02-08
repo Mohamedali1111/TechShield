@@ -32,16 +32,21 @@ const userSchema = new mongoose.Schema({
     enum: ["movies", "gaming", "traveling", "football"], // Restrict possible values
     required: true
   },
-  verified:{
-    type:Boolean,
-    required:true
+  verified: {
+    type: Boolean,
+    required: true
+  },
+  role: {
+    type: String,
+    enum: ['user', 'admin'],
+    default: 'user'
   }
 });
 
 // Compare password to the hashed one method
 userSchema.methods.isValidPassword = function (password) {
-    return bcrypt.compare(password, this.password);
-  };
+  return bcrypt.compare(password, this.password);
+};
 
 const User = mongoose.model('User', userSchema);
 module.exports = User;

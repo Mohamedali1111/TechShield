@@ -1,17 +1,16 @@
-
-require('dotenv').config(); 
+require('dotenv').config();
 const express = require('express')
 const app = express()
 const port = process.env.port
 const mongoose = require('mongoose');
-const authRoutes = require ('./routes/auth')
-const mainRoutes= require('./routes/mainroutes')
-const PhishingRoute= require('./routes/phishing')
+const authRoutes = require('./routes/auth')
+const mainRoutes = require('./routes/mainroutes')
+const PhishingRoute = require('./routes/phishing')
 const session = require('express-session');
 const crypto = require('crypto');
 const path = require('path');
-const simulationModel= require ('./Models/PhishingSimulation')
-const sqlsimulationRoute=require('./routes/Sql_injection')
+const simulationModel = require('./Models/PhishingSimulation')
+const sqlsimulationRoute = require('./routes/Sql_injection')
 
 // Generate a secure random secret key
 const secretKey = crypto.randomBytes(64).toString('hex');
@@ -20,20 +19,26 @@ app.use(session({
   secret: secretKey,
   resave: false,
   saveUninitialized: true,
-  cookie: { 
+  cookie: {
     maxAge: 12 * 60 * 60 * 1000 // 12 hours in milliseconds
   }
 }));
 
+app.use((req, res, next) => {
+  // If a user is signed in, attach it to res.locals; otherwise, set it to null.
+  res.locals.user = req.session.user || null;
+  next();
+});
+
 //MiddleWare 
-app.use(express.json()); 
+app.use(express.json());
 
 //serve static files 
 app.use(express.static('public', {
   setHeaders: (res, path) => {
-      if (path.endsWith('.js')) {
-          res.set('Content-Type', 'application/javascript');
-      }
+    if (path.endsWith('.js')) {
+      res.set('Content-Type', 'application/javascript');
+    }
   }
 }));
 
@@ -42,15 +47,15 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
 //auth route 
-app.use('/auth', authRoutes); 
+app.use('/auth', authRoutes);
 
 //main route
-app.use('/home',mainRoutes)
- 
-//phishing simulation route 
-app.use('/SimulatePhishing',PhishingRoute)
+app.use('/home', mainRoutes)
 
-app.use('/sqlsimulation',sqlsimulationRoute)
+//phishing simulation route 
+app.use('/SimulatePhishing', PhishingRoute)
+
+app.use('/sqlsimulation', sqlsimulationRoute)
 
 
 
@@ -58,18 +63,18 @@ main().catch(err => console.log(err));
 
 async function main() {
   await mongoose.connect(process.env.MONGODB_URL)
-  .then(()=>{
-    app.listen(port,  () => {
+    .then(() => {
+      app.listen(port, () => {
         console.log(`data base connected and server is working on http://localhost:${port}/home`);
       })
 
 
-  })
-  .catch((err)=>{
-    console.log(err);
-  }
+    })
+    .catch((err) => {
+        console.log(err);
+      }
 
-  )
+    )
 
 
 }

@@ -154,7 +154,9 @@ exports.signIn = async (req, res) => {
     // Store user data in session
     req.session.user = {
       id: user._id,
-      email: user.email
+      email: user.email,
+      role: user.role
+
     };
 
     res.json({
