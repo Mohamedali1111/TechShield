@@ -34,6 +34,7 @@ router.get("/MediumLevel/fifaupdates",MediumLevelController.SearchFifaMatches)//
 router.get("/MediumLevel/SearchMovie",MediumLevelController.SearchMovie);//join entertainment by email 
 router.get("/MediumLevel/ai-medical-report",MediumLevelController.SearchAiMedicalReports);//search with in ai medical reports 
 router.post("/MediumLevel/subscribe-daily-news",MediumLevelController.subscribeInDailyNews);//subscribe in the daily news 
+router.post("/MediumLevel/submit",MediumLevelController.submitReport)//submit the final answers 
 
 
 

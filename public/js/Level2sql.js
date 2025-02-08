@@ -4,6 +4,7 @@ document.getElementById("latest_news_input").addEventListener("keydown",function
     }
 })
 
+
 async function searchLatestNews(){
     //get the string 
     const SearchString =document.getElementById("latest_news_input").value;

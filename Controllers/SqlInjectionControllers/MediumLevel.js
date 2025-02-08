@@ -9,7 +9,7 @@ async function createsimulation(req,res){
         //create the new 
         //create the new object with the data 
 
-        const Simulation =!result?new simulationModel({userId:req.session.user.id,date:Date.now(),duration:1800,flag:null,level:"medium"}):result;
+        const Simulation =!result?new simulationModel({userId:req.session.user.id,date:Date.now(),duration:1800,flag:null,level:"medium",passed:false}):result;
         if(!result){
             await Simulation.save();
         }
@@ -108,7 +108,7 @@ async function CreateNewDatabase(req){
 
 
      `);
-
+    
            // Insert into global_news
            await db.query(`
            INSERT INTO global_news (title, description, date) VALUES
@@ -351,6 +351,33 @@ async function subscribeInDailyNews(req,res){
     }
 }
 
+async function submitReport(req,res){
+    try{
+        const currentSimulation = await simulationModel.findById(req.session.SqlSimulation.id);
+        const tables =[ "global_news", "political_news","political_news_subscribers", "fifa_news","DailyNewsSubscribers","DailyNews",
+            "EntertainmentNews","AiMedicalReports"]
+          
+            const {Answers}=req.body;
+            let founded=false; // the condition that will be changed 
+
+            for (let answer of Answers.array) {
+                if (!tables.includes(answer)) {
+                    founded = false;
+                    break;  // Break The loop as the table not founded 
+                }
+            }
+
+            currentSimulation.passed=founded;
+            await currentSimulation.save();
+            res.status(200).json({message:" Answer has been submitted successfully "});
+
+    }catch(error){
+        console.log(`An Error happened in function submitReport in medium level controller - sql injection : ${error.message}`);
+        res.status(500).json({message:"Internal Server Error "});
+    }
+
+}
+
 module.exports={
     createsimulation,
     GetNews,
@@ -358,5 +385,6 @@ module.exports={
     SearchFifaMatches,
     SearchAiMedicalReports,
     SearchMovie,
-    subscribeInDailyNews
+    subscribeInDailyNews,
+    submitReport
 }
