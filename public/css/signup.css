@@ -317,3 +317,19 @@
     color: #fff;
     padding: 10px;
 }
+
+
+.error-message {
+    color: red;
+    font-size: 0.8em;
+    margin-top: 5px;
+    display: block;
+  }
+  
+  /* Ensure that non-active steps are hidden */
+  .form-step {
+    display: none;
+  }
+  .form-step.active {
+    display: block;
+  }
