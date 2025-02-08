@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" />
 </head>
 <style>
-
+/* Existing CSS */
 * {
     margin: 0;
     padding: 0;
@@ -251,7 +251,65 @@ h2, h3 {
     margin-bottom: 15px;
 }
 
+/* Modal Styles */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgb(0,0,0); 
+    background-color: rgba(0,0,0,0.4); 
+    padding-top: 60px; 
+}
 
+.modal-content {
+    background-color: #01151a;
+    margin: 5% auto; 
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; 
+    max-width: 500px; 
+    border-radius: 10px;
+    text-align: center;
+}
+
+.modal-content h2 {
+    color: #00c7a9;
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.modal-content .modal-button {
+    background-color: #00c7a9;
+    color: #01272e;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.2em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin: 10px;
+}
+
+.modal-content .modal-button:hover {
+    background-color: #009b88;
+}
+
+.modal-content .modal-button.cancel {
+    background-color: #ff4d4d;
+}
+
+.modal-content .modal-button.cancel:hover {
+    background-color: #cc0000;
+}
 </style>
 <body>
   <div class="container">
@@ -313,10 +371,20 @@ h2, h3 {
       <% }); %>
       
       <div class="done-button-container">
-        <button class="done-button" onclick="window.location.href='/learning-hub'">Done</button>
+        <button class="done-button" onclick="openModal()">Done</button>
       </div>
       
     </main>
+  </div>
+
+  <!-- Modal -->
+  <div id="doneModal" class="modal">
+    <div class="modal-content">
+      <h2>Complete the Quiz</h2>
+      <p>To unlock the next level, you need to complete a quiz. Would you like to take the quiz now or later?</p>
+      <button class="modal-button" onclick="takeQuiz()">Take Quiz Now</button>
+      <button class="modal-button cancel" onclick="closeModal()">Later</button>
+    </div>
   </div>
 
   <!-- JavaScript for Sidebar and Section Toggle -->
@@ -341,6 +409,19 @@ h2, h3 {
         document.getElementById(target).classList.add('active');
       });
     });
+
+    // Modal logic
+    function openModal() {
+      document.getElementById('doneModal').style.display = 'block';
+    }
+
+    function closeModal() {
+      document.getElementById('doneModal').style.display = 'none';
+    }
+
+    function takeQuiz() {
+      window.location.href = '/quiz';
+    }
   </script>
 </body>
 </html>
