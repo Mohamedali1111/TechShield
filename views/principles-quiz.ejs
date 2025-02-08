@@ -34,9 +34,12 @@
                 <div class="question"></div>
                 <div class="options"></div>
 
-                <div id="hint-container" class="hint-container" style="display: none;">
+
+                <div id="hint-container" class="hint-container">
+                    <button class="close-hint-btn" onclick="closeHint()">✖ Close</button>
                     <img id="hint-image" src="" alt="Hint Image">
                 </div>
+                
                 <div class="navigation-buttons">
                     <button class="prev-btn">Previous</button>
                     <button class="next-btn">Next</button>
@@ -249,13 +252,7 @@
             }
         });
 
-        // Function to display the hint
-        function displayHint() {
-            const currentQuestion = questions[currentQuestionIndex];
-            hintImage.src = currentQuestion.hintImage; // Assuming each question has a hintImage property
-            hintContainer.style.display = "block";
-        }
-
+    
         // Load the questions on page load
         fetchQuestions();
 
@@ -287,6 +284,19 @@
         }
 
         fetchQuestions().then(() => startTimer());
+
+
+
+        function displayHint() {
+    const currentQuestion = questions[currentQuestionIndex];
+    hintImage.src = currentQuestion.hintImage; 
+    hintContainer.style.display = "block";
+}
+
+function closeHint() {
+    hintContainer.style.display = "none";
+}
+
     </script>
 </body>
 
