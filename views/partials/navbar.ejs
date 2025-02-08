@@ -36,6 +36,7 @@
         </div>
         <div class="d-none d-lg-flex ms-2">
             <a class="btn btn-outline-primary py-2 px-3 sign-up-btn" href="/home/signin"> 
+                <!-- data-bs-toggle="modal" data-bs-target="#accountModal" -->
                 <span>Sign In
                     <div class="d-inline-flex btn-sm-square bg-white text-primary rounded-circle ms-2" >
                         <i class="fa fa-arrow-right" style="color:  #00C7A9;"></i>
@@ -45,3 +46,63 @@
         </div>
     </div>
 </nav>
+
+
+
+
+
+<!-- Modal for Account Options -->
+<div class="modal fade" id="accountModal" tabindex="-1" aria-labelledby="accountModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="background-color: #01272e; color: #A1D1C6; border: 2px solid #00C7A9; border-radius: 10px;">
+            
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h5 class="modal-title" id="accountModalLabel" style="color: #FFFFFF;">
+                    <i class="fas fa-user-circle"></i> Account Options
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #ff4d4d; border-radius: 50%;"></button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body text-center">
+                <p>Manage your account settings:</p>
+                <div class="d-flex flex-column gap-3 justify-content-center align-items-center">
+                    
+                    <!-- Profile Button -->
+                    <a href="/home/profile" class="btn btn-outline-primary w-75" style="border-color: #00C7A9; color: #00C7A9; font-size: 1.1rem; padding: 10px;">
+                        <i class="fas fa-user" style="color: #00C7A9; font-size: 1.5rem; margin-right: 8px;"></i> Profile
+                    </a>
+
+                    <!-- Logout Button -->
+                    <a href="/logout" class="btn btn-outline-danger w-75" style="border-color: #ff4d4d; color: #ff4d4d; font-size: 1.1rem; padding: 10px;">
+                        <i class="fas fa-sign-out-alt" style="color: #ff4d4d; font-size: 1.5rem; margin-right: 8px;"></i> Logout
+                    </a>
+
+                    <!-- Dashboard Button (Only for Admins) -->
+                    <a href="/admin/dashboard" class="btn btn-outline-primary w-75 admin-only" style="border-color: #00C7A9; color: #00C7A9; font-size: 1.1rem; padding: 10px; display: none;">
+                        <i class="fas fa-tachometer-alt" style="color: #00C7A9; font-size: 1.5rem; margin-right: 8px;"></i> Dashboard
+                    </a>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary w-100" data-bs-dismiss="modal" style="background-color: #00C7A9; color: #001D23; padding: 10px;">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Modal End -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const userRole = "admin"; // Change to "user" or "admin" based on authentication
+
+    // Show Dashboard only for admins
+    if (userRole === "admin") {
+        document.querySelector(".admin-only").style.display = "block";
+    }
+});
+
+</script>
