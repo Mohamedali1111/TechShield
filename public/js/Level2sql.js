@@ -4,6 +4,7 @@ document.getElementById("latest_news_input").addEventListener("keydown",function
     }
 })
 
+
 async function searchLatestNews(){
     //get the string 
     const SearchString =document.getElementById("latest_news_input").value;
@@ -88,6 +89,35 @@ showResponsePopup(obj.message,JSON.stringify(obj.data,null,2));
  
 
 } 
+
+async function Submit(){
+    const nameInputs = document.querySelectorAll(".name-input");
+    let names = [];
+    
+    nameInputs.forEach(input => {
+        if (input.value.trim() !== "") {
+            names.push(input.value.trim());
+        }
+    });
+    if(names.length<=0){
+        alert("Enter at Least one name");
+        return;
+    }
+    const result=await fetch("/sqlsimulation/MediumLevel/submit",{
+        method:"post",
+        body:JSON.stringify({Answers:names}),
+        headers: {
+            "Content-Type": "application/json"  // Important: Tells server it's JSON
+        }
+    });
+    if(!result.ok){
+
+        alert(`Submission Failed : ${await result.json().message}`);
+    }else{
+        window.location.href="/home";
+    }
+
+}
 
 
 

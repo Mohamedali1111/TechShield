@@ -9,7 +9,8 @@ const SimulationSchema = new mongoose.Schema({
         type: String, 
         enum: ["easy", "medium", "hard"], 
         required: true 
-    }
+    },
+    passed:{type:Boolean,default: false}
 });
 
 const Simulation = mongoose.model("SqlSimulations", SimulationSchema);
