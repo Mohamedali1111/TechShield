@@ -360,7 +360,7 @@ async function submitReport(req,res){
             const {Answers}=req.body;
             let founded=false; // the condition that will be changed 
 
-            for (let answer of Answers.array) {
+            for (let answer of Answers) {
                 if (!tables.includes(answer)) {
                     founded = false;
                     break;  // Break The loop as the table not founded 
