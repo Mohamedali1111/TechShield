@@ -322,7 +322,7 @@ async function SearchMovie(req,res){
 
     }catch(error){
         if(!error.code){
-            console.log(`An Error Happened in Function joinEntertainmentNews in sql injection medium level controller :${error.message}`);
+            console.log(`An Error Happened in Function SearchMovie in sql injection medium level controller :${error.message}`);
         }
         res.status(500).json({message:"Internal Sever Error ",data :error.message});
     }
@@ -345,7 +345,7 @@ async function subscribeInDailyNews(req,res){
 
     }catch(error){
         if(!error.code){
-            console.log(`An Error Happened in Function joinEntertainmentNews in sql injection medium level controller :${error.message}`);
+            console.log(`An Error Happened in Function subscribeInDailyNews in sql injection medium level controller :${error.message}`);
         }
         res.status(500).json({message:"Internal Sever Error ",data :error.message});
     }
