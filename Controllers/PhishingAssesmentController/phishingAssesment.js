@@ -25,7 +25,7 @@ async function getRandomQuestionsForPrinciples() {
        
         const questions = await questionModel.find({
           targetedPrinciple: principle,
-          hintpath: { $exists: true, $ne: null } // Ensures `hintpath` exists and is not null
+          hintImage: { $exists: true, $ne: null } // Ensures `hintpath` exists and is not null
         });
   
         
