@@ -78,40 +78,40 @@
         const hintContainer = document.getElementById("hint-container");
         const hintImage = document.getElementById("hint-image");
 
-        // Fetch questions from the server
-        async function fetchQuestions() {
-            try {
-                const response = await fetch('/SimulatePhishing/phishquiz/questions');
-                const data = await response.json();
-                questions = data.questions;
-                populateSidebar();
-                loadQuestion();
-            } catch (error) {
-                console.error("Error fetching questions:", error);
-            }
-        }
+      // Fetch questions from the server
+async function fetchQuestions() {
+    try {
+        const response = await fetch('/SimulatePhishing/phishquiz/questions');
+        const data = await response.json();
+        questions = data.questions;
+        populateSidebar();
+        loadQuestion();
+    } catch (error) {
+        console.error("Error fetching questions:", error);
+    }
+}
 
-        // Populate the sidebar with question numbers
-        function populateSidebar() {
-            const sidebar = document.getElementById("question-list");
-            sidebar.innerHTML = ""; // Clear the sidebar before populating it
+// Populate the sidebar with question numbers
+function populateSidebar() {
+    const sidebar = document.getElementById("question-list");
+    sidebar.innerHTML = ""; // Clear the sidebar before populating it
 
-            questions.forEach((_, index) => {
-                const listItem = document.createElement("li");
-                listItem.textContent = `Question ${index + 1}`;
-                listItem.dataset.index = index;
-                listItem.addEventListener("click", () => {
-                    currentQuestionIndex = index;
-                    loadQuestion();
-                    updateSidebar();
-                });
-                sidebar.appendChild(listItem);
-            });
+    questions.forEach((_, index) => {
+        const listItem = document.createElement("li");
+        listItem.textContent = `Question ${index + 1}`;
+        listItem.dataset.index = index;
+        listItem.addEventListener("click", () => {
+            currentQuestionIndex = index;
+            loadQuestion();
+            updateSidebar();
+        });
+        sidebar.appendChild(listItem);
+    });
 
-            updateSidebar(); // Update the sidebar's active state after it is populated
-        }
+    updateSidebar(); // Update the sidebar's active state after it is populated
+}
 
-     // Load the current question and options
+// Load the current question and options
 function loadQuestion() {
     const currentQuestion = questions[currentQuestionIndex];
     questionCountElement.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
@@ -124,6 +124,11 @@ function loadQuestion() {
         button.dataset.correct = choice === currentQuestion.rightChoice;
         button.addEventListener("click", selectOption);
         optionsContainer.appendChild(button);
+
+        // Check if this choice was previously selected by the user
+        if (userAnswers[currentQuestionIndex] === choice) {
+            button.classList.add("selected");
+        }
     });
 
     prevButton.style.display = currentQuestionIndex > 0 ? "inline-block" : "none";
@@ -134,15 +139,18 @@ function loadQuestion() {
     // Enable all buttons for the new question
     Array.from(optionsContainer.children).forEach((button) => {
         button.disabled = false;
-        button.classList.remove("selected", "success", "wrong");
+        button.classList.remove("success", "wrong");
     });
 }
 
-      // Select an option
+// Select an option
 async function selectOption(e) {
     const selectedButton = e.target;
     const selectedAnswer = selectedButton.textContent;
-    const questionID = questions[currentQuestionIndex]._id;  
+    const questionID = questions[currentQuestionIndex]._id;
+
+    // Store the user's answer
+    userAnswers[currentQuestionIndex] = selectedAnswer;
 
     // Remove 'selected' class from all buttons
     Array.from(optionsContainer.children).forEach((button) => {
@@ -153,7 +161,7 @@ async function selectOption(e) {
     // Add 'selected' class to the clicked button
     selectedButton.classList.add("selected");
 
-    // Show a loading spinner 
+    // Show a loading spinner
     nextButton.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Loading...`;
     nextButton.style.display = "inline-block";
     nextButton.disabled = true;
@@ -186,121 +194,117 @@ async function selectOption(e) {
     }
 }
 
-        // Go to next question
-        function nextQuestion() {
-            if (currentQuestionIndex < questions.length - 1) {
-                currentQuestionIndex++;
-                loadQuestion();
-                updateSidebar();
-            } else {
-                showSummary();
-            }
-            progressBar.style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+// Go to next question
+function nextQuestion() {
+    if (currentQuestionIndex < questions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion();
+        updateSidebar();
+    } else {
+        showSummary();
+    }
+    progressBar.style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+}
+
+// Go to previous question
+function prevQuestion() {
+    if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion();
+        updateSidebar();
+    }
+}
+
+// Show quiz summary and feedback
+function showSummary() {
+    document.getElementById("quiz-content").style.display = "none";
+    quizSummary.style.display = "block";
+
+    let correctAnswers = 0;
+    let wrongAnswers = 0;
+
+    userAnswers.forEach((answer, index) => {
+        const question = questions[index];
+        const isCorrect = answer === question.rightChoice;
+        if (isCorrect) {
+            correctAnswers++;
+        } else {
+            wrongAnswers++;
         }
+    });
 
-        // Go to previous question
-        function prevQuestion() {
-            if (currentQuestionIndex > 0) {
-                currentQuestionIndex--;
-                loadQuestion();
-                updateSidebar();
-            }
+    scoreElement.textContent = `You answered ${correctAnswers} questions correctly and ${wrongAnswers} questions incorrectly.`;
+    feedbackSection.style.display = "none"; // Hide the feedback section
+}
+
+// Update the sidebar to show the active question
+function updateSidebar() {
+    const sidebarItems = document.querySelectorAll("#question-list li");
+    sidebarItems.forEach((item, index) => {
+        item.classList.toggle("active", index === currentQuestionIndex);
+    });
+}
+
+// Event listeners for buttons
+prevButton.addEventListener("click", prevQuestion);
+nextButton.addEventListener("click", nextQuestion);
+
+// Event listener for the Hints button
+hintsButton.addEventListener("click", function () {
+    if (!viewedHints.has(currentQuestionIndex)) {
+        if (hintCount > 0) {
+            hintCount--;
+            hintsButton.textContent = `Hints (${hintCount})`;
+            viewedHints.add(currentQuestionIndex);
+        } else {
+            alert("No more hints available.");
+            return;
         }
+    }
+    displayHint();
+});
 
-        // Show quiz summary and feedback
-        function showSummary() {
-            document.getElementById("quiz-content").style.display = "none";
-            quizSummary.style.display = "block";
-            let summaryHTML = `<h3>Your Answers:</h3>`;
-            userAnswers.forEach((answer, index) => {
-                const question = questions[index];
-                const correctOption = question.choices.find((opt) => opt === question.rightChoice);
-                const userOption = answer || "No Answer Selected";
+// Load the questions on page load
+fetchQuestions();
 
-                const isCorrect = answer === question.rightChoice;
-                if (isCorrect) score++;
+let totalTime = 60 * 60;
+const timerElement = document.createElement("div");
+timerElement.id = "quiz-timer";
 
-                summaryHTML += `
-                    <div class="feedback-item">
-                        <p><strong>Question ${index + 1}:</strong> ${question.questionBody}</p>
-                        <p><strong>Your Answer:</strong> <span class="${isCorrect ? "correct" : "wrong"}">${userOption}</span></p>
-                        <p><strong>Correct Answer:</strong> ${correctOption}</p>
-                    </div>`;
-            });
+const topInfoContainer = document.querySelector(".top-info");
+timerElement.innerHTML = `<span>🕒 Time Left: <span id="time-remaining"></span></span>`;
+topInfoContainer.appendChild(timerElement);
 
-            feedbackSection.innerHTML = summaryHTML;
-            scoreElement.textContent = `You scored ${score} out of ${questions.length}.`;
-            feedbackSection.style.display = "block";
+function startTimer() {
+    function updateTimer() {
+        const minutes = Math.floor(totalTime / 60);
+        const seconds = totalTime % 60;
+        document.getElementById("time-remaining").textContent =
+            `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+        if (totalTime <= 0) {
+            clearInterval(timerInterval);
+            alert("Time's up! Submitting your quiz.");
+            showSummary();
+        } else {
+            totalTime--;
         }
+    }
+    updateTimer();
+    const timerInterval = setInterval(updateTimer, 1000);
+}
 
-        // Update the sidebar to show the active question
-        function updateSidebar() {
-            const sidebarItems = document.querySelectorAll("#question-list li");
-            sidebarItems.forEach((item, index) => {
-                item.classList.toggle("active", index === currentQuestionIndex);
-            });
-        }
+fetchQuestions().then(() => startTimer());
 
-        // Event listeners for buttons
-        prevButton.addEventListener("click", prevQuestion);
-        nextButton.addEventListener("click", nextQuestion);
+function displayHint() {
+    const currentQuestion = questions[currentQuestionIndex];
+    hintImage.src = currentQuestion.hintImage; 
+    hintContainer.style.display = "block";
+}
 
-        // Event listener for the Hints button
-        hintsButton.addEventListener("click", function () {
-            if (!viewedHints.has(currentQuestionIndex)) {
-                if (hintCount > 0) {
-                    hintCount--;
-                    hintsButton.textContent = `Hints (${hintCount})`;
-                    viewedHints.add(currentQuestionIndex);
-                } else {
-                    alert("No more hints available.");
-                    return;
-                }
-            }
-            displayHint();
-        });
-
-        // Load the questions on page load
-        fetchQuestions();
-
-        let totalTime = 60 * 60;
-        const timerElement = document.createElement("div");
-        timerElement.id = "quiz-timer";
-
-        const topInfoContainer = document.querySelector(".top-info");
-        timerElement.innerHTML = `<span>🕒 Time Left: <span id="time-remaining"></span></span>`;
-        topInfoContainer.appendChild(timerElement);
-
-        function startTimer() {
-            function updateTimer() {
-                const minutes = Math.floor(totalTime / 60);
-                const seconds = totalTime % 60;
-                document.getElementById("time-remaining").textContent =
-                    `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
-
-                if (totalTime <= 0) {
-                    clearInterval(timerInterval);
-                    alert("Time's up! Submitting your quiz.");
-                    showSummary();
-                } else {
-                    totalTime--;
-                }
-            }
-            updateTimer();
-            const timerInterval = setInterval(updateTimer, 1000);
-        }
-
-        fetchQuestions().then(() => startTimer());
-
-        function displayHint() {
-            const currentQuestion = questions[currentQuestionIndex];
-            hintImage.src = currentQuestion.hintImage; 
-            hintContainer.style.display = "block";
-        }
-
-        function closeHint() {
-            hintContainer.style.display = "none";
-        }
+function closeHint() {
+    hintContainer.style.display = "none";
+}
     </script>
 </body>
 
