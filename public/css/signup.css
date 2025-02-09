@@ -12,12 +12,13 @@
     justify-content: center;
     align-items: center;
     width: 100%;
-    height: 100vh;
+    min-height: 100vh;
     background: url("../images/background.JPG") no-repeat;
     background-size: cover;
     background-position: center;
     animation: animateBg 5s linear infinite;
     filter: brightness(80%);
+    padding-top: 80px;
 }
 
 .formSection h2 {
@@ -131,9 +132,10 @@
 @media (max-width: 360px) {
     .formSection .login-box {
         width: 100%;
-        height: 100vh;
+        height: auto;
         border: none;
         border-radius: 0;
+        margin-top: 20px;
     }
     .formSection .input-box {
         width: 290px;
@@ -181,6 +183,7 @@
     backdrop-filter: blur(25px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     padding: 20px;
+    margin-top: 20px;
 }
 
 .form-step {
@@ -318,18 +321,39 @@
     padding: 10px;
 }
 
-
 .error-message {
     color: red;
     font-size: 0.8em;
     margin-top: 5px;
     display: block;
-  }
-  
-  /* Ensure that non-active steps are hidden */
-  .form-step {
+}
+
+.form-step {
     display: none;
-  }
-  .form-step.active {
+}
+.form-step.active {
     display: block;
-  }
+}
+
+@media (max-width: 768px) {
+    .formSection {
+        height: auto;
+        padding: 20px 0;
+    }
+    .formSection .login-box {
+        width: 90%;
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .formSection .login-box {
+        width: 100%;
+        margin-top: 20px;
+        border: none;
+        border-radius: 0;
+    }
+    .formSection .input-box {
+        width: 100%;
+    }
+}
