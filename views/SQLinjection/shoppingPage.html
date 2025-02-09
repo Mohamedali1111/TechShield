@@ -6,6 +6,7 @@
     <title>SQL Injection Simulation - Shopping Page</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
 </head>
 <style>
 body {
@@ -47,35 +48,73 @@ h1 {
     color: #00c7a9;
 }
 
-.search-container {
+
+.filter-container {
     display: flex;
     justify-content: center;
     margin: 20px;
+    gap: 10px;
 }
 
-.search-container input {
-    width: 50%;
-    padding: 12px;
-    font-size: 1rem;
+.filter-container select, .filter-container input, .filter-container button {
+    padding: 10px;
     border-radius: 10px;
     border: none;
-    text-align: center;
     background: rgba(255, 255, 255, 0.1);
     color: #e1e8ed;
+    text-align: center;
     transition: all 0.3s ease-in-out;
 }
+.filter-container select:focus{
+    background-color: #01181c;
+}
 
-.search-container input:focus {
+.filter-container select:focus, .filter-container input:focus, .filter-container button:focus {
     box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
     outline: none;
 }
 
-.timer {
-    font-size: 1.2rem;
+.filter-container button {
+    background: #00c7a9;
+    color: #01272e;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.filter-container button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.timer-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 255, 255, 0.2);
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 1rem;
     font-weight: bold;
-    color: #ff4d4d;
-    text-align: center;
-    margin: 15px;
+    color: #00c7a9;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+    border: 2px solid #00c7a9;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 140px;
+    z-index: 999;
+    transition: all 0.3s ease-in-out;
+}
+
+.timer-container::before {
+    content: "⏳";
+    font-size: 1.2rem;
+}
+
+#timer {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #41f1b6;
 }
 
 .product-container {
@@ -260,36 +299,279 @@ button.confirm:hover {
     from { opacity: 0; transform: translateY(-10px); }
     to { opacity: 1; transform: translateY(0); }
 }
+.search-bar {
+    width: 40%;
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.search-btn {
+    background: #00c7a9;
+    color: #0b1a2d;
+    font-size: 1rem;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0, 255, 255, 0.5);
+    margin-left: -60px;
+}
+
+.search-btn:hover {
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.7);
+}
+
+
+
+
+
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 50%;
+    max-width: 700px;
+    background: rgba(0, 20, 30, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 12px 25px rgba(0, 255, 255, 0.2);
+    padding: 20px;
+    text-align: center;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-content {
+    padding: 20px;
+    color: #00c7a9;
+    font-size: 1rem;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.server-response {
+    background: rgba(0, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    text-align: left;
+    max-height: 40vh;
+    overflow-y: auto;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    border: 1px solid #00c7a9;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+    margin-bottom: 15px;
+}
+
+.close-btn {
+    display: block;
+    margin: 10px auto;
+    padding: 10px 20px;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+}
+
+.close-btn:hover {
+    background: #cc0000;
+    transform: scale(1.05);
+}
+
+.name-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.name-input-container {
+    display: flex;
+    align-items: center;
+    width: 80%;
+    position: relative;
+}
+
+.name-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #00c7a9;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.name-input:focus {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #41f1b6;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+}
+
+.delete-btn {
+    position: absolute;
+    right: -45px;
+    padding: 10px;
+    background: #ff4d4d;
+    color: white;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-btn:hover {
+    background: #cc0000;
+    transform: scale(1.1);
+}
+
+.add-btn {
+    padding: 12px 18px;
+    background: #00c7a9;
+    color: #01272e;
+    border-radius: 6px;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    width: 80%;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.add-btn:hover {
+    background: #00e6b1;
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 80%;
+    margin-top: 10px;
+}
+
+.submit-btn {
+    padding: 10px 15px;
+    background: #41f1b6;
+    color: #01272e;
+    border-radius: 6px;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    margin-top: 15px;
+}
+
+.submit-btn:hover {
+    background: #00e6b1;
+    transform: scale(1.05);
+}
+
+.hint-btn {
+    background: #00c7a9;
+    color: #01272e;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+}
+
+.hint-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+.end-sim-btn {
+    background: #ff4d4d;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+}
+
+.end-sim-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
 </style>
 <body>
 
-  
     <!-- 🔷 Navbar -->
     <header>
         <h1>🛒 SecureTech Store</h1>
+        <input type="text" id="search-bar" class="search-bar" placeholder="Search for products...">
+        <button class="search-btn">🔍</button>
         <div class="cart" onclick="openCheckout()">
             <i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span>
         </div>
+        <div class="innerr">
+        <button class="sim-btn hint-btn" onclick="showHintPopup()">💡 Show Hint</button>
+
+        <button class="sim-btn end-sim-btn" onclick="showEndSimulationPopup()">🛑 End Simulation</button>
+    </div>
     </header>
 
+    <!-- 🔍 Filter Inputs -->
+    <div class="filter-container">
+        <select id="category-filter">
+            <option value="">All Categories</option>
+            <option value="antivirus">Antivirus</option>
+            <option value="flash-drive">Flash Drive</option>
+            <option value="vpn">VPN</option>
+        </select>
+        <input type="number" id="min-price" placeholder="Min Price" min="0">
+        <input type="number" id="max-price" placeholder="Max Price" min="0">
+        <button onclick="applyFilters()">Apply Filters</button>
+    </div>
 
     <!-- 🏪 Product Display -->
     <div class="product-container">
-        <div class="product-card" data-name="CyberShield Antivirus" data-price="49.99">
+        <div class="product-card" data-name="CyberShield Antivirus" data-price="49.99" data-category="antivirus">
             <img src="https://via.placeholder.com/150" alt="CyberShield Antivirus">
             <h3>CyberShield Antivirus</h3>
             <p>$49.99</p>
             <input type="number" min="1" value="1" class="quantity">
             <button class="add-to-cart">Add to Cart</button>
         </div>
-        <div class="product-card" data-name="Encrypted Flash Drive" data-price="19.99">
+        <div class="product-card" data-name="Encrypted Flash Drive" data-price="19.99" data-category="flash-drive">
             <img src="https://via.placeholder.com/150" alt="Encrypted Flash Drive">
             <h3>Encrypted Flash Drive</h3>
             <p>$19.99</p>
             <input type="number" min="1" value="1" class="quantity">
             <button class="add-to-cart">Add to Cart</button>
         </div>
-        <div class="product-card" data-name="VPN Subscription" data-price="9.99">
+        <div class="product-card" data-name="VPN Subscription" data-price="9.99" data-category="vpn">
             <img src="https://via.placeholder.com/150" alt="VPN Subscription">
             <h3>VPN Subscription</h3>
             <p>$9.99</p>
@@ -298,9 +580,6 @@ button.confirm:hover {
         </div>
     </div>
 
-    <!-- 🔑 Hint System -->
-    <p class="hint-toggle" onclick="toggleHint()">⚠️ Click to Reveal Hint</p>
-    <p class="hint hidden">💡 Try using: <code>' OR '1'='1</code> in any field to test SQL Injection.</p>
 
     <!-- 🛒 Checkout Modal -->
     <div id="overlay" class="overlay" onclick="closeCheckout()"></div>
@@ -311,104 +590,280 @@ button.confirm:hover {
         <p>Total: <span id="total-price">$0.00</span></p>
         <input type="text" id="discount-code" placeholder="🏷️ Enter Discount Code">
         <input type="text" id="order-notes" placeholder="📝 Add Special Instructions">
+        <input type="text" id="shipping-address" placeholder="📦 Enter Shipping Address">
+        <input type="text" id="billing-address" placeholder="💳 Enter Billing Address">
         <button class="confirm" onclick="processOrder()">Place Order</button>
     </div>
-</body>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    const cartCount = document.getElementById("cart-count");
-    const cartItems = document.getElementById("cart-items");
-    const totalPriceElement = document.getElementById("total-price");
-    const checkoutModal = document.querySelector(".checkout-modal");
-    const overlay = document.querySelector(".overlay");
-    const hintToggle = document.querySelector(".hint-toggle");
-    const hintBox = document.querySelector(".hint");
-    const checkoutButton = document.getElementById("checkout-btn");
 
-    let cartTotal = 0;
-    let timeLeft = 600; // 10 minutes timer (600 seconds)
+    <!-- Timer Container -->
+    <div class="timer-container">
+        Time Remaining: <span id="timer">10:00</span>
+    </div>
 
-    /** ⏳ TIMER COUNTDOWN **/
-    function startTimer() {
-        const timerElement = document.createElement("div");
-        timerElement.classList.add("timer");
-        document.body.insertBefore(timerElement, document.body.firstChild);
+   
 
-        function updateTimer() {
-            if (timeLeft > 0) {
-                let minutes = Math.floor(timeLeft / 60);
-                let seconds = timeLeft % 60;
-                timerElement.textContent = `⏳ Time Left: ${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
-                timeLeft--;
-                setTimeout(updateTimer, 1000);
-            } else {
-                timerElement.textContent = "⏳ Time Expired!";
-                timerElement.style.color = "#ff4d4d";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="modal" id="hintModal">
+        <div class="modal-content">
+            <h3 id="Modal_Title">Hint:</h3>
+            <p id ="Modal_Body" style="padding: 20px;"></p>
+            <button class="close-btn" onclick="closeHintPopup()">Close</button>
+        </div>
+    </div>
+    
+    <div class="modal" id="serverResponseModal">
+        <div class="modal-content">
+            <h3>Server Response</h3>
+            <p id="response-message" style="font-weight: bold;"></p>
+            <div class="server-response" id="serverResponseBox">
+                <!-- JSON response will be inserted here -->
+            </div>
+            <button class="close-btn" onclick="closeServerResponsePopup()">Close</button>
+        </div>
+    </div>
+    
+    <div class="modal" id="endSimModal">
+        <div class="modal-content">
+            <h3>Are you sure you want to end the simulation?</h3>
+            <p>Enter the names of participants before submitting.</p>
+    
+            <div class="name-list" id="nameList">
+                <div class="name-input-container">
+                    <input type="text" class="name-input" placeholder="Enter name" />
+                    <button class="delete-btn" onclick="removeNameInput(this)">🗑️</button>
+                </div>
+            </div>
+    
+            <button class="add-btn" onclick="addNameInput()">➕ Add Another</button>
+    
+           <!-- ✅ Submit Button -->
+           <button class="submit-btn" onclick="Submit()">✅ Submit</button>
+    
+           <!-- ❌ Close Button -->
+           <button class="close-btn" onclick="closeEndSimulationPopup()">Cancel</button>
+       </div>
+    </div>
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const cartCount = document.getElementById("cart-count");
+        const cartItems = document.getElementById("cart-items");
+        const totalPriceElement = document.getElementById("total-price");
+        const checkoutModal = document.querySelector(".checkout-modal");
+        const overlay = document.querySelector(".overlay");
+        const hintToggle = document.querySelector(".hint-toggle");
+        const hintModal = document.getElementById("hintModal");
+        const checkoutButton = document.querySelector(".cart");
+
+        let cartTotal = 0;
+        let timeLeft = 600; // 10 minutes timer (600 seconds)
+
+        /** ⏳ TIMER COUNTDOWN **/
+        function startTimer() {
+            const timerElement = document.getElementById("timer");
+
+            function updateTimer() {
+                if (timeLeft > 0) {
+                    let minutes = Math.floor(timeLeft / 60);
+                    let seconds = timeLeft % 60;
+                    timerElement.textContent = `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+                    timeLeft--;
+                    setTimeout(updateTimer, 1000);
+                } else {
+                    timerElement.textContent = "⏳ Time Expired!";
+                    timerElement.style.color = "#ff4d4d";
+                }
             }
+            updateTimer();
         }
-        updateTimer();
-    }
-    startTimer();
+        startTimer();
 
-    /** 🛒 ADD PRODUCT TO CART **/
-    document.querySelectorAll(".add-to-cart").forEach(button => {
-        button.addEventListener("click", function () {
-            const productCard = this.parentElement;
-            const name = productCard.getAttribute("data-name");
-            const price = parseFloat(productCard.getAttribute("data-price"));
-            const quantity = parseInt(productCard.querySelector(".quantity").value);
+        /** 🛒 ADD PRODUCT TO CART **/
+        document.querySelectorAll(".add-to-cart").forEach(button => {
+            button.addEventListener("click", function () {
+                const productCard = this.parentElement;
+                const name = productCard.getAttribute("data-name");
+                const price = parseFloat(productCard.getAttribute("data-price"));
+                const quantity = parseInt(productCard.querySelector(".quantity").value);
 
-            if (quantity <= 0) return;
+                if (quantity <= 0) return;
 
-            const cartItem = document.createElement("p");
-            cartItem.textContent = `${name} x ${quantity} - $${(price * quantity).toFixed(2)}`;
-            cartItems.appendChild(cartItem);
+                const cartItem = document.createElement("p");
+                cartItem.textContent = `${name} x ${quantity} - $${(price * quantity).toFixed(2)}`;
+                cartItems.appendChild(cartItem);
 
-            cartTotal += price * quantity;
-            totalPriceElement.textContent = `Total: $${cartTotal.toFixed(2)}`;
+                cartTotal += price * quantity;
+                totalPriceElement.textContent = `Total: $${cartTotal.toFixed(2)}`;
 
-            // Update Cart Counter
-            cartCount.textContent = parseInt(cartCount.textContent) + quantity;
+                // Update Cart Counter
+                cartCount.textContent = parseInt(cartCount.textContent) + quantity;
+            });
         });
+
+        /** 🛍️ OPEN CHECKOUT MODAL **/
+        checkoutButton.addEventListener("click", () => {
+            if (cartTotal === 0) {
+                alert("🛑 Your cart is empty!");
+                return;
+            }
+            checkoutModal.style.display = "block";
+            overlay.style.display = "block";
+        });
+
+        /** ❌ CLOSE CHECKOUT MODAL **/
+        document.querySelector(".close").addEventListener("click", () => {
+            checkoutModal.style.display = "none";
+            overlay.style.display = "none";
+        });
+
+
+        /** 🛒 PLACE ORDER **/
+        document.querySelector(".confirm").addEventListener("click", () => {
+            if (cartTotal === 0) {
+                alert("🚫 No items in your cart!");
+                return;
+            }
+            alert("✅ Order Placed Successfully! (Simulation)");
+            cartItems.innerHTML = "";
+            cartTotal = 0;
+            totalPriceElement.textContent = `Total: $0.00`;
+            cartCount.textContent = "0";
+            checkoutModal.style.display = "none";
+            overlay.style.display = "none";
+        });
+
+        /** 🛒 APPLY FILTERS **/
+        window.applyFilters = function() {
+            const categoryFilter = document.getElementById("category-filter").value;
+            const minPrice = parseFloat(document.getElementById("min-price").value) || 0;
+            const maxPrice = parseFloat(document.getElementById("max-price").value) || Infinity;
+
+            document.querySelectorAll(".product-card").forEach(card => {
+                const price = parseFloat(card.getAttribute("data-price"));
+                const category = card.getAttribute("data-category");
+
+                if ((categoryFilter === "" || category === categoryFilter) && price >= minPrice && price <= maxPrice) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        };
     });
 
-    /** 🛍️ OPEN CHECKOUT MODAL **/
-    checkoutButton.addEventListener("click", () => {
-        if (cartTotal === 0) {
-            alert("🛑 Your cart is empty!");
-            return;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    // 💡 Show Hint Popup
+function showHintPopup() {
+    document.getElementById("Modal_Title").innerHTML="Hint : ";
+    document.getElementById("Modal_Body").innerHTML=`Latest News Search retrieves all columns <b>(*)</b> from the targeted table where the title exactly matches the given SearchString. 
+    <br><br>If no rows match the provided title, the result will be empty. <br><br>
+    ** Note that this query performs an exact match, meaning it is case-sensitive and will not return partial matches.`;
+    document.getElementById("hintModal").style.display = "block";
+}
+
+
+
+// ❌ Close Hint Popup
+function closeHintPopup() {
+    document.getElementById("hintModal").style.display = "none";
+}
+
+// Function to add a new name input field
+function addNameInput() {
+    const nameList = document.getElementById("nameList");
+    
+    // Create a container for the input and delete button
+    const div = document.createElement("div");
+    div.classList.add("name-input-container");
+
+    // Create input field
+    const input = document.createElement("input");
+    input.type = "text";
+    input.classList.add("name-input");
+    input.placeholder = "Enter name";
+
+    // Create delete button
+    const deleteBtn = document.createElement("button");
+    deleteBtn.classList.add("delete-btn");
+    deleteBtn.innerHTML = "🗑️";
+    deleteBtn.onclick = function () {
+        removeNameInput(deleteBtn);
+    };
+
+    // Append input and delete button to the container
+    div.appendChild(input);
+    div.appendChild(deleteBtn);
+    
+    // Append to the list
+    nameList.appendChild(div);
+}
+
+// Function to remove a name input field
+function removeNameInput(button) {
+    button.parentElement.remove();
+}
+
+// Function to handle submit (You can modify this for backend integration)
+function submitNames() {
+    const nameInputs = document.querySelectorAll(".name-input");
+    let names = [];
+    
+    nameInputs.forEach(input => {
+        if (input.value.trim() !== "") {
+            names.push(input.value.trim());
         }
-        checkoutModal.style.display = "block";
-        overlay.style.display = "block";
     });
 
-    /** ❌ CLOSE CHECKOUT MODAL **/
-    document.querySelector(".close").addEventListener("click", () => {
-        checkoutModal.style.display = "none";
-        overlay.style.display = "none";
-    });
+    if (names.length === 0) {
+        alert("Please enter at least one name.");
+        return;
+    }
 
-    /** ⚠️ HINT TOGGLE **/
-    hintToggle.addEventListener("click", () => {
-        hintBox.classList.toggle("show");
-    });
+    alert("Submitted Names: " + names.join(", "));
+    closeEndSimulationPopup(); // Close modal after submission
+}
 
-    /** 🛒 PLACE ORDER **/
-    document.getElementById("place-order").addEventListener("click", () => {
-        if (cartTotal === 0) {
-            alert("🚫 No items in your cart!");
-            return;
-        }
-        alert("✅ Order Placed Successfully! (Simulation)");
-        cartItems.innerHTML = "";
-        cartTotal = 0;
-        totalPriceElement.textContent = `Total: $0.00`;
-        cartCount.textContent = "0";
-        checkoutModal.style.display = "none";
-        overlay.style.display = "none";
-    });
-});
+// 🛑 Show End Simulation Popup
+function showEndSimulationPopup() {
+    document.getElementById("endSimModal").style.display = "block";
+}
 
+// ❌ Close End Simulation Popup
+function closeEndSimulationPopup() {
+    document.getElementById("endSimModal").style.display = "none";
+}
 
-</script>
+    </script>
+</body>
 </html>
