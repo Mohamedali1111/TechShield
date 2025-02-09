@@ -41,6 +41,8 @@ exports.LoadProfile=async (req,res)=>{
     return;
   }
   const phishingRank= await ProfileController.CalculateMailPhishRank(req,res);
+  //calculate rank for phishing simulation chat type 
+  const PhishingChatRank=await ProfileController.CalculateChatPhishRank(req,res);
   // const userId = new ObjectId(req.session.user.id);
   const currentuser=await UserModel.findById(req.session.user.id);
   delete currentuser.password;
