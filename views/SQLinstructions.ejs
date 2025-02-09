@@ -16,22 +16,22 @@
 
         <!-- 🔐 Level Selection -->
         <div class="levels">
-            <div class="level-card unlocked" id="level1">
+            <div class=" level-card unlocked" id="level1">
                 <h2>🔰 Level 1: Basics</h2>
                 <p>Understand how SQL Injection works with simple examples.</p>
                 <button class="start-btn" onclick="window.location.href='/sqlsimulation/EasyLevel'">Start</button>
             </div>
 
-            <div class="level-card locked" id="level2">
+            <div class=" <%= rules.Medium?'level-card unlocked':'level-card locked' %> " id="level2">
                 <h2>⚠ Level 2: Advanced Queries</h2>
                 <p>Dive deeper into SQL queries and learn about error-based injections.</p>
-                <button class="start-btn" disabled>Locked</button>
+                <button  onclick="window.location.href='/sqlsimulation/MediumLevel'" class="start-btn" <%= rules.Medium?'':'disabled' %>  ><%= rules.Medium?'Start':'Locked' %></button>
             </div>
 
-            <div class="level-card locked" id="level3">
+            <div class="<%= rules.Hard?'level-card unlocked':'level-card locked' %>" id="level3">
                 <h2>🚀 Level 3: Blind SQL Injection</h2>
                 <p>Learn about time-based and boolean-based blind SQL Injection.</p>
-                <button class="start-btn" disabled>Locked</button>
+                <button class="start-btn" <%= rules.Hard?'':'disabled' %>><%= rules.Hard?'Start':'Locked' %></button>
             </div>
         </div>
 

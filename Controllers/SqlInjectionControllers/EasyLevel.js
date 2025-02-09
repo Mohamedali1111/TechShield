@@ -9,7 +9,7 @@ async function CreateSimulation(req,res){
     try{
     //create the new 
     //create the new object with the data 
-    const Simulation =new SimulationSchema({userId:req.session.user.id,date:Date.now(),duration:1800,flag:null,level:"easy",passed:true});
+    const Simulation =new SimulationSchema({userId:req.session.user.id,date:Date.now(),duration:1800,flag:null,level:"easy",passed:false});
     await Simulation.save();
     //create the database 
     await CreateNewDatabase(req);
@@ -156,6 +156,10 @@ async function Signin(req,res){
     
     
         const [rows] = await db.query(`SELECT * FROM users WHERE username='${UserName}' AND password = '${Password}'`);
+        if(rows.length>0){
+             await Simulation.findByIdAndUpdate(req.session.SqlSimulation.id,{passed:true} ,{ new: false });
+            
+        }
         res.status(200).json({data:rows})
     }catch(error){
         console.log(`An error happened during the retrieval : ${error.message}`);
