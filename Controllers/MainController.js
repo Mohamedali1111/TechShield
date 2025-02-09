@@ -8,6 +8,7 @@ const NetworkSecurityData = require('../data/NetworkSecurity');
 const FirewallData = require('../data/Firewall');
 const RansomwareData = require('../data/Ransomware');
 const EthicalHackingData = require('../data/EthicalHacking');
+const Model =require ("../Models/SqlSimulation")
 
 exports.LoadSignUp=(req,res)=>{
     res.render('signup');
@@ -87,8 +88,13 @@ exports.LoadBadges=(req,res)=>{
 exports.LoadUsers=(req,res)=>{
   res.render('dashboard/manageUsers');
 }
-exports.LoadSqlInstructions=(req,res)=>{
-  res.render("SQLinstructions");
+exports.LoadSqlInstructions=async (req,res)=>{
+  const levelMedium = await Model.exists({ level: "easy", passed: true });
+  const levelHard=await Model.exists({ level: "medium", passed: true });
+  let rules={Medium:levelMedium!==null,
+  Hard:levelHard!==null
+};
+  res.render("SQLinstructions",{rules:rules});
 }
 
 const FakeMail = require('../Models/Mails');
