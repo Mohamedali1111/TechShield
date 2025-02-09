@@ -93,49 +93,27 @@
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>#</th>
+                                     
                                         <th>Username</th>
                                         <th>Score</th>
                                         <th>Rank</th>
+                                        <th>Level</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr class="active">
-                                        <td>1</td>
-                                        <td>JohnDoe</td>
-                                        <td>5000</td>
-                                        <td>Gold</td>
+                                    
+                                    <% for(let i = 0; i < phishRank.length; i++) { %>
+                                        <tr class="<" >
+
+                                        <td><%=phishRank[i].username%></td>
+                                        <td><%=phishRank[i].highestScore%></td>
+                                        <td><%= i+1 %></td>
+                                        <td><%= phishRank[i].level %></td>
                                     </tr>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>JaneSmith</td>
-                                        <td>4800</td>
-                                        <td>Silver</td>
-                                    </tr>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>JaneSmith</td>
-                                        <td>4800</td>
-                                        <td>Silver</td>
-                                    </tr>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>JaneSmith</td>
-                                        <td>4800</td>
-                                        <td>Silver</td>
-                                    </tr>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>JaneSmith</td>
-                                        <td>4800</td>
-                                        <td>Silver</td>
-                                    </tr>
-                                    <tr>
-                                        <td>3</td>
-                                        <td>MikeTaylor</td>
-                                        <td>4600</td>
-                                        <td>Bronze</td>
-                                    </tr>
+                                    <%}%>
+                                 
+                               
+                               
                                 </tbody>
                             </table>
                         </div>
