@@ -35,7 +35,7 @@ exports.LoadInstrucions=(req,res)=>{
 
 
 exports.LoadProfile=async (req,res)=>{
- 
+
   if(!req.session||!req.session.user){
     res.redirect("/home/signin");
     return;

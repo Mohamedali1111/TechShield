@@ -9,7 +9,8 @@ async function CalculateMailPhishRank(req,res){
     
     let arr=[];
     for(mail of Mailresults){
-arr.push(mail.userId);
+        arr[arr.length]=mail.userId;
+
     }
     const results = await PhishSimulationModel_Mail.aggregate([
         {
@@ -18,7 +19,7 @@ arr.push(mail.userId);
           }
         },
         {
-          $sort: {  simulationLevel: 1, totalScore: -1 } // Sort by highest totalScore first
+          $sort: { totalScore: 1 } 
         },
         {
           $group: {
@@ -45,10 +46,14 @@ arr.push(mail.userId);
             username: "$user.name", // Adjust if username is stored differently
             level: "$_id.level",
             highestScore: 1,
-            simulationId: 1
+           
           }
-        }
+        },
+        {
+            $sort: { highestScore: -1 } 
+          }
       ]);
+     
      
       
    return results;

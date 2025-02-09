@@ -103,7 +103,7 @@
                                 <tbody>
                                     
                                     <% for(let i = 0; i < phishRank.length; i++) { %>
-                                        <tr class="<" >
+                                        <tr class="<%= phishRank[i].username===user.name?'active':''; %>" >
 
                                         <td><%=phishRank[i].username%></td>
                                         <td><%=phishRank[i].highestScore%></td>
