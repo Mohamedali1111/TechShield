@@ -9,6 +9,7 @@ const FirewallData = require('../data/Firewall');
 const RansomwareData = require('../data/Ransomware');
 const EthicalHackingData = require('../data/EthicalHacking');
 const Model =require ("../Models/SqlSimulation")
+const UserModel =require("../Models/UserModel")
 
 exports.LoadSignUp=(req,res)=>{
     res.render('signup');
@@ -32,8 +33,14 @@ exports.LoadInstrucions=(req,res)=>{
 // }
 
 
-exports.LoadProfile=(req,res)=>{
-  res.render('user-profile');
+exports.LoadProfile=async (req,res)=>{
+  if(!req.session||!req.session.user){
+    res.redirect("/home/signin");
+    return;
+  }
+  const currentuser=await UserModel.findById(req.session.user.id);
+  delete currentuser.password;
+  res.render('user-profile' , {user:currentuser});
 }
 
 

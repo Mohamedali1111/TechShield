@@ -40,19 +40,19 @@
                         <div class="form-container">
                             <div class="input-group">
                                 <label for="username">Username</label>
-                                <input type="text" id="username" value="Mohamed Ali" disabled>
+                                <input type="text" id="username" value="<%=user.name%>" disabled>
                             </div>
                             <div class="input-group">
                                 <label for="email">Email Address</label>
-                                <input type="email" id="email" value="moo@gmail.com">
+                                <input type="email" id="email" value="<%=user.email%>">
                             </div>
                             <div class="input-group">
                                 <label for="phone">Mobile Number</label>
-                                <input type="tel" id="phone" value="+1234567890">
+                                <input type="tel" id="phone" value="<%=user.phoneNumber%>">
                             </div>
                             <div class="input-group">
                                 <label for="birthdate">Birthdate</label>
-                                <input type="date" id="birthdate" value="1990-01-01">
+                                <input type="date" id="birthdate" value="<%=user.birthDate%>">
                             </div>
                         </div>
                         <!-- Fixed Hobbies Section -->
