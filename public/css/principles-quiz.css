@@ -104,6 +104,21 @@ body {
     border-color: #dc3545;
 }
 
+.options button.selected {
+    background: #00c7a9;
+    color: #01272e;
+    border-color: #009b88;
+    font-weight: bold;
+    transform: scale(1.02);
+    transition: all 0.3s ease;
+}
+
+.options button.selected:hover {
+    background: #009b88;
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
 .navigation-buttons {
     display: flex;
     justify-content: space-between;
@@ -344,21 +359,6 @@ body {
     .options {
         grid-template-columns: 1fr;
     }
-}
-
-.options button.selected {
-    background: #00c7a9;
-    color: #01272e;
-    border-color: #009b88;
-    font-weight: bold;
-    transform: scale(1.02);
-    transition: all 0.3s ease;
-}
-
-.options button.selected:hover {
-    background: #009b88;
-    color: #ffffff;
-    transform: scale(1.05);
 }
 
 .sidebar::-webkit-scrollbar {
