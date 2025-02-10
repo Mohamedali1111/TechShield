@@ -9,7 +9,9 @@ const FirewallData = require('../data/Firewall');
 const RansomwareData = require('../data/Ransomware');
 const EthicalHackingData = require('../data/EthicalHacking');
 const Model =require ("../Models/SqlSimulation")
-
+const UserModel =require("../Models/UserModel")
+const ProfileController=require("../Controllers/UserProfileControllers/ProfileSectionsController")
+const mongoose=require("mongoose")
 exports.LoadSignUp=(req,res)=>{
     res.render('signup');
 }
@@ -32,8 +34,20 @@ exports.LoadInstrucions=(req,res)=>{
 // }
 
 
-exports.LoadProfile=(req,res)=>{
-  res.render('user-profile');
+exports.LoadProfile=async (req,res)=>{
+
+  if(!req.session||!req.session.user){
+    res.redirect("/home/signin");
+    return;
+  }
+  const phishingRank= await ProfileController.CalculateMailPhishRank(req,res);
+  //calculate rank for phishing simulation chat type 
+  const PhishingChatRank=await ProfileController.CalculateChatPhishRank(req,res);
+  // const userId = new ObjectId(req.session.user.id);
+  const currentuser=await UserModel.findById(req.session.user.id);
+  delete currentuser.password;
+
+  res.render('user-profile' , {user:currentuser,phishRank:phishingRank});
 }
 
 

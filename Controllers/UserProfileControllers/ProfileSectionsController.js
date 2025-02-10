@@ -1,0 +1,121 @@
+const UserModel=require("../../Models/UserModel")
+const PhishSimulationModel_Mail=require("../../Models/PhishingSimulation")
+const PhishSimulationModel_chat=require("../../Models/PhishingSimulationChat")
+
+
+
+async function CalculateMailPhishRank(req,res){
+    const Mailresults = await PhishSimulationModel_Mail.find().sort({ totalScore: 1 });
+    
+    let arr=[];
+    for(mail of Mailresults){
+        arr[arr.length]=mail.userId;
+
+    }
+    const results = await PhishSimulationModel_Mail.aggregate([
+        {
+          $match: {
+            simulationLevel: { $in: ["easy", "medium", "hard"] } // Filter for these levels only
+          }
+        },
+        {
+          $sort: { totalScore: 1 } 
+        },
+        {
+          $group: {
+            _id: { user: "$userId", level: "$simulationLevel" }, // Group by user and level
+            highestScore: { $first: "$totalScore" }, // Take the highest score due to sorting
+            simulationId: { $first: "$_id" } // Optionally return the simulation ID with highest score
+          }
+        },
+        {
+          $lookup: {
+            from: "users", // Make sure this matches your actual collection name
+            localField: "_id.user", // Fixed reference to group _id
+            foreignField: "_id",
+            as: "user"
+          }
+        },
+        {
+          $unwind: "$user" // Flatten the user array
+        },
+        {
+          $project: {
+            _id: 0,
+            userId: "$_id.user",
+            username: "$user.name", // Adjust if username is stored differently
+            level: "$_id.level",
+            highestScore: 1,
+           
+          }
+        },
+        {
+            $sort: { highestScore: -1 } 
+          }
+      ]);
+     
+     
+      
+   return results;
+      
+}
+
+async function CalculateChatPhishRank(req,res){
+    const Mailresults = await PhishSimulationModel_chat.find().sort({ totalScore: 1 });
+    
+    let arr=[];
+    for(mail of Mailresults){
+        arr[arr.length]=mail.userId;
+
+    }
+    const results = await PhishSimulationModel_Mail.aggregate([
+        {
+          $match: {
+            simulationLevel: { $in: ["easy", "medium", "hard"] } // Filter for these levels only
+          }
+        },
+        {
+          $sort: { totalScore: 1 } 
+        },
+        {
+          $group: {
+            _id: { user: "$userId", level: "$simulationLevel" }, // Group by user and level
+            highestScore: { $first: "$totalScore" }, // Take the highest score due to sorting
+            simulationId: { $first: "$_id" } // Optionally return the simulation ID with highest score
+          }
+        },
+        {
+          $lookup: {
+            from: "users", // Make sure this matches your actual collection name
+            localField: "_id.user", // Fixed reference to group _id
+            foreignField: "_id",
+            as: "user"
+          }
+        },
+        {
+          $unwind: "$user" // Flatten the user array
+        },
+        {
+          $project: {
+            _id: 0,
+            userId: "$_id.user",
+            username: "$user.name", // Adjust if username is stored differently
+            level: "$_id.level",
+            highestScore: 1,
+           
+          }
+        },
+        {
+            $sort: { highestScore: -1 } 
+          }
+      ]);
+     
+     
+      
+   return results;
+      
+}
+module.exports={
+    CalculateMailPhishRank,
+    CalculateChatPhishRank
+}
