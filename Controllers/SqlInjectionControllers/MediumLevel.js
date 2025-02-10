@@ -222,7 +222,7 @@ async function GetNews(req, res) {
         // Log the error and respond with a 500 status
         console.log(`An error occurred in the GetNews function in the Medium Level Controller: ${error.message}`);
         res.status(500).json({message:"Internal Sever Error ",data :error.message});
-        db.release();
+      
     }
 }
 
@@ -358,7 +358,7 @@ async function submitReport(req,res){
             "EntertainmentNews","AiMedicalReports"]
           
             const {Answers}=req.body;
-            let founded=false; // the condition that will be changed 
+            let founded=true; // the condition that will be changed 
 
             for (let answer of Answers) {
                 if (!tables.includes(answer)) {
@@ -369,6 +369,7 @@ async function submitReport(req,res){
 
             currentSimulation.passed=founded;
             await currentSimulation.save();
+            console.log(currentSimulation)
             res.status(200).json({message:" Answer has been submitted successfully "});
 
     }catch(error){

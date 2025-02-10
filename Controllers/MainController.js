@@ -105,9 +105,11 @@ exports.LoadUsers=(req,res)=>{
 exports.LoadSqlInstructions=async (req,res)=>{
   const levelMedium = await Model.exists({ level: "easy", passed: true });
   const levelHard=await Model.exists({ level: "medium", passed: true });
+  
   let rules={Medium:levelMedium!==null,
   Hard:levelHard!==null
 };
+
   res.render("SQLinstructions",{rules:rules});
 }
 
