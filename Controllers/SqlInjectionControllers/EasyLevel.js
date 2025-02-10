@@ -74,6 +74,7 @@ async function CreateNewDatabase(req){
 
 async function DeleteDb(dbName){
   try{
+    console.log(`Database ${dbName} has been deleted `)
     const db = await pool.getConnection();
     await db.query(`DROP DATABASE IF EXISTS \`${dbName}\``);
     db.release();
@@ -141,18 +142,20 @@ function CheckQuerySafety(query){
 async function Signin(req,res){
     try{
         const {UserName,Password} =req.body;
+        const db = await pool.getConnection();
+        const dbName = `user_${req.session.user.id}`;
         if(!CheckQuerySafety(UserName)||!CheckQuerySafety(Password)){
             res.status(400).json({message:"Bad Request , User Trying to perform Dangerous Actions on Database "});
             return ;
         }
-        const db = await pool.getConnection();
-        const dbName = `user_${req.session.user.id}`;
-        await db.query(`USE \`${dbName}\``);
-       
         if(!await checkDatabaseExists(dbName)){
             res.status(404).json({message : "Database For The current simulation not founded "});
             return ; 
         }
+      
+        await db.query(`USE \`${dbName}\``);
+       
+     
     
     
         const [rows] = await db.query(`SELECT * FROM users WHERE username='${UserName}' AND password = '${Password}'`);
