@@ -57,6 +57,7 @@ const apiUrl = '/SimulatePhishing/chats/submitanswer';
 
     displaySuccessMessage("An Error Happened ","red");
   }else{
+    closeReportPopup();
     displaySuccessMessage("Submitted Successfully ","#4CAF50");
     
   }

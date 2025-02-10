@@ -163,4 +163,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // Initialize the view with the first step
     updateSteps();
   });
-  
+  function goBack() {
+    window.location.href = '/home/signup'; 
+}

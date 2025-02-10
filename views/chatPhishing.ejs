@@ -19,7 +19,6 @@
         <ul class="chat-list">
             <% for (let i=0;i<data.length;i++){ %>
             <li class="chat-item" onclick="loadChat('<%= data[i]._id %>','<%= data[i].sender %>')">
-         
                 <div class="chat-info">
                     <h3><%= data[i].sender %></h3>
                     <p><%= data[i].beforeUrl+data[i].url+data[i].afterUrl %></p>
@@ -28,6 +27,9 @@
             </li>
             <% } %>
         </ul>
+        <div class="end-sim-container">
+            <button class="end-sim-btn" onclick="location.href='/home'">🛑 End Simulation</button>
+        </div>
     </nav>
 
     <!-- Main Chat Area -->
@@ -40,11 +42,9 @@
             <div class="timer-container">
                 <i class="fas fa-clock"></i> <span id="quiz-timer">🕒 Time Left: <span id="time-remaining">60:00</span></span>
             </div>
-            
         </div>
 
         <div class="chat-messages" id="chat-messages">
-     
         </div>
 
         <div class="chat-footer">
@@ -54,7 +54,6 @@
             <button class="report-btn not-phishing-btn" onclick="submitReport(true)">
                 <ion-icon name="checkmark-circle-outline"></ion-icon>Not Phishing
             </button>
-        
             <div class="message-input">
                 <input type="text" id="messageInput" placeholder="Type a message...">
                 <button onclick="sendMessage()">
@@ -69,39 +68,34 @@
         <div class="popup-content">
             <h3>Report as Phishing</h3>
             <p>Select up to 4 reasons:</p>
-
             <form id="reportForm" class="report-form">
                 <div class="checkbox-grid">
-
                     <label>
-                        <input type="checkbox" name="reason" value="Impersonation of Trusted Sources"
-                            onclick="limitSelection()"> Impersonation of Trusted Sources</label>
+                        <input type="checkbox" name="reason" value="Impersonation of Trusted Sources" onclick="limitSelection()"> Impersonation of Trusted Sources
+                    </label>
                     <label>
-                        <input type="checkbox" name="reason" value="Sense of Urgency" onclick="limitSelection()">
-                        Sense of Urgency
-                    </label> <label>
-                        <input type="checkbox" name="reason" value="Requests for Sensitive Information"
-                            onclick="limitSelection()"> Requests for Sensitive Information
-                    </label> <label>
-                        <input type="checkbox" name="reason" value="Suspicious Links and URL Spoofing"
-                            onclick="limitSelection()"> Suspicious Links and URL Spoofing
-                    </label> <label>
-                        <input type="checkbox" name="reason" value="Unexpected Attachments or Links"
-                            onclick="limitSelection()"> Unexpected Attachments or Links
-                    </label> <label>
-                        <input type="checkbox" name="reason" value="Poor Grammar and Spelling"
-                            onclick="limitSelection()"> Poor Grammar and Spelling
-                    </label> <label>
-                        <input type="checkbox" name="reason" value="Unusual Sender Address" onclick="limitSelection()">
-                        Unusual Sender Address
-                    </label> <label>
-                        <input type="checkbox" name="reason" value="Generic Greetings and Lack of Personalization"
-                            onclick="limitSelection()"> Generic Greetings and Lack of Personalization
+                        <input type="checkbox" name="reason" value="Sense of Urgency" onclick="limitSelection()"> Sense of Urgency
+                    </label>
+                    <label>
+                        <input type="checkbox" name="reason" value="Requests for Sensitive Information" onclick="limitSelection()"> Requests for Sensitive Information
+                    </label>
+                    <label>
+                        <input type="checkbox" name="reason" value="Suspicious Links and URL Spoofing" onclick="limitSelection()"> Suspicious Links and URL Spoofing
+                    </label>
+                    <label>
+                        <input type="checkbox" name="reason" value="Unexpected Attachments or Links" onclick="limitSelection()"> Unexpected Attachments or Links
+                    </label>
+                    <label>
+                        <input type="checkbox" name="reason" value="Poor Grammar and Spelling" onclick="limitSelection()"> Poor Grammar and Spelling
+                    </label>
+                    <label>
+                        <input type="checkbox" name="reason" value="Unusual Sender Address" onclick="limitSelection()"> Unusual Sender Address
+                    </label>
+                    <label>
+                        <input type="checkbox" name="reason" value="Generic Greetings and Lack of Personalization" onclick="limitSelection()"> Generic Greetings and Lack of Personalization
                     </label>
                 </div>
             </form>
-
-
             <p id="selectionStatus" class="selection-status"></p>
             <div class="button-group">
                 <button id="submitReportBtn" class="btn" onclick="submitReport(false)" disabled>Submit</button>
@@ -110,40 +104,32 @@
         </div>
     </div>
 
-  
 </body>
 <script src="/js/ChatPhishing.js"></script>
 <script>
     const items = <%- JSON.stringify(data) %>;
-    items.forEach(obj=>{
+    items.forEach(obj => {
         addToMap(obj._id, obj.beforeUrl, obj.url, obj.afterUrl);
-    })
+    });
 
-    // Call the function with the data
+    let totalTime = 60 * 60; 
 
-
-let totalTime = 60 * 60; 
-
-function updateTimer() {
-    let minutes = Math.floor(totalTime / 60);
-    let seconds = totalTime % 60;
-    
-    document.getElementById("time-remaining").textContent = 
-        `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
-    
-    if (totalTime <= 0) {
-        clearInterval(timerInterval);
-        alert("Time's up! Submitting your quiz...");
-    } else {
-        totalTime--;
+    function updateTimer() {
+        let minutes = Math.floor(totalTime / 60);
+        let seconds = totalTime % 60;
+        
+        document.getElementById("time-remaining").textContent = 
+            `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+        
+        if (totalTime <= 0) {
+            clearInterval(timerInterval);
+            alert("Time's up! Submitting your quiz...");
+        } else {
+            totalTime--;
+        }
     }
-}
 
-
-let timerInterval = setInterval(updateTimer, 1000);
-
-updateTimer();
-
-  
+    let timerInterval = setInterval(updateTimer, 1000);
+    updateTimer();
 </script>
 </html>
