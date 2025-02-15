@@ -137,18 +137,18 @@ exports.signIn = async (req, res) => {
     const user = await User.findOne({
       email
     });
-    if (!user) return res.status(400).json({
+    if (!user) return res.status(401).json({
       message: 'Invalid email or password or not verified account'
     });
 
     // Validate the password
     const isMatch = await user.isValidPassword(password);
-    if (!isMatch) return res.status(400).json({
+    if (!isMatch) return res.status(401).json({
       message: 'Invalid email or password or not verified account'
     });
 
     if(!user.verified){
-      return res.status(400).json({message:"Invalid email or password or not verified account"})
+      return res.status(401).json({message:"Invalid email or password or not verified account"})
     }
 
     // Store user data in session
