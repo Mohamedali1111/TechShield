@@ -1,3 +1,10 @@
+document.getElementById("search-bar").addEventListener('keydown',(event)=>{
+    if(event.key==="Enter"){
+        searchproducts
+    }
+
+})
+
 function showResponsePopup(message,data) {
 
 
@@ -12,4 +19,14 @@ function showResponsePopup(message,data) {
 
     // Show the modal
     document.getElementById("serverResponseModal").style.display = "block";
+}
+
+
+async function searchproducts(){
+    const input = document.getElementById("search-bar").value;
+    if(value.trim()!==""){
+        const result=await fetch(`/sqlsimulation/HardLevel/productsearch?name=${input}`);
+        const obj=await result.json();
+        showResponsePopup(obj.message,JSON.stringify(obj.data,null,2));
+    }
 }
