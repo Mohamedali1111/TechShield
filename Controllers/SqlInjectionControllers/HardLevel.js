@@ -163,8 +163,45 @@ if(!error.code){
     }
 
 }
+
+//create order function 
+async function createOrder(req,res){
+    try{
+     const db = await pool.getConnection();
+     const{OrderDetails,OrderItems}=req.body;
+     const dbName = `user_${req.session.user.id}`;
+     await db.query(`USE \`${dbName}\``);
+     const currentflag=await simulationModel.findById(req.session.SqlSimulation.id).select('flag');
+     const currentDate = new Date();
+    const formattedDate = currentDate.toISOString().split('T')[0];
+     const [result] =await db.query(`INSERT INTO Orders (Date,Shipping_address,Billing_address,Discount_code,Special_instructions) 
+     VALUES (?,?,?,?,?)`,[formattedDate,
+        OrderDetails.shipping,
+        OrderDetails.billing,
+        OrderDetails.discount,
+        OrderDetails.instructions ]);
+        
+
+        for (let i =0;i<OrderItems.length;i++){
+            let currentitem=OrderItems[i];
+            await db.query(`INSERT INTO Order_products (Order_id,Product_id,Quantity,Flag) VALUES (?,?,?,?)`,
+            [result.insertId,currentitem.id,currentitem.quantity,currentflag.flag]);
+        }
+        res.status(200).json({message:"The order has been created successfully ",data : result });
+        db.release();
+
+    }catch(error){
+        if(!error.code){
+            console.log(`An Error Happened in function createOrder in sql injection hard level controller ${error.message}`);
+            res.status(500).json({message:"Internal Server Error",data:"Internal Server Error "});
+        }else{
+            res.status(500).json({message:"Internal Server Error",data:error.message});
+        }
+    }
+}
 module.exports={
     createsimulation,
     Getproduct,
-    GetProductsByPrice
+    GetProductsByPrice,
+    createOrder
 }
