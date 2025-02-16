@@ -10,6 +10,9 @@
 </head>
 
 <body>
+    <button class="toggle-btn" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
     <nav class="sidebar">
         <h2>Questions</h2>
         <ul id="question-list">
@@ -305,6 +308,19 @@ function displayHint() {
 function closeHint() {
     hintContainer.style.display = "none";
 }
+
+function toggleSidebar() {
+        const sidebar = document.querySelector('.sidebar');
+        sidebar.classList.toggle('open');
+        const toggleBtn = document.querySelector('.toggle-btn i');
+        if (sidebar.classList.contains('open')) {
+            toggleBtn.classList.remove('fa-bars');
+            toggleBtn.classList.add('fa-times');
+        } else {
+            toggleBtn.classList.remove('fa-times');
+            toggleBtn.classList.add('fa-bars');
+        }
+    }
     </script>
 </body>
 
