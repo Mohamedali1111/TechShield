@@ -1,6 +1,6 @@
 document.getElementById("search-bar").addEventListener('keydown',(event)=>{
     if(event.key==="Enter"){
-        searchproducts
+        searchproducts()
     }
 
 })
@@ -23,9 +23,11 @@ function showResponsePopup(message,data) {
 
 
 async function searchproducts(){
+    console.log("on")
     const input = document.getElementById("search-bar").value;
-    if(value.trim()!==""){
+    if(input.trim()!==""){
         const result=await fetch(`/sqlsimulation/HardLevel/productsearch?name=${input}`);
+        console.log(result)
         const obj=await result.json();
         showResponsePopup(obj.message,JSON.stringify(obj.data,null,2));
     }

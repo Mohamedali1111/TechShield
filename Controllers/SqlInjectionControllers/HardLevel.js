@@ -27,9 +27,10 @@ async function createsimulation(req,res){
         level:"hard"
     }
     
+    
     //response with the news Page  
     // res.sendFile(path.join(__dirname, '../../Views/SQLinjection/', 'newsPage.html'));
-    res.status(200).json({message:"the simulation has been created successfully ",simulation:Simulation});
+    // res.status(200).json({message:"the simulation has been created successfully ",simulation:Simulation});
 
     }catch(error){
         console.log(`An error Happened : ${error}`);
@@ -124,12 +125,14 @@ db.release();
 
 async function Getproduct(req,res){
     try{
+        await createsimulation(req,res);
+        console.log(req.session.SqlSimulation)
         const db = await pool.getConnection();
         const productname=decodeURIComponent(req.query.name);
         const dbName = `user_${req.session.user.id}`;
         await db.query(`USE \`${dbName}\``);
         const result = await db.query(`SELECT * FROM Products WHERE Name LIKE ?`,[`%${productname}%`]);
-        res.status(200).json({data:result});
+        res.status(200).json({message:"data fetched successfully ",data:result});
         db.release();
 
     }catch(error){
@@ -225,10 +228,10 @@ async function SubmitAnswer(req,res){
     }
 }
 function checkCurrentLevel(req,res,next){
-    if(!req.session||req.session.SqlSimulation.level==="hard"){
-        res.redirect('/sqlsimulation/instructions');
-        return;
-    }
+    // if(!req.session||!req.session.SqlSimulation||!req.session.SqlSimulation.level==="hard"){
+    //     res.redirect('/sqlsimulation/instructions');
+    //     return;
+    // }
     return next();
 }
 
