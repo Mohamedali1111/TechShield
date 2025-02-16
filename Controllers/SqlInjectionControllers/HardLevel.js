@@ -224,11 +224,19 @@ async function SubmitAnswer(req,res){
         }
     }
 }
+function checkCurrentLevel(req,res,next){
+    if(!req.session||req.session.SqlSimulation.level==="hard"){
+        res.redirect('/sqlsimulation/instructions');
+        return;
+    }
+    return next();
+}
 
 module.exports={
     createsimulation,
     Getproduct,
     GetProductsByPrice,
     createOrder,
-    SubmitAnswer
+    SubmitAnswer,
+    checkCurrentLevel
 }
