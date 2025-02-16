@@ -659,3 +659,329 @@ button.save-btn:hover {
     gap: 20px;
     justify-content: center;
 }
+
+
+
+/* Add these styles to your existing CSS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #01272e;
+    color: #e1e8ed;
+    display: flex;
+}
+
+.sidebar {
+    background-color: #011c22;
+    color: #e1e8ed;
+    width: 250px;
+    height: 100vh;
+    padding: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transition: transform 0.3s ease-in-out;
+    z-index: 1000;
+}
+
+.sidebar h2 {
+    color: #00c7a9;
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    padding: 15px 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.sidebar ul li:hover,
+.sidebar ul li.active {
+    background-color: #2f3e4f;
+    color: #00c7a9;
+}
+
+.sidebar ul li a {
+    color: inherit;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.container {
+    margin-left: 270px;
+    padding: 20px;
+    width: calc(100% - 270px);
+}
+
+.content {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section {
+    width: 100%;
+    padding: 20px;
+    background: #01151a;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.instructions-section {
+    width: 100%;
+    max-width: 1200px;
+    padding: 40px;
+    text-align: center;
+}
+
+.instructions-section h1 {
+    font-size: 2.5em;
+    color: #00c7a9;
+    margin-bottom: 20px;
+}
+
+.instructions-section p.intro-text {
+    color: #a8b3c1;
+    font-size: 1.1em;
+    margin-bottom: 40px;
+}
+
+.instructions-section .level-cards {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.instructions-section .level-card {
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    width: 30%;
+    padding: 20px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    color: #e1e8ed;
+    min-width: 250px;
+    flex: 1;
+}
+
+.instructions-section .level-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.instructions-section .level-card h2 {
+    color: #00c7a9;
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.instructions-section .level-card p {
+    font-size: 1em;
+    color: #a8b3c1;
+    margin-bottom: 20px;
+}
+
+.instructions-section .level-card button {
+    padding: 10px 20px;
+    font-size: 1em;
+    color: #ffffff;
+    background-color: #00C7A9;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.instructions-section .level-card button:hover {
+    background-color: #009b88;
+}
+
+.quiz-section {
+    background-color: #01151a;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.quiz-section h2 {
+    color: #00c7a9;
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.quiz-section p {
+    color: #c1c7ce;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.quiz-section .quiz-btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    color: #ffffff;
+    background-color: #00C7A9;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.quiz-section .quiz-btn:hover {
+    background-color: #009b88;
+}
+
+.toggle-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1001;
+    background-color: #00c7a9;
+    color: #011c22;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 18px;
+    display: none;
+}
+
+.toggle-btn i {
+    color: #ffffff;
+}
+
+.sidebar.closed {
+    transform: translateX(-100%);
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .container {
+        margin-left: 0;
+        padding: 20px;
+        width: 100%;
+    }
+
+    .content {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .section {
+        padding: 15px;
+    }
+
+    .toggle-btn {
+        display: block;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        width: 250px;
+        transform: translateX(-100%);
+        z-index: 1000;
+    }
+}
+
+@media (max-width: 500px) {
+    .sidebar {
+        position: absolute;
+        width: 100%;
+        height: auto;
+        z-index: 1000;
+    }
+
+    .content {
+        margin-left: 0;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .instructions-section {
+        padding: 20px;
+    }
+
+    .instructions-section .how-it-works,
+    .instructions-section .instructions {
+        padding: 15px;
+    }
+
+    .instructions-section h1 {
+        font-size: 2em;
+    }
+
+    .instructions-section .level-cards {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .instructions-section .level-card {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .instructions-section h1 {
+        font-size: 1.8em;
+    }
+
+    .instructions-section .how-it-works h2,
+    .instructions-section .instructions h2,
+    .instructions-section .level-card h2 {
+        font-size: 1.5em;
+    }
+
+    .instructions-section .intro-text {
+        font-size: 1em;
+    }
+
+    .instructions-section .level-card p {
+        font-size: 0.9em;
+    }
+}
+
+.additional-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}

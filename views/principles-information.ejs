@@ -76,25 +76,18 @@
             document.getElementById(targetSection).classList.add('active');
         });
     });
-    function enableEdit(fieldId) {
-        const inputField = document.getElementById(fieldId);
-        inputField.disabled = false;
-        inputField.focus();
-    }
-    
-    function saveChanges() {
-        const fields = ['username', 'email', 'phone', 'birthdate'];
-        let userData = {};
-    
-        fields.forEach((field) => {
-            const inputField = document.getElementById(field);
-            userData[field] = inputField.value;
-            inputField.disabled = true;
-        });
-    
-        console.log('User data saved:', userData);
-        alert('Your changes have been saved!');
+
+    function toggleSidebar() {
+        const sidebar = document.querySelector('.sidebar');
+        sidebar.classList.toggle('open');
+        const toggleBtn = document.querySelector('.toggle-btn i');
+        if (sidebar.classList.contains('open')) {
+            toggleBtn.classList.remove('fa-bars');
+            toggleBtn.classList.add('fa-times');
+        } else {
+            toggleBtn.classList.remove('fa-times');
+            toggleBtn.classList.add('fa-bars');
+        }
     }
 </script>
 </html>
-    
