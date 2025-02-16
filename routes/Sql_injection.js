@@ -3,6 +3,7 @@ const router = express.Router();
 const EasyLevelController=require("../Controllers/SqlInjectionControllers/EasyLevel")
 const AuthenticationController = require ("../Controllers/AuthenticationControllers/AuthController")
 const MediumLevelController= require ("../Controllers/SqlInjectionControllers/MediumLevel")
+const HardLevelController=require("../Controllers/SqlInjectionControllers/HardLevel")
 const MainController =require("../Controllers/MainController")
 const path =require("path")
 
@@ -37,7 +38,8 @@ router.post("/MediumLevel/subscribe-daily-news",MediumLevelController.subscribeI
 router.post("/MediumLevel/submit",MediumLevelController.submitReport)//submit the final answers 
 //--------------------------------------- End Medium Level Routes -----------------------------------
 
-//--------------------------------------- Start Hard Level Routes 
+//--------------------------------------- Start Hard Level Routes ------------------------------------
+router.get("/HardLevel/",HardLevelController.createsimulation);
 
 
 

@@ -12,7 +12,7 @@ async function createsimulation(req,res){
         date:Date.now(),
         duration:1800,
         flag:generateRandomString(),
-        level:"medium",
+        level:"hard",
         passed:false}):result;
     if(!result){
         await Simulation.save();
@@ -32,7 +32,7 @@ async function createsimulation(req,res){
 
     }catch(error){
         console.log(`An error Happened : ${error.message}`);
-        res.satus(500).message({message :"Internal Server Error "});
+        res.status(500).message({message :"Internal Server Error "});
     }
 
 
@@ -50,9 +50,9 @@ async function checkLatestSimulations(req){
     const thirtyMinutesAgo = new Date(Date.now() - 30 * 60 * 1000);
 
     const result = await simulationModel.findOne({
-        userId:"abcd",
+        userId:req.session.user.id,
         date: { $gte: thirtyMinutesAgo } ,
-        level:"medium"
+        level:"hard"
     });
     
   return result;
