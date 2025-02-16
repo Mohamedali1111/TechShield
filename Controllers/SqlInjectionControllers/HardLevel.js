@@ -1,6 +1,7 @@
 const simulationModel=require ("../../Models/SqlSimulation")
 const pool = require ("../../Databases/Mysql")
-const EasyLevelController =require("../../Controllers/SqlInjectionControllers/EasyLevel")
+const EasyLevelController =require("../../Controllers/SqlInjectionControllers/EasyLevel");
+const { db } = require("../../Models/SqlSimulation");
 
 async function createsimulation(req,res){
     try{
@@ -94,6 +95,19 @@ await db.query(`CREATE DATABASE \`${dbName}\``);
         Flag VARCHAR(25) NOT NULL
     );
 `);
+await db.query(`
+    INSERT INTO Products (Name, Price, Imagepath) VALUES 
+    ('Laptop', 1200.99, 'images/laptop.jpg'),
+    ('Smartphone', 699.49, 'images/smartphone.jpg'),
+    ('Wireless Headphones', 199.99, 'images/headphones.jpg'),
+    ('Gaming Mouse', 49.99, 'images/mouse.jpg'),
+    ('Mechanical Keyboard', 129.99, 'images/keyboard.jpg'),
+    ('Smartwatch', 299.99, 'images/smartwatch.jpg'),
+    ('4K Monitor', 449.99, 'images/monitor.jpg'),
+    ('External SSD', 89.99, 'images/ssd.jpg'),
+    ('USB-C Hub', 39.99, 'images/hub.jpg'),
+    ('Bluetooth Speaker', 79.99, 'images/speaker.jpg');
+`);
 
 
  setTimeout(() => {
@@ -108,6 +122,49 @@ db.release();
 }
 }
 
+async function Getproduct(req,res){
+    try{
+        const db = await pool.getConnection();
+        const productname=decodeURIComponent(req.query.name);
+        const dbName = `user_${req.session.user.id}`;
+        await db.query(`USE \`${dbName}\``);
+        const result = await db.query(`SELECT * FROM Products WHERE Name LIKE ?`,[`%${productname}%`]);
+        res.status(200).json({data:result});
+        db.release();
+
+    }catch(error){
+        console.log(`An Error happened in function Getproduct in sql injection hard level controller ${error.message}`);
+        res.status(500).json({message:"Internal Server Error "});
+    }
+  
+}
+
+//get products by filtered prices min and max 
+async function GetProductsByPrice(req,res){
+    try{
+    const db = await pool.getConnection();
+     const max=decodeURIComponent(req.query.max);
+     const min=decodeURIComponent(req.query.min);
+     const dbName = `user_${req.session.user.id}`;
+     await db.query(`USE \`${dbName}\``);
+     const result =await db.query(`SELECT * FROM Products WHERE Price BETWEEN ${min} AND ${max}`);
+     res.status(200).json({message:"data fetched successfully ",data:result});
+     db.release()
+
+
+    }catch(error){
+if(!error.code){
+    console.log(`An error happened in function GetProductsByPrice ${error.message}`);
+    res.status(500).json({message:"Internal Server Error"});
+}else{
+    res.status(500).json({message:"Internal Server Error",data:error.message});
+}
+        
+    }
+
+}
 module.exports={
-    createsimulation
+    createsimulation,
+    Getproduct,
+    GetProductsByPrice
 }

@@ -40,6 +40,10 @@ router.post("/MediumLevel/submit",MediumLevelController.submitReport)//submit th
 
 //--------------------------------------- Start Hard Level Routes ------------------------------------
 router.get("/HardLevel/",HardLevelController.createsimulation);
+router.get("/HardLevel/productsearch",HardLevelController.Getproduct) //search product route
+router.get("/HardLevel/productfilter",HardLevelController.GetProductsByPrice)//get product by filter 
+router.post("/HardLevel/createorder")//create new order 
+router.post("/HardLevel/submitflag")//submit the flag and end the simulation 
 
 
 
