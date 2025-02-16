@@ -177,7 +177,7 @@ async function CreateNewDatabase(req){
      db.release();
  }catch(error){
     console.log(`An error Happened in function CreateNewDatabase : ${error.message}`);
-    db.release();
+  
  }
    
 

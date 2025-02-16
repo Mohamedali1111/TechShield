@@ -19,20 +19,20 @@ async function createsimulation(req,res){
     }
    
     //create the database  
-    // await CreateNewDatabase(req);
+    await CreateNewDatabase(req);
     //save the current simulation id in the session 
-    // req.session.SqlSimulation={
-    //     id:Simulation._id,
-    //     level:"medium"
-    // }
+    req.session.SqlSimulation={
+        id:Simulation._id,
+        level:"hard"
+    }
     
     //response with the news Page  
     // res.sendFile(path.join(__dirname, '../../Views/SQLinjection/', 'newsPage.html'));
-    res.status(200).json({message:"the simulation has been created successfullt ",simulation:Simulation});
+    res.status(200).json({message:"the simulation has been created successfully ",simulation:Simulation});
 
     }catch(error){
-        console.log(`An error Happened : ${error.message}`);
-        res.status(500).message({message :"Internal Server Error "});
+        console.log(`An error Happened : ${error}`);
+        res.status(500).json({message :"Internal Server Error "});
     }
 
 
@@ -71,128 +71,30 @@ await db.query(`CREATE DATABASE \`${dbName}\``);
  await db.query(`USE \`${dbName}\``);
      // Create the datbase tables
      await db.query(`
-     CREATE TABLE global_news (
-         id INT AUTO_INCREMENT PRIMARY KEY,
-         title VARCHAR(255),
-         description VARCHAR(255),
-         date DATE
-         
-     );
-     CREATE TABLE political_news (
+    CREATE TABLE Products (
         id INT AUTO_INCREMENT PRIMARY KEY,
-        title VARCHAR(255),
-        description VARCHAR(255),
-        date DATE
-        
-    );
-    CREATE TABLE political_news_subscribers (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        mail VARCHAR(255)
-        
-    );
-    CREATE TABLE fifa_news (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        title VARCHAR(255),
-        description VARCHAR(255),
-        date DATE,
-        first_team VARCHAR(255),
-        second_team VARCHAR(255), 
-        first_team_result INT ,
-        second_team_result INT 
-        
-    );
-    CREATE TABLE AiMedicalReports (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        patientname VARCHAR(255),
-        description VARCHAR(255),
-        date DATE
-        
-    );
-    CREATE TABLE EntertainmentNews (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        filmname VARCHAR(255),
-        actor VARCHAR(255),
-        date DATE,
-        rate INT 
-        
+        Name VARCHAR(255) NOT NULL,
+        Price DECIMAL(10,2) NOT NULL,
+        Imagepath VARCHAR(255)
     );
 
-
-    CREATE TABLE DailyNews (
+    CREATE TABLE Orders (
         id INT AUTO_INCREMENT PRIMARY KEY,
-        title VARCHAR(255),
-        description VARCHAR(255),
-        date DATE
-        
-    );
-    CREATE TABLE DailyNewsSubscribers (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        mail VARCHAR(255)
-        
+        Date DATE NOT NULL,
+        Special_instructions TEXT,
+        Discount_code VARCHAR(50),
+        Shipping_address TEXT NOT NULL,
+        Billing_address TEXT NOT NULL
     );
 
+    CREATE TABLE Order_products (
+        Order_id INT,
+        Product_id INT,
+        Quantity INT NOT NULL,
+        Flag VARCHAR(25) NOT NULL
+    );
+`);
 
- `);
-
-       // Insert into global_news
-       await db.query(`
-       INSERT INTO global_news (title, description, date) VALUES
-       ('UN Climate Summit 2024', 'World leaders gather to discuss climate change policies.', '2024-01-15'),
-       ('New COVID-19 Variant Discovered', 'Scientists have identified a new strain of COVID-19 in Europe.', '2024-02-10'),
-       ('Stock Market Crash', 'Global stock markets saw a sharp decline due to economic instability.', '2024-03-05'),
-       ('AI Breakthrough in Medicine', 'Researchers develop AI that predicts diseases before symptoms appear.', '2024-04-20'),
-       ('Mars Rover Discovers Water', 'NASA confirms traces of water on Mars from latest rover findings.', '2024-05-08');
-   `);
-
-   // Insert into political_news
-   await db.query(`
-       INSERT INTO political_news (title, description, date) VALUES
-       ('US Presidential Elections', 'The race for the White House heats up as candidates debate policies.', '2024-06-15'),
-       ('EU Imposes Sanctions on Russia', 'New economic sanctions placed due to geopolitical tensions.', '2024-07-02'),
-       ('UK Prime Minister Resigns', 'Unexpected resignation due to party conflicts.', '2024-08-22'),
-       ('Middle East Peace Talks Begin', 'Diplomatic talks resume in an effort to stabilize the region.', '2024-09-12'),
-       ('China Expands Space Program', 'China announces a mission to establish a moon base by 2030.', '2024-10-05');
-   `);
-
-   // Insert into fifa_news
-   await db.query(`
-       INSERT INTO fifa_news (title, description, date, first_team, second_team, first_team_result, second_team_result) VALUES
-       ('World Cup Final 2024', 'Argentina faces France in a thrilling final.', '2024-07-15', 'Argentina', 'France', 3, 2),
-       ('Champions League Final', 'Real Madrid takes on Manchester City in a battle for the title.', '2024-05-28', 'Real Madrid', 'Manchester City', 2, 1),
-       ('El Clásico Showdown', 'Barcelona and Real Madrid meet in a highly anticipated match.', '2024-04-10', 'Barcelona', 'Real Madrid', 1, 3),
-       ('Liverpool vs Manchester United', 'Historic rivalry match with a dramatic finish.', '2024-03-20', 'Liverpool', 'Manchester United', 2, 2),
-       ('Bayern vs PSG', 'European giants face off in the knockout stage.', '2024-02-15', 'Bayern Munich', 'PSG', 1, 0);
-   `);
-
-   // Insert into ai_medical_reports
-   await db.query(`
-       INSERT INTO AiMedicalReports (patientname, description, date) VALUES
-       ('John Doe', 'AI predicts high risk of diabetes based on medical history.', '2024-06-10'),
-       ('Jane Smith', 'AI-assisted diagnosis detects early-stage lung cancer.', '2024-05-25'),
-       ('Michael Brown', 'AI identifies heart disease risk from ECG patterns.', '2024-04-15'),
-       ('Emily Davis', 'AI-assisted MRI scan reveals early signs of Alzheimer’s.', '2024-03-05'),
-       ('Daniel White', 'AI suggests personalized diet plan to combat obesity.', '2024-02-28');
-   `);
-
-   // Insert into entertainment_news
-   await db.query(`
-       INSERT INTO EntertainmentNews (FilmName, Actor, date, Rate) VALUES
-       ('Oppenheimer', 'Cillian Murphy', '2024-07-21', 9),
-       ('Dune: Part Two', 'Timothée Chalamet', '2024-03-01', 8),
-       ('Barbie', 'Margot Robbie', '2024-04-15', 7),
-       ('The Batman 2', 'Robert Pattinson', '2024-06-05', 9),
-       ('Avatar 3', 'Sam Worthington', '2024-12-19', 10);
-   `);
-
-   // Insert into daily_news
-   await db.query(`
-       INSERT INTO DailyNews (title, description, date) VALUES
-       ('Severe Heatwave Hits Europe', 'Temperatures reach record highs across southern Europe.', '2024-07-12'),
-       ('Tech Giants Announce AI Partnership', 'Google and OpenAI collaborate on new AI-powered search engines.', '2024-06-10'),
-       ('Stock Market Recovers After Sharp Drop', 'Wall Street rebounds following economic policy announcements.', '2024-05-02'),
-       ('New Electric Vehicle Launched', 'Tesla unveils its latest self-driving model.', '2024-04-18'),
-       ('NASA Schedules Moon Mission', 'The next Artemis mission is set for November.', '2024-03-25');
-   `);
 
  setTimeout(() => {
     EasyLevelController.DeleteDb(dbName);
