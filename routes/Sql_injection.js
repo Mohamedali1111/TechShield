@@ -35,6 +35,9 @@ router.get("/MediumLevel/SearchMovie",MediumLevelController.SearchMovie);//join 
 router.get("/MediumLevel/ai-medical-report",MediumLevelController.SearchAiMedicalReports);//search with in ai medical reports 
 router.post("/MediumLevel/subscribe-daily-news",MediumLevelController.subscribeInDailyNews);//subscribe in the daily news 
 router.post("/MediumLevel/submit",MediumLevelController.submitReport)//submit the final answers 
+//--------------------------------------- End Medium Level Routes -----------------------------------
+
+//--------------------------------------- Start Hard Level Routes 
 
 
 
