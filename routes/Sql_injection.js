@@ -43,7 +43,7 @@ router.get("/HardLevel/",HardLevelController.createsimulation);
 router.get("/HardLevel/productsearch",HardLevelController.Getproduct) //search product route
 router.get("/HardLevel/productfilter",HardLevelController.GetProductsByPrice)//get product by filter 
 router.post("/HardLevel/createorder",HardLevelController.createOrder)//create new order 
-router.post("/HardLevel/submitflag")//submit the flag and end the simulation 
+router.post("/HardLevel/submitflag",HardLevelController.SubmitAnswer)//submit the flag and end the simulation 
 
 
 

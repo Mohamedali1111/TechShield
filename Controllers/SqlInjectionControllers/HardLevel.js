@@ -199,9 +199,36 @@ async function createOrder(req,res){
         }
     }
 }
+async function SubmitAnswer(req,res){
+    try{
+        const db = await pool.getConnection();
+        const dbName = `user_${req.session.user.id}`;
+        await db.query(`USE \`${dbName}\``);
+        const {Answer}=req.body;
+        const currentflag=await simulationModel.findById(req.session.SqlSimulation.id).select('flag');
+
+           //update the status according to the submitted answer 
+            const Updatedstatus={passed:currentflag.flag===Answer};
+      
+            await simulationModel.findByIdAndUpdate(req.session.SqlSimulation.id,Updatedstatus,{new:false});
+            res.redirect("/home");
+        
+
+    }catch(error){
+        if(!error.code){
+            console.log(`An error happened in function SubmitAnswer in sql injection hard level controller ${error.message}`);
+            res.status(500).json({message:"Internal Server Error ",data :"Internal Server Error "});
+
+        }else{
+            res.status(500).json({message:"Internal Server Error ",data :error.message});
+        }
+    }
+}
+
 module.exports={
     createsimulation,
     Getproduct,
     GetProductsByPrice,
-    createOrder
+    createOrder,
+    SubmitAnswer
 }
