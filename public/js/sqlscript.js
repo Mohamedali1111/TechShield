@@ -59,3 +59,25 @@ console.log(response)
 
 }
 
+
+
+let currentLevel = 1;
+
+function startLevel(level) {
+    if (level !== currentLevel) return;
+    alert('Starting Level ' + level);
+    
+    if (level < 3) {
+        setTimeout(() => {
+            currentLevel++;
+            document.getElementById('level' + currentLevel).classList.remove('locked');
+            document.getElementById('level' + currentLevel).classList.add('unlocked');
+            document.getElementById('level' + currentLevel).querySelector('button').disabled = false;
+            
+            // Update progress bar
+            let progressPercentage = (currentLevel / 3) * 100;
+            document.getElementById('progressFill').style.width = progressPercentage + "%";
+            document.getElementById('progressText').innerText = `Level ${currentLevel}: In Progress`;
+        }, 2000); // Simulating completion after 2s
+    }
+}

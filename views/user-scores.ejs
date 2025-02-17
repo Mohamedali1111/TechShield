@@ -102,37 +102,7 @@
     </section>
     
 
-    <script>
-        function goBack() {
-            window.history.back();
-        }
-
-        document.addEventListener("DOMContentLoaded", () => {
-            // Score Progress Chart Data
-            const ctx = document.getElementById('scoreChart').getContext('2d');
-            new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"],
-                    datasets: [{
-                        label: 'Score Progress',
-                        data: [80, 85, 90, 87, 92, 95, 96],
-                        borderColor: '#00c7a9',
-                        backgroundColor: 'rgba(0, 199, 169, 0.2)',
-                        fill: true,
-                        tension: 0.3
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: { beginAtZero: true }
-                    }
-                }
-            });
-        });
-    </script>
+    <script defer src="/js/user-profile.js"></script>
 
 </body>
 </html>
