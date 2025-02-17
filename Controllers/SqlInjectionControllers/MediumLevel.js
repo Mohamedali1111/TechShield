@@ -369,7 +369,7 @@ async function submitReport(req,res){
 
             currentSimulation.passed=founded;
             await currentSimulation.save();
-            console.log(currentSimulation)
+            
             res.status(200).json({message:" Answer has been submitted successfully "});
 
     }catch(error){

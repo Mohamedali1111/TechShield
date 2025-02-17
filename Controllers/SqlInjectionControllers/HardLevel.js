@@ -125,6 +125,8 @@ db.release();
 
 async function Getproduct(req,res){
     try{
+
+        //---- parametrized query doesn't accept sql injection -------
         await createsimulation(req,res);
         console.log(req.session.SqlSimulation)
         const db = await pool.getConnection();
@@ -153,7 +155,6 @@ async function GetProductsByPrice(req,res){
      const result =await db.query(`SELECT * FROM Products WHERE Price BETWEEN ${min} AND ${max}`);
      res.status(200).json({message:"data fetched successfully ",data:result});
      db.release()
-
 
     }catch(error){
 if(!error.code){

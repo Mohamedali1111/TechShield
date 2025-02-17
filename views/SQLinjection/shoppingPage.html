@@ -552,7 +552,7 @@ button.confirm:hover {
         </select>
         <input type="number" id="min-price" placeholder="Min Price" min="0">
         <input type="number" id="max-price" placeholder="Max Price" min="0">
-        <button onclick="applyFilters()">Apply Filters</button>
+        <button onclick="getProductsbyprice()">Apply Filters</button>
     </div>
 
     <!-- 🏪 Product Display -->
@@ -759,6 +759,10 @@ button.confirm:hover {
     // ❌ Close End Simulation Popup
     function closeEndSimulationPopup() {
         document.getElementById("endSimModal").style.display = "none";
+    }
+
+    function closeServerResponsePopup(){
+
     }
 
     // ✅ Submit Flag

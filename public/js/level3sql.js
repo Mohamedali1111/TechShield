@@ -23,7 +23,7 @@ function showResponsePopup(message,data) {
 
 
 async function searchproducts(){
-    console.log("on")
+    
     const input = document.getElementById("search-bar").value;
     if(input.trim()!==""){
         const result=await fetch(`/sqlsimulation/HardLevel/productsearch?name=${input}`);
@@ -31,4 +31,16 @@ async function searchproducts(){
         const obj=await result.json();
         showResponsePopup(obj.message,JSON.stringify(obj.data,null,2));
     }
+}
+
+async function getProductsbyprice(){
+    const min =document.getElementById("min-price").value;
+    const max = document.getElementById("max-price").value;
+    const result=await fetch(`/sqlsimulation/HardLevel/productfilter?min=${min}&max=${max}`)
+    const obj=await result.json();
+    showResponsePopup(obj.message,JSON.stringify(obj.data,null,2));
+
+}
+function closeServerResponsePopup() {
+    document.getElementById("serverResponseModal").style.display = "none";
 }
