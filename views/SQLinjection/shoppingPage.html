@@ -580,7 +580,6 @@ button.confirm:hover {
         </div>
     </div>
 
-
     <!-- 🛒 Checkout Modal -->
     <div id="overlay" class="overlay" onclick="closeCheckout()"></div>
     <div id="checkout-modal" class="checkout-modal">
@@ -600,36 +599,16 @@ button.confirm:hover {
         Time Remaining: <span id="timer">10:00</span>
     </div>
 
-   
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    <!-- Hint Modal -->
     <div class="modal" id="hintModal">
         <div class="modal-content">
             <h3 id="Modal_Title">Hint:</h3>
-            <p id ="Modal_Body" style="padding: 20px;"></p>
+            <p id="Modal_Body" style="padding: 20px;"></p>
             <button class="close-btn" onclick="closeHintPopup()">Close</button>
         </div>
     </div>
-    
+
+    <!-- Server Response Modal -->
     <div class="modal" id="serverResponseModal">
         <div class="modal-content">
             <h3>Server Response</h3>
@@ -640,28 +619,18 @@ button.confirm:hover {
             <button class="close-btn" onclick="closeServerResponsePopup()">Close</button>
         </div>
     </div>
-    
+
+    <!-- End Simulation Modal -->
     <div class="modal" id="endSimModal">
         <div class="modal-content">
             <h3>Are you sure you want to end the simulation?</h3>
-            <p>Enter the names of participants before submitting.</p>
-    
-            <div class="name-list" id="nameList">
-                <div class="name-input-container">
-                    <input type="text" class="name-input" placeholder="Enter name" />
-                    <button class="delete-btn" onclick="removeNameInput(this)">🗑️</button>
-                </div>
-            </div>
-    
-            <button class="add-btn" onclick="addNameInput()">➕ Add Another</button>
-    
-           <!-- ✅ Submit Button -->
-           <button class="submit-btn" onclick="Submit()">✅ Submit</button>
-    
-           <!-- ❌ Close Button -->
-           <button class="close-btn" onclick="closeEndSimulationPopup()">Cancel</button>
-       </div>
+            <p>Enter the name of the flag before submitting.</p>
+            <input type="text" id="flag-name" class="name-input" placeholder="Enter flag name">
+            <button class="submit-btn" onclick="submitFlag()">✅ Submit</button>
+            <button class="close-btn" onclick="closeEndSimulationPopup()">Cancel</button>
+        </div>
     </div>
+
     <script>
     document.addEventListener("DOMContentLoaded", () => {
         const cartCount = document.getElementById("cart-count");
@@ -734,7 +703,6 @@ button.confirm:hover {
             overlay.style.display = "none";
         });
 
-
         /** 🛒 PLACE ORDER **/
         document.querySelector(".confirm").addEventListener("click", () => {
             if (cartTotal === 0) {
@@ -769,101 +737,42 @@ button.confirm:hover {
         };
     });
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     // 💡 Show Hint Popup
-function showHintPopup() {
-    document.getElementById("Modal_Title").innerHTML="Hint : ";
-    document.getElementById("Modal_Body").innerHTML=`Latest News Search retrieves all columns <b>(*)</b> from the targeted table where the title exactly matches the given SearchString. 
-    <br><br>If no rows match the provided title, the result will be empty. <br><br>
-    ** Note that this query performs an exact match, meaning it is case-sensitive and will not return partial matches.`;
-    document.getElementById("hintModal").style.display = "block";
-}
-
-
-
-// ❌ Close Hint Popup
-function closeHintPopup() {
-    document.getElementById("hintModal").style.display = "none";
-}
-
-// Function to add a new name input field
-function addNameInput() {
-    const nameList = document.getElementById("nameList");
-    
-    // Create a container for the input and delete button
-    const div = document.createElement("div");
-    div.classList.add("name-input-container");
-
-    // Create input field
-    const input = document.createElement("input");
-    input.type = "text";
-    input.classList.add("name-input");
-    input.placeholder = "Enter name";
-
-    // Create delete button
-    const deleteBtn = document.createElement("button");
-    deleteBtn.classList.add("delete-btn");
-    deleteBtn.innerHTML = "🗑️";
-    deleteBtn.onclick = function () {
-        removeNameInput(deleteBtn);
-    };
-
-    // Append input and delete button to the container
-    div.appendChild(input);
-    div.appendChild(deleteBtn);
-    
-    // Append to the list
-    nameList.appendChild(div);
-}
-
-// Function to remove a name input field
-function removeNameInput(button) {
-    button.parentElement.remove();
-}
-
-// Function to handle submit (You can modify this for backend integration)
-function submitNames() {
-    const nameInputs = document.querySelectorAll(".name-input");
-    let names = [];
-    
-    nameInputs.forEach(input => {
-        if (input.value.trim() !== "") {
-            names.push(input.value.trim());
-        }
-    });
-
-    if (names.length === 0) {
-        alert("Please enter at least one name.");
-        return;
+    function showHintPopup() {
+        document.getElementById("Modal_Title").innerHTML="Hint : ";
+        document.getElementById("Modal_Body").innerHTML=`Latest News Search retrieves all columns <b>(*)</b> from the targeted table where the title exactly matches the given SearchString. 
+        <br><br>If no rows match the provided title, the result will be empty. <br><br>
+        ** Note that this query performs an exact match, meaning it is case-sensitive and will not return partial matches.`;
+        document.getElementById("hintModal").style.display = "block";
     }
 
-    alert("Submitted Names: " + names.join(", "));
-    closeEndSimulationPopup(); // Close modal after submission
-}
+    // ❌ Close Hint Popup
+    function closeHintPopup() {
+        document.getElementById("hintModal").style.display = "none";
+    }
 
-// 🛑 Show End Simulation Popup
-function showEndSimulationPopup() {
-    document.getElementById("endSimModal").style.display = "block";
-}
+    // 🛑 Show End Simulation Popup
+    function showEndSimulationPopup() {
+        document.getElementById("endSimModal").style.display = "block";
+    }
 
-// ❌ Close End Simulation Popup
-function closeEndSimulationPopup() {
-    document.getElementById("endSimModal").style.display = "none";
-}
+    // ❌ Close End Simulation Popup
+    function closeEndSimulationPopup() {
+        document.getElementById("endSimModal").style.display = "none";
+    }
 
+    // ✅ Submit Flag
+    function submitFlag() {
+        const flagName = document.getElementById("flag-name").value.trim();
+
+        if (flagName === "") {
+            alert("Please enter the flag name.");
+            return;
+        }
+
+        alert("Submitted Flag: " + flagName);
+        closeEndSimulationPopup(); // Close modal after submission
+    }
     </script>
     <script src="/js/level3sql.js"></script>
 </body>
