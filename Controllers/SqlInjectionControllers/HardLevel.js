@@ -3,6 +3,21 @@ const pool = require ("../../Databases/Mysql")
 const EasyLevelController =require("../../Controllers/SqlInjectionControllers/EasyLevel");
 const { db } = require("../../Models/SqlSimulation");
 
+//fetch the products from the database to use in rendering the web page 
+async function FetchAndFill(req){
+   try{
+    const dbName = `user_${req.session.user.id}`;
+    const db = await pool.getConnection();
+    await db.query(`USE \`${dbName}\``);
+    const result = await db.query("SELECT * FROM Products");
+    
+    return result[0];
+
+   }catch(error){
+    console.log(`An Error happened in function FetchAndFill in sql simulation hard level : ${error.stack}`)
+   }
+
+}
 async function createsimulation(req,res){
     try{
         const result =await checkLatestSimulations(req);
@@ -26,11 +41,13 @@ async function createsimulation(req,res){
         id:Simulation._id,
         level:"hard"
     }
+    const products=await FetchAndFill(req);
     
     
     //response with the news Page  
     // res.sendFile(path.join(__dirname, '../../Views/SQLinjection/', 'newsPage.html'));
     // res.status(200).json({message:"the simulation has been created successfully ",simulation:Simulation});
+    res.render("/SQLinjection/shoppingPage",{products});
 
     }catch(error){
         console.log(`An error Happened : ${error}`);
@@ -127,6 +144,7 @@ async function Getproduct(req,res){
 
         //---- parametrized query doesn't accept sql injection -------
         await createsimulation(req,res);
+        FetchAndFill(req);
         
         const db = await pool.getConnection();
         const productname=decodeURIComponent(req.query.name);
