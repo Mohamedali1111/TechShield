@@ -4,9 +4,9 @@ document.getElementById("search-bar").addEventListener('keydown',(event)=>{
     }
 
 })
+const cart=new Map();
 
 function showResponsePopup(message,data) {
-
 
     // Set the response message
     document.getElementById("response-message").innerHTML = `Message: ${message}`;
@@ -20,7 +20,6 @@ function showResponsePopup(message,data) {
     // Show the modal
     document.getElementById("serverResponseModal").style.display = "block";
 }
-
 
 async function searchproducts(){
     
@@ -44,6 +43,49 @@ async function getProductsbyprice(){
     showResponsePopup(obj.message,JSON.stringify(obj.data,null,2));
 
 }
+
+function appendCart(id,quantity){
+    if (cart.has(id)) {
+        
+        let item = cart.get(id);
+        item.quantity += quantity;
+        cart.set(id, item);
+    } else {
+        
+        cart.set(id, { id, quantity });
+    }
+  
+
+}
+async function CreateOrder(){
+    const instructions = document.getElementById("order-notes").value;
+    const discount = document.getElementById("discount-code").value;
+    const shipping = document.getElementById("shipping-address").value;
+    const billing = document.getElementById("billing-address").value;
+    if(!cart.size<=0){
+        const result=await fetch("/sqlsimulation/HardLevel/createorder",{
+            method:"post",
+            body:JSON.stringify({
+                "OrderDetails":{
+                    "shipping":shipping,
+                    "billing":billing,
+                    "discount":discount,
+                    "instructions":instructions
+            
+                },
+                "OrderItems":Array.from(cart.values())
+            }),
+            headers: {
+                "Content-Type": "application/json"  // Important: Tells server it's JSON
+
+            }
+        });
+        const obj=await result.json();
+    showResponsePopup(obj.message,JSON.stringify(obj.data,null,2));
+
+    }
+}
 function closeServerResponsePopup() {
+    console.log("inclose")
     document.getElementById("serverResponseModal").style.display = "none";
 }
