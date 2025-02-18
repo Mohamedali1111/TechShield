@@ -117,7 +117,7 @@ await db.query(`
     INSERT INTO Products (Name, Price, Imagepath) VALUES 
     ('Laptop', 1200.99, '/images/laptop.png'),
     ('Smartphone', 699.49, '/images/smartphone.png'),
-    ('Wireless Headphones', 199.99, '/images/headphones.png.webp'),
+    ('Wireless Headphones', 199.99, '/images/headphones.png'),
     ('Gaming Mouse', 49.99, '/images/gaming-mouse.png'),
     ('Mechanical Keyboard', 129.99, '/images/keyboard.png'),
     ('Smartwatch', 299.99, '/images/smart-watch.png'),
