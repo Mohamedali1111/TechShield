@@ -557,21 +557,21 @@ button.confirm:hover {
 
     <!-- 🏪 Product Display -->
     <div class="product-container">
-        <div class="product-card" data-name="CyberShield Antivirus" data-price="49.99" data-category="antivirus">
+        <div class="product-card" data-name="CyberShield Antivirus" data-price="49.99" data-category="antivirus" data-id="1000">
             <img src="https://via.placeholder.com/150" alt="CyberShield Antivirus">
             <h3>CyberShield Antivirus</h3>
             <p>$49.99</p>
             <input type="number" min="1" value="1" class="quantity">
             <button class="add-to-cart">Add to Cart</button>
         </div>
-        <div class="product-card" data-name="Encrypted Flash Drive" data-price="19.99" data-category="flash-drive">
+        <div class="product-card" data-name="Encrypted Flash Drive" data-price="19.99" data-category="flash-drive" data-id="1000">
             <img src="https://via.placeholder.com/150" alt="Encrypted Flash Drive">
             <h3>Encrypted Flash Drive</h3>
             <p>$19.99</p>
             <input type="number" min="1" value="1" class="quantity">
             <button class="add-to-cart">Add to Cart</button>
         </div>
-        <div class="product-card" data-name="VPN Subscription" data-price="9.99" data-category="vpn">
+        <div class="product-card" data-name="VPN Subscription" data-price="9.99" data-category="vpn" data-id="1000">
             <img src="https://via.placeholder.com/150" alt="VPN Subscription">
             <h3>VPN Subscription</h3>
             <p>$9.99</p>
@@ -591,7 +591,7 @@ button.confirm:hover {
         <input type="text" id="order-notes" placeholder="📝 Add Special Instructions">
         <input type="text" id="shipping-address" placeholder="📦 Enter Shipping Address">
         <input type="text" id="billing-address" placeholder="💳 Enter Billing Address">
-        <button class="confirm" onclick="processOrder()">Place Order</button>
+        <button class="confirm" onclick="CreateOrder()">Place Order</button>
     </div>
 
     <!-- Timer Container -->
@@ -672,8 +672,10 @@ button.confirm:hover {
                 const name = productCard.getAttribute("data-name");
                 const price = parseFloat(productCard.getAttribute("data-price"));
                 const quantity = parseInt(productCard.querySelector(".quantity").value);
+                const id =parseInt(productCard.getAttribute("data-id"));
 
                 if (quantity <= 0) return;
+                appendCart(id,quantity);
 
                 const cartItem = document.createElement("p");
                 cartItem.textContent = `${name} x ${quantity} - $${(price * quantity).toFixed(2)}`;
@@ -704,6 +706,7 @@ button.confirm:hover {
         });
 
         /** 🛒 PLACE ORDER **/
+        /**
         document.querySelector(".confirm").addEventListener("click", () => {
             if (cartTotal === 0) {
                 alert("🚫 No items in your cart!");
@@ -717,6 +720,7 @@ button.confirm:hover {
             checkoutModal.style.display = "none";
             overlay.style.display = "none";
         });
+        **/
 
         /** 🛒 APPLY FILTERS **/
         window.applyFilters = function() {
@@ -761,9 +765,7 @@ button.confirm:hover {
         document.getElementById("endSimModal").style.display = "none";
     }
 
-    function closeServerResponsePopup(){
-
-    }
+  
 
     // ✅ Submit Flag
     function submitFlag() {
