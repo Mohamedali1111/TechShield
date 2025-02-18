@@ -52,9 +52,9 @@ router.get('/NetworkSecurity', MainController.LoadNetworkSecurityData);
 router.get('/Firewall', MainController.LoadFirewallData);
 router.get('/Ransomware', MainController.LoadRansomwareData);
 router.get('/EthicalHacking', MainController.LoadEthicalHackingData);
-router.get("/sql",(req,res)=>{
-    res.sendFile(path.join(__dirname, '../Views/SQLinjection/', 'shoppingPage.html'));
-})
+
+
+
 
 
 

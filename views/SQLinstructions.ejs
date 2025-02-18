@@ -31,7 +31,7 @@
             <div class="<%= rules.Hard?'level-card unlocked':'level-card locked' %>" id="level3">
                 <h2>🚀 Level 3: Blind SQL Injection</h2>
                 <p>Learn about time-based and boolean-based blind SQL Injection.</p>
-                <button class="start-btn" <%= rules.Hard?'':'disabled' %>><%= rules.Hard?'Start':'Locked' %></button>
+                <button class="start-btn" onclick="window.location.href='/sqlsimulation/HardLevel'" <%= rules.Hard?'disabled':'' %>><%= rules.Hard?'Locked':'Start' %></button>
             </div>
         </div>
 

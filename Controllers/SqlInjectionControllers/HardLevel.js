@@ -47,7 +47,7 @@ async function createsimulation(req,res){
     //response with the news Page  
     // res.sendFile(path.join(__dirname, '../../Views/SQLinjection/', 'newsPage.html'));
     // res.status(200).json({message:"the simulation has been created successfully ",simulation:Simulation});
-    res.render("/SQLinjection/shoppingPage",{products});
+    res.render("SQLinjection/shoppingPage",{products});
 
     }catch(error){
         console.log(`An error Happened : ${error}`);
@@ -143,8 +143,7 @@ async function Getproduct(req,res){
     try{
 
         //---- parametrized query doesn't accept sql injection -------
-        await createsimulation(req,res);
-        FetchAndFill(req);
+  
         
         const db = await pool.getConnection();
         const productname=decodeURIComponent(req.query.name);
@@ -188,7 +187,7 @@ if(!error.code){
 //create order function 
 async function createOrder(req,res){
     try{
-        await createsimulation(req,res);
+       
      const db = await pool.getConnection();
      const{OrderDetails,OrderItems}=req.body;
      const dbName = `user_${req.session.user.id}`;
@@ -248,10 +247,10 @@ async function SubmitAnswer(req,res){
     }
 }
 function checkCurrentLevel(req,res,next){
-    // if(!req.session||!req.session.SqlSimulation||!req.session.SqlSimulation.level==="hard"){
-    //     res.redirect('/sqlsimulation/instructions');
-    //     return;
-    // }
+    if(!req.session||!req.session.SqlSimulation||!req.session.SqlSimulation.level==="hard"){
+        res.redirect('/sqlsimulation/instructions');
+        return;
+    }
     return next();
 }
 
