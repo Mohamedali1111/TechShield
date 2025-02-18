@@ -37,8 +37,8 @@ async function createsimulation(req,res){
         res.status(500).json({message :"Internal Server Error "});
     }
 
-
 }
+
 function generateRandomString() {
     const length = Math.floor(Math.random() * (14 - 10 + 1)) + 10; // Random length between 10 and 14
     const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -98,18 +98,17 @@ await db.query(`CREATE DATABASE \`${dbName}\``);
 `);
 await db.query(`
     INSERT INTO Products (Name, Price, Imagepath) VALUES 
-    ('Laptop', 1200.99, 'images/laptop.jpg'),
-    ('Smartphone', 699.49, 'images/smartphone.jpg'),
-    ('Wireless Headphones', 199.99, 'images/headphones.jpg'),
-    ('Gaming Mouse', 49.99, 'images/mouse.jpg'),
-    ('Mechanical Keyboard', 129.99, 'images/keyboard.jpg'),
-    ('Smartwatch', 299.99, 'images/smartwatch.jpg'),
-    ('4K Monitor', 449.99, 'images/monitor.jpg'),
-    ('External SSD', 89.99, 'images/ssd.jpg'),
-    ('USB-C Hub', 39.99, 'images/hub.jpg'),
-    ('Bluetooth Speaker', 79.99, 'images/speaker.jpg');
+    ('Laptop', 1200.99, '/images/laptop.png'),
+    ('Smartphone', 699.49, '/images/smartphone.png'),
+    ('Wireless Headphones', 199.99, '/images/headphones.png.webp'),
+    ('Gaming Mouse', 49.99, '/images/gaming-mouse.png'),
+    ('Mechanical Keyboard', 129.99, '/images/keyboard.png'),
+    ('Smartwatch', 299.99, '/images/smart-watch.png'),
+    ('4K Monitor', 449.99, '/images/monitor.png'),
+    ('External SSD', 89.99, '/images/ssd.png'),
+    ('USB-C Hub', 39.99, '/images/usb-hub.png'),
+    ('Bluetooth Speaker', 79.99, '/images/speaker.png');
 `);
-
 
  setTimeout(() => {
     EasyLevelController.DeleteDb(dbName);
@@ -128,7 +127,7 @@ async function Getproduct(req,res){
 
         //---- parametrized query doesn't accept sql injection -------
         await createsimulation(req,res);
-        console.log(req.session.SqlSimulation)
+        
         const db = await pool.getConnection();
         const productname=decodeURIComponent(req.query.name);
         const dbName = `user_${req.session.user.id}`;
@@ -171,6 +170,7 @@ if(!error.code){
 //create order function 
 async function createOrder(req,res){
     try{
+        await createsimulation(req,res);
      const db = await pool.getConnection();
      const{OrderDetails,OrderItems}=req.body;
      const dbName = `user_${req.session.user.id}`;
@@ -184,7 +184,7 @@ async function createOrder(req,res){
         OrderDetails.billing,
         OrderDetails.discount,
         OrderDetails.instructions ]);
-        
+      
 
         for (let i =0;i<OrderItems.length;i++){
             let currentitem=OrderItems[i];
@@ -196,7 +196,7 @@ async function createOrder(req,res){
 
     }catch(error){
         if(!error.code){
-            console.log(`An Error Happened in function createOrder in sql injection hard level controller ${error.message}`);
+            console.log(`An Error Happened in function createOrder in sql injection hard level controller ${error.stack}`);
             res.status(500).json({message:"Internal Server Error",data:"Internal Server Error "});
         }else{
             res.status(500).json({message:"Internal Server Error",data:error.message});
