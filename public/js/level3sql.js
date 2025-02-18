@@ -85,6 +85,26 @@ async function CreateOrder(){
 
     }
 }
+async function submitflag(){
+    
+    const text =document.getElementById("flag-name").value;
+    const result=await fetch("/sqlsimulation/HardLevel/submitflag",{
+        method:"post",
+        body:JSON.stringify({
+           "Answer":text
+        }),
+        headers: {
+            "Content-Type": "application/json"  // Important: Tells server it's JSON
+
+        }
+    });
+    
+    if(result.redirected){
+        window.location.href="/home"
+    }
+
+
+}
 function closeServerResponsePopup() {
     console.log("inclose")
     document.getElementById("serverResponseModal").style.display = "none";

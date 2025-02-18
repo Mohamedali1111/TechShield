@@ -111,7 +111,7 @@ async function Submit(){
         }
     });
     if(!result.ok){
-
+        
         alert(`Submission Failed : ${await result.json().message}`);
     }else{
         window.location.href="/home";

@@ -216,6 +216,7 @@ async function SubmitAnswer(req,res){
       
             await simulationModel.findByIdAndUpdate(req.session.SqlSimulation.id,Updatedstatus,{new:false});
             res.redirect("/home");
+            delete req.session.SqlSimulation;
         
 
     }catch(error){

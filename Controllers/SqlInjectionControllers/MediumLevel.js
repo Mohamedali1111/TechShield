@@ -371,6 +371,7 @@ async function submitReport(req,res){
             await currentSimulation.save();
             
             res.status(200).json({message:" Answer has been submitted successfully "});
+            delete req.session.SqlSimulation;
 
     }catch(error){
         console.log(`An Error happened in function submitReport in medium level controller - sql injection : ${error.message}`);
