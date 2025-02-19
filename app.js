@@ -57,6 +57,10 @@ app.use('/SimulatePhishing', PhishingRoute)
 
 app.use('/sqlsimulation', sqlsimulationRoute)
 
+const faqRoutes = require('./routes/faqRoutes');
+app.use('/help', faqRoutes);
+
+
 
 
 main().catch(err => console.log(err));
