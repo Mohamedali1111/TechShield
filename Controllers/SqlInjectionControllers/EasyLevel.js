@@ -141,6 +141,7 @@ function CheckQuerySafety(query){
 
 async function Signin(req,res){
     try{
+        const currentSimulation=await Simulation.findById(req.session.SqlSimulation.id);
         const {UserName,Password} =req.body;
         const db = await pool.getConnection();
         const dbName = `user_${req.session.user.id}`;
@@ -160,7 +161,8 @@ async function Signin(req,res){
     
         const [rows] = await db.query(`SELECT * FROM users WHERE username='${UserName}' AND password = '${Password}'`);
         if(rows.length>0){
-             await Simulation.findByIdAndUpdate(req.session.SqlSimulation.id,{passed:true} ,{ new: false });
+            const duration =getDurationInSeconds(currentSimulation.date);
+             await Simulation.findByIdAndUpdate(req.session.SqlSimulation.id,{passed:true,duration:duration} ,{ new: false });
             
         }
         res.status(200).json({data:rows})
@@ -207,6 +209,12 @@ function checkIfSimulation(req,res,next){
     return next();
 
 }
+function getDurationInSeconds(targetDate) {
+    const now = new Date();
+    const target = new Date(targetDate);
+    const differenceInSeconds = Math.floor((now - target) / 1000);
+    return differenceInSeconds;
+}
 
 
 module.exports={
@@ -217,5 +225,6 @@ module.exports={
     checkIfSimulation,
     DeleteDb,
     CheckQuerySafety,
-    checkDatabaseExists
+    checkDatabaseExists,
+    getDurationInSeconds
 }

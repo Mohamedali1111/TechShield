@@ -366,8 +366,12 @@ async function submitReport(req,res){
                     break;  // Break The loop as the table not founded 
                 }
             }
+            //calculate the duration time 
+            const duration =EasyLevelController.getDurationInSeconds(currentSimulation.date);
+
 
             currentSimulation.passed=founded;
+            currentSimulation.duration=duration;
             await currentSimulation.save();
             
             res.status(200).json({message:" Answer has been submitted successfully "});
@@ -379,6 +383,7 @@ async function submitReport(req,res){
     }
 
 }
+
 
 module.exports={
     createsimulation,

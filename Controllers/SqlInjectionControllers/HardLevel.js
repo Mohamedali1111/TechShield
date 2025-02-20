@@ -222,14 +222,16 @@ async function createOrder(req,res){
 }
 async function SubmitAnswer(req,res){
     try{
+        const currentSimulation=await simulationModel.findById(req.session.SqlSimulation.id);
         const db = await pool.getConnection();
         const dbName = `user_${req.session.user.id}`;
         await db.query(`USE \`${dbName}\``);
         const {Answer}=req.body;
         const currentflag=await simulationModel.findById(req.session.SqlSimulation.id).select('flag');
+        const duration =EasyLevelController.getDurationInSeconds(currentSimulation.date);
 
            //update the status according to the submitted answer 
-            const Updatedstatus={passed:currentflag.flag===Answer};
+            const Updatedstatus={passed:currentflag.flag===Answer,duration:duration};
       
             await simulationModel.findByIdAndUpdate(req.session.SqlSimulation.id,Updatedstatus,{new:false});
             res.redirect("/home");
