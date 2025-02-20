@@ -163,11 +163,12 @@ async function CalculateSqlInjectionRank(req,res){
       ]);
      
      
-      console.log(results);
-  //  return results;
+      
+   return results;
 
 }
 module.exports={
     CalculateMailPhishRank,
-    CalculateChatPhishRank
+    CalculateChatPhishRank,
+    CalculateSqlInjectionRank
 }

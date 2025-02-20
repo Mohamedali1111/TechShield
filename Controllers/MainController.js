@@ -43,11 +43,13 @@ exports.LoadProfile=async (req,res)=>{
   const phishingRank= await ProfileController.CalculateMailPhishRank(req,res);
   //calculate rank for phishing simulation chat type 
   const PhishingChatRank=await ProfileController.CalculateChatPhishRank(req,res);
+
+  const SqlSimulationRank=await ProfileController.CalculateSqlInjectionRank(req,res);
   // const userId = new ObjectId(req.session.user.id);
   const currentuser=await UserModel.findById(req.session.user.id);
   delete currentuser.password;
 
-  res.render('user-profile' , {user:currentuser,phishRank:phishingRank});
+  res.render('user-profile' , {user:currentuser,phishRank:phishingRank,sqlRank:SqlSimulationRank});
 }
 
 

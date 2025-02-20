@@ -168,47 +168,26 @@
 
             <!-- SQL Injection Leaderboard -->
             <div id="sql-leaderboard" class="leaderboard">
+                
                 <h2>SQL Injection Leaderboard</h2>
                 <table>
                     <thead>
                         <tr>
                             <th>Username</th>
-                            <th>scc</th>
-                            <th>rr</th>
-                            <th>ll</th>
+                            <th>Taken Time</th>
+                            <th>Rank</th>
+                            <th>Level</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr class="active">
-                            <td>JohnDoe</td>
-                            <td>9500</td>
-                            <td>1</td>
-                            <td>Expert</td>
-                        </tr>
-                        <tr>
-                            <td>JaneSmith</td>
-                            <td>8700</td>
-                            <td>2</td>
-                            <td>Advanced</td>
-                        </tr>
-                        <tr>
-                            <td>CyberMaster</td>
-                            <td>8100</td>
-                            <td>3</td>
-                            <td>Intermediate</td>
-                        </tr>
-                        <tr>
-                            <td>PhishHunter</td>
-                            <td>7400</td>
-                            <td>4</td>
-                            <td>Intermediate</td>
-                        </tr>
-                        <tr>
-                            <td>MalwareShield</td>
-                            <td>6800</td>
-                            <td>5</td>
-                            <td>Beginner</td>
-                        </tr>
+                        <% for(let i = 0; i < sqlRank.length; i++) { let time=Math.ceil(sqlRank[i].highestScore/60);%>
+                            <tr class="<%= sqlRank[i].username === user.name ? 'active' : '' %>">
+                                <td><%= sqlRank[i].username %></td>
+                                <td><%=time<=1?`${time} minute`:`${time} minutes`%> </td>
+                                <td><%= i + 1 %></td>
+                                <td><%= sqlRank[i].level %></td>
+                            </tr>
+                        <% } %>
                     </tbody>
                 </table>
             </div>
