@@ -77,9 +77,15 @@
 //subscribe to news letter function 
 function subscribe(){
     const email = document.getElementById("news_mail").value;
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
     
     if(email){
+        if(emailRegex.test(email)){
         fetch(`/home/subscribe?mail=${email}`);
         document.getElementById("news_mail").value="";
+        alert("You have subscribed to TechShield News Letter ")
+        }else{
+            alert('Enter Valid Email ');
+        }
     }
 }
