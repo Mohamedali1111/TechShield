@@ -11,7 +11,7 @@ const EthicalHackingData = require('../data/EthicalHacking');
 const Model =require ("../Models/SqlSimulation")
 const UserModel =require("../Models/UserModel")
 const ProfileController=require("../Controllers/UserProfileControllers/ProfileSectionsController")
-const mongoose=require("mongoose")
+const NewsLetterModel=require("../Models/NewsLetter")
 exports.LoadSignUp=(req,res)=>{
     res.render('signup');
 }
@@ -242,3 +242,15 @@ exports.LoadRansomwareData = (req, res) => {
 exports.LoadEthicalHackingData = (req, res) => {
   res.render('topics/security-basics', { securityData: EthicalHackingData });
 };
+
+exports.SubscribeInNewsLetter= async (req,res)=>{
+  const email =req.query.mail;
+   await NewsLetterModel.findOneAndUpdate(
+    { email }, // Search criteria
+    { email }, // Update operation (if needed)
+    { upsert: true, new: true, setDefaultsOnInsert: true } // Upsert: insert if not found
+  );
+  
+  res.status(200);
+
+}

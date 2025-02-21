@@ -74,3 +74,12 @@
     
 })(jQuery);
 
+//subscribe to news letter function 
+function subscribe(){
+    const email = document.getElementById("news_mail").value;
+    
+    if(email){
+        fetch(`/home/subscribe?mail=${email}`);
+        document.getElementById("news_mail").value="";
+    }
+}

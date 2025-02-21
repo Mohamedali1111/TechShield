@@ -54,7 +54,7 @@ router.get('/Ransomware', MainController.LoadRansomwareData);
 router.get('/EthicalHacking', MainController.LoadEthicalHackingData);
 
 
-
+router.get("/subscribe",MainController.SubscribeInNewsLetter);
 
 
 
