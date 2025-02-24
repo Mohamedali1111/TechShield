@@ -5,136 +5,82 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FAQs - TechShield</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-    <link rel="stylesheet" href="/css/faqs.css"> 
+    <link rel="stylesheet" href="/css/FAQ.css">
 </head>
-<style>
-body {
-    font-family: 'Nunito', sans-serif;
-    background: #01272e;
-    color: #e1e8ed;
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    padding: 40px 20px;
-}
-
-.faq-container {
-    width: 100%;
-    max-width: 1000px;
-    background: #011c22;
-    padding: 40px;
-    border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
-    text-align: center;
-    border: 2px solid #00c7a9;
-}
-
-.faq-title {
-    font-size: 2.5rem;
-    color: #00c7a9;
-    margin-bottom: 10px;
-}
-
-.faq-subtitle {
-    font-size: 1.2rem;
-    color: #c1c7ce;
-    margin-bottom: 30px;
-}
-
-.faq-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 15px;
-}
-
-.faq-item {
-    border-bottom: 1px solid #00c7a9;
-    margin-bottom: 10px;
-    padding-bottom: 10px;
-}
-
-.faq-question {
-    width: 100%;
-    background: none;
-    border: none;
-    color: #00c7a9;
-    font-size: 1.2rem;
-    padding: 15px;
-    text-align: left;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.faq-question:hover {
-    background: #01272e;
-}
-
-.faq-toggle-icon {
-    transition: transform 0.3s ease;
-}
-
-.faq-answer {
-    display: none;
-    padding: 15px;
-    color: #c1c7ce;
-    background: #01272e;
-    border-radius: 5px;
-    text-align: left;
-}
-
-.faq-item.active .faq-answer {
-    display: block;
-}
-
-.faq-item.active .faq-toggle-icon {
-    transform: rotate(180deg);
-}
-
-.faq-image {
-    width: 100%;
-    max-width: 400px;
-    border-radius: 8px;
-    margin-top: 10px;
-}
-
-@media (min-width: 768px) {
-    .faq-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-</style>
 <body>
+    <%- include('partials/navbar') %>
+
+    <div id="cyber-bg"></div>
+
+    <!-- FAQs Section -->
     <section class="faq-container">
-        <h1 class="faq-title">🔒 Frequently Asked Questions</h1>
+        <h1 class="faq-title"><i class="fas fa-shield-alt"></i> Frequently Asked Questions</h1>
         <p class="faq-subtitle">Learn more about cybersecurity, simulations, and our platform.</p>
 
-        <div class="faq-grid" id="faqGrid">
-            <% faqs.forEach(function(faq) { %>
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <i class="fas fa-shield-alt"></i> <%= faq.title %>
-                        <span class="faq-toggle-icon"><i class="fas fa-chevron-down"></i></span>
-                    </button>
-                    <div class="faq-answer">
-                        <p><%= faq.description %></p>
-                        <% if (faq.videoPath) { %>
-                            <video width="100%" controls>
-                                <source src="/videos/<%= faq.videoPath %>" type="video/mp4">
-                                Your browser does not support videos.
-                            </video>
-                        <% } %>
-                    </div>
+        <!-- Search Bar -->
+        <div class="faq-search">
+            <input type="text" id="faq-search-input" placeholder="🔎 Search for a question...">
+        </div>
+
+        <!-- FAQ Grid -->
+        <div class="faq-grid">
+            
+            <!-- FAQ Item 1 -->
+            <div class="faq-item">
+                <button class="faq-question">
+                    <i class="fas fa-shield-virus"></i> How do cybersecurity simulations help?
+                    <span class="faq-toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    <p>Simulations provide real-world attack scenarios, helping you recognize threats and practice defenses.</p>
+                    <video width="100%" controls>
+                        <source src="/videos/simulation.mp4" type="video/mp4">
+                        Your browser does not support videos.
+                    </video>
                 </div>
-            <% }) %>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="faq-item">
+                <button class="faq-question">
+                    <i class="fas fa-user-secret"></i> How can I recognize phishing emails?
+                    <span class="faq-toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    <p>Check for suspicious links, sender addresses, and unusual requests. Always verify before clicking.</p>
+                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/x8RZbBVDh10" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="faq-item">
+                <button class="faq-question">
+                    <i class="fas fa-lock"></i> Is my data safe on TechShield?
+                    <span class="faq-toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes! We use AES-256 encryption and follow industry best practices for cybersecurity.</p>
+                    <img src="/images/security.jpg" alt="Cyber Security" class="faq-image">
+                </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="faq-item">
+                <button class="faq-question">
+                    <i class="fas fa-award"></i> Can I earn certificates?
+                    <span class="faq-toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes! Successfully completing challenges will earn you certificates and badges.</p>
+                    <img src="/images/certificate.png" alt="Certificate" class="faq-image">
+                </div>
+            </div>
+
         </div>
     </section>
+    <%- include('partials/footer') %>
 
+    <%- include('partials/scripts') %>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             const faqItems = document.querySelectorAll(".faq-item");
@@ -149,6 +95,15 @@ body {
                     });
 
                     item.classList.toggle("active");
+                });
+            });
+
+            // FAQ Search Filter
+            document.getElementById("faq-search-input").addEventListener("input", function() {
+                const searchText = this.value.toLowerCase();
+                faqItems.forEach(item => {
+                    const text = item.querySelector(".faq-question").textContent.toLowerCase();
+                    item.style.display = text.includes(searchText) ? "block" : "none";
                 });
             });
         });

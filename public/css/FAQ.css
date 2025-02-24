@@ -1,0 +1,120 @@
+/* General Page Styling */
+body {
+    font-family: 'Nunito', sans-serif;
+    background: #01272e;
+    color: #e1e8ed;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Cybersecurity-Themed Background */
+#cyber-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('/images/cyber-grid.png');
+    opacity: 0.2;
+    z-index: -1;
+}
+
+/* FAQ Container */
+.faq-container {
+    flex-grow: 1;
+    width: 100%;
+    background: #011c22;
+    padding: 40px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    border: 2px solid #00c7a9;
+    box-sizing: border-box;
+    margin: 100px auto 0;
+    width: calc(100% - 40px);
+}
+
+/* FAQ Title */
+.faq-title {
+    font-size: 2.5rem;
+    color: #00c7a9;
+    margin-bottom: 10px;
+}
+
+/* Search Bar */
+.faq-search {
+    margin: 20px auto;
+    width: 80%;
+}
+
+.faq-search input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #00c7a9;
+    border-radius: 8px;
+    background: #01272e;
+    color: #e1e8ed;
+    font-size: 1rem;
+}
+
+/* FAQ Grid */
+.faq-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+/* FAQ Items */
+.faq-item {
+    border-bottom: 1px solid #00c7a9;
+    padding-bottom: 10px;
+}
+
+/* FAQ Questions */
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    color: #00c7a9;
+    font-size: 1.2rem;
+    padding: 15px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.faq-question:hover {
+    background: #01272e;
+}
+
+/* FAQ Answer */
+.faq-answer {
+    display: none;
+    padding: 15px;
+    color: #c1c7ce;
+    background: #01272e;
+    border-radius: 5px;
+    text-align: left;
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+.faq-item.active .faq-toggle-icon {
+    transform: rotate(180deg);
+}
+
+/* Footer Styling */
+footer {
+    width: 100%;
+    background: #011c22;
+    color: #e1e8ed;
+    padding: 20px;
+    text-align: center;
+    box-sizing: border-box;
+}
