@@ -164,3 +164,33 @@ h1 {
         padding: 20px;
     }
 }
+
+
+#back-button {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #00c7a9, #009b88);
+    color: #01272e;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease-in-out;
+}
+
+#back-button i {
+    font-size: 1.5rem;
+}
+
+#back-button:hover {
+    transform: scale(1.1);
+    background: linear-gradient(135deg, #009b88, #00c7a9);
+    box-shadow: 0 0 15px rgba(0, 199, 169, 0.8);
+}

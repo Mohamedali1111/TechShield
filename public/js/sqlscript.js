@@ -81,3 +81,8 @@ function startLevel(level) {
         }, 2000); // Simulating completion after 2s
     }
 }
+
+
+document.getElementById("back-button").addEventListener("click", () => {
+    window.history.back();
+});

@@ -170,7 +170,9 @@ function addToMap(index,a,b,c){
 
 
 
-
+document.getElementById("back-button").addEventListener("click", () => {
+    window.history.back();
+});
 
 
 
