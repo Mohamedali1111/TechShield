@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Phishing Exercise Instructions</title>
     <link rel="stylesheet" href="/css/phishing-instrucions.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
 </head>
 
 <body>
@@ -73,7 +74,10 @@
             </div>
             <input type="hidden" id="topScores" value='<%= JSON.stringify(topScores).replace(/'/g, "&#39;") %>' />
             <input type="hidden" id="lastUnlockedLevel" value="<%= lastUnlockedLevel %>" /> 
-            
+         <!-- Floating Back Button -->
+<button id="back-button">
+    <i class="fas fa-arrow-left"></i> Back
+</button>   
 </body>
 <script defer src="/js/ChatPhishing.js"></script>
 </html>
