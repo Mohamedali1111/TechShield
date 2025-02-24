@@ -28,6 +28,10 @@ exports.LoadInstrucions=(req,res)=>{
   res.render('phishing-instructions');
 }
 
+exports.LoadMalwareInstrucions=(req,res)=>{
+  res.render('malware-instructions');
+}
+
 
 // exports.LoadPrinciples=(req,res)=>{
 //   res.render('principles-information');

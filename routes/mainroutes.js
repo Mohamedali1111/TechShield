@@ -56,6 +56,6 @@ router.get('/EthicalHacking', MainController.LoadEthicalHackingData);
 
 router.get("/subscribe",MainController.SubscribeInNewsLetter);
 
-
+router.get("/malwareins",MainController.LoadMalwareInstrucions);
 
 module.exports = router;
