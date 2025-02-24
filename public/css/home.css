@@ -648,3 +648,16 @@ nav {
     background-color: #00C7A9;
     color: #FFFFFF;
 }
+.profile-placeholder {
+    width: 100px;
+    height: 100px;
+    background-color: #00C7A9;
+    color: #001D23;
+    font-size: 36px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    text-transform: uppercase;
+}
