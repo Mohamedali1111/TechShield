@@ -89,3 +89,42 @@ function subscribe(){
         }
     }
 }
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const stars = document.querySelectorAll(".star");
+    let selectedRating = 0;
+
+    // Handle Rating Selection
+    stars.forEach(star => {
+        star.addEventListener("click", function () {
+            selectedRating = this.getAttribute("data-value");
+            stars.forEach(s => s.classList.remove("active"));
+            this.classList.add("active");
+        });
+    });
+
+    // Handle Form Submission
+    document.getElementById("feedbackForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        // Hide Form & Show Success Message
+        document.getElementById("feedbackForm").style.display = "none";
+        document.getElementById("successMessage").style.display = "block";
+
+        // Clear Form Fields After 2 Seconds & Reset Modal
+        setTimeout(() => {
+            document.getElementById("feedbackForm").reset();
+            document.getElementById("feedbackForm").style.display = "block";
+            document.getElementById("successMessage").style.display = "none";
+            
+            // Close Modal After Animation
+            var feedbackModal = new bootstrap.Modal(document.getElementById('feedbackModal'));
+            feedbackModal.hide();
+        }, 2500);
+    });
+});

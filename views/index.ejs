@@ -305,6 +305,58 @@
 </div>
 <!-- Testimonial End -->
 
+<div class="text-center mt-4">
+    <button class="btn btn-primary" style="background-color: #00C7A9; color: #001D23; border: none; padding: 10px 20px; border-radius: 25px; font-size: 16px;"
+        data-bs-toggle="modal" data-bs-target="#feedbackModal">
+        + Add Feedback
+    </button>
+</div>
+<!-- Feedback Modal -->
+<div class="modal fade" id="feedbackModal" tabindex="-1" aria-labelledby="feedbackModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="background-color: #011C22; color: #A1D1C6; border-radius: 12px; border: 2px solid #00C7A9;">
+            <div class="modal-header">
+                <h5 class="modal-title" id="feedbackModalLabel" style="color: #FFFFFF;">Submit Your Feedback</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #00C7A9;"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Feedback Form -->
+                <form id="feedbackForm">
+                    <div class="mb-3">
+                        <input type="text" id="name" class="form-control feedback-input" placeholder="Your Name" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" id="role" class="form-control feedback-input" placeholder="Your Role (e.g., Developer)" required>
+                    </div>
+                    <div class="mb-3 text-center">
+                        <label style="color: #00C7A9;">Rate Us:</label>
+                        <div class="rating">
+                            <span class="star" data-value="5">&#9733;</span>
+                            <span class="star" data-value="4">&#9733;</span>
+                            <span class="star" data-value="3">&#9733;</span>
+                            <span class="star" data-value="2">&#9733;</span>
+                            <span class="star" data-value="1">&#9733;</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <textarea id="feedbackText" class="form-control feedback-input" placeholder="Your Feedback" required></textarea>
+                    </div>
+                    <button type="submit" class="btn submit-btn w-100">Submit</button>
+                </form>
+
+                <!-- Gamification Success Message (Hidden Initially) -->
+                <div id="successMessage" class="text-center" style="display: none;">
+                    <img src="/images/badge.png" alt="Badge" width="100" class="mb-3">
+                    <h4 style="color: #00E0A5;">Thank You!</h4>
+                    <p>Your feedback helps us improve. You’ve earned a badge! 🎉</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
 <%- include('partials/footer') %>
 
 

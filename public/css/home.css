@@ -661,3 +661,56 @@ nav {
     border-radius: 50%;
     text-transform: uppercase;
 }
+
+
+
+
+
+/* Feedback Input Fields */
+.feedback-input {
+    border: 1px solid #00C7A9;
+    background: #01272e;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.rating {
+    display: flex;
+    justify-content: center;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.rating .star {
+    color: #00C7A9;
+    transition: 0.3s;
+}
+
+.rating .star:hover,
+.rating .star.active {
+    color: #FFD700;
+}
+
+.submit-btn {
+    background-color: #00C7A9;
+    color: #001D23;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #009985;
+}
+
+#successMessage img {
+    animation: bounce 1.2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
