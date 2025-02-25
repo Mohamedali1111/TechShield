@@ -6,6 +6,7 @@ const mongoose = require('mongoose');
 const authRoutes = require('./routes/auth')
 const mainRoutes = require('./routes/mainroutes')
 const PhishingRoute = require('./routes/phishing')
+const MalwareRoute = require('./routes/malware');
 const session = require('express-session');
 const crypto = require('crypto');
 const path = require('path');
@@ -60,7 +61,8 @@ app.use('/sqlsimulation', sqlsimulationRoute)
 const faqRoutes = require('./routes/faqRoutes');
 app.use('/help', faqRoutes);
 
-
+//Malware route 
+app.use('/Simulatemalware', MalwareRoute);
 
 
 main().catch(err => console.log(err));
