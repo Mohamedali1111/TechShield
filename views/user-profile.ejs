@@ -3,505 +3,276 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phishing Exercise Instructions</title>
+    <title>User Badges</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-    <link rel="stylesheet" href="/css/user-profile.css">
 </head>
+<style>
+    
 
+/* General Styles */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #01151a, #01272e);
+    color: #e1e8ed;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    overflow: auto;
+    overflow-x: hidden;
+    padding-top: 10px;
+}
+
+
+/* Profile Container */
+.badges-container {
+    width: 90%;
+    max-width: 1100px;
+    background: linear-gradient(135deg, #011c22, #01272e);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    margin: auto;
+    text-align: center;
+    border: 2px solid #00c7a9;
+    position: relative;
+    margin-inline-end: 10%;
+}
+
+
+/* Header */
+.badges-container .header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.badges-container .header h1 {
+    font-size: 2.8rem;
+    color: #e9efee;
+    margin-bottom: 15px;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.badges-container .header p {
+    font-size: 1.2rem;
+    color: #c1c7ce;
+    line-height: 1.5;
+}
+
+/* Badge Progress Section */
+.badge-progress-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.badge-progress {
+    background: #01272e;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    width: 100%;
+    max-width: 350px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.badge-progress:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Badge Icons */
+.badge-icon {
+    width: 80px;
+    height: 80px;
+    font-size: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    margin-bottom: 20px;
+    border-radius: 50%;
+}
+
+.badge-icon.earned {
+    background: #00c7a9;
+    color: #01272e;
+    box-shadow: 0 4px 10px rgba(0, 255, 255, 0.3);
+}
+
+.badge-icon.in-progress {
+    background: #01151a;
+    border: 2px solid #00c7a9;
+    color: #00c7a9;
+}
+
+.badge-icon.locked {
+    background: #01151a;
+    border: 2px solid #c1c7ce;
+    color: #c1c7ce;
+    opacity: 0.5;
+}
+
+/* Action Buttons */
+.action-btn {
+    background: #00c7a9;
+    color: #01272e;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin-top: 15px;
+}
+
+.action-btn:hover {
+    background: #009b88;
+    transform: translateY(-3px);
+}
+
+.action-btn.earned {
+    background: #01151a;
+    color: #00c7a9;
+    cursor: not-allowed;
+}
+
+/* Leaderboard Section */
+.badge-leaderboard {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.badge-leaderboard h2 {
+    font-size: 2rem;
+    color: #00c7a9;
+    margin-bottom: 20px;
+}
+
+.leaderboard-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.leaderboard-card {
+    background: #01272e;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    width: 150px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.leaderboard-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.leaderboard-card .avatar {
+    width: 50px;
+    height: 50px;
+    background: #00c7a9;
+    color: #01272e;
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    margin: auto;
+    margin-bottom: 10px;
+}
+
+.leaderboard-card h4 {
+    font-size: 1.2rem;
+    color: #e9efee;
+}
+
+.leaderboard-card p {
+    font-size: 1rem;
+    color: #c1c7ce;
+}
+
+
+
+
+</style>
 <body>
-    <div class="container">
-        <nav class="sidebar">
-            <h2>User Profile</h2>
-            <ul>
-                <li class="active" data-target="profile"><a href="#"><i class="fa fa-user"></i> Profile</a></li>
-                <li data-target="rankings"><a href="#"><i class="fa fa-star"></i> Rankings</a></li>
-                <li data-target="badges"><a href="#"><i class="fa fa-trophy"></i> Badges</a></li>
-                <li data-target="competitions"><a href="#"><i class="fa fa-gamepad"></i> Competitions</a></li>
-                <li data-target="improvement"><a href="#"><i class="fa fa-chart-line"></i> Improvements</a></li>
-                <li data-target="history"><a href="#"><i class="fa fa-clock"></i> History</a></li>
-            </ul>
-        </nav>
-        <main class="content">
 
 
-
-
-
-            <section id="profile" class="section active">
-                <div class="profile-container">
-                    <div class="avatar-container">
-                        <div class="avatar" id="avatar-initials"></div>
-                        <button class="edit-avatar" onclick="alert('Change Avatar Functionality Here!')">
-                            <i class="fas fa-edit"></i>
-                        </button>
-                    </div>
-                    
-                    <form>
-                        <div class="form-container">
-                            <div class="input-group">
-                                <label for="username">Username</label>
-                                <input type="text" id="username" value="<%=user.name%>" disabled>
-                            </div>
-                            <div class="input-group">
-                                <label for="email">Email Address</label>
-                                <input type="email" id="email" value="<%=user.email%>">
-                            </div>
-                            <div class="input-group">
-                                <label for="phone">Mobile Number</label>
-                                <input type="tel" id="phone" value="<%=user.phoneNumber%>">
-                            </div>
-                            <div class="input-group">
-                                <label for="birthdate">Birthdate</label>
-                                <input type="date" id="birthdate" value="<%=user.birthDate%>">
-                            </div>
-                        </div>
-                        <!-- Fixed Hobbies Section -->
-<div class="input-group hobbies-group">
-    <label for="hobbies">Favorite Hobbies</label>
-    <div id="hobbies-container">
-        <span class="hobby-tag">Gaming</span>
-        <span class="hobby-tag">Music</span>
-        <span class="hobby-tag">Coding</span>
-        <span class="hobby-tag">Fitness</span>
-        <span class="hobby-tag">Photography</span>
-    </div>
-</div>
-<button type="submit" class="save-btn">Save Changes</button>
-                    </form>
-                </div>
-                
-            </section>
-            
-            
-
-
-
-
-    <!-- Rankings Section -->
-<section id="rankings" class="section">
-    <div class="rankings-container">
-        <div class="header">
-            <h1>Welcome to the Leaderboard</h1>
-            <p>Track your ranking and earn badges as you progress!</p>
-        </div>
-
-        <!-- Filter for Leaderboards -->
-        <div class="leaderboard-filter">
-            <button class="filter-btn active" data-target="phishing-leaderboard">Phishing</button>
-            <button class="filter-btn" data-target="malware-leaderboard">Malware</button>
-            <button class="filter-btn" data-target="sql-leaderboard">SQL Injection</button>
-        </div>
-
-        <div class="leaderboard-section">
-            <!-- Phishing Leaderboard -->
-            <div id="phishing-leaderboard" class="leaderboard active">
-                <h2>Phishing Leaderboard</h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Username</th>
-                            <th>Score</th>
-                            <th>Rank</th>
-                            <th>Level</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <% for(let i = 0; i < phishRank.length; i++) { %>
-                            <tr class="<%= phishRank[i].username === user.name ? 'active' : '' %>">
-                                <td><%= phishRank[i].username %></td>
-                                <td><%= phishRank[i].highestScore %></td>
-                                <td><%= i + 1 %></td>
-                                <td><%= phishRank[i].level %></td>
-                            </tr>
-                        <% } %>
-                    </tbody>
-                </table>
+    <%- include('partials/profile-sidebar') %>
+    
+      <!-- Badges Section -->
+      <section id="badges" class="section">
+        <div class="badges-container">
+            <div class="header">
+                <h1>Earn Badges</h1>
+                <p>Compete with others to unlock exclusive badges and showcase your achievements!</p>
             </div>
-
-          <!-- Malware Leaderboard -->
-<div id="malware-leaderboard" class="leaderboard">
-    <h2>Malware Leaderboard</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Username</th>
-                <th>Score</th>
-                <th>Rank</th>
-                <th>Level</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr class="active">
-                <td>JohnDoe</td>
-                <td>9500</td>
-                <td>1</td>
-                <td>Expert</td>
-            </tr>
-            <tr>
-                <td>JaneSmith</td>
-                <td>8700</td>
-                <td>2</td>
-                <td>Advanced</td>
-            </tr>
-            <tr>
-                <td>CyberMaster</td>
-                <td>8100</td>
-                <td>3</td>
-                <td>Intermediate</td>
-            </tr>
-            <tr>
-                <td>PhishHunter</td>
-                <td>7400</td>
-                <td>4</td>
-                <td>Intermediate</td>
-            </tr>
-            <tr>
-                <td>MalwareShield</td>
-                <td>6800</td>
-                <td>5</td>
-                <td>Beginner</td>
-            </tr>
-        </tbody>
-    </table>
-</div>
-
-
-            <!-- SQL Injection Leaderboard -->
-            <div id="sql-leaderboard" class="leaderboard">
-                
-                <h2>SQL Injection Leaderboard</h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Username</th>
-                            <th>Taken Time</th>
-                            <th>Rank</th>
-                            <th>Level</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <% for(let i = 0; i < sqlRank.length; i++) { let time=Math.ceil(sqlRank[i].highestScore/60);%>
-                            <tr class="<%= sqlRank[i].username === user.name ? 'active' : '' %>">
-                                <td><%= sqlRank[i].username %></td>
-                                <td><%=time<=1?`${time} minute`:`${time} minutes`%> </td>
-                                <td><%= i + 1 %></td>
-                                <td><%= sqlRank[i].level %></td>
-                            </tr>
-                        <% } %>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-            
-                    <!-- Progress Section -->
-                    <div class="progress-section">
-                        <h3>Your Progress</h3>
-                        <div class="progress-bar-container">
-                            <div class="progress-bar"></div>
-                        </div>
-                        <p class="progress-info">You are 70% closer to the next rank!</p>
+        
+            <div class="badge-progress-section">
+                <div class="badge-progress">
+                    <div class="badge-icon earned">🏆</div>
+                    <h3>Cyber Champion</h3>
+                    <p>Earned for completing 10 challenges</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 100%;"></div>
                     </div>
+                    <button class="action-btn earned" disabled>Badge Earned</button>
                 </div>
-            </section>
-    
-
-
-
-            <!-- Badges Section -->
-            <section id="badges" class="section">
-                <div class="badges-container">
-                    <div class="header">
-                        <h1>Earn Badges</h1>
-                        <p>Compete with others to unlock exclusive badges and showcase your achievements!</p>
+        
+                <div class="badge-progress">
+                    <div class="badge-icon in-progress">⚡</div>
+                    <h3>Quick Thinker</h3>
+                    <p>Awarded for identifying phishing emails in under 10 seconds</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 60%;"></div>
                     </div>
-                
-                    <div class="badge-progress-section">
-                        <div class="badge-progress">
-                            <div class="badge-icon earned">🏆</div>
-                            <h3>Cyber Champion</h3>
-                            <p>Earned for completing 10 challenges</p>
-                            <div class="progress-bar-container">
-                                <div class="progress-bar" style="width: 100%;"></div>
-                            </div>
-                            <button class="action-btn earned" disabled>Badge Earned</button>
-                        </div>
-                
-                        <div class="badge-progress">
-                            <div class="badge-icon in-progress">⚡</div>
-                            <h3>Quick Thinker</h3>
-                            <p>Awarded for identifying phishing emails in under 10 seconds</p>
-                            <div class="progress-bar-container">
-                                <div class="progress-bar" style="width: 60%;"></div>
-                            </div>
-                            <button class="action-btn">Earn Badge</button>
-                        </div>
-                
-                        <div class="badge-progress">
-                            <div class="badge-icon locked">🛡️</div>
-                            <h3>Shield Expert</h3>
-                            <p>Unlock by scoring 90% in all cybersecurity quizzes</p>
-                            <div class="progress-bar-container">
-                                <div class="progress-bar" style="width: 30%;"></div>
-                            </div>
-                            <button class="action-btn">Earn Badge</button>
-                        </div>
-                    </div>
-                
-                    <div class="badge-leaderboard">
-                        <h2>Top Badge Earners</h2>
-                        <div class="leaderboard-grid">
-                            <div class="leaderboard-card">
-                                <div class="avatar">JD</div>
-                                <h4>JohnDoe</h4>
-                                <p>15 Badges Earned</p>
-                            </div>
-                            <div class="leaderboard-card">
-                                <div class="avatar">JS</div>
-                                <h4>JaneSmith</h4>
-                                <p>12 Badges Earned</p>
-                            </div>
-                            <div class="leaderboard-card">
-                                <div class="avatar">MT</div>
-                                <h4>MarkTech</h4>
-                                <p>10 Badges Earned</p>
-                            </div>
-                        </div>
-                    </div>
+                    <button class="action-btn">Earn Badge</button>
                 </div>
-                
-                
-                
-            </section>
-    
-
-
-
-            <!-- Competitions Section -->
-            <section id="competitions" class="section">
-                <div class="competitions-container">
-                    <div class="header">
-                        <h1>Competitions</h1>
-                        <p>Engage in thrilling challenges, earn badges, and climb to the top of the leaderboard!</p>
+        
+                <div class="badge-progress">
+                    <div class="badge-icon locked">🛡️</div>
+                    <h3>Shield Expert</h3>
+                    <p>Unlock by scoring 90% in all cybersecurity quizzes</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 30%;"></div>
                     </div>
-                    <div class="competitions-cards">
-                        <div class="competition-card">
-                            <h2>Cyber Defense Challenge</h2>
-                            <p>Start Date: <strong>15 Dec 2024</strong></p>
-                            <p>Participants: <strong>150+</strong></p>
-                            <div class="badge-container">
-                                <div class="badge">🔥</div>
-                                <div class="badge">💡</div>
-                                <div class="badge">🏆</div>
-                            </div>
-                            <button class="join-btn">Join Now</button>
-                        </div>
-                        <div class="competition-card">
-                            <h2>Secure Coding Sprint</h2>
-                            <p>Start Date: <strong>10 Jan 2025</strong></p>
-                            <p>Participants: <strong>200+</strong></p>
-                            <div class="badge-container">
-                                <div class="badge">👾</div>
-                                <div class="badge">⚡</div>
-                                <div class="badge">🏅</div>
-                            </div>
-                            <button class="join-btn">Join Now</button>
-                        </div>
-                        <div class="competition-card">
-                            <h2>Bug Bounty Blitz</h2>
-                            <p>Start Date: <strong>25 Feb 2025</strong></p>
-                            <p>Participants: <strong>300+</strong></p>
-                            <div class="badge-container">
-                                <div class="badge">🛡️</div>
-                                <div class="badge">💻</div>
-                                <div class="badge">✨</div>
-                            </div>
-                            <button class="join-btn">Join Now</button>
-                        </div>
-                    </div>
-                    <div class="highlight-section">
-                        <h2>Top Performers</h2>
-                        <div class="highlight-cards">
-                            <div class="highlight-card">
-                                <div class="avatar">JD</div>
-                                <p><strong>JohnDoe</strong></p>
-                                <p>Cyber Defense Champion</p>
-                            </div>
-                            <div class="highlight-card">
-                                <div class="avatar">JS</div>
-                                <p><strong>JaneSmith</strong></p>
-                                <p>Secure Coding Sprint Winner</p>
-                            </div>
-                            <div class="highlight-card">
-                                <div class="avatar">MT</div>
-                                <p><strong>MarkTech</strong></p>
-                                <p>Bug Bounty Prodigy</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="progress-section">
-                        <h2>Your Progress</h2>
-                        <div class="progress-bar-container">
-                            <div class="progress-bar" style="width: 50%;"></div>
-                        </div>
-                        <p class="progress-info">50% towards the next badge!</p>
-                    </div>
-                </div>
-                
-            </section>
-    
-
-
-
-            <!-- Improvements Section -->
-            <section id="improvement" class="section">
-                <div class="improvements-container">
-                    <div class="header">
-                        <h1>Improvements</h1>
-                        <p>Level up your skills with interactive insights and gamified progress tracking!</p>
-                    </div>
-                
-                    <!-- Interactive Milestones Section -->
-                    <div class="milestones">
-                        <h2>Milestones</h2>
-                        <div class="milestone-cards">
-                            <div class="milestone-card">
-                                <h3>Novice</h3>
-                                <p>Complete 10 challenges</p>
-                                <div class="badge">⭐</div>
-                                <p><strong>Progress: 7/10</strong></p>
-                            </div>
-                            <div class="milestone-card">
-                                <h3>Intermediate</h3>
-                                <p>Achieve 80% proficiency in Password Management</p>
-                                <div class="badge">🔥</div>
-                                <p><strong>Progress: 65%</strong></p>
-                            </div>
-                            <div class="milestone-card">
-                                <h3>Expert</h3>
-                                <p>Master Incident Response</p>
-                                <div class="badge">🏆</div>
-                                <p><strong>Progress: 50%</strong></p>
-                            </div>
-                        </div>
-                    </div>
-                
-                    <!-- Interactive Suggestions Section -->
-                    <div class="suggestions">
-                        <h2>Suggestions</h2>
-                        <div class="suggestion-cards">
-                            <div class="suggestion-card">
-                                <h3>Improve Social Engineering</h3>
-                                <p>Learn to identify advanced phishing attempts.</p>
-                                <button class="action-btn">Explore Tips</button>
-                            </div>
-                            <div class="suggestion-card">
-                                <h3>Boost Password Security</h3>
-                                <p>Adopt password managers and secure habits.</p>
-                                <button class="action-btn">Start Learning</button>
-                            </div>
-                            <div class="suggestion-card">
-                                <h3>Master Incident Response</h3>
-                                <p>Understand how to respond to threats effectively.</p>
-                                <button class="action-btn">Learn More</button>
-                            </div>
-                        </div>
-                    </div>
-                
-                    <!-- Dynamic Progress Tracking -->
-                    <div class="progress-tracker">
-                        <h2>Your Progress</h2>
-                        <div class="progress-visual">
-                            <div class="progress-item">
-                                <h4>Social Engineering</h4>
-                                <div class="progress-circle" data-progress="80">
-                                    <div class="progress-inner"></div>
-                                    <div class="progress-text">80%</div>
-                                </div>
-                            </div>
-                            <div class="progress-item">
-                                <h4>Password Management</h4>
-                                <div class="progress-circle" data-progress="65">
-                                    <div class="progress-inner"></div>
-                                    <div class="progress-text">65%</div>
-                                </div>
-                            </div>
-                            <div class="progress-item">
-                                <h4>Incident Response</h4>
-                                <div class="progress-circle" data-progress="50">
-                                    <div class="progress-inner"></div>
-                                    <div class="progress-text">50%</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                
-            </section>
-    
-
-
-
-          <!-- History Section -->
-<section id="history" class="section">
-    <section class="history-achievements">
-        <h1>My Journey</h1>
-        <div class="timeline-container">
-            
-            <!-- Experience Section -->
-            <div class="timeline-section">
-                <h2>Simulations</h2>
-
-                <div class="timeline-card" onclick="openScoresPage()">
-                    <div class="timeline-card-header">
-                        <i class="fa fa-calendar"></i> 2017 - 2018
-                    </div>
-                    <h3>Phishing Simulation</h3>
-                    <p>Specialized in cybersecurity and software development, graduating with honors.</p>
-                </div>
-
-                <div class="timeline-card" onclick="openScoresPage()">
-                    <div class="timeline-card-header">
-                        <i class="fa fa-calendar"></i> 2018 - 2019
-                    </div>
-                    <h3>SQL Injection Simulation</h3>
-                    <p>Focused on computer science and data analysis techniques.</p>
+                    <button class="action-btn">Earn Badge</button>
                 </div>
             </div>
-
-            <!-- Competitions Section -->
-            <div class="timeline-section">
-                <h2>Learnings</h2>
-
-                <div class="timeline-card" onclick="openScoresPage()">
-                    <div class="timeline-card-header">
-                        <i class="fa fa-trophy"></i> 2019 - 2020
+        
+            <div class="badge-leaderboard">
+                <h2>Top Badge Earners</h2>
+                <div class="leaderboard-grid">
+                    <div class="leaderboard-card">
+                        <div class="avatar">JD</div>
+                        <h4>JohnDoe</h4>
+                        <p>15 Badges Earned</p>
                     </div>
-                    <h3>Cybersecurity Beginner Level</h3>
-                    <p>Worked on securing web applications and monitoring potential vulnerabilities.</p>
-                </div>
-
-                <div class="timeline-card" onclick="openScoresPage()">
-                    <div class="timeline-card-header">
-                        <i class="fa fa-trophy"></i> 2020 - 2021
+                    <div class="leaderboard-card">
+                        <div class="avatar">JS</div>
+                        <h4>JaneSmith</h4>
+                        <p>12 Badges Earned</p>
                     </div>
-                    <h3>Cybersecurity Intermediate Level</h3>
-                    <p>Developed and optimized security tools for enterprise clients.</p>
+                    <div class="leaderboard-card">
+                        <div class="avatar">MT</div>
+                        <h4>MarkTech</h4>
+                        <p>10 Badges Earned</p>
+                    </div>
                 </div>
             </div>
         </div>
+        
+        
+        
     </section>
-</section>
-
-
-
-
-
-        </main>
-    </div>
+    <script defer src="/js/user-profile.js"></script>
 </body>
-
-
-<script defer src="/js/user-profile.js"></script>
-</html>
