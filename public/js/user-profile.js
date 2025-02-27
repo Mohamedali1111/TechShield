@@ -111,3 +111,50 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    let missions = document.querySelectorAll(".mission");
+    let upgradeButton = document.getElementById("upgradeButton");
+    let xpBar = document.getElementById("xpBar");
+    
+    let completedMissions = document.querySelectorAll(".mission.completed").length;
+    let totalMissions = missions.length;
+    let xpEarned = (completedMissions / totalMissions) * 100;
+
+    // Set XP Progress Bar
+    xpBar.style.width = `${xpEarned}%`;
+    xpBar.innerText = `${Math.round(xpEarned)} XP`;
+
+    // Check if all missions are completed
+    if (completedMissions === totalMissions) {
+        upgradeButton.classList.add("active");
+        upgradeButton.classList.remove("disabled");
+        upgradeButton.innerHTML = "✅ Upgrade to Advanced User";
+        upgradeButton.style.cursor = "pointer";
+
+        document.querySelector(".access-status p").innerHTML = "✅ SQL Injection Simulation Unlocked";
+        document.querySelector(".access-status p").style.color = "#00c7a9";
+    }
+});
