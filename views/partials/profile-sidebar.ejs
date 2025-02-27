@@ -155,18 +155,22 @@ body {
         <nav class="sidebar">
             <h2>User Profile</h2>
             <ul>
-                <li class="active" data-target="profile"><a href="#"><i class="fa fa-user"></i> Profile</a></li>
-                <li data-target="rankings"><a href="#"><i class="fa fa-star"></i> Rankings</a></li>
-                <li data-target="badges"><a href="#"><i class="fa fa-trophy"></i> Badges</a></li>
-                <li data-target="competitions"><a href="#"><i class="fa fa-gamepad"></i> Competitions</a></li>
-                <li data-target="improvement"><a href="#"><i class="fa fa-chart-line"></i> Improvements</a></li>
-                <li data-target="history"><a href="#"><i class="fa fa-clock"></i> History</a></li>
+                <li><a href="/home/profile"><i class="fa fa-user"></i> Profile</a></li>
+                <li><a href="/home/rankingss"><i class="fa fa-star"></i> Rankings</a></li>
+                <li><a href="/home/badgess"><i class="fa fa-trophy"></i> Badges</a></li>
+                <li ><a href="/home/competitions"  data-target="/home/competitions"><i class="fa fa-gamepad"></i> Competitions</a></li>
+                <li><a href="/home/improvements"><i class="fa fa-chart-line"></i> Improvements</a></li>
+                <li><a href="/home/history"><i class="fa fa-clock"></i> History</a></li>
             </ul>
         </nav>
     <script>
         function toggleSidebar() {
             document.querySelector('.sidebar').classList.toggle('open');
         }
+
     </script>
+    
+
+<script defer src="/js/user-profile.js"></script>
 </body>
 </html>

@@ -53,8 +53,51 @@ exports.LoadProfile=async (req,res)=>{
   const currentuser=await UserModel.findById(req.session.user.id);
   delete currentuser.password;
 
-  res.render('user-profile' , {user:currentuser,phishRank:phishingRank,sqlRank:SqlSimulationRank});
+  res.render('UserProfile/user-information' , {user:currentuser,phishRank:phishingRank,sqlRank:SqlSimulationRank});
 }
+
+
+
+exports.LoadUserBadges=(req,res)=>{
+
+  res.render('UserProfile/user-badges');
+}
+
+
+exports.LoadUserCompetitions=(req,res)=>{
+
+  res.render('UserProfile/user-competitions');
+}
+
+
+
+exports.LoadUserHistory=(req,res)=>{
+
+  res.render('UserProfile/user-history');
+}
+
+
+exports.LoadUserImprovements=(req,res)=>{
+
+  res.render('UserProfile/user-improvements');
+}
+
+
+
+exports.LoadUserRankings=(req,res)=>{
+
+  res.render('UserProfile/user-rankings');
+}
+
+
+
+
+
+
+
+
+
+
 
 
 exports.LoadQuiz=(req,res)=>{
