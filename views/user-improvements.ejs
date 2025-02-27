@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User improvements</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+</head>
+<style>
+    
+
+
+
+
+
+/* Header Styling */
+.improvements-container .header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.improvements-container .header h1 {
+    font-size: 3rem;
+    color: #e9efee;
+    margin-bottom: 15px;
+    text-shadow: 0 5px 10px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.improvements-container .header p {
+    font-size: 1.3rem;
+    color: #c1c7ce;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+}
+
+/* Milestones Section */
+.milestones {
+    margin-top: 40px;
+    background: #01161a;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(0, 255, 255, 0.1);
+    border: 1px solid rgba(0, 199, 169, 0.3);
+}
+
+.milestones h2 {
+    font-size: 2.2rem;
+    color: #00c7a9;
+    text-align: center;
+    margin-bottom: 25px;
+    text-shadow: 0 4px 10px rgba(0, 199, 169, 0.3);
+}
+
+.milestone-cards {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: stretch; /* Ensures all cards are equal height */
+}
+
+.milestone-card {
+    background: linear-gradient(145deg, #012229, #01272e);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    flex: 1;
+    min-width: 250px; /* Prevents small screens from collapsing */
+    max-width: 330px; /* Keeps consistent card size */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Ensures proper spacing inside */
+    align-items: center; /* Aligns items properly */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(0, 199, 169, 0.2);
+}
+
+.milestone-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 199, 169, 0.4);
+    background: linear-gradient(145deg, #011f25, #01272e);
+}
+
+.milestone-card h3 {
+    font-size: 1.9rem;
+    color: #00c7a9;
+    margin-bottom: 10px;
+}
+
+.milestone-card p {
+    font-size: 1.1rem;
+    color: #c1c7ce;
+    margin-bottom: 15px;
+}
+
+/* Badge Alignment Fix */
+.milestone-card .badge {
+    background: linear-gradient(145deg, #00c7a9, #009b88);
+    color: #01272e;
+    font-size: 1.5rem;
+    padding: 5px;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px auto; /* Ensures it's centered */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+
+/* Suggestions Section */
+.suggestions {
+    margin-top: 40px;
+}
+
+.suggestions h2 {
+    font-size: 2.2rem;
+    color: #00c7a9;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 3px 8px rgba(0, 199, 169, 0.3);
+}
+
+.suggestion-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.suggestion-card {
+    flex: 1;
+    min-width: 300px;
+    max-width: 350px;
+    background: linear-gradient(145deg, #012229, #01272e);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(0, 199, 169, 0.2);
+}
+
+.suggestion-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 199, 169, 0.4);
+    background: linear-gradient(145deg, #011f25, #01272e);
+}
+
+.suggestion-card h3 {
+    font-size: 1.9rem;
+    color: #00c7a9;
+    margin-bottom: 15px;
+    text-shadow: 0 3px 5px rgba(0, 255, 255, 0.2);
+}
+
+.suggestion-card p {
+    font-size: 1.1rem;
+    color: #c1c7ce;
+    margin-bottom: 15px;
+}
+
+.action-btn {
+    background: #00c7a9;
+    color: #01272e;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 5px 15px rgba(0, 199, 169, 0.3);
+}
+
+.action-btn:hover {
+    background: #009b88;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 199, 169, 0.4);
+}
+
+/* Progress Tracking Section */
+.progress-tracker {
+    margin-top: 40px;
+}
+
+.progress-tracker h2 {
+    font-size: 2.2rem;
+    color: #00c7a9;
+    text-align: center;
+    margin-bottom: 25px;
+    text-shadow: 0 4px 10px rgba(0, 199, 169, 0.3);
+}
+
+.progress-visual {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.progress-item {
+    text-align: center;
+    flex: 1;
+    max-width: 250px;
+}
+
+.progress-item h4{
+    padding-bottom: 20px;
+}
+
+.progress-circle {
+    width: 120px;
+    height: 120px;
+    background: conic-gradient(#00c7a9 80%, #01272e 80%);
+    border-radius: 50%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+.progress-circle .progress-inner {
+    width: 100px;
+    height: 100px;
+    background: #011c22;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.progress-text {
+    font-size: 1.3rem;
+    color: #00c7a9;
+    font-weight: bold;
+    z-index: 2;
+}
+
+
+
+/* General Styles */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #01151a, #01272e);
+    color: #e1e8ed;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    overflow: auto;
+    overflow-x: hidden;
+    padding-top: 10px;
+}
+
+
+/* Profile Container */
+.improvements-container {
+    width: 90%;
+    max-width: 1100px;
+    background: linear-gradient(135deg, #011c22, #01272e);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    margin: auto;
+    text-align: center;
+    border: 2px solid #00c7a9;
+    position: relative;
+    margin-inline-end: 10%;
+}
+
+</style>
+<body>
+
+    <%- include('partials/profile-sidebar') %>
+    
+    
+            <!-- Improvements Section -->
+            <section id="improvement" class="section">
+                <div class="improvements-container">
+                    <div class="header">
+                        <h1>Improvements</h1>
+                        <p>Level up your skills with interactive insights and gamified progress tracking!</p>
+                    </div>
+                
+                    <!-- Interactive Milestones Section -->
+                    <div class="milestones">
+                        <h2>Milestones</h2>
+                        <div class="milestone-cards">
+                            <div class="milestone-card">
+                                <h3>Novice</h3>
+                                <p>Complete 10 challenges</p>
+                                <div class="badge">⭐</div>
+                                <p><strong>Progress: 7/10</strong></p>
+                            </div>
+                            <div class="milestone-card">
+                                <h3>Intermediate</h3>
+                                <p>Achieve 80% proficiency in Password Management</p>
+                                <div class="badge">🔥</div>
+                                <p><strong>Progress: 65%</strong></p>
+                            </div>
+                            <div class="milestone-card">
+                                <h3>Expert</h3>
+                                <p>Master Incident Response</p>
+                                <div class="badge">🏆</div>
+                                <p><strong>Progress: 50%</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- Interactive Suggestions Section -->
+                    <div class="suggestions">
+                        <h2>Suggestions</h2>
+                        <div class="suggestion-cards">
+                            <div class="suggestion-card">
+                                <h3>Improve Social Engineering</h3>
+                                <p>Learn to identify advanced phishing attempts.</p>
+                                <button class="action-btn">Explore Tips</button>
+                            </div>
+                            <div class="suggestion-card">
+                                <h3>Boost Password Security</h3>
+                                <p>Adopt password managers and secure habits.</p>
+                                <button class="action-btn">Start Learning</button>
+                            </div>
+                            <div class="suggestion-card">
+                                <h3>Master Incident Response</h3>
+                                <p>Understand how to respond to threats effectively.</p>
+                                <button class="action-btn">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- Dynamic Progress Tracking -->
+                    <div class="progress-tracker">
+                        <h2>Your Progress</h2>
+                        <div class="progress-visual">
+                            <div class="progress-item">
+                                <h4>Social Engineering</h4>
+                                <div class="progress-circle" data-progress="80">
+                                    <div class="progress-inner"></div>
+                                    <div class="progress-text">80%</div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <h4>Password Management</h4>
+                                <div class="progress-circle" data-progress="65">
+                                    <div class="progress-inner"></div>
+                                    <div class="progress-text">65%</div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <h4>Incident Response</h4>
+                                <div class="progress-circle" data-progress="50">
+                                    <div class="progress-inner"></div>
+                                    <div class="progress-text">50%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+            </section>
+
+            <script defer src="/js/user-profile.js"></script>    
+</body>
