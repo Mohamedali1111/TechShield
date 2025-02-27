@@ -21,7 +21,7 @@ body {
     min-height: 100vh; /* Allow scrolling if content exceeds viewport */
     overflow: auto;
     overflow-x: hidden; /* Hide horizontal scrollbar */
-    padding-top: 30px; /* More padding to avoid hidden content */
+    padding-top: 10px; /* More padding to avoid hidden content */
 }
 
 /* Profile Container */
@@ -222,97 +222,140 @@ body {
 
 
 
-/* Full-Width Section */
+/* Full Width Section */
 .full-width-section {
     width: 100%;
     display: flex;
     justify-content: center;
+    align-items: center;
     margin-top: 30px;
 }
 
-/* Upgrade Missions (Full Width) */
+/* Upgrade Missions Container */
 .upgrade-missions {
     width: 90%;
     max-width: 1100px;
     background: linear-gradient(135deg, #011c22, #01272e);
-    padding: 25px;
-    border-radius: 15px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
     text-align: center;
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
     border: 2px solid #00c7a9;
 }
 
-/* Heading */
+/* Title */
 .upgrade-missions h2 {
     color: #00c7a9;
-    font-size: 1.8rem;
+    font-size: 24px;
     margin-bottom: 10px;
 }
 
-.upgrade-missions p {
-    color: #c1c7ce;
-    font-size: 1.1rem;
-    margin-bottom: 15px;
+/* Progress Bar */
+.progress-container {
+    width: 100%;
+    background: #01272e;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 20px;
+    background: #00c7a9;
+    text-align: center;
+    color: #01272e;
+    font-weight: bold;
+    transition: width 0.5s ease-in-out;
 }
 
 /* Missions List */
 .missions-list {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    justify-content: space-around;
+    flex-direction: column;
+    gap: 15px;
 }
 
-/* Single Mission */
+/* Mission Item */
 .mission {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 48%;
-    background: #01272e;
-    padding: 12px 15px;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s ease;
-    font-size: 1.1rem;
-    color: #e1e8ed;
+    background: #01151a;
+    padding: 15px;
+    border-radius: 10px;
+    transition: all 0.3s ease-in-out;
+    border: 2px solid transparent;
 }
 
-/* Hover Effect */
-.mission:hover {
-    transform: scale(1.02);
+/* Completed Missions */
+.mission.completed {
+    border-color: #00c7a9;
+    color: #00c7a9;
+}
+
+/* Pending Missions */
+.mission.pending {
+    border-color: #555;
+    color: #888;
 }
 
 /* Icons */
 .mission i {
-    font-size: 1.3rem;
+    font-size: 18px;
+}
+
+/* Checkmark for Completed */
+.check-icon {
     color: #00c7a9;
-    margin-right: 10px;
 }
 
-/* Completed Mission Checkmark */
-.mission .check-icon {
-    color: #00ff88;
-    font-size: 1.3rem;
-    transition: opacity 0.3s ease-in-out;
+/* Pending Icon */
+.pending-icon {
+    color: #555;
 }
 
-/* Pending Missions */
-.mission .pending-icon {
+/* Upgrade Button */
+.upgrade-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #555, #444);
     color: #888;
-    font-size: 1.3rem;
+    cursor: not-allowed;
+    border: none;
+    margin-top: 20px;
+    transition: background 0.3s ease, transform 0.2s ease;
 }
 
-/* Responsive Fix */
+/* Active Button */
+.upgrade-btn.active {
+    background: linear-gradient(135deg, #00c7a9, #009b88);
+    color: #01272e;
+    cursor: pointer;
+}
+
+.upgrade-btn.active:hover {
+    background: linear-gradient(135deg, #009b88, #007f6e);
+    transform: translateY(-3px);
+}
+
+/* Access Status */
+.access-status {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #ff5252;
+    font-weight: bold;
+}
+
+/* Mobile Responsive */
 @media (max-width: 768px) {
-    .missions-list {
-        flex-direction: column;
-        align-items: center;
-    }
-    .mission {
-        width: 100%;
+    .upgrade-missions {
+        width: 95%;
     }
 }
+
 
 </style>
 <body>
@@ -363,28 +406,23 @@ body {
 <button type="submit" class="save-btn">Save Changes</button>
                 </form>
             </div>
-            
-<!-- Profile Upgrade Missions Section (Full Width) -->
+   <!-- Profile Upgrade Missions Section -->
 <div class="full-width-section">
     <div class="upgrade-missions">
-        <h2>Upgrade Your Profile</h2>
-        <p>Complete the following missions to level up your profile!</p>
+        <h2>🎯 Upgrade Your Profile</h2>
+        <p>Complete the following missions to unlock advanced simulations!</p>
 
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="xpBar" style="width: 40%;">40 XP</div>
+        </div>
+
+        <!-- Missions List -->
         <div class="missions-list">
             <div class="mission completed">
-                <i class="fas fa-user-circle"></i>
-                <span>Upload a Profile Picture</span>
+                <i class="fas fa-gamepad"></i>
+                <span>Complete 5 Simulations</span>
                 <i class="fas fa-check-circle check-icon"></i>
-            </div>
-            <div class="mission completed">
-                <i class="fas fa-envelope"></i>
-                <span>Verify Your Email</span>
-                <i class="fas fa-check-circle check-icon"></i>
-            </div>
-            <div class="mission pending">
-                <i class="fas fa-phone"></i>
-                <span>Add a Verified Phone Number</span>
-                <i class="fas fa-circle pending-icon"></i>
             </div>
             <div class="mission pending">
                 <i class="fas fa-gamepad"></i>
@@ -397,11 +435,47 @@ body {
                 <i class="fas fa-circle pending-icon"></i>
             </div>
         </div>
+
+        <!-- Upgrade Button (Initially Disabled) -->
+        <button id="upgradeButton" class="upgrade-btn disabled">🔒 Upgrade to Advanced User</button>
+
+        <!-- Access Status -->
+        <div class="access-status">
+            <p>🚫 SQL Injection Simulation Locked</p>
+        </div>
     </div>
 </div>
 
+
         </section>
 
-        
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+    let missions = document.querySelectorAll(".mission");
+    let upgradeButton = document.getElementById("upgradeButton");
+    let xpBar = document.getElementById("xpBar");
+    
+    let completedMissions = document.querySelectorAll(".mission.completed").length;
+    let totalMissions = missions.length;
+    let xpEarned = (completedMissions / totalMissions) * 100;
+
+    // Set XP Progress Bar
+    xpBar.style.width = `${xpEarned}%`;
+    xpBar.innerText = `${Math.round(xpEarned)} XP`;
+
+    // Check if all missions are completed
+    if (completedMissions === totalMissions) {
+        upgradeButton.classList.add("active");
+        upgradeButton.classList.remove("disabled");
+        upgradeButton.innerHTML = "✅ Upgrade to Advanced User";
+        upgradeButton.style.cursor = "pointer";
+
+        document.querySelector(".access-status p").innerHTML = "✅ SQL Injection Simulation Unlocked";
+        document.querySelector(".access-status p").style.color = "#00c7a9";
+    }
+});
+
+    </script>
+   </body>     
         
         
