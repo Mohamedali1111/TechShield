@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User history</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/user-history.css">
+</head>
+<body>
+    
+    <%- include('partials/profile-sidebar') %>
+    
+          <!-- History Section -->
+<section id="history" class="section">
+    <section class="history-achievements">
+        <h1>My Journey</h1>
+        <div class="timeline-container">
+            
+            <!-- Experience Section -->
+            <div class="timeline-section">
+                <h2>Simulations</h2>
+
+                <div class="timeline-card" onclick="openScoresPage()">
+                    <div class="timeline-card-header">
+                        <i class="fa fa-calendar"></i> 2017 - 2018
+                    </div>
+                    <h3>Phishing Simulation</h3>
+                    <p>Specialized in cybersecurity and software development, graduating with honors.</p>
+                </div>
+
+                <div class="timeline-card" onclick="openScoresPage()">
+                    <div class="timeline-card-header">
+                        <i class="fa fa-calendar"></i> 2018 - 2019
+                    </div>
+                    <h3>SQL Injection Simulation</h3>
+                    <p>Focused on computer science and data analysis techniques.</p>
+                </div>
+            </div>
+
+            <!-- Competitions Section -->
+            <div class="timeline-section">
+                <h2>Learnings</h2>
+
+                <div class="timeline-card" onclick="openScoresPage()">
+                    <div class="timeline-card-header">
+                        <i class="fa fa-trophy"></i> 2019 - 2020
+                    </div>
+                    <h3>Cybersecurity Beginner Level</h3>
+                    <p>Worked on securing web applications and monitoring potential vulnerabilities.</p>
+                </div>
+
+                <div class="timeline-card" onclick="openScoresPage()">
+                    <div class="timeline-card-header">
+                        <i class="fa fa-trophy"></i> 2020 - 2021
+                    </div>
+                    <h3>Cybersecurity Intermediate Level</h3>
+                    <p>Developed and optimized security tools for enterprise clients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</section>
+<script defer src="/js/user-profile.js"></script>   
+</body>

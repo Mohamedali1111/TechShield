@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User improvements</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/user-improvements.css">
+</head>
+<style>
+    
+
+
+</style>
+<body>
+
+    <%- include('partials/profile-sidebar') %>
+    
+    
+            <!-- Improvements Section -->
+            <section id="improvement" class="section">
+                <div class="improvements-container">
+                    <div class="header">
+                        <h1>Improvements</h1>
+                        <p>Level up your skills with interactive insights and gamified progress tracking!</p>
+                    </div>
+                
+                    <!-- Interactive Milestones Section -->
+                    <div class="milestones">
+                        <h2>Milestones</h2>
+                        <div class="milestone-cards">
+                            <div class="milestone-card">
+                                <h3>Novice</h3>
+                                <p>Complete 10 challenges</p>
+                                <div class="badge">⭐</div>
+                                <p><strong>Progress: 7/10</strong></p>
+                            </div>
+                            <div class="milestone-card">
+                                <h3>Intermediate</h3>
+                                <p>Achieve 80% proficiency in Password Management</p>
+                                <div class="badge">🔥</div>
+                                <p><strong>Progress: 65%</strong></p>
+                            </div>
+                            <div class="milestone-card">
+                                <h3>Expert</h3>
+                                <p>Master Incident Response</p>
+                                <div class="badge">🏆</div>
+                                <p><strong>Progress: 50%</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- Interactive Suggestions Section -->
+                    <div class="suggestions">
+                        <h2>Suggestions</h2>
+                        <div class="suggestion-cards">
+                            <div class="suggestion-card">
+                                <h3>Improve Social Engineering</h3>
+                                <p>Learn to identify advanced phishing attempts.</p>
+                                <button class="action-btn">Explore Tips</button>
+                            </div>
+                            <div class="suggestion-card">
+                                <h3>Boost Password Security</h3>
+                                <p>Adopt password managers and secure habits.</p>
+                                <button class="action-btn">Start Learning</button>
+                            </div>
+                            <div class="suggestion-card">
+                                <h3>Master Incident Response</h3>
+                                <p>Understand how to respond to threats effectively.</p>
+                                <button class="action-btn">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- Dynamic Progress Tracking -->
+                    <div class="progress-tracker">
+                        <h2>Your Progress</h2>
+                        <div class="progress-visual">
+                            <div class="progress-item">
+                                <h4>Social Engineering</h4>
+                                <div class="progress-circle" data-progress="80">
+                                    <div class="progress-inner"></div>
+                                    <div class="progress-text">80%</div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <h4>Password Management</h4>
+                                <div class="progress-circle" data-progress="65">
+                                    <div class="progress-inner"></div>
+                                    <div class="progress-text">65%</div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <h4>Incident Response</h4>
+                                <div class="progress-circle" data-progress="50">
+                                    <div class="progress-inner"></div>
+                                    <div class="progress-text">50%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+            </section>
+
+            <script defer src="/js/user-profile.js"></script>    
+</body>

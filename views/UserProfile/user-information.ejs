@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>profile - information page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/user-information.css">
+</head>
+<style>
+
+
+</style>
+<body>
+
+
+
+
+    <%- include('partials/profile-sidebar') %>
+        <section id="profile" class="section active">
+            <div class="profile-container">
+                <div class="avatar-container">
+                    <div class="avatar" id="avatar-initials">M</div>
+                    <button class="edit-avatar" onclick="alert('Change Avatar Functionality Here!')">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                </div>
+                
+                <form>
+                    <div class="form-container">
+                        <div class="input-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" value="<%=user.name%>" disabled>
+                        </div>
+                        <div class="input-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" value="<%=user.email%>">
+                        </div>
+                        <div class="input-group">
+                            <label for="phone">Mobile Number</label>
+                            <input type="tel" id="phone" value="<%=user.phoneNumber%>">
+                        </div>
+                        <div class="input-group">
+                            <label for="birthdate">Birthdate</label>
+                            <input type="date" id="birthdate" value="<%=user.birthDate%>">
+                        </div>
+                    </div>
+                    <!-- Fixed Hobbies Section -->
+<div class="input-group hobbies-group">
+<label for="hobbies">Favorite Hobbies</label>
+<div id="hobbies-container">
+    <span class="hobby-tag">Gaming</span>
+    <span class="hobby-tag">Music</span>
+    <span class="hobby-tag">Coding</span>
+    <span class="hobby-tag">Fitness</span>
+    <span class="hobby-tag">Photography</span>
+</div>
+</div>
+<button type="submit" class="save-btn">Save Changes</button>
+                </form>
+            </div>
+   <!-- Profile Upgrade Missions Section -->
+<div class="full-width-section">
+    <div class="upgrade-missions">
+        <h2>🎯 Upgrade Your Profile</h2>
+        <p>Complete the following missions to unlock advanced simulations!</p>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="xpBar" style="width: 40%;">40 XP</div>
+        </div>
+
+        <!-- Missions List -->
+        <div class="missions-list">
+            <div class="mission completed">
+                <i class="fas fa-gamepad"></i>
+                <span>Complete 5 Simulations</span>
+                <i class="fas fa-check-circle check-icon"></i>
+            </div>
+            <div class="mission pending">
+                <i class="fas fa-gamepad"></i>
+                <span>Complete 5 Simulations</span>
+                <i class="fas fa-circle pending-icon"></i>
+            </div>
+            <div class="mission pending">
+                <i class="fas fa-trophy"></i>
+                <span>Earn a Security Badge</span>
+                <i class="fas fa-circle pending-icon"></i>
+            </div>
+        </div>
+
+        <!-- Upgrade Button (Initially Disabled) -->
+        <button id="upgradeButton" class="upgrade-btn disabled">🔒 Upgrade to Advanced User</button>
+
+        <!-- Access Status -->
+        <div class="access-status">
+            <p>🚫 SQL Injection Simulation Locked</p>
+        </div>
+    </div>
+</div>
+
+
+        </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+    let missions = document.querySelectorAll(".mission");
+    let upgradeButton = document.getElementById("upgradeButton");
+    let xpBar = document.getElementById("xpBar");
+    
+    let completedMissions = document.querySelectorAll(".mission.completed").length;
+    let totalMissions = missions.length;
+    let xpEarned = (completedMissions / totalMissions) * 100;
+
+    // Set XP Progress Bar
+    xpBar.style.width = `${xpEarned}%`;
+    xpBar.innerText = `${Math.round(xpEarned)} XP`;
+
+    // Check if all missions are completed
+    if (completedMissions === totalMissions) {
+        upgradeButton.classList.add("active");
+        upgradeButton.classList.remove("disabled");
+        upgradeButton.innerHTML = "✅ Upgrade to Advanced User";
+        upgradeButton.style.cursor = "pointer";
+
+        document.querySelector(".access-status p").innerHTML = "✅ SQL Injection Simulation Unlocked";
+        document.querySelector(".access-status p").style.color = "#00c7a9";
+    }
+});
+
+    </script>
+    <script defer src="/js/user-profile.js"></script>
+   </body>     
+        
+        
