@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User competitions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+</head>
+<style>
+/* General Styles */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #01151a, #01272e);
+    color: #e1e8ed;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    overflow: auto;
+    overflow-x: hidden;
+    padding-top: 10px;
+}
+
+/* Profile Container */
+.competitions-container {
+    width: 90%;
+    max-width: 1100px;
+    background: linear-gradient(135deg, #011c22, #01272e);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    margin: auto;
+    text-align: center;
+    border: 2px solid #00c7a9;
+    position: relative;
+    margin-inline-end: 10%;
+}
+
+/* Header Styling */
+.competitions-container .header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.competitions-container .header h1 {
+    font-size: 3rem;
+    color: #e9efee;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.competitions-container .header p {
+    font-size: 1.2rem;
+    color: #c1c7ce;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+/* Competition Cards */
+.competitions-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+.competition-card {
+    flex: 1;
+    min-width: 280px;
+    max-width: 350px;
+    background: #01272e;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    position: relative;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.competition-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+}
+
+.competition-card h2 {
+    font-size: 1.8rem;
+    color: #00c7a9;
+    margin-bottom: 15px;
+}
+
+.competition-card p {
+    font-size: 1rem;
+    color: #c1c7ce;
+    margin: 10px 0;
+}
+
+/* Badges */
+.badge-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.badge {
+    width: 50px;
+    height: 50px;
+    background: #01151a;
+    border: 2px solid #00c7a9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00c7a9;
+    font-size: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s;
+}
+
+.badge:hover {
+    transform: scale(1.2);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    background: #00c7a9;
+    color: #01272e;
+}
+
+/* Join Button */
+.join-btn {
+    background: linear-gradient(135deg, #00c7a9, #009b88);
+    color: #01272e;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: background 0.3s ease, transform 0.3s ease;
+    margin-top: 20px;
+}
+
+.join-btn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #009b88, #007a6a);
+}
+
+/* Highlight Section */
+.highlight-section {
+    margin-top: 50px;
+    background: #01151a;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.highlight-section h2 {
+    font-size: 2rem;
+    color: #00c7a9;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.highlight-cards {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.highlight-card {
+    background: #01272e;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    width: 200px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.highlight-card:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #00c7a9, #009b88);
+    color: #01272e;
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    margin: auto;
+    margin-bottom: 15px;
+}
+
+/* Progress Section */
+.progress-section {
+    margin-top: 40px;
+    background: #01151a;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.progress-section h2 {
+    font-size: 1.8rem;
+    color: #00c7a9;
+    text-align: center;
+}
+
+.progress-bar-container {
+    background: #01272e;
+    border-radius: 15px;
+    overflow: hidden;
+    margin: 25px 0;
+    height: 25px;
+    width: 100%;
+}
+
+.progress-bar {
+    background: linear-gradient(135deg, #00c7a9, #009b88);
+    height: 100%;
+    width: 50%;
+    transition: width 1s ease-in-out;
+}
+
+.progress-info {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #c1c7ce;
+    margin-top: 10px;
+}
+
+/* Responsive Fix */
+@media (max-width: 768px) {
+    .competitions-container {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .highlight-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .highlight-card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}
+</style>
+<body>
+
+
+    <%- include('partials/profile-sidebar') %>
+       <!-- Competitions Section -->
+       <section id="competitions" class="section">
+        <div class="competitions-container">
+            <div class="header">
+                <h1>Competitions</h1>
+                <p>Engage in thrilling challenges, earn badges, and climb to the top of the leaderboard!</p>
+            </div>
+            <div class="competitions-cards">
+                <div class="competition-card">
+                    <h2>Cyber Defense Challenge</h2>
+                    <p>Start Date: <strong>15 Dec 2024</strong></p>
+                    <p>Participants: <strong>150+</strong></p>
+                    <div class="badge-container">
+                        <div class="badge">🔥</div>
+                        <div class="badge">💡</div>
+                        <div class="badge">🏆</div>
+                    </div>
+                    <button class="join-btn">Join Now</button>
+                </div>
+                <div class="competition-card">
+                    <h2>Secure Coding Sprint</h2>
+                    <p>Start Date: <strong>10 Jan 2025</strong></p>
+                    <p>Participants: <strong>200+</strong></p>
+                    <div class="badge-container">
+                        <div class="badge">👾</div>
+                        <div class="badge">⚡</div>
+                        <div class="badge">🏅</div>
+                    </div>
+                    <button class="join-btn">Join Now</button>
+                </div>
+                <div class="competition-card">
+                    <h2>Bug Bounty Blitz</h2>
+                    <p>Start Date: <strong>25 Feb 2025</strong></p>
+                    <p>Participants: <strong>300+</strong></p>
+                    <div class="badge-container">
+                        <div class="badge">🛡️</div>
+                        <div class="badge">💻</div>
+                        <div class="badge">✨</div>
+                    </div>
+                    <button class="join-btn">Join Now</button>
+                </div>
+            </div>
+            <div class="highlight-section">
+                <h2>Top Performers</h2>
+                <div class="highlight-cards">
+                    <div class="highlight-card">
+                        <div class="avatar">JD</div>
+                        <p><strong>JohnDoe</strong></p>
+                        <p>Cyber Defense Champion</p>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="avatar">JS</div>
+                        <p><strong>JaneSmith</strong></p>
+                        <p>Secure Coding Sprint Winner</p>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="avatar">MT</div>
+                        <p><strong>MarkTech</strong></p>
+                        <p>Bug Bounty Prodigy</p>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-section">
+                <h2>Your Progress</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 50%;"></div>
+                </div>
+                <p class="progress-info">50% towards the next badge!</p>
+            </div>
+        </div>
+        
+    </section>
+    <script defer src="/js/user-profile.js"></script>
+</body>
