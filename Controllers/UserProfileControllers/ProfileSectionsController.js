@@ -171,13 +171,13 @@ async function CalculateSqlInjectionRank(req,res){
 //rendering the user profile page sections 
  async function LoadUserRankings(req,res){
  
-  const phishingRank= await CalculateMailPhishRank(req,res);
-  //calculate rank for phishing simulation chat type 
-  const PhishingChatRank=await CalculateChatPhishRank(req,res);
+     const [phishingRank, phishingChatRank, sqlRank] = await Promise.all([
+            CalculateMailPhishRank(req, res),
+            CalculateChatPhishRank(req, res),
+            CalculateSqlInjectionRank(req, res)
+        ])
 
-  const SqlSimulationRank=await CalculateSqlInjectionRank(req,res);
-
-  res.render('UserProfile/user-rankings',{user:req.session.user.name,phishRank:phishingRank,sqlRank:SqlSimulationRank});
+  res.render('UserProfile/user-rankings',{user:req.session.user.name,phishRank:phishingRank,sqlRank:sqlRank});
 }
 
 function LoadUserImprovements(req,res){
