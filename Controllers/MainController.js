@@ -84,18 +84,6 @@ exports.LoadUserImprovements=(req,res)=>{
 
 
 
-exports.LoadUserRankings=(req,res)=>{
-
-  res.render('UserProfile/user-rankings');
-}
-
-
-
-
-
-
-
-
 
 
 

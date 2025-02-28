@@ -167,8 +167,21 @@ async function CalculateSqlInjectionRank(req,res){
    return results;
 
 }
+
+//rendering the user profile page sections 
+ async function LoadUserRankings(req,res){
+  const currentuser=await UserModel.findById(req.session.user.id);
+  const phishingRank= await ProfileController.CalculateMailPhishRank(req,res);
+  //calculate rank for phishing simulation chat type 
+  const PhishingChatRank=await ProfileController.CalculateChatPhishRank(req,res);
+
+  const SqlSimulationRank=await ProfileController.CalculateSqlInjectionRank(req,res);
+
+  res.render('UserProfile/user-rankings',{user:currentuser,phishRank:phishingRank,sqlRank:SqlSimulationRank});
+}
 module.exports={
     CalculateMailPhishRank,
     CalculateChatPhishRank,
-    CalculateSqlInjectionRank
+    CalculateSqlInjectionRank,
+    LoadUserRankings
 }

@@ -32,6 +32,7 @@ router.get('/modules', MainController.LoadModules);
 
 router.get('/badges', MainController.LoadBadges);
 
+//-----------------------
 router.get('/chat', MainController.LoadChat);
 router.get('/scores', MainController.LoadScore);
 router.get('/learning', MainController.LoadLearning);
