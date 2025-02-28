@@ -171,17 +171,55 @@ async function CalculateSqlInjectionRank(req,res){
 //rendering the user profile page sections 
  async function LoadUserRankings(req,res){
   const currentuser=await UserModel.findById(req.session.user.id);
-  const phishingRank= await ProfileController.CalculateMailPhishRank(req,res);
+  delete currentuser.password;
+  const phishingRank= await CalculateMailPhishRank(req,res);
   //calculate rank for phishing simulation chat type 
-  const PhishingChatRank=await ProfileController.CalculateChatPhishRank(req,res);
+  const PhishingChatRank=await CalculateChatPhishRank(req,res);
 
-  const SqlSimulationRank=await ProfileController.CalculateSqlInjectionRank(req,res);
+  const SqlSimulationRank=await CalculateSqlInjectionRank(req,res);
 
   res.render('UserProfile/user-rankings',{user:currentuser,phishRank:phishingRank,sqlRank:SqlSimulationRank});
+}
+
+function LoadUserImprovements(req,res){
+
+  res.render('UserProfile/user-improvements');
+}
+
+function LoadUserBadges(req,res){
+
+  res.render('UserProfile/user-badges');
+}
+
+
+function LoadUserCompetitions(req,res){
+
+  res.render('UserProfile/user-competitions');
+}
+
+
+
+function LoadUserHistory(req,res){
+
+  res.render('UserProfile/user-history');
+}
+
+async function LoadProfile (req,res){
+
+  const currentuser=await UserModel.findById(req.session.user.id);
+  delete currentuser.password;
+
+  res.render('UserProfile/user-information' , {user:currentuser});
 }
 module.exports={
     CalculateMailPhishRank,
     CalculateChatPhishRank,
     CalculateSqlInjectionRank,
-    LoadUserRankings
+    LoadUserRankings,
+    LoadProfile,
+    LoadUserHistory,
+    LoadUserCompetitions,
+    LoadUserBadges,
+    LoadUserImprovements
+
 }

@@ -1,6 +1,26 @@
 const express = require('express');
 const router = express.Router();
+const AuthenticationController=require ("../Controllers/AuthenticationControllers/AuthController")
+const UserController =require("../Controllers/UserProfileControllers/ProfileSectionsController")
 
+
+//Authenticate firstly before recieveing any request 
+router.use((req, res, next) => {
+
+    AuthenticationController.checkSignIn(req, res, next);
+  });
+
+  router.get("/rankingss",UserController.LoadUserRankings);
+
+  router.get("/badgess",UserController.LoadUserBadges);
+
+  router.get("/competitions",UserController.LoadUserCompetitions);
+
+  router.get("/improvements",UserController.LoadUserImprovements);
+
+  router.get("/history",UserController.LoadUserHistory);
+
+  router.get('/profile', UserController.LoadProfile);
 
 
 module.exports = router;

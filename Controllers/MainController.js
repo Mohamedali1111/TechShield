@@ -38,49 +38,13 @@ exports.LoadMalwareInstrucions=(req,res)=>{
 // }
 
 
-exports.LoadProfile=async (req,res)=>{
-
-  if(!req.session||!req.session.user){
-    res.redirect("/home/signin");
-    return;
-  }
-  const phishingRank= await ProfileController.CalculateMailPhishRank(req,res);
-  //calculate rank for phishing simulation chat type 
-  const PhishingChatRank=await ProfileController.CalculateChatPhishRank(req,res);
-
-  const SqlSimulationRank=await ProfileController.CalculateSqlInjectionRank(req,res);
-  // const userId = new ObjectId(req.session.user.id);
-  const currentuser=await UserModel.findById(req.session.user.id);
-  delete currentuser.password;
-
-  res.render('UserProfile/user-information' , {user:currentuser,phishRank:phishingRank,sqlRank:SqlSimulationRank});
-}
 
 
 
-exports.LoadUserBadges=(req,res)=>{
-
-  res.render('UserProfile/user-badges');
-}
-
-
-exports.LoadUserCompetitions=(req,res)=>{
-
-  res.render('UserProfile/user-competitions');
-}
 
 
 
-exports.LoadUserHistory=(req,res)=>{
 
-  res.render('UserProfile/user-history');
-}
-
-
-exports.LoadUserImprovements=(req,res)=>{
-
-  res.render('UserProfile/user-improvements');
-}
 
 
 

@@ -12,6 +12,7 @@ const crypto = require('crypto');
 const path = require('path');
 const simulationModel = require('./Models/PhishingSimulation')
 const sqlsimulationRoute = require('./routes/Sql_injection')
+const userRoute=require("./routes/user")
 
 // Generate a secure random secret key
 const secretKey = crypto.randomBytes(64).toString('hex');
@@ -63,6 +64,9 @@ app.use('/help', faqRoutes);
 
 //Malware route 
 app.use('/Simulatemalware', MalwareRoute);
+
+//userRoute
+app.use("/user",userRoute);
 
 
 main().catch(err => console.log(err));

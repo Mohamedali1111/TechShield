@@ -20,7 +20,7 @@ router.get('/instructions', MainController.LoadInstrucions);
 
 // router.get('/principles', MainController.LoadPrinciples);
 
-router.get('/profile', MainController.LoadProfile);
+
 
 router.get('/quiz', (req,res)=>res.redirect('/SimulatePhishing/startquiz'));
 
@@ -60,14 +60,8 @@ router.get("/subscribe",MainController.SubscribeInNewsLetter);
 router.get("/malwareins",MainController.LoadMalwareInstrucions);
 
 
-router.get("/rankingss",MainController.LoadUserRankings);
 
-router.get("/badgess",MainController.LoadUserBadges);
 
-router.get("/competitions",MainController.LoadUserCompetitions);
 
-router.get("/improvements",MainController.LoadUserImprovements);
-
-router.get("/history",MainController.LoadUserHistory);
 
 module.exports = router;
