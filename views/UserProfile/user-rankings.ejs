@@ -43,7 +43,7 @@
                     </thead>
                     <tbody>
                         <% for(let i = 0; i < phishRank.length; i++) { %>
-                            <tr class="<%= phishRank[i].username === user.name ? 'active' : '' %>">
+                            <tr class="<%= phishRank[i].username === user ? 'active' : '' %>">
                                 <td><%= phishRank[i].username %></td>
                                 <td><%= phishRank[i].highestScore %></td>
                                 <td><%= i + 1 %></td>
@@ -117,7 +117,7 @@
                     </thead>
                     <tbody>
                         <% for(let i = 0; i < sqlRank.length; i++) { let time=Math.ceil(sqlRank[i].highestScore/60);%>
-                            <tr class="<%= sqlRank[i].username === user.name ? 'active' : '' %>">
+                            <tr class="<%= sqlRank[i].username === user ? 'active' : '' %>">
                                 <td><%= sqlRank[i].username %></td>
                                 <td><%=time<=1?`${time} minute`:`${time} minutes`%> </td>
                                 <td><%= i + 1 %></td>

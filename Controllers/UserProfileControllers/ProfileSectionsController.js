@@ -170,15 +170,14 @@ async function CalculateSqlInjectionRank(req,res){
 
 //rendering the user profile page sections 
  async function LoadUserRankings(req,res){
-  const currentuser=await UserModel.findById(req.session.user.id);
-  delete currentuser.password;
+ 
   const phishingRank= await CalculateMailPhishRank(req,res);
   //calculate rank for phishing simulation chat type 
   const PhishingChatRank=await CalculateChatPhishRank(req,res);
 
   const SqlSimulationRank=await CalculateSqlInjectionRank(req,res);
 
-  res.render('UserProfile/user-rankings',{user:currentuser,phishRank:phishingRank,sqlRank:SqlSimulationRank});
+  res.render('UserProfile/user-rankings',{user:req.session.user.name,phishRank:phishingRank,sqlRank:SqlSimulationRank});
 }
 
 function LoadUserImprovements(req,res){
