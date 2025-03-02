@@ -5,13 +5,14 @@ const AuthenticationController = require ("../Controllers/AuthenticationControll
 const MediumLevelController= require ("../Controllers/SqlInjectionControllers/MediumLevel")
 const HardLevelController=require("../Controllers/SqlInjectionControllers/HardLevel")
 const MainController =require("../Controllers/MainController")
+const ValidationController=require("../Controllers/SqlInjectionControllers/Validations")
 const path =require("path")
-
+//------------------------------------Start Validations Section-------------------------
 //check for signin before user Peform Any Action 
-router.use((req, res, next) => {
-
-    AuthenticationController.checkSignIn(req, res, next);
-  });
+router.use( AuthenticationController.checkSignIn);
+//validate the current simulation and time 
+router.use(ValidationController.ValidateSqlMainRoutes);
+//--------------------------------------------End Validations Section----------------------------
 router.get("/EasyLevel",EasyLevelController.CreateSimulation);
 router.post("/EasyLevel/Submit",EasyLevelController.CheckSimulationTime,EasyLevelController.PushSignupData);
 router.post("/EasyLevel/signin",EasyLevelController.CheckSimulationTime,EasyLevelController.Signin);

@@ -5,6 +5,7 @@ const path =require ("path");
 const { search } = require("../../routes/mainroutes");
 async function createsimulation(req,res){
         try{
+           
             const result =await checkLatestSimulations(req);
         //create the new 
         //create the new object with the data 

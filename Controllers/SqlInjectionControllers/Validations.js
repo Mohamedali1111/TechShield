@@ -1,14 +1,14 @@
 const simulationModel=require("../../Models/SqlSimulation");
 
-function checkSimulationExistance(req,res,next){
-    if(!req.session||req.session.SqlSimulation){
-       return res.redirect("/sqlsimulation/instructions");
+function checkSimulationExistance(req){
+    if(!req.session.SqlSimulation){
+       return false;
     }else{
-        return next();
+        return true;
     }
 }
 
-async function CheckSimulationTime(req,res){
+async function CheckSimulationTime(req){
     const currentSimulation =await simulationModel.findById(req.session.SqlSimulation.id);
     return isWithin30Minutes(currentSimulation.date);
 
@@ -18,8 +18,28 @@ const isWithin30Minutes = (date) => {
     const diffInMinutes = Math.abs((now - date) / (1000 * 60)); 
     return diffInMinutes <= 30;
   };
+
+  async function ValidateSqlMainRoutes  (req, res, next)  {
+        if(req.path==="/MediumLevel"||req.path==="/EasyLevel"||req.path==="/HardLevel"||req.path==="/instructions"){
+            return next();
+        }else{
+            if(!checkSimulationExistance(req)){
+                return res.redirect("/sqlsimulation/instructions");
+            }else{
+                const Iswithintime=await CheckSimulationTime(req);
+                if(!Iswithintime){
+                    return res.redirect("/sqlsimulation/instructions");
+                }else{
+                    return next();
+                }
+            }
+
+        }
+ 
+    
+};
   
 
-moudle.exports={
-    checkSimulationExistance
+module.exports={
+    ValidateSqlMainRoutes
 }
