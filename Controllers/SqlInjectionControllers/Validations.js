@@ -19,6 +19,7 @@ const isWithin30Minutes = (date) => {
     return diffInMinutes <= 30;
   };
 
+  //the main function checks id there are simulation active and check for the simulation time if founded 
   async function ValidateSqlMainRoutes  (req, res, next)  {
         if(req.path==="/MediumLevel"||req.path==="/EasyLevel"||req.path==="/HardLevel"||req.path==="/instructions"){
             return next();

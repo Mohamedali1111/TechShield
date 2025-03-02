@@ -14,8 +14,8 @@ router.use( AuthenticationController.checkSignIn);
 router.use(ValidationController.ValidateSqlMainRoutes);
 //--------------------------------------------End Validations Section----------------------------
 router.get("/EasyLevel",EasyLevelController.CreateSimulation);
-router.post("/EasyLevel/Submit",EasyLevelController.CheckSimulationTime,EasyLevelController.PushSignupData);
-router.post("/EasyLevel/signin",EasyLevelController.CheckSimulationTime,EasyLevelController.Signin);
+router.post("/EasyLevel/Submit",EasyLevelController.PushSignupData);
+router.post("/EasyLevel/signin",EasyLevelController.Signin);
 
 //routes for loading the easy level pages ---------------------------------------------------
 router.get('/EasyLevel/register',EasyLevelController.checkIfSimulation,(req,res)=>{
@@ -29,14 +29,14 @@ router.get('/EasyLevel/signin',EasyLevelController.checkIfSimulation,(req,res)=>
 
 //--------------------------------------- Start Medium Level Routes --------------------------
 
-router.get("/MediumLevel/",MediumLevelController.createsimulation);//start new simulation 
-router.post("/MediumLevel/getnews",MediumLevelController.GetNews);//search for news 
-router.post("/MediumLevel/submitmail",MediumLevelController.submitPoliticsMail);//politics mails news 
-router.get("/MediumLevel/fifaupdates",MediumLevelController.SearchFifaMatches)//search for fifa match updates 
-router.get("/MediumLevel/SearchMovie",MediumLevelController.SearchMovie);//join entertainment by email 
-router.get("/MediumLevel/ai-medical-report",MediumLevelController.SearchAiMedicalReports);//search with in ai medical reports 
-router.post("/MediumLevel/subscribe-daily-news",MediumLevelController.subscribeInDailyNews);//subscribe in the daily news 
-router.post("/MediumLevel/submit",MediumLevelController.submitReport)//submit the final answers 
+router.get("/MediumLevel/",MediumLevelController.checkCurrentLevel,MediumLevelController.createsimulation);//start new simulation 
+router.post("/MediumLevel/getnews",MediumLevelController.checkCurrentLevel,MediumLevelController.GetNews);//search for news 
+router.post("/MediumLevel/submitmail",MediumLevelController.checkCurrentLevel,MediumLevelController.submitPoliticsMail);//politics mails news 
+router.get("/MediumLevel/fifaupdates",MediumLevelController.checkCurrentLevel,MediumLevelController.SearchFifaMatches)//search for fifa match updates 
+router.get("/MediumLevel/SearchMovie",MediumLevelController.checkCurrentLevel,MediumLevelController.SearchMovie);//join entertainment by email 
+router.get("/MediumLevel/ai-medical-report",MediumLevelController.checkCurrentLevel,MediumLevelController.SearchAiMedicalReports);//search with in ai medical reports 
+router.post("/MediumLevel/subscribe-daily-news",MediumLevelController.checkCurrentLevel,MediumLevelController.subscribeInDailyNews);//subscribe in the daily news 
+router.post("/MediumLevel/submit",MediumLevelController.checkCurrentLevel,MediumLevelController.submitReport)//submit the final answers 
 //--------------------------------------- End Medium Level Routes -----------------------------------
 
 //--------------------------------------- Start Hard Level Routes ------------------------------------

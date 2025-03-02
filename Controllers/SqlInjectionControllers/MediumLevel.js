@@ -392,6 +392,13 @@ async function submitReport(req,res){
     }
 
 }
+function checkCurrentLevel(req,res,next){
+    if(req.session.SqlSimulation.level!=="medium"){
+        return res.redirect("/sqlsimulation/instructions");
+    }else{
+        return next();
+    }
+}
 
 
 module.exports={
@@ -402,5 +409,6 @@ module.exports={
     SearchAiMedicalReports,
     SearchMovie,
     subscribeInDailyNews,
-    submitReport
+    submitReport,
+    checkCurrentLevel
 }

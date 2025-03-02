@@ -181,7 +181,6 @@ async function Signin(req,res){
 
 
 
-
 function checkIfSimulation(req,res,next){
     if(!req.session||!req.session.SqlSimulation||req.session.SqlSimulation.level!=="easy"){
         res.redirect("/sqlsimulation/instructions");
