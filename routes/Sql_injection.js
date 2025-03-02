@@ -13,11 +13,14 @@ router.use( AuthenticationController.checkSignIn);
 //validate the current simulation and time 
 router.use(ValidationController.ValidateSqlMainRoutes);
 //--------------------------------------------End Validations Section----------------------------
-router.get("/EasyLevel",EasyLevelController.CreateSimulation);
-router.post("/EasyLevel/Submit",EasyLevelController.PushSignupData);
-router.post("/EasyLevel/signin",EasyLevelController.Signin);
 
-//routes for loading the easy level pages ---------------------------------------------------
+//--------------------------Start Easy Level routes --------------------------
+router.get("/EasyLevel",EasyLevelController.CreateSimulation);
+
+router.post("/EasyLevel/Submit",EasyLevelController.checkIfSimulation,EasyLevelController.PushSignupData);
+router.post("/EasyLevel/signin",EasyLevelController.checkIfSimulation,EasyLevelController.Signin);
+
+
 router.get('/EasyLevel/register',EasyLevelController.checkIfSimulation,(req,res)=>{
     res.sendFile(path.join(__dirname, '../views/SQLinjection', 'RegisterPage.html'));
 })
