@@ -29,7 +29,9 @@ async function createsimulation(req,res){
         duration:1800,
         flag:generateRandomString(),
         level:"hard",
-        passed:false}):result;
+        passed:false,
+        score:0
+    }):result;
     if(!result){
         await Simulation.save();
     }

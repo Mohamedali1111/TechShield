@@ -10,7 +10,14 @@ async function createsimulation(req,res){
         //create the new 
         //create the new object with the data 
 
-        const Simulation =!result?new simulationModel({userId:req.session.user.id,date:Date.now(),duration:1800,flag:null,level:"medium",passed:false}):result;
+        const Simulation =!result?new simulationModel({
+            userId:req.session.user.id,
+            date:Date.now(),
+            duration:1800,
+            flag:null,
+            level:"medium",
+            passed:false,
+            score:0}):result;
         if(!result){
             await Simulation.save();
         }
@@ -367,7 +374,7 @@ async function submitReport(req,res){
                     break;  // Break The loop as the table not founded 
                 }
             }
-            
+
             //calculate the duration time 
             const duration =EasyLevelController.getDurationInSeconds(currentSimulation.date);
 

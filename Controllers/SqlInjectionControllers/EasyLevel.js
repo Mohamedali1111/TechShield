@@ -9,7 +9,7 @@ async function CreateSimulation(req,res){
     try{
     //create the new 
     //create the new object with the data 
-    const Simulation =new SimulationSchema({userId:req.session.user.id,date:Date.now(),duration:1800,flag:null,level:"easy",passed:false});
+    const Simulation =new SimulationSchema({userId:req.session.user.id,date:Date.now(),duration:1800,flag:null,level:"easy",passed:false,score:0});
     await Simulation.save();
     //create the database 
     await CreateNewDatabase(req);
