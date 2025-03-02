@@ -185,21 +185,8 @@ function isWithinLast30Minutes(targetDate) {
     return diffInMinutes >= 0 && diffInMinutes <= 30;
 }
 
-async function CheckSimulationTime(req,res,next){
-   
-    if(!req.session||!req.session.SqlSimulation){
-        res.status(400).json({message:"Bad Request No Simulation Are founded "});
-        return ;
-    }
-    const CurrentSimulation= await Simulation.findById(req.session.SqlSimulation.id);
-    const isWithinLimit = isWithinLast30Minutes(CurrentSimulation.date);
-    if(isWithinLimit){
-        return next();
-    }else{
-        res.status(400).json({message:"The Simulation Time Has Ended "});
-        return ;
-    }
-}
+
+
 
 function checkIfSimulation(req,res,next){
     if(!req.session||!req.session.SqlSimulation||req.session.SqlSimulation.level!=="easy"){
@@ -221,7 +208,6 @@ module.exports={
     CreateSimulation,
     PushSignupData,
     Signin,
-    CheckSimulationTime,
     checkIfSimulation,
     DeleteDb,
     CheckQuerySafety,
