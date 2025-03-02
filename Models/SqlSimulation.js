@@ -10,7 +10,8 @@ const SimulationSchema = new mongoose.Schema({
         enum: ["easy", "medium", "hard"], 
         required: true 
     },
-    passed:{type:Boolean,default: false}
+    passed:{type:Boolean,default: false},
+    score:{type:Number,required:true},
 });
 
 const Simulation = mongoose.model("SqlSimulations", SimulationSchema);

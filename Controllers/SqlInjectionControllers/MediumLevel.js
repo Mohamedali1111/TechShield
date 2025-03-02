@@ -367,6 +367,7 @@ async function submitReport(req,res){
                     break;  // Break The loop as the table not founded 
                 }
             }
+            
             //calculate the duration time 
             const duration =EasyLevelController.getDurationInSeconds(currentSimulation.date);
 
