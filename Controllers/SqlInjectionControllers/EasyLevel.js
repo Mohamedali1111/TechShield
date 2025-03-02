@@ -177,13 +177,7 @@ async function Signin(req,res){
 
 }
 
-function isWithinLast30Minutes(targetDate) {
-    const now = new Date();
-    const diffInMs = now - targetDate; 
-    const diffInMinutes = diffInMs / (1000 * 60); 
 
-    return diffInMinutes >= 0 && diffInMinutes <= 30;
-}
 
 
 
