@@ -160,9 +160,14 @@ async function Signin(req,res){
     
     
         const [rows] = await db.query(`SELECT * FROM users WHERE username='${UserName}' AND password = '${Password}'`);
+
+       //the simulation will pe passed when the user sign in successfully 
         if(rows.length>0){
             const duration =getDurationInSeconds(currentSimulation.date);
-             await Simulation.findByIdAndUpdate(req.session.SqlSimulation.id,{passed:true,duration:duration} ,{ new: false });
+            await Simulation.updateOne(
+                { _id: req.session.SqlSimulation.id, passed: false },
+                { passed: true, duration: duration }
+            );
             
         }
         res.status(200).json({data:rows})
