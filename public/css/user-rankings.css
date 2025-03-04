@@ -328,3 +328,82 @@ body {
         margin-left: 190px;
     }
 }
+
+
+
+
+
+
+
+
+
+/* General Styles */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #01151a, #01272e);
+    color: #e1e8ed;
+    display: flex;
+    justify-content: flex-start; /* Align sidebar & content */
+    min-height: 100vh;
+    padding-top: 10px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px; /* Adjust to your sidebar width */
+    position: fixed;
+    height: 100vh;
+    background: #01151a;
+    padding-top: 20px;
+}
+
+/* Rankings Container */
+.rankings-container {
+    width: calc(100% - 270px); /* Sidebar width + spacing */
+    max-width: 1400px;
+    background: linear-gradient(135deg, #011c22, #01272e);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    border: 2px solid #00c7a9;
+    position: relative;
+    margin-left: 260px; /* Sidebar width + small spacing */
+    transition: all 0.3s ease-in-out;
+}
+
+/* Adjust Width & Alignment on Smaller Screens */
+@media (max-width: 1024px) {
+    .rankings-container {
+        width: calc(100% - 250px);
+        padding: 30px;
+        margin-left: 260px;
+    }
+}
+
+/* Mobile Fix */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px; /* Make sidebar smaller */
+    }
+
+    .rankings-container {
+        width: calc(100% - 210px);
+        padding: 20px;
+        margin-left: 210px;
+    }
+}
+
+/* Ensure Table and Content Do Not Overflow */
+@media (max-width: 600px) {
+    .sidebar {
+        width: 180px;
+    }
+
+    .rankings-container {
+        width: calc(100% - 190px);
+        padding: 15px;
+        margin-left: 190px;
+    }
+}
