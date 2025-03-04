@@ -1,13 +1,23 @@
-# TechShield
+TechShield
+
 Cybersecurity Awareness Training Platform
 
-This repository hosts the source code for the Cybersecurity Awareness Training Platform, a web-based application designed to address critical gaps in traditional cybersecurity training. The platform offers interactive, simulation-based training modules that allow users to experience and respond to real-world cyber threats in a controlled environment.
+TechShield is a web-based Cybersecurity Awareness Training Platform designed to bridge the critical gaps in traditional cybersecurity education. Through interactive, simulation-based training, users gain hands-on experience in recognizing and mitigating real-world cyber threats within a controlled environment.
 
-Key Features:
+🚀 Key Features
 
-Realistic Cyber Threat Simulations: Engage users with scenarios that mimic actual cyber attacks, including phishing, malware, and social engineering.
-Interactive Learning Modules: Provide hands-on learning experiences that improve users’ abilities to identify and mitigate threats.
-Progress Tracking: Includes tools for users to track their learning progress and for administrators to monitor overall training effectiveness.
-Admin Dashboard: Allows system administrators to manage content, user profiles, and view detailed reports on user performance and system usage.
-Technology Stack: Developed using Spring Boot for robust back-end services, ensuring scalability and security.
-Our goal is to significantly reduce human error by equipping individuals and organizations with the skills needed to improve their cybersecurity postures. This project is open for contributions, and we welcome developers, cybersecurity experts, and educational content creators to collaborate and help evolve the platform.
+🔒 Realistic Cyber Threat Simulations – Engage in lifelike cyber attack scenarios, including phishing, malware infiltration, and social engineering attempts.
+
+🎓 Interactive Learning Modules – Hands-on training that enhances users' ability to detect and prevent cyber threats effectively.
+
+📊 Progress Tracking – Users can monitor their learning journey, while administrators gain insights into overall training effectiveness.
+
+🛠️ Admin Dashboard – Manage training content, user profiles, and access in-depth performance reports.
+
+🏗️ Technology Stack
+
+TechShield is powered by the MERN stack (MongoDB, Express.js, Node.js) to ensure scalability, security, and seamless performance.
+
+🎯 Our Mission
+
+Our goal is to reduce human error and fortify cybersecurity postures by equipping individuals and organizations with the essential skills to combat cyber threats.
