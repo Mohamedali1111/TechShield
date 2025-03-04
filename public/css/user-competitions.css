@@ -1,4 +1,6 @@
 
+
+
 /* General Styles */
 body {
     margin: 0;
@@ -6,27 +8,67 @@ body {
     background: linear-gradient(135deg, #01151a, #01272e);
     color: #e1e8ed;
     display: flex;
-    justify-content: center;
-    align-items: flex-start;
+    justify-content: flex-start; /* Align sidebar & content */
     min-height: 100vh;
-    overflow: auto;
-    overflow-x: hidden;
     padding-top: 10px;
 }
 
-/* Profile Container */
-.competitions-container {
-    width: 90%;
-    max-width: 1100px;
+/* Sidebar */
+.sidebar {
+    width: 250px; /* Adjust to your sidebar width */
+    position: fixed;
+    height: 100vh;
+    background: #01151a;
+    padding-top: 20px;
+}
+
+/* Rankings Container */
+.competitions-container  {
+    width: calc(100% - 270px); /* Sidebar width + spacing */
+    max-width: 1400px;
     background: linear-gradient(135deg, #011c22, #01272e);
     padding: 40px;
     border-radius: 20px;
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
-    margin: auto;
     text-align: center;
     border: 2px solid #00c7a9;
     position: relative;
-    margin-inline-end: 10%;
+    margin-left: 260px; /* Sidebar width + small spacing */
+    transition: all 0.3s ease-in-out;
+}
+
+/* Adjust Width & Alignment on Smaller Screens */
+@media (max-width: 1024px) {
+    .competitions-container  {
+        width: calc(100% - 250px);
+        padding: 30px;
+        margin-left: 260px;
+    }
+}
+
+/* Mobile Fix */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px; /* Make sidebar smaller */
+    }
+
+    .competitions-container {
+        width: calc(100% - 210px);
+        padding: 20px;
+        margin-left: 210px;
+    }
+}
+
+/* Ensure Table and Content Do Not Overflow */
+@media (max-width: 600px) {
+    .sidebar {
+        width: 180px;
+    }
+    .competitions-container  {
+        width: calc(100% - 190px);
+        padding: 15px;
+        margin-left: 190px;
+    }
 }
 
 /* Header Styling */
