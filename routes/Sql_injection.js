@@ -7,6 +7,10 @@ const HardLevelController=require("../Controllers/SqlInjectionControllers/HardLe
 const MainController =require("../Controllers/MainController")
 const ValidationController=require("../Controllers/SqlInjectionControllers/Validations")
 const path =require("path")
+
+const SqlTechniquesController = require("../Controllers/SqlInjectionControllers/techniques")
+router.get('/techniques', SqlTechniquesController.getSQLInjectionTechniques);
+
 //------------------------------------Start Validations Section-------------------------
 //check for signin before user Peform Any Action 
 router.use( AuthenticationController.checkSignIn);
@@ -52,5 +56,8 @@ router.post("/HardLevel/submitflag",HardLevelController.checkCurrentLevel,HardLe
 
 
 router.get("/instructions",MainController.LoadSqlInstructions);
+
+
+
 
 module.exports=router
