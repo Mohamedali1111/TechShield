@@ -20,6 +20,7 @@ async function FetchAndFill(req){
 }
 async function createsimulation(req,res){
     try{
+        //continue the last simulation attempt 
         const result =await checkLatestSimulations(req);
 
     //create the new object with the data 

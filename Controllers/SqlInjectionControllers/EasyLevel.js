@@ -9,7 +9,14 @@ async function CreateSimulation(req,res){
     try{
     //create the new 
     //create the new object with the data 
-    const Simulation =new SimulationSchema({userId:req.session.user.id,date:Date.now(),duration:1800,flag:null,level:"easy",passed:false,score:0});
+    const Simulation =new SimulationSchema({
+        userId:req.session.user.id
+        ,date:Date.now(),
+        duration:1800,
+        flag:null,
+        level:"easy",
+        passed:false,
+        score:0});
     await Simulation.save();
     //create the database 
     await CreateNewDatabase(req);
@@ -153,22 +160,16 @@ async function Signin(req,res){
             res.status(404).json({message : "Database For The current simulation not founded "});
             return ; 
         }
-      
         await db.query(`USE \`${dbName}\``);
-       
-     
-    
-    
         const [rows] = await db.query(`SELECT * FROM users WHERE username='${UserName}' AND password = '${Password}'`);
 
-       //the simulation will pe passed when the user sign in successfully 
+       //the simulation will passed when the user sign in successfully 
         if(rows.length>0){
             const duration =getDurationInSeconds(currentSimulation.date);
             await Simulation.updateOne(
                 { _id: req.session.SqlSimulation.id, passed: false },
                 { passed: true, duration: duration }
-            );
-            
+            ); 
         }
         res.status(200).json({data:rows})
     }catch(error){
@@ -176,14 +177,7 @@ async function Signin(req,res){
         res.status(500).json({message:"Interal Sever Error "});
 
     }
-
-  
-
-
 }
-
-
-
 
 
 function checkIfSimulation(req,res,next){
