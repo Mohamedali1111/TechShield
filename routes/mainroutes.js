@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const MainController = require('../Controllers/MainController');
-const PhishingAssesmentController = require('../Controllers/PhishingAssesmentController/phishingAssesment')
+const PhishingAssesmentController = require('../Controllers/AssessmentController/phishingAssesment')
 const path = require('path');
 
 // GET route for sign-up
