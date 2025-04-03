@@ -17,5 +17,8 @@ router.get('/assessment/quiz-page', (req, res) => {
 router.get('/assessment/quiz', sqlInjectionController.GetQuizQuestion);
 router.post('/assessment/submit', sqlInjectionController.submitQuizAnswer);
 router.get('/assessment/sqlinjectionquiz/getsummary', sqlInjectionController.getQuizSummary);
+router.get('/result', (req, res) => {
+  res.render('resultpage', { quizType: "sqlinjection" });
+});
 
 module.exports = router;

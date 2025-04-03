@@ -26,7 +26,6 @@ async function fetchQuestions() {
     const response = await fetch('/sqlinjection/assessment/quiz');
     if (response.ok) {
       const data = await response.json();
-      console.log("Received data:", data);
       questions = data.questions; // Ensure questions are populated
       if (questions.length === 0) {
         console.error("No questions found.");
