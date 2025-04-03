@@ -107,7 +107,8 @@
 </body>
 <script src="/js/ChatPhishing.js"></script>
 <script>
-    const items = <%- JSON.stringify(data) %>;
+    const items = JSON.parse(`<%- JSON.stringify(data) %>`);
+
     items.forEach(obj => {
         addToMap(obj._id, obj.beforeUrl, obj.url, obj.afterUrl);
     });
