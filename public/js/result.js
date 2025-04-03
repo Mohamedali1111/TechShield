@@ -18,8 +18,11 @@ async function fetchQuizSummary() {
     }
 
     // Fetch Only the Assigned Quiz
-    const response = await fetch(quizEndpoints[quizType], { method: "GET", credentials: "include" });
-    
+    const response = await fetch(quizEndpoints[quizType], {
+      method: "GET",
+      credentials: "include"
+    });
+
     if (!response.ok) {
       console.error(`Failed to fetch ${quizType} quiz summary:`, await response.text());
       return;
@@ -95,3 +98,17 @@ function displayQuizSummary(quizName, data) {
 }
 
 document.addEventListener("DOMContentLoaded", fetchQuizSummary);
+
+function showFullFeedback(quizType) {
+  let url = '';
+
+  if (quizType === 'malware') {
+    url = '/SimulateMalware/result?quizType=' + quizType;
+  } else if (quizType === 'phishing') {
+    url = '/home/result?quizType=' + quizType;
+  } else {
+    url = '/' + quizType + '/result?quizType=' + quizType;
+  }
+
+  window.location.href = url;
+}
