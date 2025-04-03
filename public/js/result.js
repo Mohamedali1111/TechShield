@@ -1,45 +1,38 @@
 async function fetchQuizSummary() {
   try {
-    // Determine quiz type from URL first, then session storage
+    // Detect Quiz Type from URL or sessionStorage
     const urlParams = new URLSearchParams(window.location.search);
     const quizType = urlParams.get("quizType") || sessionStorage.getItem("quizType") || "phishing";
-    
-    // Ensure session storage is updated with the correct quiz type
-    sessionStorage.setItem("quizType", quizType);
+    sessionStorage.setItem("quizType", quizType); // Ensure it is stored
 
-    let apiEndpoint = "";
-    if (quizType === "phishing") {
-      apiEndpoint = "/SimulatePhishing/phishquiz/getsummary";
-    } else if (quizType === "malware") {
-      apiEndpoint = "/SimulateMalware/malwarequiz/getsummary";
-    } else {
+    //  Define API Endpoint for the Selected Quiz
+    const quizEndpoints = {
+      sqlinjection: "/sqlinjection/assessment/sqlinjectionquiz/getsummary",
+      phishing: "/SimulatePhishing/phishquiz/getsummary",
+      malware: "/SimulateMalware/malwarequiz/getsummary"
+    };
+
+    if (!quizEndpoints[quizType]) {
       console.error("Invalid quiz type:", quizType);
       return;
     }
 
-    const response = await fetch(apiEndpoint, { method: "GET", credentials: "include" });
-    const data = await response.json();
-
-    console.log(`Fetched ${quizType} quiz data:`, data); // Debugging log
-
+    // Fetch Only the Assigned Quiz
+    const response = await fetch(quizEndpoints[quizType], { method: "GET", credentials: "include" });
+    
     if (!response.ok) {
-      console.error(`Failed to fetch ${quizType} quiz summary:`, data.message);
+      console.error(`Failed to fetch ${quizType} quiz summary:`, await response.text());
       return;
     }
 
-    // Handle different API structures for phishing and malware quizzes
-    const totalScore = data.TotalScore ?? data.overallAccuracy; // Handles undefined cases
-    const reportData = data.Report ?? data.categoriesAccuracy;
+    const data = await response.json();
+    console.log(`Fetched ${quizType} quiz data:`, data); // Debugging
 
-    if (totalScore === undefined || reportData === undefined) {
-      console.error("Unexpected API response format:", data);
-      return;
-    }
-
-    // Update total score
+    // Update Overall Score
+    const totalScore = data.TotalScore ?? data.overallAccuracy ?? 0;
     document.getElementById("score-number").textContent = totalScore;
 
-    // Update grade text and description
+    //  Determine Grade & Description
     let gradeText = "";
     let gradeDescription = "";
     if (totalScore >= 80) {
@@ -58,44 +51,47 @@ async function fetchQuizSummary() {
     document.getElementById("grade-text").textContent = gradeText;
     document.getElementById("grade-description").textContent = gradeDescription;
 
-    // Populate summary section
-    const summaryContainer = document.getElementById("summary__category");
-    summaryContainer.innerHTML = ""; // Clear existing content
-
-    reportData.forEach(category => {
-      const categoryDiv = document.createElement("div");
-      categoryDiv.classList.add("summary__item");
-
-      // Adapt key names based on the quiz type
-      const categoryName = category.principle ?? category.category ?? "Unknown";
-      const score = category.score ?? category.accuracy ?? 0;
-      const progressWidth = Math.max(score, 10);
-
-      categoryDiv.innerHTML = `
-        <h4 class="category-name">${categoryName}</h4>
-        <div class="progress-bar">
-          <div class="progress-fill" style="width: ${progressWidth}%;"></div>
-        </div>
-        <p class="category-score">${score} / 100</p>
-      `;
-
-      summaryContainer.appendChild(categoryDiv);
-    });
+    //  Display Quiz Summary
+    displayQuizSummary(quizType, data);
 
   } catch (error) {
     console.error("Error fetching quiz summary:", error);
   }
 }
 
-document.addEventListener("DOMContentLoaded", async function () {
-  // Detect quiz type properly from URL, fallback to sessionStorage
-  const urlParams = new URLSearchParams(window.location.search);
-  const quizType = urlParams.get("quizType") || sessionStorage.getItem("quizType") || "phishing";
-  sessionStorage.setItem("quizType", quizType); // Ensure consistency
+//  Function to Display Quiz Summary
+function displayQuizSummary(quizName, data) {
+  if (!data || (!data.Report && !data.categoriesAccuracy && !data.targetedCategory)) {
+    console.error(`Invalid summary format for ${quizName}:`, data);
+    return;
+  }
 
-  document.getElementById("score-number").textContent = "Loading...";
-  document.getElementById("grade-text").textContent = "Loading...";
-  document.getElementById("grade-description").textContent = "Please wait while we calculate your performance.";
+  const summaryContainer = document.getElementById("summary__category");
+  summaryContainer.innerHTML = ""; // Clear previous results
 
-  await fetchQuizSummary();
-});
+  const categoryDiv = document.createElement("div");
+  categoryDiv.classList.add("summary__item");
+
+  //  Extract Data Based on API Structure
+  const categories = data.Report || data.categoriesAccuracy || [data.targetedCategory];
+
+  categoryDiv.innerHTML = `<h3>${quizName} Assessment</h3>`;
+
+  categories.forEach(category => {
+    const categoryName = category.principle || category.category || category.targetedCategory || "Unknown";
+    const score = category.score || category.accuracy || 0;
+    const progressWidth = Math.max(score, 10);
+
+    categoryDiv.innerHTML += `
+      <h4 class="category-name">${categoryName}</h4>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: ${progressWidth}%;"></div>
+      </div>
+      <p class="category-score">${score} / 100</p>
+    `;
+  });
+
+  summaryContainer.appendChild(categoryDiv);
+}
+
+document.addEventListener("DOMContentLoaded", fetchQuizSummary);
