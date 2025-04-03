@@ -192,16 +192,22 @@ async function getQuizSummary(req, res) {
     }
 
     const quiz = await quizModel.findById(req.session.SQLInjectionQuiz.id);
+    if (!quiz) {
+      return res.status(404).json({ message: "Quiz not found" });
+    }
+
     const quizReport = quiz.categoriesAccuracy.map(cat => ({
       category: cat.category,
       score: Math.round(cat.accuracy)
     }));
-    delete req.session.SQLInjectionQuiz;
+
     res.status(200).json({ Report: quizReport, TotalScore: quiz.overallAccuracy });
   } catch (error) {
+    console.error("Error in getQuizSummary:", error);
     res.status(500).json({ message: "Internal Server Error" });
   }
 }
+
 
 // Middleware: Check if the quiz time (30 minutes) has expired
 const checkQuizTime = async (req, res, next) => {
