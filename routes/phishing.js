@@ -93,6 +93,15 @@ router.get('/testquestion', async (req, res) => {
     res.status(500).send("Internal Server Error");
   }
 });
+router.get('/quiz-page', (req, res) => {
+  res.render('quiz', {
+    quizTitle: "Phishing Awareness Quiz",
+    quizType: "phishing",
+    quizScript: "/js/quiz.js"
+  });
+});
+
+
 
 
 //----------------------------------Chat Simulation Routes -------------------------

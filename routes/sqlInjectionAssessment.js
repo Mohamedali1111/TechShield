@@ -12,8 +12,14 @@ router.get('/assessment/start', sqlInjectionController.createQuiz, (req, res) =>
 
 // Quiz-related routes
 router.get('/assessment/quiz-page', (req, res) => {
-  res.render('sqlinjection-quiz');
+  res.render('quiz', {
+    quizTitle: "SQL Injection Quiz",
+    quizType: "sqlinjection",
+    quizScript: "/js/Sql_injection.js"
+  });
 });
+
+
 router.get('/assessment/quiz', sqlInjectionController.GetQuizQuestion);
 router.post('/assessment/submit', sqlInjectionController.submitQuizAnswer);
 router.get('/assessment/sqlinjectionquiz/getsummary', sqlInjectionController.getQuizSummary);
