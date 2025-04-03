@@ -1,6 +1,8 @@
-
+//chatmessages before url 
 const ChatMessagesbu = new Map();
+//chatmessaged url 
 const ChatMessagesu =new Map();
+//chatmessages after url 
 const ChatMessagesau =new Map();
 let selectedPrinciples=[];
 
@@ -144,7 +146,7 @@ function loadChat(user,sender) {
 
    
     document.querySelectorAll('.chat-item').forEach(item => item.classList.remove('active'));
-    document.querySelector(`.chat-item[onclick="loadChat('${user}')"]`).classList.add('active');
+    document.querySelector(`.chat-item[onclick="loadChat('${user}','${sender}')"]`).classList.add('active');
 }
 
 function addToMap(index,a,b,c){
