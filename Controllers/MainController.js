@@ -52,10 +52,30 @@ exports.LoadMalwareInstrucions=(req,res)=>{
 
 
 
-exports.LoadQuiz=(req,res)=>{
+exports.LoadQuiz = (req, res) => {
+  const quizType = req.query.quizType || "phishing"; 
 
-  res.render('principles-quiz');
-}
+  switch (quizType) {
+    case "sqlinjection":
+      quizTitle = "SQL Injection Quiz";
+      break;
+    case "malware":
+      quizTitle = "Malware Prevention Quiz";
+      break;
+    case "phishing":
+      quizTitle = "Phishing Awareness Quiz";
+      break;
+    default:
+      quizTitle = "Cybersecurity Quiz";
+  }
+
+  res.render("quiz", { 
+    quizTitle: quizTitle, 
+    quizType: quizType, 
+    quizScript: `/js/quiz.js`
+  });
+};
+
 
 
 
