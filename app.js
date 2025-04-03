@@ -16,6 +16,7 @@ const userRoute=require("./routes/user")
 
 // Generate a secure random secret key
 const secretKey = crypto.randomBytes(64).toString('hex');
+const sqlInjectionAssessmentRoutes = require('./routes/sqlInjectionAssessment');
 
 app.use(session({
   secret: secretKey,
@@ -58,6 +59,8 @@ app.use('/home', mainRoutes)
 app.use('/SimulatePhishing', PhishingRoute)
 
 app.use('/sqlsimulation', sqlsimulationRoute)
+app.use('/sqlinjection', sqlInjectionAssessmentRoutes);
+
 
 const faqRoutes = require('./routes/faqRoutes');
 app.use('/help', faqRoutes);

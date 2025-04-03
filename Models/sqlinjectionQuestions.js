@@ -26,4 +26,4 @@ const sqlInjectionQuestionSchema = new mongoose.Schema({
   }
 });
 
-module.exports = mongoose.model('sqlInjectionQuestion', sqlInjectionQuestionSchema);
+module.exports = mongoose.model('sqlInjectionQuestions', sqlInjectionQuestionSchema);
