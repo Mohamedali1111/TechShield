@@ -23,3 +23,21 @@ function toggleSidebar() {
         toggleBtn.classList.add('fa-bars');
     }
 }
+
+function redirectToQuiz() {
+    const activeSection = document.querySelector('.section.active');
+    if (activeSection) {
+        const principleType = activeSection.getAttribute('data-type');
+        let quizPath = ''; 
+
+        if (principleType === 'phishing') {
+            quizPath = '/home/quiz';
+        } else if (principleType === 'malware') {
+            quizPath = '/Simulatemalware/start';
+        } else if (principleType === 'SQL') {
+            quizPath = '/sqlinjection/assessment/start';
+        }
+
+        location.href = quizPath;
+    }
+}

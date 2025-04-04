@@ -15,7 +15,8 @@ const principleSchema = new mongoose.Schema({
             description: String,
             link: String
         }
-    ]
+    ],
+    type: String
 });
 
 module.exports = mongoose.model('Principle', principleSchema);
