@@ -206,8 +206,7 @@ if (hintCount > 0) {
 displayHint();
 });
 
-// Load the questions on page load
-fetchQuestions();
+
 
 let totalTime = 60 * 60;
 const timerElement = document.createElement("div");
