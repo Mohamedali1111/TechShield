@@ -97,7 +97,7 @@ function displayQuizSummary(quizName, data) {
   summaryContainer.appendChild(categoryDiv);
 }
 
-// document.addEventListener("DOMContentLoaded", fetchQuizSummary);
+document.addEventListener("DOMContentLoaded", fetchQuizSummary);
 
 function showFullFeedback(quizType) {
   let url = '';

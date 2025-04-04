@@ -262,8 +262,8 @@ async function getQuizSummary(req,res){
       //get all the principles scores in the format of 100 
     //get the overall accuracy in terms of 100 
     let QuizReport= quiz.principlesAccuracy.map(handleQuizPrinciples);
-    console.log("in get quiz summary and the quiz will be deleted ")
-    delete req.session.PhishQuiz;
+    
+   //remove deleted 
     res.status(200).json({Report:QuizReport,TotalScore:quiz.overallAccuracy});
     return ;
   
