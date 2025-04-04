@@ -107,6 +107,7 @@ async function createphishingacc(){
       req.session.PhishQuiz={
         id:newQuiz._id
       }
+      console.log("the create quiz has been ended and now the quiz will start ")
       return next();
       // res.status(200).json({"message":`the quiz has been created successfully for the user ${req.session.user.email} And quiz : 
       // ${newQuiz._id}`});
@@ -119,6 +120,7 @@ async function createphishingacc(){
 
   async function GetQuizQuestion(req, res) {
     try {
+      console.log("in get questions function ")
         // Find the quiz by its ID
         const quizId = req.session.PhishQuiz.id; 
         const quiz = await quizModel.findById(quizId);
@@ -260,6 +262,7 @@ async function getQuizSummary(req,res){
       //get all the principles scores in the format of 100 
     //get the overall accuracy in terms of 100 
     let QuizReport= quiz.principlesAccuracy.map(handleQuizPrinciples);
+    console.log("in get quiz summary and the quiz will be deleted ")
     delete req.session.PhishQuiz;
     res.status(200).json({Report:QuizReport,TotalScore:quiz.overallAccuracy});
     return ;
@@ -281,6 +284,7 @@ function handleQuizPrinciples(principle){
 
 
 const checkQuizTime = async (req,res,next) => {
+  console.log("in check quiz time ")
   const currentQuiz =await quizModel.findById(req.session.PhishQuiz.id);
   const currentTime = new Date(); 
   const startTime = currentQuiz.date;
@@ -289,12 +293,14 @@ const checkQuizTime = async (req,res,next) => {
   const timeElapsed = currentTime - startTime;
 
   if (timeElapsed > timeLimitInMillis) {
+    console.log("the time passed and the quiz will be deleted ")
     delete req.session.PhishQuiz; //remove the current quiz from the session as it ended 
     return res.status(400).json({ 
       warning: 'Time limit has expired..' 
     });
    
   } else {
+
    
   return next();
   }
