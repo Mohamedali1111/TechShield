@@ -113,32 +113,6 @@
             </div>
         </div>
     </div>
-
-    <script>
-        function navigateBack() {
-            window.history.back();
-        }
-
-        function openReportPopup(emailId) {
-            document.getElementById("reportPopup").style.display = "flex";
-        }
-
-        function closeReportPopup() {
-            document.getElementById("reportPopup").style.display = "none";
-        }
-
-        function endSimulation() {
-            alert("Simulation Ended.");
-            window.location.href = "/home";
-        }
-
-        function submitReport(emailId, isPhishing = true) {
-            alert(`Report submitted for Email ID: ${emailId}, Phishing: ${isPhishing}`);
-            closeReportPopup();
-        }
-
-    
-    </script>
 </body>
 
 </html>

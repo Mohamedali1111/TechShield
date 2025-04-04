@@ -98,13 +98,6 @@ function endSimulation() {
     window.location.href = '/home/'; 
 }
 
-function navigateBack() {
-    window.history.back(); 
-}
-
-
-
-
     
 
     
