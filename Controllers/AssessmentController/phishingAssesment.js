@@ -107,7 +107,7 @@ async function createphishingacc(){
       req.session.PhishQuiz={
         id:newQuiz._id
       }
-      console.log("the create quiz has been ended and now the quiz will start ")
+      
       return next();
       // res.status(200).json({"message":`the quiz has been created successfully for the user ${req.session.user.email} And quiz : 
       // ${newQuiz._id}`});
@@ -120,7 +120,7 @@ async function createphishingacc(){
 
   async function GetQuizQuestion(req, res) {
     try {
-      console.log("in get questions function ")
+     
         // Find the quiz by its ID
         const quizId = req.session.PhishQuiz.id; 
         const quiz = await quizModel.findById(quizId);
@@ -284,7 +284,7 @@ function handleQuizPrinciples(principle){
 
 
 const checkQuizTime = async (req,res,next) => {
-  console.log("in check quiz time ")
+
   const currentQuiz =await quizModel.findById(req.session.PhishQuiz.id);
   const currentTime = new Date(); 
   const startTime = currentQuiz.date;
