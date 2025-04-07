@@ -124,7 +124,7 @@ h1 {
     justify-content: center;
 }
 
-.edit-btn, .delete-btn, .upgrade-btn, .details-btn {
+.edit-btn, .delete-btn, .upgrade-btn, .details-btn,.assign-btn {
     padding: 8px 12px;
     border: none;
     border-radius: 6px;
@@ -153,7 +153,7 @@ h1 {
     color: white;
 }
 
-.edit-btn:hover, .delete-btn:hover, .upgrade-btn:hover, .details-btn:hover {
+.edit-btn:hover, .delete-btn:hover, .upgrade-btn:hover, .details-btn:hover,.assign-btn:hover {
     opacity: 0.85;
     transform: scale(1.05);
 }
@@ -213,6 +213,64 @@ h1 {
     padding: 8px 12px;
     cursor: pointer;
     transition: background 0.3s ease;
+}
+
+.modal-close:hover {
+    background: #e60000;
+}
+
+
+.assign-btn {
+    background: #00c7a9;
+    color: #011c22;
+}
+
+.assign-btn:hover {
+    background: #00b298;
+}
+
+/* Add to modal-content if not present */
+.modal-content input {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #011c22;
+    color: #e1e8ed;
+    font-size: 14px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 10px;
+    background: #00c7a9;
+    color: #011c22;
+    font-weight: bold;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #00b298;
+}
+.modal-footer {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+}
+
+.modal-close {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 
 .modal-close:hover {

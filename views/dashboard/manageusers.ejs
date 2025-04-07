@@ -61,7 +61,9 @@
                             <th>Organization</th>
                             <th>Industry</th>
                             <th>Size</th>
-                            <th>Actions</th>
+                            <th>Moderator</th>
+<th>Actions</th>
+
                         </tr>
                     </thead>
                     <tbody id="orgList"></tbody>
@@ -80,6 +82,21 @@
             <button class="modal-close" onclick="closeModal()">Close</button>
         </div>
     </div>
+<!-- Assign Moderator Modal -->
+<div id="assignModal" class="modal">
+    <div class="modal-content">
+        <h2>Assign Moderator</h2>
+        <form onsubmit="submitModerator(event)">
+            <input type="text" id="modName" placeholder="Moderator Name" required />
+            <input type="email" id="modEmail" placeholder="Moderator Email" required />
+            <button class="submit-btn" type="submit">Assign</button>
+        </form>
+        <div class="modal-footer">
+            <button class="modal-close" onclick="closeAssignModal()">Close</button>
+          </div>
+          
+    </div>
+</div>
 
 <script>
     // Sample Data
@@ -120,19 +137,20 @@
 
     function loadOrganizations() {
         const orgList = document.getElementById("orgList");
-        orgList.innerHTML = organizations.map(org => `
-            <tr>
-                <td>${org.name}</td>
-                <td>${org.industry}</td>
-                <td>${org.size}</td>
-                <td class="action-buttons">
-                    <button class="edit-btn">✏️ Edit</button>
-                    <button class="delete-btn">🗑️ Delete</button>
-                    <button class="upgrade-btn">⬆️ Upgrade</button>
-                    <button class="details-btn">ℹ️ Details</button>
-                </td>
-            </tr>
-        `).join('');
+        orgList.innerHTML = organizations.map((org, index) => `
+    <tr>
+        <td>${org.name}</td>
+        <td>${org.industry}</td>
+        <td>${org.size}</td>
+        <td>${org.moderator ? org.moderator.name : '<em>Not Assigned</em>'}</td>
+        <td class="action-buttons">
+            <button class="delete-btn">🗑️ Delete</button>
+            <button class="details-btn">ℹ️ Details</button>
+            <button class="assign-btn" onclick="openAssignModal(${index})">👤 Assign</button>
+        </td>
+    </tr>
+`).join('');
+
     }
 
     function showDetails(index) {
@@ -149,6 +167,30 @@
 
     loadUsers();
     loadOrganizations();
+
+
+    let selectedOrgIndex = null;
+
+function openAssignModal(index) {
+    selectedOrgIndex = index;
+    document.getElementById('assignModal').classList.add('active');
+    document.getElementById('modName').value = '';
+    document.getElementById('modEmail').value = '';
+}
+
+function closeAssignModal() {
+    document.getElementById('assignModal').classList.remove('active');
+}
+
+function submitModerator(e) {
+    e.preventDefault();
+    const name = document.getElementById('modName').value;
+    const email = document.getElementById('modEmail').value;
+    organizations[selectedOrgIndex].moderator = { name, email };
+    closeAssignModal();
+    loadOrganizations();
+}
+
 </script>
 </body>
 </html>
