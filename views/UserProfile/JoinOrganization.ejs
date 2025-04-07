@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Organization</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/user-competitions.css">
+</head>
+<body>
+
+
+    <%- include('../partials/profile-sidebar') %>
+       <!-- Competitions Section -->
+       <section id="competitions"  class="section active">
+        <div class="competitions-container">
+        <div id="join-organization" class="section active">
+            <h2>Join an Organization</h2>
+            <div class="org-list">
+                <div class="org-card">
+                    <div class="org-info">
+                        <img src="/images/phishing.JPG" alt="Org 1">
+                        <span>DefendTech Solutions</span>
+                    </div>
+                    <div class="org-actions">
+                        <button class="request-btn" onclick="openModal('CyberShield Inc.')">Request to Join</button>
+                        <button class="details-btn" onclick="toggleDetails(this)">Details</button>
+                    </div>
+                    <div class="org-details">
+                        <p><strong>Moderator:</strong> Sarah Khaled</p>
+                        <p><strong>Members:</strong> 128</p>
+                        <p><strong>Description:</strong> A cybersecurity-focused organization promoting awareness and simulated trainings.</p>
+                    </div>
+                </div>
+              
+                <div class="org-card">
+                    <div class="org-info">
+                        <img src="/images/phishing.JPG" alt="Org 1">
+                        <span>CyberShield Inc.</span>
+                    </div>
+                    <div class="org-actions">
+                        <button class="request-btn" onclick="openModal('CyberShield Inc.')">Request to Join</button>
+                        <button class="details-btn" onclick="toggleDetails(this)">Details</button>
+                    </div>
+                    <div class="org-details">
+                        <p><strong>Moderator:</strong> Sarah Khaled</p>
+                        <p><strong>Members:</strong> 128</p>
+                        <p><strong>Description:</strong> A cybersecurity-focused organization promoting awareness and simulated trainings.</p>
+                    </div>
+                </div>
+                <div class="org-card">
+                    <div class="org-info">
+                        <img src="/images/phishing.JPG" alt="Org 1">
+                        <span>CyberShield Inc.</span>
+                    </div>
+                    <div class="org-actions">
+                        <button class="request-btn" onclick="openModal('CyberShield Inc.')">Request to Join</button>
+                        <button class="details-btn" onclick="toggleDetails(this)">Details</button>
+                    </div>
+                    <div class="org-details">
+                        <p><strong>Moderator:</strong> Sarah Khaled</p>
+                        <p><strong>Members:</strong> 128</p>
+                        <p><strong>Description:</strong> A cybersecurity-focused organization promoting awareness and simulated trainings.</p>
+                    </div>
+                </div>
+                
+                <div class="org-card">
+                    <div class="org-info">
+                        <img src="/images/phishing.JPG" alt="Org 1">
+                        <span>CyberShield Inc.</span>
+                    </div>
+                    <div class="org-actions">
+                        <button class="request-btn" onclick="openModal('CyberShield Inc.')">Request to Join</button>
+                        <button class="details-btn" onclick="toggleDetails(this)">Details</button>
+                    </div>
+                    <div class="org-details">
+                        <p><strong>Moderator:</strong> Sarah Khaled</p>
+                        <p><strong>Members:</strong> 128</p>
+                        <p><strong>Description:</strong> A cybersecurity-focused organization promoting awareness and simulated trainings.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Modal -->
+        <div id="joinModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h3 id="modalOrgName">Request to Join</h3>
+                <form onsubmit="sendRequest(event)">
+                    <label for="reason">Why do you want to join?</label>
+                    <textarea id="reason" required></textarea>
+                    <button type="submit" class="submit-btn">Send Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+     
+    
+    <!-- Success Feedback -->
+<div id="successPopup" class="success-popup">
+    <div class="success-box">
+        <i class="fa fa-check-circle"></i>
+        <h3>Request Sent!</h3>
+        <p>You’ve successfully requested to join <span id="orgSuccessName"></span>.</p>
+        <p class="reward-text">+10 XP Earned!</p>
+    </div>
+</div>
+
+    </section>
+    <script>
+        function openModal(orgName) {
+            document.getElementById('joinModal').style.display = 'flex';
+            document.getElementById('modalOrgName').textContent = `Request to Join ${orgName}`;
+        }
+    
+        function closeModal() {
+            document.getElementById('joinModal').style.display = 'none';
+            document.getElementById('reason').value = '';
+        }
+    
+        function sendRequest(event) {
+            event.preventDefault();
+            const reason = document.getElementById('reason').value;
+            const orgName = document.getElementById('modalOrgName').textContent.replace('Request to Join ', '');
+    
+            // Simulate API call (you can replace with fetch/axios later)
+            setTimeout(() => {
+                // Show success popup
+                document.getElementById('orgSuccessName').textContent = orgName;
+                document.getElementById('successPopup').style.display = 'flex';
+    
+                // Auto-close after 3 seconds
+                setTimeout(() => {
+                    document.getElementById('successPopup').style.display = 'none';
+                }, 3000);
+            }, 500);
+    
+            closeModal();
+        }
+    
+        // Optional: Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('joinModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+
+
+
+
+        function toggleDetails(button) {
+    const details = button.closest('.org-card').querySelector('.org-details');
+    const isOpen = details.style.display === 'block';
+    details.style.display = isOpen ? 'none' : 'block';
+}
+
+    </script>
+    
+    
+    <script defer src="/js/user-profile.js"></script>
+</body>
