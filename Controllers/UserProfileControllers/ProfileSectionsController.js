@@ -203,6 +203,17 @@ function LoadUserHistory(req,res){
   res.render('UserProfile/user-history');
 }
 
+
+function LoadUserorganizations(req,res){
+
+  res.render('UserProfile/JoinOrganization');
+}
+
+function LoadMembers(req,res){
+
+  res.render('UserProfile/organization-members');
+}
+
 async function LoadProfile (req,res){
 
   const currentuser=await UserModel.findById(req.session.user.id);
@@ -219,6 +230,8 @@ module.exports={
     LoadUserHistory,
     LoadUserCompetitions,
     LoadUserBadges,
-    LoadUserImprovements
+    LoadUserImprovements,
+    LoadUserorganizations,
+    LoadMembers
 
 }

@@ -19,6 +19,9 @@ router.use((req, res, next) => {
   router.get("/improvements",UserController.LoadUserImprovements);
 
   router.get("/history",UserController.LoadUserHistory);
+  router.get("/organizations",UserController.LoadUserorganizations);
+
+  router.get("/members",UserController.LoadMembers);
 
   router.get('/profile', UserController.LoadProfile);
 
