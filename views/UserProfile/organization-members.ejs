@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>organization members</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/organization-members.css">
+</head>
+<body>
+
+
+    <%- include('../partials/profile-sidebar') %>
+       <!-- Competitions Section -->
+       <section id="competitions"  class="section active">
+        <div class="competitions-container">
+            <div class="container1">
+                <h1 id="module-title">👥 Manage Users</h1>
+
+    
+                <!-- 👥 Users Section -->
+                <div id="users" class="section active">
+                    <div class="user-controls">
+                        <input type="text" id="searchUser" placeholder="🔍 Search User by Name or Email">
+                        <select id="levelFilter">
+                            <option value="all">All Levels</option>
+                            <option value="Level 1">Level 1 - Introduction</option>
+                            <option value="Level 2">Level 2 - Advanced Attacks</option>
+                            <option value="Level 3">Level 3 - Expert Defense</option>
+                        </select>
+                    </div>
+    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Level</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userList"></tbody>
+                    </table>
+                </div>
+               
+            </div>
+        </div>
+    
+        <!-- Modal -->
+        <div id="userModal" class="modal">
+            <div class="modal-content">
+                <h2>User Details</h2>
+                <p id="userName"></p>
+                <p id="userEmail"></p>
+                <p id="userLevel"></p>
+                <button class="modal-close" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    
+    <script>
+        // Sample Data
+        let users = [
+            { name: "Ali Ahmed", email: "ali@example.com", level: "Level 1" },
+            { name: "Sara Khalid", email: "sara@example.com", level: "Level 2" }
+        ];
+    
+      
+    
+        function loadUsers() {
+            const userList = document.getElementById("userList");
+            userList.innerHTML = users.map((user, index) => `
+                <tr>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.level}</td>
+                    <td class="action-buttons">
+                        <button class="edit-btn">✏️ Edit</button>
+                        <button class="delete-btn">🗑️ Delete</button>
+                        <button class="upgrade-btn">⬆️ Upgrade</button>
+                        <button class="details-btn" onclick="showDetails(${index})">ℹ️ Details</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+    
+    
+        function showDetails(index) {
+            const user = users[index];
+            document.getElementById("userName").innerText = `Name: ${user.name}`;
+            document.getElementById("userEmail").innerText = `Email: ${user.email}`;
+            document.getElementById("userLevel").innerText = `Level: ${user.level}`;
+            document.getElementById("userModal").classList.add("active");
+        }
+    
+        function closeModal() {
+            document.getElementById("userModal").classList.remove("active");
+        }
+    
+        loadUsers();
+    </script>
+      <script defer src="/js/user-profile.js"></script>
+    </body>
+    </html>
