@@ -1,18 +1,7 @@
 function openScoresPage(category) {
     window.location.href = `/home/scores`;
 }
-const menuItems = document.querySelectorAll('.sidebar ul li');
-const sections = document.querySelectorAll('.section');
 
-menuItems.forEach((item) => {
-item.addEventListener('click', () => {
-    menuItems.forEach((menuItem) => menuItem.classList.remove('active'));
-    sections.forEach((section) => section.classList.remove('active'));
-    item.classList.add('active');
-    const targetSection = item.getAttribute('data-target');
-    document.getElementById(targetSection).classList.add('active');
-});
-});
 function enableEdit(fieldId) {
 const inputField = document.getElementById(fieldId);
 inputField.disabled = false;
