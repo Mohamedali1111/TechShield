@@ -34,7 +34,7 @@ app.use((req, res, next) => {
 });
 
 //MiddleWare 
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));//allow large payloads 
 
 //serve static files 
 app.use(express.static('public', {
