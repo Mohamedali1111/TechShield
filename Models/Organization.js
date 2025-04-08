@@ -1,0 +1,27 @@
+const mongoose = require('mongoose');
+const { Schema } = mongoose;
+
+const organizationSchema = new Schema({
+  moderator: {
+    type: Schema.Types.ObjectId,
+    ref: 'users', // references the 'users' collection
+   default:null
+  },
+  imgPath: {
+    type: String,
+    required: false
+  },
+  name: {
+    type: String,
+    required: true,
+    trim: true
+  },
+  description: {
+    type: String,
+    required: false
+  }
+}, {
+  timestamps: true // optional: adds createdAt and updatedAt
+});
+
+module.exports = mongoose.model('organization', organizationSchema);
