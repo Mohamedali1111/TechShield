@@ -256,3 +256,8 @@ h1 {
 .modal-close:hover {
     background: #e60000;
 }
+
+.data-table tbody tr.pending {
+    background: rgba(255, 255, 0, 0.05);
+    border-left: 3px solid #ffc107;
+}
