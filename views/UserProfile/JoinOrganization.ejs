@@ -16,6 +16,10 @@
         <div class="competitions-container">
         <div id="join-organization" class="section active">
             <h2>Join an Organization</h2>
+            <div class="search-bar">
+                <input type="text" id="orgSearchInput" placeholder="🔍 Search Organizations by Name..." oninput="filterOrganizations()">
+            </div>
+            
             <div class="org-list">
                 <div class="org-card">
                     <div class="org-info">
@@ -156,6 +160,25 @@
     const isOpen = details.style.display === 'block';
     details.style.display = isOpen ? 'none' : 'block';
 }
+
+
+
+
+function filterOrganizations() {
+    const searchInput = document.getElementById("orgSearchInput").value.toLowerCase();
+    const orgCards = document.querySelectorAll(".org-card");
+
+    orgCards.forEach(card => {
+        const name = card.querySelector(".org-info span").textContent.toLowerCase();
+        if (name.includes(searchInput)) {
+            card.style.display = "flex";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+
+
 
     </script>
     

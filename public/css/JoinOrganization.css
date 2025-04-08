@@ -433,3 +433,26 @@ body {
     }
 }
 
+.search-bar {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.search-bar input {
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 2px solid #00c7a9;
+    width: 100%;
+    max-width: 400px;
+    background-color: #011c22;
+    color: #e1e8ed;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 199, 169, 0.15);
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: #41f1b6;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
