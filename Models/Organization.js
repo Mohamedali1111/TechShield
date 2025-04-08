@@ -19,6 +19,10 @@ const organizationSchema = new Schema({
   description: {
     type: String,
     required: false
+  },
+  industry:{
+    type:String,
+    required:true
   }
 }, {
   timestamps: true // optional: adds createdAt and updatedAt
