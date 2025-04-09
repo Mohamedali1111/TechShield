@@ -4,7 +4,7 @@ const path = require('path');
 const fs = require('fs');
 
 //create the temp image 
-const tempDir = path.join(__dirname, '../public/images/organizations');
+const tempDir = path.join(__dirname, '../../public/images/organizations');
 if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir, { recursive: true });
 
 const storage = multer.diskStorage({

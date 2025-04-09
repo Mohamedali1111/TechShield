@@ -1,5 +1,7 @@
 //import organization model 
 const OrgModel=require("../../Models/Organization")
+const path=require("path")
+const fs= require ("fs")
 
 async function CreateNewOrg(req,res){
 try{
@@ -11,7 +13,7 @@ try{
     const cleanName = name.replace(/\s+/g, '_');
     const imagePath = `/images/organizations/${cleanName}${imageExt}`;
 
-    const newOrg = new Organization({
+    const newOrg = new OrgModel({
       name,
       description,
       industry,
@@ -23,7 +25,7 @@ try{
     await newOrg.save();
 
     if (req.file) {
-      const finalPath = path.join(__dirname, '../public', imagePath);
+      const finalPath = path.join(__dirname, '../../public', imagePath);
       fs.mkdirSync(path.dirname(finalPath), { recursive: true });
       fs.renameSync(req.file.path, finalPath);
     }
@@ -33,7 +35,7 @@ try{
     });
 
 }catch(error){
-    console.log(`An error happened in the function CreateNewOrg in Users&OrgController in admin controllers : ${error.messsage}`)
+    console.log(`An error happened in the function CreateNewOrg in Users&OrgController in admin controllers : ${error.stack}`)
     res.status(500).json({"message":"internal server error"});
 }
 }
@@ -46,4 +48,6 @@ async function CheckOrgExistance(name){
       }
 }
 
-module.exports(CreateNewOrg)
+module.exports={
+    CreateNewOrg
+}
