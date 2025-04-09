@@ -8,7 +8,12 @@ try{
 
 
     const { name, description, industry } = req.body;
-    
+    if(await CheckOrgExistance(name)){
+        res.status(400).json({"message":"this organization name already defined before"});
+        fs.unlinkSync(req.file.path)
+        return;
+    }
+   
     const imageExt = path.extname(req.file.originalname); 
     const cleanName = name.replace(/\s+/g, '_');
     const imagePath = `/images/organizations/${cleanName}${imageExt}`;
