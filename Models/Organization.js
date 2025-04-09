@@ -7,6 +7,10 @@ const organizationSchema = new Schema({
     ref: 'users', // references the 'users' collection
    default:null
   },
+  members: [{ 
+    type: Schema.Types.ObjectId,
+    ref: 'users'
+  }],
   imgPath: {
     type: String,
     required: false
