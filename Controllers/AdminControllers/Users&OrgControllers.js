@@ -1,5 +1,6 @@
 //import organization model 
 const OrgModel=require("../../Models/Organization")
+const UserModel=require("../../Models/UserModel")
 const path=require("path")
 const fs= require ("fs")
 
@@ -53,6 +54,40 @@ async function CheckOrgExistance(name){
       }
 }
 
+  async function assignModerator(req, res)  {
+    const { organizationId, moderatorEmail } = req.body;
+  
+    try {
+      // 1. Check if user exists
+      const user = await UserModel.findOne({ email: moderatorEmail });
+      if (!user) {
+        return res.status(404).json({ error: 'Moderator user not found' });
+      }
+  
+      // 2. Update organization with moderator ID
+      const updatedOrg = await OrgModel.findByIdAndUpdate(
+        organizationId,
+        { moderator: user._id },
+        { new: true }
+      );
+  
+      if (!updatedOrg) {
+        return res.status(404).json({ error: 'Organization not found' });
+      }
+  
+      res.status(200).json({
+        message: 'Moderator assigned successfully',
+        organization: updatedOrg
+      });
+  
+    } catch (error) {
+      console.error('Assign moderator error:', error.stack);
+      res.status(500).json({ error: 'Something went wrong while assigning the moderator' });
+    }
+  };
+  
+
 module.exports={
-    CreateNewOrg
+    CreateNewOrg,
+    assignModerator
 }

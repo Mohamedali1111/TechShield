@@ -13,6 +13,7 @@ router.get("/dashboard",AdminMainController.LoadDashboard);
 //---------------------------------End Pages routes ---------------------------
 
 //---------------------------Organization operations routes -------------------------------
-router.post('/create', upload.single('image'),AdminOrgController.CreateNewOrg);
+router.post('/create/Org', upload.single('image'),AdminOrgController.CreateNewOrg);
+router.post('/update/OrgMod',AdminOrgController.assignModerator)
 //-------------------------End Organization operations routes -----------------
 module.exports=router;
