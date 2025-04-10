@@ -2,7 +2,7 @@
 
 const UserModel=require("../../Models/UserModel")
 const OrgModel=require("../../Models/Organization")
-
+//--------------------------------Organization Moderator Functions START---------------------------
 //add new users to the organizaton
 async function AddNewUsers(req,res){
     //check if the logged user is moderator or not 
@@ -11,9 +11,17 @@ async function AddNewUsers(req,res){
     //perform the actions to add the users to the organization 
     //send confirmation mails to the users 
     //response with 200 
-
+}
+async function AcceptUserRequest(req,res){
+  
 }
 
+async function DeclineUserRequest(req,res){
+    
+}
+//--------------------------------Organization Moderator Functions END---------------------------
+
+//--------------------------------User Functions START-------------------------------------------
 //user trying to join the organization 
 async function SubmitJoinRequest(req,res){
 try{
@@ -54,6 +62,9 @@ try{
    
 
 }
+//--------------------------------User Functions END-------------------------------------------
+
+
 module.exports={
     SubmitJoinRequest
 }
