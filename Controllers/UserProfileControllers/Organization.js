@@ -1,3 +1,5 @@
+//----------------Organization functions from the user module ------------------------
+
 const UserModel=require("../../Models/UserModel")
 const OrgModel=require("../../Models/Organization")
 
@@ -14,7 +16,7 @@ async function AddNewUsers(req,res){
 
 //user trying to join the organization 
 async function SubmitJoinRequest(req,res){
-
+try{
     const User=req.session.user.id;
     const {OrgName}=req.body
     if(!OrgName){
@@ -44,7 +46,12 @@ async function SubmitJoinRequest(req,res){
       
       }
       await Org.save();
-      res.status(200).json({"message":"the request has been created successfully "})
+      res.status(200).json({"message":"the request has been created successfully "});
+}catch(error){
+    console.log(`An Error happened in UserProfileControllers SubmitJoinRequest  : ${error.stack}`);
+    res.status(500).json({"message":"Internal Server Error"});
+}
+   
 
 }
 module.exports={
