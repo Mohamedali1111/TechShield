@@ -11,6 +11,21 @@ const organizationSchema = new Schema({
     type: Schema.Types.ObjectId,
     ref: 'users'
   }],
+  requests: [{
+    user: {
+      type: Schema.Types.ObjectId,
+      ref: 'users' // reference to the users collection
+    },
+    status: {
+      type: String,
+      default: 'pending'
+    },
+    date: {
+      type: Date,
+      default: Date.now
+    }
+  }]
+  ,
   imgPath: {
     type: String,
     required: false

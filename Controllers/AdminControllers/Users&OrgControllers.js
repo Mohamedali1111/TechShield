@@ -25,7 +25,8 @@ try{
       industry,
       imgPath: imagePath,
       moderator: null,
-      members: []
+      members: [],
+      requests:[]
     });
 
     await newOrg.save();
