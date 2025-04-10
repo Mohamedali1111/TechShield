@@ -217,6 +217,20 @@ const mailOptions = {
  html:emailContent
 };
 
+this.SendEmail(mailOptions)
+
+}
+
+exports.SendEmail = async (mailOptions)=>{
+  //create the transporter
+  const transporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: {
+        user: 'techshieldauth@gmail.com',  
+        pass:   process.env.GoogleAppPassword    
+    }
+});
+
 // Send the email
 transporter.sendMail(mailOptions, (error, info) => {
   if (error) {
