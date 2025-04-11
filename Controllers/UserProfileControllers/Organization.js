@@ -13,11 +13,31 @@ async function AddNewUsers(req,res){
     //response with 200 
 }
 async function AcceptUserRequest(req,res){
-  
+
+    //1- validate that the data are not empty 
+    //2- validate that this user has already made request for this organization 
+    //3- validate that this user is not member in any organization 
+    
+    //recieve the user id 
+    //recieve the org id 
+    //remove the user request from the array in the organization document 
+    //add the user to the members array in the organization document
+    //send acceptance email to the user 
+    //response with done 
 }
 
 async function DeclineUserRequest(req,res){
+       //1- validate that the data are not empty 
+    //2- validate that this user has already made request for this organization 
+    //3- validate that this user is not member in any organization 
     
+    //recieve the user id 
+    //recieve the org id 
+    //remove the user request from the array in the organization document 
+    //add the user to the members array in the organization document
+    //send rejection email to the user 
+    //response with done 
+
 }
 //--------------------------------Organization Moderator Functions END---------------------------
 
