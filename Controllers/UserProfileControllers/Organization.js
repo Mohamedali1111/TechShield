@@ -52,7 +52,7 @@ try{
        html:MailContent
       };
       res.status(200).json({
-        "message":"request has been created successfully "
+        "message":"request has been Accepted "
       });
       //send the acceptance mail 
       AuthController.SendEmail(mailOptions);
@@ -98,7 +98,7 @@ async function DeclineUserRequest(req,res){
            html:MailContent
           };
           res.status(200).json({
-            "message":"request has been created successfully "
+            "message":"request has been Rejected "
           });
           //send the acceptance mail 
           AuthController.SendEmail(mailOptions);
