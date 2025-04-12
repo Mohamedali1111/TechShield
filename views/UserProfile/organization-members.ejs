@@ -46,6 +46,13 @@
                         </thead>
                         <tbody id="userList"></tbody>
                     </table>
+                  
+<!-- Add User Button Container -->
+<div class="add-user-container">
+    <button class="add-user-btn" onclick="openAddUserModal()">
+      <i class="fa fa-user-plus"></i> Add New User
+    </button>
+  </div>
                 </div>
     
                 <!-- 🏢 Organizations Section -->
@@ -86,6 +93,30 @@
                 <button class="modal-close" onclick="closeModal()">Close</button>
             </div>
         </div>
+
+
+
+        <!-- Add User Modal -->
+<div id="addUserModal" class="modal">
+    <div class="modal-content">
+        <h2>Add New User</h2>
+        <form onsubmit="addUser(event)">
+            <input type="text" id="newUserName" placeholder="Full Name" required>
+            <input type="email" id="newUserEmail" placeholder="Email Address" required>
+            <select id="newUserLevel" required>
+                <option value="" disabled selected>Select Level</option>
+                <option value="Level 1">Level 1 - Introduction</option>
+                <option value="Level 2">Level 2 - Advanced Attacks</option>
+                <option value="Level 3">Level 3 - Expert Defense</option>
+            </select>
+            <button type="submit" class="submit-btn">Add User</button>
+        </form>
+        <div class="modal-footer">
+            <button class="modal-close" onclick="closeAddUserModal()">Close</button>
+        </div>
+    </div>
+</div>
+
     
     <script>
         // Sample Data
@@ -168,6 +199,43 @@
     
         loadUsers();
         loadOrganizations();
+
+
+
+
+
+
+
+
+
+
+
+
+        function openAddUserModal() {
+    document.getElementById('addUserModal').classList.add('active');
+    document.getElementById('newUserName').value = '';
+    document.getElementById('newUserEmail').value = '';
+    document.getElementById('newUserLevel').value = '';
+}
+
+function closeAddUserModal() {
+    document.getElementById('addUserModal').classList.remove('active');
+}
+
+function addUser(event) {
+    event.preventDefault();
+    const name = document.getElementById('newUserName').value.trim();
+    const email = document.getElementById('newUserEmail').value.trim();
+    const level = document.getElementById('newUserLevel').value;
+
+    if (name && email && level) {
+        users.push({ name, email, level });
+        closeAddUserModal();
+        loadUsers();
+        alert(`✅ ${name} added successfully!`);
+    }
+}
+
     </script>
         <script defer src="/js/user-profile.js"></script>
     </body>

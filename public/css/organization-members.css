@@ -261,3 +261,87 @@ h1 {
     background: rgba(255, 255, 0, 0.05);
     border-left: 3px solid #ffc107;
 }
+
+.add-user-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+  
+  .add-user-btn {
+    background-color: #00c7a9;
+    color: #011c22;
+    border: none;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 199, 169, 0.3);
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .add-user-btn:hover {
+    background-color: #00b298;
+    transform: scale(1.03);
+  }
+  
+
+
+
+
+
+
+
+  #addUserModal .modal-content {
+    padding: 30px;
+    border-radius: 16px;
+    width: 95%;
+    max-width: 500px;
+    background: #011c22;
+    position: relative;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  #addUserModal .modal-content form {
+    width: 100%;
+  }
+  
+  #addUserModal input, #addUserModal select {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: #01272e;
+    color: white;
+    font-size: 15px;
+    box-shadow: inset 0 0 6px rgba(0, 199, 169, 0.2);
+  }
+  
+  #addUserModal .submit-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #00c7a9;
+    color: #011c22;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+  
+  #addUserModal .submit-btn:hover {
+    background-color: #00b298;
+  }
+  
+  #addUserModal .modal-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+  }
+  
