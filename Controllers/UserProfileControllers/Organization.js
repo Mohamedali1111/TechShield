@@ -65,16 +65,48 @@ try{
 }
 
 async function DeclineUserRequest(req,res){
-       //1- validate that the data are not empty 
-    //2- validate that this user has already made request for this organization 
-    //3- validate that this user is not member in any organization 
+    const validator=await JoinRequestValidator(req);
+    if(!validator.status){
+        res.status(400).json({"message":validator.message});
+        return;
+    }
+    try{
+        const {UserId}=req.body;
+        const TargetedOrg=await OrgModel.findOne({
+            moderator:req.session.user.id,
+            'requests.user': new mongoose.Types.ObjectId(UserId)
+          });
+          //remove the request as it will be accepted 
+          TargetedOrg.requests = TargetedOrg.requests.filter(
+            req => !req.user.equals(UserId)
+          );
     
-    //recieve the user id 
-    //recieve the org id 
-    //remove the user request from the array in the organization document 
-    //add the user to the members array in the organization document
-    //send rejection email to the user 
-    //response with done 
+          //save the Organization information 
+          await TargetedOrg.save();
+    
+          //get the user data 
+          const user = await UserModel.findOne({_id:UserId})
+    
+          //render the acceptance email content 
+          const MailContent= OrgMails.GenerateRejectionMail(user.name,TargetedOrg.name);
+          
+          //generate the mail options and send it 
+          const mailOptions = {
+            from: 'techshieldauth@gmail.com',      
+            to: user.email, 
+            subject: `JoinRequest-${TargetedOrg.name}`,
+           html:MailContent
+          };
+          res.status(200).json({
+            "message":"request has been created successfully "
+          });
+          //send the acceptance mail 
+          AuthController.SendEmail(mailOptions);
+    
+    }catch(error){
+        console.log(`An error happened in the function AcceptUserRequest in UserProfile Organization Controller : ${error.stack}`)
+        res.status(500).json({"message":"Internal Server Error "});
+    }
 
 }
 async function JoinRequestValidator(req){
@@ -173,5 +205,6 @@ try{
 
 module.exports={
     SubmitJoinRequest,
-    AcceptUserRequest
+    AcceptUserRequest,
+    DeclineUserRequest
 }

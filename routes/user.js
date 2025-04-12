@@ -31,5 +31,7 @@ router.use((req, res, next) => {
 
   router.post('/request/JoinOrg/Accept',UserOrgController.AcceptUserRequest);
 
+  router.post('/request/JoinOrg/Decline',UserOrgController.DeclineUserRequest);
+
 
 module.exports = router;
