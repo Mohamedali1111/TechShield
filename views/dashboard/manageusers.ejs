@@ -41,6 +41,11 @@
                     </thead>
                     <tbody id="userList"></tbody>
                 </table>
+
+                <div class="table-footer">
+                    <button class="add-btn" onclick="openAddUserModal()">➕ Add New User</button>
+                  </div>
+                  
             </div>
 
             <!-- 🏢 Organizations Section -->
@@ -68,6 +73,11 @@
                     </thead>
                     <tbody id="orgList"></tbody>
                 </table>
+
+                <div class="table-footer">
+                    <button class="add-btn" onclick="openAddOrgModal()">🏢 Add New Organization</button>
+                  </div>
+                  
             </div>
         </div>
     </div>
@@ -97,6 +107,63 @@
           
     </div>
 </div>
+
+
+
+
+
+
+
+
+
+<div id="addUserModal" class="modal">
+    <div class="modal-content">
+      <h2>Add New User</h2>
+      <form onsubmit="submitNewUser(event)">
+        <input type="text" id="newUserName" placeholder="Full Name" required>
+        <input type="email" id="newUserEmail" placeholder="Email Address" required>
+        <button type="submit" class="submit-btn">Add User</button>
+      </form>
+      <div class="modal-footer">
+        <button class="modal-close" onclick="closeAddUserModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  
+
+
+
+
+
+
+
+  <!-- Add Organization Modal -->
+<div id="addOrgModal" class="modal">
+    <div class="modal-content">
+      <h2>Add New Organization</h2>
+      <form onsubmit="addOrganization(event)">
+        <!-- Image File Upload -->
+        <input type="file" id="orgImage" accept="image/*" required onchange="previewOrgImage(event)">
+        <img id="orgImagePreview" style="display: none; width: 100px; margin: 10px auto; border-radius: 10px;" />
+  
+        <input type="text" id="orgName" placeholder="Organization Name" required>
+        <textarea id="orgDescription" placeholder="Description" required></textarea>
+        <select id="orgIndustry" required>
+           <option value="" disabled selected>Select Industry</option>
+           <option value="Education">Education</option>
+           <option value="Cybersecurity">Cybersecurity</option>
+           <option value="Data Security">Data Security</option>
+           <option value="Software Development">Software Development</option>
+        </select>
+        <button type="submit" class="submit-btn">Add Organization</button>
+      </form>
+      <div class="modal-footer">
+        <button class="modal-close" onclick="closeAddOrgModal()">Close</button>
+      </div>
+    </div>
+  </div>
+  
 
 <script>
     // Sample Data
@@ -189,6 +256,85 @@ function submitModerator(e) {
     organizations[selectedOrgIndex].moderator = { name, email };
     closeAssignModal();
     loadOrganizations();
+}
+
+
+
+
+
+
+
+
+
+
+function openAddUserModal() {
+  document.getElementById("addUserModal").classList.add("active");
+}
+
+function openAddOrgModal() {
+  document.getElementById("addOrgModal").classList.add("active");
+}
+
+function closeAddUserModal() {
+  document.getElementById("addUserModal").classList.remove("active");
+}
+
+function closeAddOrgModal() {
+  document.getElementById("addOrgModal").classList.remove("active");
+}
+
+function submitNewUser(e) {
+  e.preventDefault();
+  const name = document.getElementById("newUserName").value.trim();
+  const email = document.getElementById("newUserEmail").value.trim();
+
+
+  users.push({ name, email });
+
+  loadUsers();
+  closeAddUserModal();
+}
+let uploadedImageBase64 = ""; // Store Base64 image for in-memory use
+
+function previewOrgImage(event) {
+    const file = event.target.files[0];
+    const preview = document.getElementById('orgImagePreview');
+
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            preview.src = e.target.result;
+            preview.style.display = "block";
+            uploadedImageBase64 = e.target.result; // Store the base64
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+function addOrganization(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('orgName').value.trim();
+    const description = document.getElementById('orgDescription').value.trim();
+    const industry = document.getElementById('orgIndustry').value;
+
+    if (!uploadedImageBase64) {
+        alert("Please upload an image.");
+        return;
+    }
+
+    // Add to your organizations array
+    organizations.push({
+        imgPath: uploadedImageBase64, // base64 string for preview purposes
+        name,
+        description,
+        industry,
+        size: "N/A"
+    });
+
+    closeAddOrgModal();
+    loadOrganizations();
+    alert(`✅ ${name} organization added successfully!`);
 }
 
 </script>
