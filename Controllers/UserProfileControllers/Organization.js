@@ -1,7 +1,10 @@
 //----------------Organization functions from the user module ------------------------
 
 const UserModel=require("../../Models/UserModel")
-const OrgModel=require("../../Models/Organization")
+const OrgModel=require("../../Models/Organization");
+const { default: mongoose } = require("mongoose");
+const OrgMails =require ("../../data/MailTemplates/Organizations")
+const AuthController =require("../AuthenticationControllers/AuthController")
 //--------------------------------Organization Moderator Functions START---------------------------
 //add new users to the organizaton
 async function AddNewUsers(req,res){
@@ -13,17 +16,52 @@ async function AddNewUsers(req,res){
     //response with 200 
 }
 async function AcceptUserRequest(req,res){
+    const validator=await JoinRequestValidator(req);
+if(!validator.status){
+    res.status(400).json({"message":validator.message});
+    return;
+}
+try{
+    const {UserId}=req.body;
+    const TargetedOrg=await OrgModel.findOne({
+        moderator:req.session.user.id,
+        'requests.user': new mongoose.Types.ObjectId(UserId)
+      });
+      //remove the request as it will be accepted 
+      TargetedOrg.requests = TargetedOrg.requests.filter(
+        req => !req.user.equals(UserId)
+      );
 
-    //1- validate that the data are not empty 
-    //2- validate that this user has already made request for this organization 
-    //3- validate that this user is not member in any organization 
-    
-    //recieve the user id 
-    //recieve the org id 
-    //remove the user request from the array in the organization document 
-    //add the user to the members array in the organization document
-    //send acceptance email to the user 
-    //response with done 
+      //add the user to the members array 
+      TargetedOrg.members.push(new mongoose.Types.ObjectId(UserId));
+
+      //save the Organization information 
+      await TargetedOrg.save();
+
+      //get the user data 
+      const user = await UserModel.findOne({_id:UserId})
+
+      //render the acceptance email content 
+      const MailContent= OrgMails.GenerateAcceptanceMail(user.name,TargetedOrg.name);
+      
+      //generate the mail options and send it 
+      const mailOptions = {
+        from: 'techshieldauth@gmail.com',      
+        to: user.email, 
+        subject: `JoinRequest-${TargetedOrg.name}`,
+       html:MailContent
+      };
+      res.status(200).json({
+        "message":"request has been created successfully "
+      });
+      //send the acceptance mail 
+      AuthController.SendEmail(mailOptions);
+
+}catch(error){
+    console.log(`An error happened in the function AcceptUserRequest in UserProfile Organization Controller : ${error.stack}`)
+    res.status(500).json({"message":"Internal Server Error "});
+}
+  
 }
 
 async function DeclineUserRequest(req,res){
@@ -38,6 +76,54 @@ async function DeclineUserRequest(req,res){
     //send rejection email to the user 
     //response with done 
 
+}
+async function JoinRequestValidator(req){
+    try{
+        //0- validate that the current user is moderator 
+        if(req.session.user.role!=="Moderator"){
+            return {
+                "status":false,
+                "message":"the current user is not a moderator "
+            }
+        }
+  //1- validate that the data are not empty 
+  const{UserId}=req.body;
+  if(!UserId){
+    return {
+        "status":false,
+        "message":`invalid request `
+}
+  }
+  //2- validate that this user is not member in any organization 
+  const userOrg=await OrgModel.findOne({
+    'members': new mongoose.Types.ObjectId(UserId)
+  });
+  if(userOrg) {
+    return {
+        "status":false,
+        "message":`the user has been already registered in ${userOrg.name} organization `
+}
+  }
+  //3- validate that this user has already made request for this organization 
+  const org = await OrgModel.findOne({
+      moderator:req.session.user.id,
+      'requests.user': new mongoose.Types.ObjectId(UserId)
+    });
+    if(!org) {
+        return {
+            "status":false,
+            "message":`the user has not made requests for these organization `
+    }
+    }
+
+    //all the validations passed 
+    return{"status":true};
+  
+    }catch(error){
+        console.log(`An error happened in the function JoinRequestValidator in Organization controller on UserProfileController : ${error.stack}`)
+
+    }
+   
 }
 //--------------------------------Organization Moderator Functions END---------------------------
 
@@ -86,5 +172,6 @@ try{
 
 
 module.exports={
-    SubmitJoinRequest
+    SubmitJoinRequest,
+    AcceptUserRequest
 }
