@@ -64,6 +64,8 @@ async function CheckOrgExistance(name){
       if (!user) {
         return res.status(404).json({ error: 'Moderator user not found' });
       }
+
+      
   
       // 2. Update organization with moderator ID
       const updatedOrg = await OrgModel.findByIdAndUpdate(
@@ -77,8 +79,7 @@ async function CheckOrgExistance(name){
       }
   
       res.status(200).json({
-        message: 'Moderator assigned successfully',
-        organization: updatedOrg
+        message: 'Moderator assigned successfully'
       });
   
     } catch (error) {
@@ -86,10 +87,35 @@ async function CheckOrgExistance(name){
       res.status(500).json({ error: 'Something went wrong while assigning the moderator' });
     }
   };
+
+  async function DeleteModerator(req,res){
+    try{
+      //get the Organization Id 
+      const {OrgId}=req.body;
+      //Set the moderator to Null 
+      const updatedOrg = await OrgModel.findByIdAndUpdate(
+        OrgId,
+        { moderator: null },
+        { new: true }
+      );
+      if(!updatedOrg){
+        res.status(400).json({"Message":"No Organization founded with this id "})
+        return;
+      }
+
+      //response with 200 ok 
+      res.status(200).json({"message":"The Moderator Has been Removed Successfully "})
+
+    }catch(error){
+      console.log(`An error happened in the function Delete Moderator in Users&Org Controllers ${error.stack}`)
+      res.status(500).json({"message":"Internal Server Error "});
+    }
+  }
   
   
 
 module.exports={
     CreateNewOrg,
-    assignModerator
+    assignModerator,
+    DeleteModerator
 }
