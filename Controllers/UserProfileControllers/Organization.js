@@ -154,15 +154,18 @@ async function JoinRequestValidator(req){
 async function RemoveOrgUser(req,res){
     try{
         const {UserId}=req.body;
+        
         //get the current moderator organization and delete the user from it 
+        console.log(req.session.user.id)
         const result = await OrgModel.updateOne(
             { moderator:req.session.user.id },
             {
               $pull: {
-                members:new mongoose.Types.ObjectId(UserId)
+                members:new mongoose.Types.ObjectId(`${UserId}`)
               }
             }
           );
+         
           if (result.modifiedCount > 0) {
             res.status(200).json({"message":"User Has Been Successfully Removed"});
             return;
@@ -172,7 +175,8 @@ async function RemoveOrgUser(req,res){
           }
           
     }catch(error){
-        console.log(`An error happened in function remove User in UserProfile Organization Controller ${error.message}`)
+        console.log(`An error happened in function remove User in UserProfile Organization Controller ${error.stack}`)
+        res.status(500).json({"message":"Internal Server Error "})
     }
 
 
