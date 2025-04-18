@@ -120,9 +120,7 @@ exports.LoadBadges=(req,res)=>{
   res.render('dashboard/Badges&competitions');
 }
 
-exports.LoadUsers=(req,res)=>{
-  res.render('dashboard/manageUsers');
-}
+
 exports.LoadSqlInstructions=async (req,res)=>{
   const levelMedium = await Model.exists({ level: "easy", passed: true });
   const levelHard=await Model.exists({ level: "medium", passed: true });

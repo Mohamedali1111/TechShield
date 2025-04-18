@@ -16,6 +16,7 @@ const upload =require("../middlewares/MulterConfig")
 //-------------------------------------Pages Routes ----------------------------------
 //response with the dashboard page 
 router.get("/dashboard",AdminMainController.LoadDashboard);
+router.get('/users',AdminMainController.LoadUsers);
 //---------------------------------End Pages routes ---------------------------
 
 //---------------------------Organization operations routes -------------------------------

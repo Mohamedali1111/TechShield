@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Users & Organizations</title>
     <link rel="stylesheet" href="/css/manageusers.css">
+    <script src="/js/ManageUsers.js"></script>
 </head>
 <body>
     <div class="container">
@@ -142,20 +143,14 @@
 <div id="addOrgModal" class="modal">
     <div class="modal-content">
       <h2>Add New Organization</h2>
-      <form onsubmit="addOrganization(event)">
+      <form onsubmit="addOrganization(event)" id="AddOrgForm">
         <!-- Image File Upload -->
-        <input type="file" id="orgImage" accept="image/*" required onchange="previewOrgImage(event)">
+        <input type="file" id="orgImage" accept="image/*" required onchange="previewOrgImage(event)" name="image">
         <img id="orgImagePreview" style="display: none; width: 100px; margin: 10px auto; border-radius: 10px;" />
   
-        <input type="text" id="orgName" placeholder="Organization Name" required>
-        <textarea id="orgDescription" placeholder="Description" required></textarea>
-        <select id="orgIndustry" required>
-           <option value="" disabled selected>Select Industry</option>
-           <option value="Education">Education</option>
-           <option value="Cybersecurity">Cybersecurity</option>
-           <option value="Data Security">Data Security</option>
-           <option value="Software Development">Software Development</option>
-        </select>
+        <input type="text" id="orgName" name="name" placeholder="Organization Name" required>
+        <textarea id="orgDescription" placeholder="Description" name="description" required></textarea>
+        <input type="text" id="orgInd" placeholder="Organization Industry" name="industry" required>
         <button type="submit" class="submit-btn">Add Organization</button>
       </form>
       <div class="modal-footer">
@@ -311,31 +306,7 @@ function previewOrgImage(event) {
     }
 }
 
-function addOrganization(e) {
-    e.preventDefault();
 
-    const name = document.getElementById('orgName').value.trim();
-    const description = document.getElementById('orgDescription').value.trim();
-    const industry = document.getElementById('orgIndustry').value;
-
-    if (!uploadedImageBase64) {
-        alert("Please upload an image.");
-        return;
-    }
-
-    // Add to your organizations array
-    organizations.push({
-        imgPath: uploadedImageBase64, // base64 string for preview purposes
-        name,
-        description,
-        industry,
-        size: "N/A"
-    });
-
-    closeAddOrgModal();
-    loadOrganizations();
-    alert(`✅ ${name} organization added successfully!`);
-}
 
 </script>
 </body>
