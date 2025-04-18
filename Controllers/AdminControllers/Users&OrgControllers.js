@@ -111,11 +111,17 @@ async function CheckOrgExistance(name){
       res.status(500).json({"message":"Internal Server Error "});
     }
   }
+
+  async function GetAllOrganizations(){
+    const data =await OrgModel.find({});
+    return data;
+  }
   
   
 
 module.exports={
     CreateNewOrg,
     assignModerator,
-    DeleteModerator
+    DeleteModerator,
+    GetAllOrganizations
 }

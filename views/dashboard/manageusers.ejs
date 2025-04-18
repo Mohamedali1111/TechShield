@@ -72,7 +72,23 @@
 
                         </tr>
                     </thead>
-                    <tbody id="orgList"></tbody>
+                    <tbody id="orgList">
+
+                        <%Orgs.forEach(org=>{%>
+                            <tr>
+                                <td><%= org.name %></td>
+                                <td><%= org.industry %></td>
+                                <td><%= org.members.length %></td>
+                                <td><%= org.moderator?org.moderator:"Not Assigned"; %></td>
+                                <td class="action-buttons">
+                                   
+                                    <button class="delete-btn">🗑️ Delete</button>
+                                    
+                                    <button class="details-btn" >ℹ️ Details</button>
+                                </td>
+                            </tr>
+                            <%})%>
+                    </tbody>
                 </table>
 
                 <div class="table-footer">
@@ -228,7 +244,7 @@
     }
 
     loadUsers();
-    loadOrganizations();
+  
 
 
     let selectedOrgIndex = null;
