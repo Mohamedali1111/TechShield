@@ -75,6 +75,9 @@
                     <tbody id="orgList">
 
                         <%Orgs.forEach(org=>{%>
+                            <script>
+                                AddDescription('<%=org.name%>','<%=org.description%>','<%=org._id%>')
+                            </script>
                             <tr>
                                 <td><%= org.name %></td>
                                 <td><%= org.industry %></td>
@@ -82,9 +85,9 @@
                                 <td><%= org.moderator?org.moderator:"Not Assigned"; %></td>
                                 <td class="action-buttons">
                                    
-                                    <button class="delete-btn">🗑️ Delete</button>
+                                    <button class="delete-btn" onclick="deleteOrg('<%=org.name%>')">🗑️ Delete</button>
                                     
-                                    <button class="details-btn" >ℹ️ Details</button>
+                                    <button class="details-btn" onclick="ShowDescription('<%=org.name%>')">ℹ️ Details</button>
                                 </td>
                             </tr>
                             <%})%>
@@ -102,7 +105,7 @@
     <!-- Modal -->
     <div id="userModal" class="modal">
         <div class="modal-content">
-            <h2>User Details</h2>
+            <h2 id="ModalDetails"></h2>
             <p id="userName"></p>
             <p id="userEmail"></p>
             <p id="userLevel"></p>
@@ -233,6 +236,7 @@
 
     function showDetails(index) {
         const user = users[index];
+        
         document.getElementById("userName").innerText = `Name: ${user.name}`;
         document.getElementById("userEmail").innerText = `Email: ${user.email}`;
         document.getElementById("userLevel").innerText = `Level: ${user.level}`;

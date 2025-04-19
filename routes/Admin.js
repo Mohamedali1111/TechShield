@@ -23,5 +23,6 @@ router.get('/users',AdminMainController.LoadUsers);
 router.post('/create/Org', upload.single('image'),AdminOrgController.CreateNewOrg);
 router.post('/update/OrgMod',AdminOrgController.assignModerator);
 router.delete('/delete/OrgMod',AdminOrgController.DeleteModerator);
+router.delete('/delete/Org',AdminOrgController.DeleteOrg)
 //-------------------------End Organization operations routes -----------------
 module.exports=router;

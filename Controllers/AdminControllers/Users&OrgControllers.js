@@ -116,6 +116,26 @@ async function CheckOrgExistance(name){
     const data =await OrgModel.find({});
     return data;
   }
+  async function DeleteOrg(req,res){
+    try{
+      const {OrgId}=req.body;
+
+      const deletedOrg=await OrgModel.findByIdAndDelete(OrgId);
+      if(deletedOrg){
+       
+        res.status(200).json({"message":"The Organization Has been deleted successfully "});
+      }else{
+        
+        res.status(400).json({"message":"No Organization Founded with this id "});
+      }
+     
+    }catch(error){
+      console.log(`An error happened in DeleteOrg Function in the Users&Org Controller : ${error.stack}`);
+      res.status(500).json({"message":"Internal Server Error "});
+    }
+   
+
+  }
   
   
 
@@ -123,5 +143,6 @@ module.exports={
     CreateNewOrg,
     assignModerator,
     DeleteModerator,
-    GetAllOrganizations
+    GetAllOrganizations,
+    DeleteOrg,
 }
