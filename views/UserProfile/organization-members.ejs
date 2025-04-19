@@ -117,6 +117,15 @@
     </div>
 </div>
 
+
+<!-- Alert Popup -->
+<div id="alertBox" class="alert-box">
+    <div class="alert-content">
+      <i class="fas fa-info-circle"></i>
+      <p id="alertText">User accepted successfully.</p>
+    </div>
+  </div>
+  
     
     <script>
         // Sample Data
@@ -145,18 +154,35 @@
       `).join('');
     }
     
-    function acceptUser(index) {
-      alert(`✅ Accepted ${waitingUsers[index].name} into ${waitingUsers[index].organization}`);
-      waitingUsers.splice(index, 1);
-      loadOrganizations();
-    }
-    
-    function rejectUser(index) {
-      if (confirm(`Are you sure you want to reject ${waitingUsers[index].name}?`)) {
-        waitingUsers.splice(index, 1);
-        loadOrganizations();
-      }
-    }
+
+    function showAlert(message, icon = "fas fa-check-circle") {
+  const box = document.getElementById("alertBox");
+  const text = document.getElementById("alertText");
+  box.querySelector("i").className = icon;
+  text.textContent = message;
+  box.classList.add("show");
+
+  setTimeout(() => {
+    box.classList.remove("show");
+  }, 4000); // alert disappears after 4s
+}
+
+function acceptUser(index) {
+  const user = waitingUsers[index];
+  showAlert(`✅ ${user.name} accepted into ${user.organization}`, "fas fa-check-circle");
+  waitingUsers.splice(index, 1);
+  loadOrganizations();
+}
+
+function rejectUser(index) {
+  const user = waitingUsers[index];
+  if (confirm(`Are you sure you want to reject ${user.name}?`)) {
+    waitingUsers.splice(index, 1);
+    showAlert(`❌ ${user.name} has been rejected`, "fas fa-times-circle");
+    loadOrganizations();
+  }
+}
+
     
     
         function showSection(sectionId) {
