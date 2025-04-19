@@ -82,13 +82,14 @@
                                 <td><%= org.name %></td>
                                 <td><%= org.industry %></td>
                                 <td><%= org.members.length %></td>
-                                <td><%= org.moderator?org.moderator:"Not Assigned"; %></td>
+                                <td><%= org.moderator?org.moderator.name:"Not Assigned"; %></td>
                                 <td class="action-buttons">
                                    
                                     <button class="delete-btn" onclick="deleteOrg('<%=org.name%>')">🗑️ Delete</button>
-                                    
+                                   
                                     <button class="details-btn" onclick="ShowDescription('<%=org.name%>')">ℹ️ Details</button>
-                                </td>
+                                    <button class="assign-btn" onclick="openAssignModal('<%=org._id%>')">👤 Assign</button>
+                                </td> 
                             </tr>
                             <%})%>
                     </tbody>
@@ -117,9 +118,8 @@
     <div class="modal-content">
         <h2>Assign Moderator</h2>
         <form onsubmit="submitModerator(event)">
-            <input type="text" id="modName" placeholder="Moderator Name" required />
             <input type="email" id="modEmail" placeholder="Moderator Email" required />
-            <button class="submit-btn" type="submit">Assign</button>
+            <button class="submit-btn" type="submit" onclick="AssignModerator()">Assign</button>
         </form>
         <div class="modal-footer">
             <button class="modal-close" onclick="closeAssignModal()">Close</button>
@@ -251,14 +251,9 @@
   
 
 
-    let selectedOrgIndex = null;
 
-function openAssignModal(index) {
-    selectedOrgIndex = index;
-    document.getElementById('assignModal').classList.add('active');
-    document.getElementById('modName').value = '';
-    document.getElementById('modEmail').value = '';
-}
+
+
 
 function closeAssignModal() {
     document.getElementById('assignModal').classList.remove('active');

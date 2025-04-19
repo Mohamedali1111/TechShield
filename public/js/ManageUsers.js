@@ -40,3 +40,37 @@ if(response.ok){
 }
   
 }
+
+let CurrentOrg=null;
+ function openAssignModal(organizationId) {
+    CurrentOrg=organizationId;
+    document.getElementById('assignModal').classList.add('active');
+    document.getElementById('modEmail').value = '';
+
+}
+
+async function AssignModerator(){
+    if(!CurrentOrg){
+        alert("No Organization Is Selected ");
+        return;
+    }
+    const moderatorEmail=document.getElementById('modEmail').value;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailRegex.test(moderatorEmail)){
+        alert("Please Enter Valid Email ");
+        return;
+    }
+    const response = await fetch('/admin/update/OrgMod', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ organizationId:CurrentOrg
+            ,moderatorEmail:moderatorEmail })  // ✅ send proper JSON
+      });
+
+      const data =response.json();
+      alert(`${data.message}`);
+
+
+}

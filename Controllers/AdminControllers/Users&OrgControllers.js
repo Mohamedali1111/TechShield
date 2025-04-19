@@ -62,7 +62,7 @@ async function CheckOrgExistance(name){
       // 1. Check if user exists
       const user = await UserModel.findOne({ email: moderatorEmail });
       if (!user) {
-        return res.status(404).json({ error: 'Moderator user not found' });
+        return res.status(404).json({ message: 'Moderator user not found' });
       }
 
       
@@ -75,7 +75,7 @@ async function CheckOrgExistance(name){
       );
   
       if (!updatedOrg) {
-        return res.status(404).json({ error: 'Organization not found' });
+        return res.status(404).json({ message: 'Organization not found' });
       }
   
       res.status(200).json({
@@ -84,7 +84,7 @@ async function CheckOrgExistance(name){
   
     } catch (error) {
       console.error('Assign moderator error:', error.stack);
-      res.status(500).json({ error: 'Something went wrong while assigning the moderator' });
+      res.status(500).json({ message: 'Something went wrong while assigning the moderator' });
     }
   };
 
@@ -113,7 +113,10 @@ async function CheckOrgExistance(name){
   }
 
   async function GetAllOrganizations(){
-    const data =await OrgModel.find({});
+    const data =await OrgModel.find({}).populate({
+      path: 'moderator',
+      select: 'name' 
+    });
     return data;
   }
   async function DeleteOrg(req,res){

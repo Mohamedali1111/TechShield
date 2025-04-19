@@ -4,7 +4,7 @@ const { Schema } = mongoose;
 const organizationSchema = new Schema({
   moderator: {
     type: Schema.Types.ObjectId,
-    ref: 'users', // references the 'users' collection
+    ref: 'User', // references the 'users' collection
    default:null
   },
   members: [{ 
@@ -14,7 +14,7 @@ const organizationSchema = new Schema({
   requests: [{
     user: {
       type: Schema.Types.ObjectId,
-      ref: 'users' // reference to the users collection
+      ref: 'User' // reference to the users collection
     },
     status: {
       type: String,
