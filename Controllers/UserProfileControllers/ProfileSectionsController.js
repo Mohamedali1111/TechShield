@@ -185,11 +185,30 @@ function LoadUserImprovements(req,res){
   res.render('UserProfile/user-improvements');
 }
 
-function LoadUserBadges(req,res){
-
-  res.render('UserProfile/user-badges');
+async function LoadUserBadges(req, res) {
+  try {
+    if (!req.session.user) {
+      return res.redirect('/auth/login');
+    }
+    
+    const userId = req.session.user.id;
+    const BadgeController = require('./BadgeController');
+    const Badge = require('../../Models/badgeSchema');
+    
+    const earnedBadges = await BadgeController.getUserBadges(userId);
+    const availableBadges = await Badge.find({
+      _id: { $nin: earnedBadges.map(eb => eb.badgeId._id) }
+    });
+    
+    res.render('UserProfile/user-badges', {
+      earnedBadges,
+      availableBadges
+    });
+  } catch (error) {
+    console.error('Error loading badges:', error);
+    res.status(500).send('Error loading badges');
+  }
 }
-
 
 function LoadUserCompetitions(req,res){
 
