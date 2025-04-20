@@ -14,6 +14,7 @@ const simulationModel = require('./Models/PhishingSimulation')
 const sqlsimulationRoute = require('./routes/Sql_injection')
 const userRoute=require("./routes/user")
 const adminRoute=require("./routes/Admin")
+const badgeRoutes = require('./Routes/badgeRoutes');
 
 // Generate a secure random secret key
 const secretKey = crypto.randomBytes(64).toString('hex');
@@ -66,6 +67,8 @@ app.use('/sqlinjection', sqlInjectionAssessmentRoutes);
 //admin route 
 app.use("/admin",adminRoute)
 
+// Badge routes
+app.use('/', badgeRoutes);
 
 const faqRoutes = require('./routes/faqRoutes');
 app.use('/help', faqRoutes);
