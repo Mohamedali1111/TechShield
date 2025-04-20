@@ -17,40 +17,39 @@
       <section id="badges" class="section active">
         <div class="badges-container">
             <div class="header">
-                <h1>Earn Badges</h1>
-                <p>Compete with others to unlock exclusive badges and showcase your achievements!</p>
+                <h1>Your Badges</h1>
+                <p>Track your cybersecurity achievements and progress!</p>
             </div>
         
             <div class="badge-progress-section">
-                <div class="badge-progress">
-                    <div class="badge-icon earned">🏆</div>
-                    <h3>Cyber Champion</h3>
-                    <p>Earned for completing 10 challenges</p>
-                    <div class="progress-bar-container">
-                        <div class="progress-bar" style="width: 100%;"></div>
+                <% earnedBadges.forEach(badge => { %>
+                    <div class="badge-progress">
+                        <div class="badge-icon earned">
+                            <i class="<%= badge.badgeId.icon %>"></i>
+                        </div>
+                        <h3><%= badge.badgeId.name %></h3>
+                        <p><%= badge.badgeId.description %></p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 100%;"></div>
+                        </div>
+                        <p class="earned-date">Earned on: <%= new Date(badge.earnedDate).toLocaleDateString() %></p>
+                        <button class="action-btn earned" disabled>Badge Earned</button>
                     </div>
-                    <button class="action-btn earned" disabled>Badge Earned</button>
-                </div>
-        
-                <div class="badge-progress">
-                    <div class="badge-icon in-progress">⚡</div>
-                    <h3>Quick Thinker</h3>
-                    <p>Awarded for identifying phishing emails in under 10 seconds</p>
-                    <div class="progress-bar-container">
-                        <div class="progress-bar" style="width: 60%;"></div>
+                <% }); %>
+
+                <% availableBadges.forEach(badge => { %>
+                    <div class="badge-progress">
+                        <div class="badge-icon locked">
+                            <i class="<%= badge.icon %>"></i>
+                        </div>
+                        <h3><%= badge.name %></h3>
+                        <p><%= badge.description %></p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 0%;"></div>
+                        </div>
+                        <button class="action-btn">Earn Badge</button>
                     </div>
-                    <button class="action-btn">Earn Badge</button>
-                </div>
-        
-                <div class="badge-progress">
-                    <div class="badge-icon locked">🛡️</div>
-                    <h3>Shield Expert</h3>
-                    <p>Unlock by scoring 90% in all cybersecurity quizzes</p>
-                    <div class="progress-bar-container">
-                        <div class="progress-bar" style="width: 30%;"></div>
-                    </div>
-                    <button class="action-btn">Earn Badge</button>
-                </div>
+                <% }); %>
             </div>
         
             <div class="badge-leaderboard">
