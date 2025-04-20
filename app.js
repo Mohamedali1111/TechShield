@@ -12,7 +12,7 @@ const crypto = require('crypto');
 const path = require('path');
 const simulationModel = require('./Models/PhishingSimulation')
 const sqlsimulationRoute = require('./routes/Sql_injection')
-const userRoute=require("./routes/user")
+const userRoute=require("./routes/UserProfileRoutes/main")
 const adminRoute=require("./routes/Admin")
 const badgeRoutes = require('./Routes/badgeRoutes');
 

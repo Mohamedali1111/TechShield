@@ -7,14 +7,7 @@ const OrgMails =require ("../../data/MailTemplates/Organizations")
 const AuthController =require("../AuthenticationControllers/AuthController")
 //--------------------------------Organization Moderator Functions START---------------------------
 //add new users to the organizaton
-async function AddNewUsers(req,res){
-    //check if the logged user is moderator or not 
-    //get the moderator organization id 
-    //extract the array of users from the request 
-    //perform the actions to add the users to the organization 
-    //send confirmation mails to the users 
-    //response with 200 
-}
+
 async function AcceptUserRequest(req,res){
     const validator=await JoinRequestValidator(req);
 if(!validator.status){
@@ -157,6 +150,37 @@ async function JoinRequestValidator(req){
     }
    
 }
+
+async function RemoveOrgUser(req,res){
+    try{
+        const {UserId}=req.body;
+        
+        //get the current moderator organization and delete the user from it 
+        console.log(req.session.user.id)
+        const result = await OrgModel.updateOne(
+            { moderator:req.session.user.id },
+            {
+              $pull: {
+                members:new mongoose.Types.ObjectId(`${UserId}`)
+              }
+            }
+          );
+         
+          if (result.modifiedCount > 0) {
+            res.status(200).json({"message":"User Has Been Successfully Removed"});
+            return;
+          } else {
+            res.status(400).json({"message":"User is not found within the organization"});
+            return;
+          }
+          
+    }catch(error){
+        console.log(`An error happened in function remove User in UserProfile Organization Controller ${error.stack}`)
+        res.status(500).json({"message":"Internal Server Error "})
+    }
+
+
+}
 //--------------------------------Organization Moderator Functions END---------------------------
 
 //--------------------------------User Functions START-------------------------------------------
@@ -206,5 +230,7 @@ try{
 module.exports={
     SubmitJoinRequest,
     AcceptUserRequest,
-    DeclineUserRequest
+    DeclineUserRequest,
+    RemoveOrgUser
+
 }

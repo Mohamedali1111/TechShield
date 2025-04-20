@@ -1,19 +1,28 @@
 const express = require('express');
 const router = express.Router();
+//import Authentication Controller 
+const AuthController =require("../Controllers/AuthenticationControllers/AuthController")
 //controller to response with pages 
 const AdminMainController=require("../Controllers/AdminControllers/mainController");
 //controller to handle the organozation operations 
 const AdminOrgController=require("../Controllers/AdminControllers/Users&OrgControllers")
 //import multer middleware to save organization images
 const upload =require("../middlewares/MulterConfig")
+//verify that user are signed in before any operation 
+// router.use(AuthController.checkSignIn);
+//verify that the current user is admin
+// router.use(AdminMainController.VerifyCurrentUser);
 
 //-------------------------------------Pages Routes ----------------------------------
 //response with the dashboard page 
 router.get("/dashboard",AdminMainController.LoadDashboard);
+router.get('/users',AdminMainController.LoadUsers);
 //---------------------------------End Pages routes ---------------------------
 
 //---------------------------Organization operations routes -------------------------------
 router.post('/create/Org', upload.single('image'),AdminOrgController.CreateNewOrg);
-router.post('/update/OrgMod',AdminOrgController.assignModerator)
+router.post('/update/OrgMod',AdminOrgController.assignModerator);
+router.delete('/delete/OrgMod',AdminOrgController.DeleteModerator);
+router.delete('/delete/Org',AdminOrgController.DeleteOrg)
 //-------------------------End Organization operations routes -----------------
 module.exports=router;
