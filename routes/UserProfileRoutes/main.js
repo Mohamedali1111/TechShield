@@ -1,8 +1,8 @@
 const express = require('express');
 const router = express.Router();
-const AuthenticationController=require ("../Controllers/AuthenticationControllers/AuthController")
-const UserController =require("../Controllers/UserProfileControllers/ProfileSectionsController")
-const UserOrgController =require("../Controllers/UserProfileControllers/Organization")
+const AuthenticationController=require ("../../Controllers/AuthenticationControllers/AuthController")
+const UserController =require("../../Controllers/UserProfileControllers/ProfileSectionsController")
+const organizationRoute=require("./organizations");
 
 
 //Authenticate firstly before recieveing any request 
@@ -10,6 +10,8 @@ router.use((req, res, next) => {
 
     AuthenticationController.checkSignIn(req, res, next);
   });
+
+router.use("/org",organizationRoute);
 
   router.get("/rankingss",UserController.LoadUserRankings);
 
@@ -26,12 +28,6 @@ router.use((req, res, next) => {
   router.get("/members",UserController.LoadMembers);
 
   router.get('/profile', UserController.LoadProfile);
-
-  router.post('/request/JoinOrg',UserOrgController.SubmitJoinRequest);
-
-  router.post('/request/JoinOrg/Accept',UserOrgController.AcceptUserRequest);
-
-  router.post('/request/JoinOrg/Decline',UserOrgController.DeclineUserRequest);
-
+ 
 
 module.exports = router;
