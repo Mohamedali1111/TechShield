@@ -1,6 +1,7 @@
 const questionModel=require('../../Models/principleQuestions');
 const mongoose=require('mongoose');
 const quizModel= require('../../Models/PhishingQuiz')
+const badgeController = require('../badgeController');
 require('dotenv').config(); 
 
 async function getRandomQuestionsForPrinciples() {
@@ -249,76 +250,64 @@ if(count >=3){
 
   //save the new updates 
   await quiz.save();
- 
 }
 
 async function getQuizSummary(req,res){
   try{
-    if(!req.session||!req.session.PhishQuiz){
-      res.status(400).json({message:"Error Bad Request Unvalid Quiz "});
-      return;
+    if(!req.session || !req.session.PhishQuiz){
+      return res.status(400).json({message:"Error: Bad Request, Invalid Quiz"});
     }
     const quiz = await quizModel.findById(req.session.PhishQuiz.id);
-      //get all the principles scores in the format of 100 
-    //get the overall accuracy in terms of 100 
-    let QuizReport= quiz.principlesAccuracy.map(handleQuizPrinciples);
-    
-   //remove deleted 
-    res.status(200).json({Report:QuizReport,TotalScore:quiz.overallAccuracy});
-    return ;
-  
-  }catch (error ){
-    console.log(`An Error happened During Fetch the quiz summary : ${error.stack}`);
-    res.status(500).json({message:"Internal Server Error "});
+    const quizReport = quiz.principlesAccuracy.map(principle => ({
+      principle: principle.principle,
+      score: Math.round(principle.accuracy)
+    }));
+
+    // Award badges based on the quiz score
+    if (req.session.user && req.session.user.id) {
+      await badgeController.checkAndAwardBadges(req.session.user.id, 'phishing', quiz.overallAccuracy);
+    }
+
+    res.status(200).json({Report:quizReport,TotalScore:quiz.overallAccuracy});
+  }catch(error){
+    console.error("Error in getQuizSummary:", error);
+    res.status(500).json({message:"Internal Server Error"});
   }
- 
 }
 
 function handleQuizPrinciples(principle){
-  let obj={"principle":principle.principle,
-  "score":Math.round(principle.accuracy*8)
-};
-
-  return obj;
+  return principle.replace(/\s+/g, '_').toLowerCase();
 }
 
-
 const checkQuizTime = async (req,res,next) => {
-
-  const currentQuiz =await quizModel.findById(req.session.PhishQuiz.id);
-  const currentTime = new Date(); 
-  const startTime = currentQuiz.date;
-  const timeLimitInMillis = 30 * 60 * 1000; //time limit is half hour for every simulation 
-
-  const timeElapsed = currentTime - startTime;
-
-  if (timeElapsed > timeLimitInMillis) {
-    console.log("the time passed and the quiz will be deleted ")
-    delete req.session.PhishQuiz; //remove the current quiz from the session as it ended 
-    return res.status(400).json({ 
-      warning: 'Time limit has expired..' 
-    });
-   
-  } else {
-
-   
-  return next();
+  if(!req.session || !req.session.PhishQuiz) return next();
+  const quiz = await quizModel.findById(req.session.PhishQuiz.id);
+  if(quiz){
+    const currentTime = new Date();
+    const startTime = quiz.date;
+    const timeLimitInMillis = 30 * 60 * 1000;
+    const timeElapsed = currentTime - startTime;
+    if(timeElapsed>timeLimitInMillis){
+      delete req.session.PhishQuiz;
+      return res.status(400).json({warning:'Time limit has expired..'});
+    }else{
+      return next();
+    }
+  }else{
+    return next();
   }
 };
 
 function EndQuiz(req,res){
   delete req.session.PhishQuiz;
-  res.redirect()
+  res.status(200).json({message:"Quiz has been ended successfully"});
 }
 
-
-  
-
-
-    module.exports={
-createQuiz,
-GetQuizQuestion,
-submitQuizAnswer,
-getQuizSummary,
-checkQuizTime
-    };
+module.exports = {
+  createQuiz,
+  GetQuizQuestion,
+  submitQuizAnswer,
+  getQuizSummary,
+  checkQuizTime,
+  EndQuiz
+};
