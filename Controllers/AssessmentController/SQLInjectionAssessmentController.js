@@ -1,5 +1,6 @@
 const questionModel = require('../../Models/sqlinjectionQuestions');
 const quizModel = require('../../Models/SQLInjectionQuiz');
+const badgeController = require('../badgeController');
 require('dotenv').config();
 
 // Fetch 4 random questions for SQL Injection category
@@ -200,6 +201,11 @@ async function getQuizSummary(req, res) {
       category: cat.category,
       score: Math.round(cat.accuracy)
     }));
+
+    // Award badges based on the quiz score
+    if (req.session.user && req.session.user.id) {
+      await badgeController.checkAndAwardBadges(req.session.user.id, 'sql_injection', quiz.overallAccuracy);
+    }
 
     res.status(200).json({ Report: quizReport, TotalScore: quiz.overallAccuracy });
   } catch (error) {
