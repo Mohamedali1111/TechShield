@@ -159,10 +159,11 @@ exports.signIn = async (req, res) => {
       name:user.name
 
     };
+    delete user.password;
 
     res.json({
       message: 'Login successful',
-      user: req.session.user
+      user: user
     });
   } catch (err) {
     console.log(err.message)
