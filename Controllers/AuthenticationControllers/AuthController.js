@@ -134,7 +134,7 @@ exports.signIn = async (req, res) => {
 
   try {
     // Check if the user exists
-    const user = await User.findOne({
+    let user = await User.findOne({
       email
     });
     if (!user) return res.status(401).json({
@@ -159,14 +159,15 @@ exports.signIn = async (req, res) => {
       name:user.name
 
     };
+    user=user.toObject();
     delete user.password;
-
+console.log(user)
     res.json({
       message: 'Login successful',
       user: user
     });
   } catch (err) {
-    console.log(err.message)
+    console.log(err.stack)
     //handle server errors 
     res.status(500).json({
       message: 'Internal Server error'
