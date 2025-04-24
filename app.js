@@ -15,18 +15,33 @@ const sqlsimulationRoute = require('./routes/Sql_injection')
 const userRoute=require("./routes/UserProfileRoutes/main")
 const adminRoute=require("./routes/Admin")
 const badgeRoutes = require('./Routes/badgeRoutes');
+const cors = require('cors');
+const jwtController = require("./middlewares/JwtVerif")
 
+
+const sqlInjectionAssessmentRoutes = require('./routes/sqlInjectionAssessment');
 // Generate a secure random secret key
 const secretKey = crypto.randomBytes(64).toString('hex');
-const sqlInjectionAssessmentRoutes = require('./routes/sqlInjectionAssessment');
+jwtController.updateEnvVariable('SecretKey',secretKey);
+
 
 app.use(session({
   secret: secretKey,
   resave: false,
-  saveUninitialized: true,
+  saveUninitialized: false,
   cookie: {
-    maxAge: 12 * 60 * 60 * 1000 // 12 hours in milliseconds
+    maxAge: 12 * 60 * 60 * 1000,
+    httpOnly: true,
+    sameSite: 'lax', // or 'none' if secure is true
+    secure: false    // true only with HTTPS
   }
+}));
+
+app.use(cors({
+  origin: function (origin, callback) {
+    callback(null, true); // Accept all origins, including null or file://
+  },
+  credentials: true
 }));
 
 app.use((req, res, next) => {

@@ -1,7 +1,7 @@
 const User = require('../../Models/UserModel'); // Import the User model
 const bcrypt = require('bcrypt');
 const nodemailer=require ("nodemailer");
-
+const jwt = require('jsonwebtoken');
 
 require('dotenv').config({ path: __dirname + '/../../.env' });
 
@@ -159,11 +159,13 @@ exports.signIn = async (req, res) => {
       name:user.name
 
     };
+    const token = jwt.sign(req.session.user, process.env.SecretKey, { expiresIn: '12h' });
     user=user.toObject();
     delete user.password;
-console.log(user)
+
     res.json({
       message: 'Login successful',
+      token,
       user: user
     });
   } catch (err) {
