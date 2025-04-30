@@ -38,7 +38,7 @@ try{
     }
 
     res.status(201).json({
-      message: 'Organization created'
+      message: 'Organization created',
     });
 
 }catch(error){
@@ -149,6 +149,10 @@ async function CheckOrgExistance(name){
    
 
   }
+  async function GetAllOrganizationsResponse(req,res){
+    const data=await GetAllOrganizations();
+    res.status(200).json(data);
+  }
   
   
 
@@ -158,4 +162,5 @@ module.exports={
     DeleteModerator,
     GetAllOrganizations,
     DeleteOrg,
+    GetAllOrganizationsResponse
 }

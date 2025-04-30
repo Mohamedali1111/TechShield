@@ -33,11 +33,13 @@ const response = await fetch('/admin/create/Org', {
   });
 if(response.ok){
     closeAddOrgModal();
+    LoadOrganizations();
     alert(`✅ organization added successfully!`);
 }else{
     const data=await response.json();
     closeAddOrgModal();
     alert(`${data.message}`);
+   
 }
   
 }
@@ -72,6 +74,37 @@ async function AssignModerator(){
 
       const data =response.json();
       alert(`${data.message}`);
+      LoadOrganizations();
 
 
 }
+async function LoadOrganizations(){
+    let OrgList=document.getElementById("orgList");
+    const response = await fetch('/admin/GetOrganizations', {
+        method: 'GET',
+      });
+      const Data=await response.json();
+    
+      OrgList.innerHTML="";
+      Data.forEach(org => {
+        AddDescription(`${org.name}`,`${org.description}`,`${org._id}`)
+        OrgList.innerHTML+=`
+        <tr>
+        <td> ${org.name} </td>
+        <td> ${org.industry} </td>
+        <td> ${org.members.length} </td>
+        <td> ${org.moderator?org.moderator.name:"Not Assigned"} </td>
+        <td class="action-buttons">
+           
+            <button class="delete-btn" onclick="deleteOrg('${org.name}',this)">🗑️ Delete</button>
+           
+            <button class="details-btn" onclick="ShowDescription('${org.name}')">ℹ️ Details</button>
+            <button class="assign-btn" onclick="openAssignModal('${org._id}')">👤 Assign</button>
+        </td> 
+    </tr>
+        `
+        
+      });
+   
+}
+
