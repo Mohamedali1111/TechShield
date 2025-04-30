@@ -85,7 +85,7 @@
                                 <td><%= org.moderator?org.moderator.name:"Not Assigned"; %></td>
                                 <td class="action-buttons">
                                    
-                                    <button class="delete-btn" onclick="deleteOrg('<%=org.name%>')">🗑️ Delete</button>
+                                    <button class="delete-btn" onclick="deleteOrg('<%=org.name%>',this)">🗑️ Delete</button>
                                    
                                     <button class="details-btn" onclick="ShowDescription('<%=org.name%>')">ℹ️ Details</button>
                                     <button class="assign-btn" onclick="openAssignModal('<%=org._id%>')">👤 Assign</button>

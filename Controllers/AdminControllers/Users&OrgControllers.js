@@ -124,6 +124,16 @@ async function CheckOrgExistance(name){
       const {OrgId}=req.body;
 
       const deletedOrg=await OrgModel.findByIdAndDelete(OrgId);
+      const filePath = path.join(__dirname, '..', '..', 'public', deletedOrg.imgPath);
+      fs.unlink(filePath, (err) => {
+        if (err) {
+          console.error('Error deleting file:', err);
+        } else {
+          console.log('File deleted successfully');
+        }
+      });
+
+        
       if(deletedOrg){
        
         res.status(200).json({"message":"The Organization Has been deleted successfully "});

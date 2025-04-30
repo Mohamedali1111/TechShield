@@ -9,7 +9,7 @@ function ShowDescription(name){
     document.getElementById("userModal").classList.add("active");
 }
 
-async function deleteOrg(name){
+async function deleteOrg(name,button){
     const key =descriptions.get(name).key;
     const response = await fetch('/admin/delete/Org', {
         method: 'DELETE',
@@ -20,6 +20,7 @@ async function deleteOrg(name){
       });
       const data=await response.json();
       alert(`${data.message}`);
+      button.closest("tr").remove();
 
 }
 async function addOrganization(e) {
