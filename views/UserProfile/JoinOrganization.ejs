@@ -6,6 +6,7 @@
     <title>Join Organization</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
     <link rel="stylesheet" href="/css/JoinOrganization.css">
+    <script src="/js/UserOrg.js"></script>
 </head>
 <body>
 
@@ -28,7 +29,7 @@
                         <span><%= org.name %></span>
                       </div>
                       <div class="org-actions">
-                        <button class="request-btn" onclick="openModal('<%= org.name %>')">Request to Join</button>
+                        <button class="request-btn" onclick="submitRequest('<%= org.name %>')">Request to Join</button>
                         <button class="details-btn" onclick="toggleDetails(this)">Details</button>
                       </div>
                       <div class="org-details">
@@ -47,12 +48,8 @@
         <div id="joinModal" class="modal">
             <div class="modal-content">
                 <span class="close" onclick="closeModal()">&times;</span>
-                <h3 id="modalOrgName">Request to Join</h3>
-                <form onsubmit="sendRequest(event)">
-                    <label for="reason">Why do you want to join?</label>
-                    <textarea id="reason" required></textarea>
-                    <button type="submit" class="submit-btn">Send Request</button>
-                </form>
+                <h3 id="modalOrgName"></h3>
+
             </div>
         </div>
     </div>
@@ -70,10 +67,7 @@
 
     </section>
     <script>
-        function openModal(orgName) {
-            document.getElementById('joinModal').style.display = 'flex';
-            document.getElementById('modalOrgName').textContent = `Request to Join ${orgName}`;
-        }
+
     
         function closeModal() {
             document.getElementById('joinModal').style.display = 'none';
