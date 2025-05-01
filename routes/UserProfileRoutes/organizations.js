@@ -9,5 +9,6 @@ const router = express.Router();
  router.post('/request/JoinOrg/Decline',UserOrgController.DeclineUserRequest);
 
  router.delete('/delete/OrgUser',UserOrgController.RemoveOrgUser)
+ router.get("/get/users",UserOrgController.GetOrganizationUsers);
 //--------------------------End Organization routes -----------------------------
 module.exports=router;

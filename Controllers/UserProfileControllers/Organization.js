@@ -44,6 +44,7 @@ try{
         subject: `JoinRequest-${TargetedOrg.name}`,
        html:MailContent
       };
+
       res.status(200).json({
         "message":"request has been Accepted "
       });
@@ -167,6 +168,7 @@ async function RemoveOrgUser(req,res){
           );
          
           if (result.modifiedCount > 0) {
+            
             res.status(200).json({"message":"User Has Been Successfully Removed"});
             return;
           } else {
@@ -179,6 +181,26 @@ async function RemoveOrgUser(req,res){
         res.status(500).json({"message":"Internal Server Error "})
     }
 
+
+}
+async function GetOrganizationUsers(req,res){
+  try{
+    //get the current signed in moderator organization 
+    //get all the users whose organization is this organization 
+    const organization = await OrgModel.findOne({ moderator: req.session.user.id })
+  .populate({
+    path: 'members',
+    select: 'name email phoneNumber' // replace with your actual field names
+  })
+  .exec();
+
+const members = organization ? organization.members : [];
+res.status(200).json({"message":"the data fetched successfully ","data":organization})
+
+  }catch(error){
+    res.status(500).json({"message":"Internal Server Error "});
+    console.log(`An error happened : ${error.stack}`)
+  }
 
 }
 //--------------------------------Organization Moderator Functions END---------------------------
@@ -231,6 +253,7 @@ module.exports={
     SubmitJoinRequest,
     AcceptUserRequest,
     DeclineUserRequest,
-    RemoveOrgUser
+    RemoveOrgUser,
+    GetOrganizationUsers
 
 }

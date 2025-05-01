@@ -40,7 +40,7 @@ const userSchema = new mongoose.Schema({
     type: String,
     enum: ['Standard User ', 'Admin','Power User','Moderator'],
     default: 'Standard User '
-  }
+  },
 });
 
 // Compare password to the hashed one method
