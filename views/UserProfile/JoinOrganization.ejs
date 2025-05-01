@@ -21,68 +21,24 @@
             </div>
             
             <div class="org-list">
-                <div class="org-card">
-                    <div class="org-info">
-                        <img src="/images/phishing.JPG" alt="Org 1">
-                        <span>DefendTech Solutions</span>
-                    </div>
-                    <div class="org-actions">
-                        <button class="request-btn" onclick="openModal('CyberShield Inc.')">Request to Join</button>
+                <% Orgs.forEach(function(org) { %>
+                    <div class="org-card">
+                      <div class="org-info">
+                        <img src="<%= org.imgPath%>" alt="<%= org.name %>">
+                        <span><%= org.name %></span>
+                      </div>
+                      <div class="org-actions">
+                        <button class="request-btn" onclick="openModal('<%= org.name %>')">Request to Join</button>
                         <button class="details-btn" onclick="toggleDetails(this)">Details</button>
+                      </div>
+                      <div class="org-details">
+                        <p><strong>Moderator:</strong> <%= org.moderator?org.moderator.name:"NotFound" %></p>
+                        <p><strong>Members:</strong> <%= org.members.length %></p>
+                        <p><strong>Description:</strong> <%= org.description %></p>
+                      </div>
                     </div>
-                    <div class="org-details">
-                        <p><strong>Moderator:</strong> Sarah Khaled</p>
-                        <p><strong>Members:</strong> 128</p>
-                        <p><strong>Description:</strong> A cybersecurity-focused organization promoting awareness and simulated trainings.</p>
-                    </div>
-                </div>
+                  <% }) %>
               
-                <div class="org-card">
-                    <div class="org-info">
-                        <img src="/images/phishing.JPG" alt="Org 1">
-                        <span>CyberShield Inc.</span>
-                    </div>
-                    <div class="org-actions">
-                        <button class="request-btn" onclick="openModal('CyberShield Inc.')">Request to Join</button>
-                        <button class="details-btn" onclick="toggleDetails(this)">Details</button>
-                    </div>
-                    <div class="org-details">
-                        <p><strong>Moderator:</strong> Sarah Khaled</p>
-                        <p><strong>Members:</strong> 128</p>
-                        <p><strong>Description:</strong> A cybersecurity-focused organization promoting awareness and simulated trainings.</p>
-                    </div>
-                </div>
-                <div class="org-card">
-                    <div class="org-info">
-                        <img src="/images/phishing.JPG" alt="Org 1">
-                        <span>CyberShield Inc.</span>
-                    </div>
-                    <div class="org-actions">
-                        <button class="request-btn" onclick="openModal('CyberShield Inc.')">Request to Join</button>
-                        <button class="details-btn" onclick="toggleDetails(this)">Details</button>
-                    </div>
-                    <div class="org-details">
-                        <p><strong>Moderator:</strong> Sarah Khaled</p>
-                        <p><strong>Members:</strong> 128</p>
-                        <p><strong>Description:</strong> A cybersecurity-focused organization promoting awareness and simulated trainings.</p>
-                    </div>
-                </div>
-                
-                <div class="org-card">
-                    <div class="org-info">
-                        <img src="/images/phishing.JPG" alt="Org 1">
-                        <span>CyberShield Inc.</span>
-                    </div>
-                    <div class="org-actions">
-                        <button class="request-btn" onclick="openModal('CyberShield Inc.')">Request to Join</button>
-                        <button class="details-btn" onclick="toggleDetails(this)">Details</button>
-                    </div>
-                    <div class="org-details">
-                        <p><strong>Moderator:</strong> Sarah Khaled</p>
-                        <p><strong>Members:</strong> 128</p>
-                        <p><strong>Description:</strong> A cybersecurity-focused organization promoting awareness and simulated trainings.</p>
-                    </div>
-                </div>
                 
             </div>
         </div>

@@ -246,6 +246,20 @@ try{
    
 
 }
+async function GetAllOrganizationsPage(req,res){
+  try{
+    const AllOrgs = await OrgModel.find({})
+    .populate({
+      path: 'moderator',
+      select: 'name' 
+    });
+    res.render("UserProfile/JoinOrganization",{Orgs:AllOrgs});
+
+  }catch(error){
+    res.status(500).json({"messgae":"Internal Server Error "});
+    console.log(`An error happened : ${error.stack}`)
+  }
+}
 //--------------------------------User Functions END-------------------------------------------
 
 
@@ -254,6 +268,7 @@ module.exports={
     AcceptUserRequest,
     DeclineUserRequest,
     RemoveOrgUser,
-    GetOrganizationUsers
+    GetOrganizationUsers,
+    GetAllOrganizationsPage
 
 }

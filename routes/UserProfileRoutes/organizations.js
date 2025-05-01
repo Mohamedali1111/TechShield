@@ -8,7 +8,10 @@ const router = express.Router();
 
  router.post('/request/JoinOrg/Decline',UserOrgController.DeclineUserRequest);
 
- router.delete('/delete/OrgUser',UserOrgController.RemoveOrgUser)
+ router.delete('/delete/OrgUser',UserOrgController.RemoveOrgUser);
+
  router.get("/get/users",UserOrgController.GetOrganizationUsers);
+
+ router.get("/all",UserOrgController.GetAllOrganizationsPage);
 //--------------------------End Organization routes -----------------------------
 module.exports=router;
