@@ -183,24 +183,29 @@ async function RemoveOrgUser(req,res){
 
 
 }
-async function GetOrganizationUsers(req,res){
+
+async function LoadOrgManagePage(req,res){
   try{
-    //get the current signed in moderator organization 
-    //get all the users whose organization is this organization 
     const organization = await OrgModel.findOne({ moderator: req.session.user.id })
-  .populate({
-    path: 'members',
-    select: 'name email phoneNumber' // replace with your actual field names
-  })
-  .exec();
-
-const members = organization ? organization.members : [];
-res.status(200).json({"message":"the data fetched successfully ","data":organization})
-
+    .populate([
+      {
+        path: 'requests.user',
+        select: 'name email'
+      },
+      {
+        path: 'members',
+        select: 'name email phoneNumber'
+      }
+    ])
+    .exec();
+    res.render("UserProfile/organization-members",{Org:organization});
+ 
   }catch(error){
     res.status(500).json({"message":"Internal Server Error "});
-    console.log(`An error happened : ${error.stack}`)
+    console.log(`An Error Happened : ${error.stack}`)
   }
+
+
 
 }
 //--------------------------------Organization Moderator Functions END---------------------------
@@ -268,7 +273,7 @@ module.exports={
     AcceptUserRequest,
     DeclineUserRequest,
     RemoveOrgUser,
-    GetOrganizationUsers,
-    GetAllOrganizationsPage
+    GetAllOrganizationsPage,
+    LoadOrgManagePage
 
 }

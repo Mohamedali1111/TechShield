@@ -10,8 +10,8 @@ const router = express.Router();
 
  router.delete('/delete/OrgUser',UserOrgController.RemoveOrgUser);
 
- router.get("/get/users",UserOrgController.GetOrganizationUsers);
-
  router.get("/all",UserOrgController.GetAllOrganizationsPage);
+
+ router.get("/myorg",UserOrgController.LoadOrgManagePage);
 //--------------------------End Organization routes -----------------------------
 module.exports=router;

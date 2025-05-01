@@ -13,7 +13,7 @@
        <!-- Competitions Section -->
         <div class="competitions-container">
             <div class="container1">
-                <h1 id="module-title">👥 Manage Users & Requests</h1>
+                <h1 id="module-title">👥 Manage Users & Requests For <%=Org.name%></h1>
     
     
                 <!-- 🏆 Toggle Buttons -->
@@ -27,12 +27,7 @@
                 <div id="users" class="section active">
                     <div class="user-controls">
                         <input type="text" id="searchUser" placeholder="🔍 Search User by Name or Email">
-                        <select id="levelFilter">
-                            <option value="all">All Levels</option>
-                            <option value="Level 1">Level 1 - Introduction</option>
-                            <option value="Level 2">Level 2 - Advanced Attacks</option>
-                            <option value="Level 3">Level 3 - Expert Defense</option>
-                        </select>
+                
                     </div>
     
                     <table class="data-table">
@@ -40,32 +35,35 @@
                             <tr>
                                 <th>User</th>
                                 <th>Email</th>
-                                <th>Level</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
-                        <tbody id="userList"></tbody>
+                        <tbody id="userList">
+                            <%Org.members.forEach((member)=>{%>
+                                <tr>
+                                    <td><%=member.name%></td>
+                                    <td><%=member.email%></td>
+                                    <td class="action-buttons">
+                                        <button class="edit-btn">✏️ Edit</button>
+                                        <button class="delete-btn">🗑️ Delete</button>
+                                        <button class="upgrade-btn">⬆️ Upgrade</button>
+                                        <button class="details-btn" onclick="showDetails(index)">ℹ️ Details</button>
+                                    </td>
+                                </tr>
+                            <%})%>
+                        </tbody>
                     </table>
                   
 <!-- Add User Button Container -->
-<div class="add-user-container">
+<!-- <div class="add-user-container">
     <button class="add-user-btn" onclick="openAddUserModal()">
       <i class="fa fa-user-plus"></i> Add New User
     </button>
-  </div>
+  </div> -->
                 </div>
     
                 <!-- 🏢 Organizations Section -->
                 <div id="organizations" class="section">
-                    <div class="org-controls">
-                        <input type="text" id="searchOrg" placeholder="🔍 Search Organization by Name or Industry">
-                        <select id="industryFilter">
-                            <option value="all">All Industries</option>
-                            <option value="Cybersecurity">Cybersecurity</option>
-                            <option value="Data Security">Data Security</option>
-                            <option value="Software Development">Software Development</option>
-                        </select>
-                    </div>
     
                     <table class="data-table">
                         <thead>
@@ -77,7 +75,20 @@
                             </tr>
                           </thead>
                           
-                        <tbody id="orgList"></tbody>
+                        <tbody id="orgList">
+ 
+                            <%Org.requests.forEach((request)=>{%>
+                                <tr>
+                                    <td><%=request.user.name%></td>
+                                    <td><%=request.user.email%></td>
+                                    <td><%=Org.name%></td>
+                                    <td class="action-buttons">
+                                        <button class="upgrade-btn" onclick="acceptUser('<%=request.user._id%>')">✅ Accept</button>
+                                        <button class="delete-btn" onclick="rejectUser(index)">❌ Reject</button>
+                                    </td>
+                                </tr>
+                            <%})%>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -97,7 +108,7 @@
 
 
         <!-- Add User Modal -->
-<div id="addUserModal" class="modal">
+<!-- <div id="addUserModal" class="modal">
     <div class="modal-content">
         <h2>Add New User</h2>
         <form onsubmit="addUser(event)">
@@ -115,7 +126,7 @@
             <button class="modal-close" onclick="closeAddUserModal()">Close</button>
         </div>
     </div>
-</div>
+</div> -->
 
 
 <!-- Alert Popup -->
@@ -223,8 +234,8 @@ function rejectUser(index) {
             document.getElementById("userModal").classList.remove("active");
         }
     
-        loadUsers();
-        loadOrganizations();
+        //loadUsers();
+       // loadOrganizations();
 
 
 
