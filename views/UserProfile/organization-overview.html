@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User competitions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/user-competitions.css">
+</head>
+<body>
+
+
+    <%- include('../partials/profile-sidebar') %>
+       <section id="competitions"  class="section active">
+        <div class="competitions-container">
+            <div class="org-header">
+                <h1><i class="fas fa-building"></i> My Organization</h1>
+                <p>View your organization's identity and status in the cybersecurity ecosystem.</p>
+              </div>
+        
+              <div class="org-info-card">
+                <h2>Organization Overview</h2>
+                <div class="org-highlight-card">
+                    <div class="org-banner">
+                      <img src="/images/organizations/Miu.png" alt="Org Logo" class="org-logo">
+                      <div class="org-text">
+                        <h2>CyberSec Corp</h2>
+                        <p><i class="fas fa-map-marker-alt"></i> San Francisco, CA</p>
+                      </div>
+                    </div>
+                  
+                    <div class="org-meta">
+                      <div class="meta-item"><span>📅 Joined:</span> January 10, 2025</div>
+                      <div class="meta-item"><span>👥 Members:</span> 120</div>
+                      <div class="meta-item"><span>📦 Modules:</span> 5 Active</div>
+                    </div>
+                  </div>
+                  
+                <div class="org-stats">
+                  <div class="stat-box">
+                    <h3>98%</h3>
+                    <p>Avg. Module Completion</p>
+                  </div>
+                  <div class="stat-box">
+                    <h3>87%</h3>
+                    <p>Phishing Defense Rate</p>
+                  </div>
+                  <div class="stat-box">
+                    <h3>92%</h3>
+                    <p>Malware Detection Score</p>
+                  </div>
+                </div>
+              </div>
+
+
+
+
+
+
+              <div class="org-ranking-section">
+                <h2><i class="fas fa-trophy"></i> Member Rankings</h2>
+                <p>Track top performers across different modules</p>
+                <input type="text" id="searchInput" class="ranking-search" placeholder="Search by name...">
+
+                <div class="filter-buttons">
+                  <button class="filter-btn active" data-filter="phishing">Phishing</button>
+                  <button class="filter-btn" data-filter="malware">Malware</button>
+                  <button class="filter-btn" data-filter="sql">SQL Injection</button>
+                </div>
+              
+                <div class="ranking-tables">
+              
+                  <!-- Phishing -->
+                  <div class="scroll-table-container filter-group phishing">
+                    <table class="ranking-table">
+                  
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Score</th>
+                        <th>Completed</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td>Mohamed Ali <span class="badge-tag">Top</span></td>
+                        <td>98%</td>
+                        <td>2025-04-18</td>
+                      </tr>
+                      <tr>
+                        <td>2</td>
+                        <td>Sarah Kamal</td>
+                        <td>93%</td>
+                        <td>2025-04-19</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                  <!-- Malware -->
+                  <div class="scroll-table-container filter-group malware hidden">
+                    <table class="ranking-table">
+                  
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Score</th>
+                        <th>Completed</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td>Youssef Anwar <span class="badge-tag">Top</span></td>
+                        <td>95%</td>
+                        <td>2025-04-20</td>
+                      </tr>
+                      <tr>
+                        <td>2</td>
+                        <td>Omar Sherif</td>
+                        <td>90%</td>
+                        <td>2025-04-21</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                  <!-- SQL Injection -->
+                  <div class="scroll-table-container filter-group sql hidden">
+                    <table class="ranking-table">
+                  
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Score</th>
+                        <th>Completed</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td>Mohamed Fareed <span class="badge-tag">Top</span></td>
+                        <td>92%</td>
+                        <td>2025-04-22</td>
+                      </tr>
+                      <tr>
+                        <td>2</td>
+                        <td>Mai Tarek</td>
+                        <td>88%</td>
+                        <td>2025-04-23</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                </div>
+              </div>
+              
+            </div>
+          </section>
+          <script>
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const tables = document.querySelectorAll('.filter-group');
+          
+            filterButtons.forEach(btn => {
+              btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+          
+                const filter = btn.getAttribute('data-filter');
+          
+                tables.forEach(table => {
+                  table.classList.toggle('hidden', !table.classList.contains(filter));
+                });
+              });
+            });
+          
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', () => {
+              const value = searchInput.value.toLowerCase();
+              const activeTable = document.querySelector('.filter-group:not(.hidden) tbody');
+              if (!activeTable) return;
+          
+              [...activeTable.rows].forEach(row => {
+                const name = row.cells[1].textContent.toLowerCase();
+                row.style.display = name.includes(value) ? '' : 'none';
+              });
+            });
+          </script>
+          
+          <script defer src="/js/organization.js"></script>
+        </body>
+        </html>
