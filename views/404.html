@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>404 - Page Not Found</title>
+  <link rel="stylesheet" href="404.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+</head>
+<style>
+    body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #01151a, #01272e);
+  color: #e1e8ed;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.error-container {
+  text-align: center;
+  padding: 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.code {
+  font-size: 120px;
+  font-weight: bold;
+  color: #00c7a9;
+  text-shadow: 0 0 20px #00c7a9;
+}
+
+.message h1 {
+  font-size: 32px;
+  color: #ffffff;
+  margin-bottom: 15px;
+}
+
+.typed-text {
+  color: #88c9c9;
+  font-size: 16px;
+  max-width: 600px;
+  margin: 0 auto 30px;
+  min-height: 40px;
+}
+
+.back-btn {
+  background: #00c7a9;
+  color: #01272e;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+  display: inline-block;
+}
+
+.back-btn:hover {
+  background: #00b298;
+}
+
+.glitch-lines {
+  margin-top: 40px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  opacity: 0.4;
+  animation: glitch 1s infinite alternate-reverse;
+  color: #00c7a9;
+}
+
+.glitch-lines span {
+  display: block;
+  margin: 5px 0;
+}
+
+@keyframes glitch {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-1px); }
+  40% { transform: translateX(1px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+  100% { transform: translateX(0); }
+}
+
+</style>
+<body>
+  <div class="error-container">
+    <div class="code">404</div>
+    <div class="message">
+      <h1><i class="fas fa-user-secret"></i> Access Denied</h1>
+      <p class="typed-text">Looks like you stumbled into a restricted zone. This page does not exist or has been moved.</p>
+      <a href="index.html" class="back-btn">🔐 Return to Safety</a>
+    </div>
+    <div class="glitch-lines">
+      <span>// ERROR: PAGE COMPROMISED</span>
+      <span>// TRACE ROUTE FAILED</span>
+      <span>// FIREWALL BLOCKED UNAUTHORIZED ACCESS</span>
+    </div>
+  </div>
+
+  <script>
+    // Optional typing effect
+    const text = document.querySelector('.typed-text');
+    const fullText = text.textContent;
+    let index = 0;
+    text.textContent = "";
+
+    function type() {
+      if (index < fullText.length) {
+        text.textContent += fullText.charAt(index);
+        index++;
+        setTimeout(type, 25);
+      }
+    }
+    type();
+  </script>
+</body>
+</html>
