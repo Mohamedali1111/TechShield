@@ -6,6 +6,7 @@
     <title>organization members</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
     <link rel="stylesheet" href="/css/organization-members.css">
+    <script src="/js/UserOrg.js"></script>
 </head>
 <body>
 
@@ -13,7 +14,8 @@
        <!-- Competitions Section -->
         <div class="competitions-container">
             <div class="container1">
-                <h1 id="module-title">👥 Manage Users & Requests For <%=Org.name%></h1>
+                <h1 id="module-title"><%= Org ? `👥 Manage Users & Requests For ${Org.name}` : 'No Organization' %>
+                </h1>
     
     
                 <!-- 🏆 Toggle Buttons -->
@@ -29,7 +31,7 @@
                         <input type="text" id="searchUser" placeholder="🔍 Search User by Name or Email">
                 
                     </div>
-    
+    <%if(Org){%>
                     <table class="data-table">
                         <thead>
                             <tr>
@@ -53,6 +55,7 @@
                             <%})%>
                         </tbody>
                     </table>
+                    <%}%>
                   
 <!-- Add User Button Container -->
 <!-- <div class="add-user-container">
@@ -64,7 +67,7 @@
     
                 <!-- 🏢 Organizations Section -->
                 <div id="organizations" class="section">
-    
+    <%if(Org){%>
                     <table class="data-table">
                         <thead>
                             <tr>
@@ -83,13 +86,14 @@
                                     <td><%=request.user.email%></td>
                                     <td><%=Org.name%></td>
                                     <td class="action-buttons">
-                                        <button class="upgrade-btn" onclick="acceptUser('<%=request.user._id%>')">✅ Accept</button>
-                                        <button class="delete-btn" onclick="rejectUser(index)">❌ Reject</button>
+                                        <button class="upgrade-btn" onclick="acceptUser('<%=request.user._id%>',this)">✅ Accept</button>
+                                        <button class="delete-btn" onclick="rejectUser('<%=request.user._id%>',this)">❌ Reject</button>
                                     </td>
                                 </tr>
                             <%})%>
                         </tbody>
                     </table>
+                    <%}%>
                 </div>
             </div>
         </div>
@@ -166,7 +170,7 @@
     }
     
 
-    function showAlert(message, icon = "fas fa-check-circle") {
+    {/* function showAlert(message, icon = "fas fa-check-circle") {
   const box = document.getElementById("alertBox");
   const text = document.getElementById("alertText");
   box.querySelector("i").className = icon;
@@ -192,7 +196,7 @@ function rejectUser(index) {
     showAlert(`❌ ${user.name} has been rejected`, "fas fa-times-circle");
     loadOrganizations();
   }
-}
+}  */}
 
     
     

@@ -11,7 +11,7 @@ async function submitRequest(OrgName){
       
 
 }
-async function AcceptRequest(UserId){
+async function acceptUser(UserId,button){
     const response = await fetch('/user/org/request/JoinOrg/Accept', {
         method: 'POST',
         headers: {
@@ -20,7 +20,12 @@ async function AcceptRequest(UserId){
         body: JSON.stringify({UserId})  
       });
       if(response.ok){
-
+        const row = button.closest('tr');
+    row.remove();
+        showAlert(`✅ The request Has been approved `, "fas fa-check-circle");
+      }else{
+        const data=await response.json();
+        showAlert(`❌ ${data.message}`, "fas fa-times-circle");
       }
 
 }
@@ -37,20 +42,24 @@ function showAlert(message, icon = "fas fa-check-circle") {
     }, 4000); // alert disappears after 4s
   }
   
-  function acceptUser(index) {
-    const user = waitingUsers[index];
-    showAlert(`✅ ${user.name} accepted into ${user.organization}`, "fas fa-check-circle");
-    waitingUsers.splice(index, 1);
-    loadOrganizations();
-  }
   
-  function rejectUser(index) {
-    const user = waitingUsers[index];
-    if (confirm(`Are you sure you want to reject ${user.name}?`)) {
-      waitingUsers.splice(index, 1);
-      showAlert(`❌ ${user.name} has been rejected`, "fas fa-times-circle");
-      loadOrganizations();
-    }
+  async function rejectUser(UserId,button) {
+    const response = await fetch('/user/org/request/JoinOrg/Decline', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({UserId})  
+      });
+      if(response.ok){
+        const row = button.closest('tr');
+    row.remove();
+        showAlert(`✅ The request Has been rejected `, "fas fa-check-circle");
+      }else{
+        const data=await response.json();
+        showAlert(`❌ ${data.message}`, "fas fa-times-circle");
+      }
+     
   }
 function openModal(text) {
     document.getElementById('joinModal').style.display = 'flex';
