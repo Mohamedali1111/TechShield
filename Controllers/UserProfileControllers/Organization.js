@@ -105,13 +105,7 @@ async function DeclineUserRequest(req,res){
 }
 async function JoinRequestValidator(req){
     try{
-        //0- validate that the current user is moderator 
-        if(req.session.user.role!=="Moderator"){
-            return {
-                "status":false,
-                "message":"the current user is not a moderator "
-            }
-        }
+
   //1- validate that the data are not empty 
   const{UserId}=req.body;
   if(!UserId){
