@@ -240,6 +240,34 @@ async function LoadProfile (req,res){
 
   res.render('UserProfile/user-information' , {user:currentuser});
 }
+
+async function LoadUserScores(req, res) {
+  try {
+    if (!req.session.user) {
+      return res.redirect('/auth/login');
+    }
+
+    const userId = req.session.user.id;
+    const EarnedBadge = require('../../Models/earnedBadgeSchema');
+
+    const earnedBadges = await EarnedBadge.find({ userId }).populate('badgeId').sort({ earnedDate: -1 });
+    const totalBadges = earnedBadges.length;
+    const highestScore = earnedBadges.reduce((max, b) => Math.max(max, b.assessmentScore), 0);
+    const lastActivity = earnedBadges.length > 0 ? earnedBadges[0].earnedDate : null;
+
+    res.render('UserProfile/user-scores', {
+      totalBadges,
+      highestScore,
+      lastActivity,
+      earnedBadges
+    });
+
+  } catch (error) {
+    console.error('Error loading user scores:', error);
+    res.status(500).send('Error loading user scores');
+  }
+}
+
 module.exports={
     CalculateMailPhishRank,
     CalculateChatPhishRank,
@@ -251,6 +279,6 @@ module.exports={
     LoadUserBadges,
     LoadUserImprovements,
     LoadUserorganizations,
-    LoadMembers
-
+    LoadMembers,
+    LoadUserScores
 }

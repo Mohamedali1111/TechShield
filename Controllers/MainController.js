@@ -85,9 +85,9 @@ exports.LoadChat=(req,res)=>{
 }
 
 
-exports.LoadScore=(req,res)=>{
-  res.render('UserProfile/user-scores');
-}
+// exports.LoadScore=(req,res)=>{
+//   res.render('UserProfile/user-scores');
+// }
 
 
 exports.LoadLearning=(req,res)=>{

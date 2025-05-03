@@ -28,6 +28,7 @@ router.use("/org",organizationRoute);
   router.get("/members",UserController.LoadMembers);
 
   router.get('/profile', UserController.LoadProfile);
- 
+
+  router.get('/scores', UserController.LoadUserScores);
 
 module.exports = router;

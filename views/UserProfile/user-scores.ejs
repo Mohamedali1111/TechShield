@@ -11,123 +11,73 @@
 </head>
 <body>
 
-    <!-- Header -->
+<!-- Header -->
     <header>
         <button onclick="goBack()" class="back-btn">← Back</button>
         <h1 id="pageTitle">Statistics</h1>
     </header>
 
-    <!-- Score Summary Section -->
-    <section class="scores-container">
-        <!-- <div class="score-card">
-            <h2>🏆 Current Rank</h2>
-            <p>#3 in Competitions</p>
-        </div> -->
-        <div class="score-card">
-            <h2>📊 Best Score</h2>
-            <p>95%</p>
-        </div>
-        <div class="score-card">
-            <h2>🔥 Simulations Completed</h2>
-            <p>12</p>
-        </div>
-        <div class="score-card">
-            <h2>📅 Last Activity</h2>
-            <p>January 20, 2025</p>
-        </div>
-    </section>
+<!-- Score Summary Section -->
+<section class="scores-container">
+    <div class="score-card">
+        <h2>📊 Best Score</h2>
+        <p><%= highestScore %>%</p>
+    </div>
+    <div class="score-card">
+        <h2>🔥 Simulations Completed</h2>
+        <p><%= earnedBadges.length %></p>
+    </div>
+    <div class="score-card">
+        <h2>📅 Last Activity</h2>
+        <p>
+            <% if (lastActivity) { %>
+                <%= new Date(lastActivity).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                }) %>
+            <% } else { %>
+                No activity yet
+            <% } %>
+        </p>
+    </div>
+</section>
 
+<!-- Score History Table -->
+<section class="score-history">
+    <h2>📊 My Simulations</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (earnedBadges.length > 0) { %>
+                <% earnedBadges.forEach(badge => { %>
+                    <tr>
+                        <td><%= badge.badgeId.category.replace('_', ' ').toUpperCase() %></td>
+                        <td>
+                            <%= new Date(badge.earnedDate).toLocaleDateString('en-US', {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric'
+                            }) %>
+                        </td>
+                        <td><%= badge.assessmentScore %>%</td>
+                    </tr>
+                <% }) %>
+            <% } else { %>
+                <tr>
+                    <td colspan="3">No simulations completed yet.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</section>
 
-    <!-- Achievements Section -->
-    <!-- <section class="achievements">
-        <h2>🏅 Achievements</h2>
-        <div class="achievement-list">
-            <div class="achievement-card">
-                <h3>🥇 Gold Performer</h3>
-                <p>Scored above 90% in 5+ competitions</p>
-            </div>
-            <div class="achievement-card">
-                <h3>💡 Quick Learner</h3>
-                <p>Completed 10+ cybersecurity challenges</p>
-            </div>
-            <div class="achievement-card">
-                <h3>🔥 Consistency Master</h3>
-                <p>Maintained top 5 rank for 6 months</p>
-            </div>
-        </div>
-    </section> -->
-    <section class="score-history">
-        <h2>📊 My Simulations</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Category</th>
-                    <th>Date</th>
-                    <th>Score</th>
-                    
-                   
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    
-                    <td>Phishing Detection</td>
-                    <td>January 20, 2025</td>
-                    <td>95%</td>
-                   
-                  
-                </tr>
-                <tr>
-                   
-                    <td>Password Strength</td>
-                    <td>January 15, 2025</td>
-                    <td>92%</td>
-                    
-                  
-                </tr>
-                <tr>
-                   
-                    <td>Social Engineering</td>
-                    <td>January 10, 2025</td>
-                    <td>88%</td>
-                    
-                 
-                </tr>
-                <tr>
-                   
-                    <td>Network Security</td>
-                    <td>January 5, 2025</td>
-                    <td>90%</td>
-                
-               
-                </tr>
-                <tr>
-                    
-                    <td>Network Security</td>
-                    <td>January 5, 2025</td>
-                    <td>90%</td>
-                   
-               
-                </tr>
-                <tr>
-                    
-                    <td>Network Security</td>
-                    <td>January 5, 2025</td>
-                    <td>90%</td>
-                   
-               
-                </tr>
-                <tr>
-                   
-                    <td>Network Security</td>
-                    <td>January 5, 2025</td>
-                    <td>90%</td>
-                   
-               
-                </tr>
-            </tbody>
-        </table>
-    </section>
     
 
     <script defer src="/js/user-profile.js"></script>
