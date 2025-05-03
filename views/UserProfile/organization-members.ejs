@@ -37,6 +37,7 @@
                             <tr>
                                 <th>User</th>
                                 <th>Email</th>
+                                <th>Phone</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
@@ -45,11 +46,9 @@
                                 <tr>
                                     <td><%=member.name%></td>
                                     <td><%=member.email%></td>
+                                    <td><%=member.phoneNumber%></td>
                                     <td class="action-buttons">
-                                        <button class="edit-btn">✏️ Edit</button>
-                                        <button class="delete-btn">🗑️ Delete</button>
-                                        <button class="upgrade-btn">⬆️ Upgrade</button>
-                                        <button class="details-btn" onclick="showDetails(index)">ℹ️ Details</button>
+                                        <button class="delete-btn" onclick="">🗑️ Delete</button>
                                     </td>
                                 </tr>
                             <%})%>
