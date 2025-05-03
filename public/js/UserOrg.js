@@ -29,6 +29,23 @@ async function acceptUser(UserId,button){
       }
 
 }
+async function DeleteUserOrg(UserId,button){
+    const response = await fetch('/user/org/delete/OrgUser', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({UserId})  
+      });
+      if(response.ok){
+        const row = button.closest('tr');
+        row.remove();
+        showAlert(`✅ The User Has Been Deleted `, "fas fa-check-circle");
+      }else{
+        const data=await response.json();
+        showAlert(`❌ ${data.message}`, "fas fa-times-circle");
+      }
+}
 
 function showAlert(message, icon = "fas fa-check-circle") {
     const box = document.getElementById("alertBox");

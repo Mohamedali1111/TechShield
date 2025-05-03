@@ -40,15 +40,15 @@
                                 <th>Phone</th>
                                 <th>Actions</th>
                             </tr>
-                        </thead>
-                        <tbody id="userList">
+                         </thead>
+                          <tbody id="userList">
                             <%Org.members.forEach((member)=>{%>
                                 <tr>
                                     <td><%=member.name%></td>
                                     <td><%=member.email%></td>
                                     <td><%=member.phoneNumber%></td>
                                     <td class="action-buttons">
-                                        <button class="delete-btn" onclick="">🗑️ Delete</button>
+                                        <button class="delete-btn" onclick="DeleteUserOrg('<%=member._id%>',this)">🗑️ Delete</button>
                                     </td>
                                 </tr>
                             <%})%>

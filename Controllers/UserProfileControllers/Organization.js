@@ -151,7 +151,6 @@ async function RemoveOrgUser(req,res){
         const {UserId}=req.body;
         
         //get the current moderator organization and delete the user from it 
-        console.log(req.session.user.id)
         const result = await OrgModel.updateOne(
             { moderator:req.session.user.id },
             {
