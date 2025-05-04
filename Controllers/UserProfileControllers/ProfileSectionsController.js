@@ -243,28 +243,38 @@ async function LoadProfile (req,res){
 
 async function LoadUserScores(req, res) {
   try {
-    if (!req.session.user) {
-      return res.redirect('/auth/login');
-    }
+    if (!req.session.user) return res.redirect('/auth/login');
 
     const userId = req.session.user.id;
-    const EarnedBadge = require('../../Models/earnedBadgeSchema');
+    const [
+      Sql, Chat, Mail, Malware
+    ] = await Promise.all([
+      require('../../Models/SqlSimulation').find({ userId }),
+      require('../../Models/PhishingSimulationChat').find({ userId }),
+      require('../../Models/PhishingSimulation').find({ userId }),
+      require('../../Models/MalwareSimulation').find({ userId })
+    ]);
 
-    const earnedBadges = await EarnedBadge.find({ userId }).populate('badgeId').sort({ earnedDate: -1 });
-    const totalBadges = earnedBadges.length;
-    const highestScore = earnedBadges.reduce((max, b) => Math.max(max, b.assessmentScore), 0);
-    const lastActivity = earnedBadges.length > 0 ? earnedBadges[0].earnedDate : null;
+    const format = (data, type, scoreKey, levelKey, durationKey) =>
+      data.map(sim => ({
+        type,
+        date: sim.date,
+        score: sim[scoreKey],
+        level: sim[levelKey] || 'normal',
+        duration: sim[durationKey] ?? 'No duration'
+      }));
 
-    res.render('UserProfile/user-scores', {
-      totalBadges,
-      highestScore,
-      lastActivity,
-      earnedBadges
-    });
+    const simulations = [
+      ...format(Sql, 'SQL Injection', 'score', 'level', 'duration'),
+      ...format(Chat, 'Phishing (Chat)', 'totalScore', 'simulationLevel'),
+      ...format(Mail, 'Phishing (Mail)', 'totalScore', 'simulationLevel'),
+      ...format(Malware, 'Malware', 'score', null, 'elapsedTime')
+    ].sort((a, b) => b.date - a.date);
 
-  } catch (error) {
-    console.error('Error loading user scores:', error);
-    res.status(500).send('Error loading user scores');
+    res.render('UserProfile/user-scores', { simulations });
+  } catch (err) {
+    console.error('Error loading simulations:', err);
+    res.status(500).send('Error loading simulations');
   }
 }
 
