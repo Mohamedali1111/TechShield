@@ -59,7 +59,8 @@ router.get("/subscribe",MainController.SubscribeInNewsLetter);
 
 router.get("/malwareins",MainController.LoadMalwareInstrucions);
 
-
+const UserOrgController=require("../Controllers/UserProfileControllers/Organization")
+router.get("/myOrg",UserOrgController.LoadMyOrgPage)
 
 
 

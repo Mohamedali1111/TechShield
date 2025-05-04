@@ -5,6 +5,8 @@ const OrgModel=require("../../Models/Organization");
 const { default: mongoose } = require("mongoose");
 const OrgMails =require ("../../data/MailTemplates/Organizations")
 const AuthController =require("../AuthenticationControllers/AuthController")
+const PhishingSim=require("../../Models/PhishingSimulation");
+const SqlSim=require("../../Models/SqlSimulation")
 //--------------------------------Organization Moderator Functions START---------------------------
 //add new users to the organizaton
 
@@ -258,8 +260,58 @@ async function GetAllOrganizationsPage(req,res){
     console.log(`An error happened : ${error.stack}`)
   }
 }
+
+async function LoadMyOrgPage(req,res){
+  //68137cfe969eaf1c0a5ef19e
+  const a= await SqlRankInOrg("68137cfe969eaf1c0a5ef19e");
+
+  res.render("UserProfile/organization-overview")
+}
 //--------------------------------User Functions END-------------------------------------------
 
+//-------------------------------- Common Pages ------------------------------------------------
+async function SqlRankInOrg(OrgId){
+
+  const org = await OrgModel.findById(OrgId).populate('members', 'name email');
+
+  const memberResults = await Promise.all(
+    org.members.map(async (member) => {
+      const levels = ['easy', 'medium', 'hard'];
+  
+      const topScores = await Promise.all(
+        levels.map(async (level) => {
+          let score="NA" ;
+          let date="Not Attempt";
+          const topSim = await SqlSim.findOne({ userId: member._id, level })
+            .sort({ score: 1 })
+            .select('score date')
+            .exec();
+            if(topSim){
+              score=topSim.score;
+              date=topSim.date;
+            }
+  
+  
+          return {
+            level,
+            score:score,
+            date: date
+          };
+        })
+      );
+  
+  
+      return {
+        user: member,
+        scoresByLevel: topScores
+      };
+    })
+  )
+  console.log(memberResults[0].user)
+ 
+return memberResults;
+
+}
 
 module.exports={
     SubmitJoinRequest,
@@ -267,6 +319,7 @@ module.exports={
     DeclineUserRequest,
     RemoveOrgUser,
     GetAllOrganizationsPage,
-    LoadOrgManagePage
+    LoadOrgManagePage,
+    LoadMyOrgPage
 
 }
