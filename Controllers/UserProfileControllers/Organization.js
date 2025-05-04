@@ -7,6 +7,7 @@ const OrgMails =require ("../../data/MailTemplates/Organizations")
 const AuthController =require("../AuthenticationControllers/AuthController")
 const PhishingSim=require("../../Models/PhishingSimulation");
 const SqlSim=require("../../Models/SqlSimulation")
+const MalwareSim=require("../../Models/MalwareSimulation")
 //--------------------------------Organization Moderator Functions START---------------------------
 //add new users to the organizaton
 
@@ -262,17 +263,17 @@ async function GetAllOrganizationsPage(req,res){
 }
 
 async function LoadMyOrgPage(req,res){
-  //68137cfe969eaf1c0a5ef19e
-  const a= await SqlRankInOrg("68137cfe969eaf1c0a5ef19e");
+  
+  const org =await OrgModel.findById("68137cfe969eaf1c0a5ef19e").populate('members', 'name email');
+  const a= await SqlRankInOrg(org);
+  const b =await MalwareRankInOrg(org);
 
   res.render("UserProfile/organization-overview")
 }
 //--------------------------------User Functions END-------------------------------------------
 
 //-------------------------------- Common Pages ------------------------------------------------
-async function SqlRankInOrg(OrgId){
-
-  const org = await OrgModel.findById(OrgId).populate('members', 'name email');
+async function SqlRankInOrg(org){
 
   const memberResults = await Promise.all(
     org.members.map(async (member) => {
@@ -307,8 +308,31 @@ async function SqlRankInOrg(OrgId){
       };
     })
   )
-  console.log(memberResults[0].user)
  
+ 
+return memberResults;
+
+}
+
+async function MalwareRankInOrg(org){
+
+  const memberResults = await Promise.all(
+    org.members.map(async (member) => {
+  
+      const Trial = 
+      await MalwareSim.findOne({ userId: member._id })
+      .sort({ score: -1 })
+      .select('score date')       
+      .exec();
+  
+      return {
+        user: member,
+        trial:Trial
+      };
+    })
+  )
+ 
+
 return memberResults;
 
 }
