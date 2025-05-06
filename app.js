@@ -94,6 +94,10 @@ app.use('/Simulatemalware', MalwareRoute);
 //userRoute
 app.use("/user",userRoute);
 
+app.use((req, res) => {
+  res.status(404).sendFile(path.join(__dirname, 'views', '4042.html'));
+});
+
 
 main().catch(err => console.log(err));
 

@@ -263,12 +263,17 @@ async function GetAllOrganizationsPage(req,res){
 }
 
 async function LoadMyOrgPage(req,res){
+  try{
+    const org =await OrgModel.findById("68137cfe969eaf1c0a5ef19e").populate('members', 'name email');
+    const SqlRank= await SqlRankInOrg(org);
+    const MalwareRank =await MalwareRankInOrg(org);
+    const PhishingRank =await PhishRankInOrg(org);
+    
+    res.render("UserProfile/organization-overview")
+  }catch(error){
+    console.log(`An error happened ${error.stack}`)
+  }
   
-  const org =await OrgModel.findById("68137cfe969eaf1c0a5ef19e").populate('members', 'name email');
-  const a= await SqlRankInOrg(org);
-  const b =await MalwareRankInOrg(org);
-
-  res.render("UserProfile/organization-overview")
 }
 //--------------------------------User Functions END-------------------------------------------
 
@@ -284,7 +289,7 @@ async function SqlRankInOrg(org){
           let score="NA" ;
           let date="Not Attempt";
           const topSim = await SqlSim.findOne({ userId: member._id, level })
-            .sort({ score: 1 })
+            .sort({ score: -1 })
             .select('score date')
             .exec();
             if(topSim){
@@ -336,6 +341,48 @@ async function MalwareRankInOrg(org){
 return memberResults;
 
 }
+
+async function PhishRankInOrg(org){
+  const memberResults = await Promise.all(
+    org.members.map(async (member) => {
+      const levels = ['easy', 'medium', 'hard'];
+  
+      const topScores = await Promise.all(
+        levels.map(async (level) => {
+          let score="NA" ;
+          let date="Not Attempt";
+          const topSim = await PhishingSim.findOne({ userId: member._id, simulationLevel:level })
+            .sort({ score: -1 })
+            .select('totalScore date')
+            .exec();
+            if(topSim){
+              score=topSim.totalScore;
+              date=topSim.date;
+            }
+            console.log(topSim)
+  
+  
+          return {
+            level,
+            score:score,
+            date: date
+          };
+        })
+      );
+  
+  
+      return {
+        user: member,
+        scoresByLevel: topScores
+      };
+    })
+  )
+ 
+ 
+return memberResults;
+}
+
+
 
 module.exports={
     SubmitJoinRequest,
