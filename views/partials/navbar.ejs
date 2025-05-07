@@ -122,4 +122,30 @@
             document.querySelector(".admin-only").style.display = "block";
         }
     });
+
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+  const currentPath = window.location.pathname;
+
+  // Loop through nav links and apply "active" class
+  document.querySelectorAll(".navbar .nav-link").forEach(link => {
+    const linkPath = link.getAttribute("href");
+
+    // If exact match or root
+    if (linkPath === currentPath || (linkPath === "/home" && currentPath === "/")) {
+      link.classList.add("active");
+    } else {
+      link.classList.remove("active");
+    }
+  });
+
+  // Optional: mark dropdown children active
+  document.querySelectorAll(".dropdown-menu .dropdown-item").forEach(link => {
+    const linkPath = link.getAttribute("href");
+    if (linkPath === currentPath) {
+      link.classList.add("active");
+    }
+  });
+});
 </script>
