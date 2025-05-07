@@ -853,3 +853,11 @@ small {
   text-align: center;
   margin-bottom: 20px;
 }
+.sidebar a.home-btn:hover {
+  background-color: var(--clr-light);
+  color: var(--clr-primary);
+}
+
+.sidebar a.home-btn span {
+  font-size: 1.6rem;
+}
