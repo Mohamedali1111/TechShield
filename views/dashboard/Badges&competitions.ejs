@@ -11,9 +11,10 @@
 </head>
 <body>
     <div class="container">
-            <%- include('../partials/adminSidebar') %>
-            <div class="container1">
-        <h1 id="module-title">Badges & Competitions Management</h1>
+        <%- include('../partials/adminSidebar') %>
+      
+        <main>
+          <h1 id="module-title">Badges & Competitions Management</h1>
         <div class="header-buttons">
             <button class="header-button active" onclick="showSection('competitions')">Competitions</button>
             <button class="header-button" onclick="showSection('badges')">Badges</button>
@@ -52,7 +53,8 @@
             <div class="badges-container" id="badgesContainer">
             </div>
         </div>
-    </div>
+    </main>
+</div>
 
     <script>
         let badges = [

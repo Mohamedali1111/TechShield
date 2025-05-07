@@ -4,240 +4,189 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin</title>
+  <title>Admin Dashboard</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@48,400,0,0" />
   <link rel="stylesheet" href="/css/dashboard.css">
 </head>
 <body>
-   <div class="container">
+  <div class="container">
+    <!-- Admin Sidebar -->
     <%- include('../partials/adminSidebar') %>
 
+    <!-- Main Content -->
+    <main>
+      <h1 class="hh1">Dashboard</h1>
 
-      <main>
-           <h1 class="hh1">Dashbord</h1>
-
-         
-           <div class="insights">
-
-            <!-- 🛡️ Threats Blocked -->
-            <div class="threat-detection">
-              <span class="material-symbols-sharp">security</span>
-              <div class="middle">
-                <div class="left">
-                  <h3>Threats Blocked</h3>
-                  <h1>1,245</h1>
-                </div>
-                <div class="progress">
-                  <svg>
-                    <circle r="30" cy="40" cx="40"></circle>
-                  </svg>
-                  <div class="number"><p>92%</p></div>
-                </div>
-              </div>
-              <small>Last 24 Hours</small>
+      <div class="insights">
+        <div class="threat-detection">
+          <span class="material-symbols-sharp">security</span>
+          <div class="middle">
+            <div class="left">
+              <h3>Threats Blocked</h3>
+              <h1>1,245</h1>
             </div>
-          
-            <!-- 🎓 Training Completion -->
-            <div class="training-progress">
-              <span class="material-symbols-sharp">school</span>
-              <div class="middle">
-                <div class="left">
-                  <h3>Training Completion</h3>
-                  <h1>87%</h1>
-                </div>
-                <div class="progress">
-                  <svg>
-                    <circle r="30" cy="40" cx="40"></circle>
-                  </svg>
-                  <div class="number"><p>87%</p></div>
-                </div>
-              </div>
-              <small>Overall User Progress</small>
+            <div class="progress">
+              <svg><circle r="30" cy="40" cx="40"></circle></svg>
+              <div class="number"><p>92%</p></div>
             </div>
-          
-            <!-- ⚠️ Phishing Attempts Detected -->
-            <div class="phishing-alerts">
-              <span class="material-symbols-sharp">report</span>
-              <div class="middle">
-                <div class="left">
-                  <h3>Phishing Attempts</h3>
-                  <h1>342</h1>
-                </div>
-                <div class="progress">
-                  <svg>
-                    <circle r="30" cy="40" cx="40"></circle>
-                  </svg>
-                  <div class="number"><p>65%</p></div>
-                </div>
-              </div>
-              <small>Detected in Last 24 Hours</small>
-            </div>
-          
           </div>
+          <small>Last 24 Hours</small>
+        </div>
 
-          
-
-
-
-
-          <div class="recent_order">
-            <h2>Recent Security Events</h2>
-            <table>
-              <thead>
-                <tr>
-                  <th>Incident Type</th>
-                  <th>Incident ID</th>
-                  <th>Risk Level</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Phishing Attempt</td>
-                  <td>TXP-4563</td>
-                  <td class="danger">High</td>
-                  <td class="warning">Pending Review</td>
-                  <td class="primary">Investigate</td>
-                </tr>
-                <tr>
-                  <td>Malware Alert</td>
-                  <td>MLW-8742</td>
-                  <td class="warning">Medium</td>
-                  <td class="success">Resolved</td>
-                  <td class="primary">View Report</td>
-                </tr>
-                <tr>
-                  <td>Suspicious Login</td>
-                  <td>SLG-3249</td>
-                  <td class="danger">High</td>
-                  <td class="warning">Under Investigation</td>
-                  <td class="primary">Analyze</td>
-                </tr>
-                <tr>
-                  <td>Unauthorized Access</td>
-                  <td>UAA-1023</td>
-                  <td class="danger">Critical</td>
-                  <td class="warning">Pending</td>
-                  <td class="primary">Take Action</td>
-                </tr>
-              </tbody>
-            </table>
-            <a href="#">View All Security Logs</a>
+        <div class="training-progress">
+          <span class="material-symbols-sharp">school</span>
+          <div class="middle">
+            <div class="left">
+              <h3>Training Completion</h3>
+              <h1>87%</h1>
+            </div>
+            <div class="progress">
+              <svg><circle r="30" cy="40" cx="40"></circle></svg>
+              <div class="number"><p>87%</p></div>
+            </div>
           </div>
-          
+          <small>Overall User Progress</small>
+        </div>
 
-      </main>
-      <!------------------
-         end main
-        ------------------->
+        <div class="phishing-alerts">
+          <span class="material-symbols-sharp">report</span>
+          <div class="middle">
+            <div class="left">
+              <h3>Phishing Attempts</h3>
+              <h1>342</h1>
+            </div>
+            <div class="progress">
+              <svg><circle r="30" cy="40" cx="40"></circle></svg>
+              <div class="number"><p>65%</p></div>
+            </div>
+          </div>
+          <small>Detected in Last 24 Hours</small>
+        </div>
+      </div>
 
-      <!----------------
-        start right main 
-      ---------------------->
+      <div class="recent_order">
+        <h2>Recent Security Events</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Incident Type</th>
+              <th>Incident ID</th>
+              <th>Risk Level</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Phishing Attempt</td>
+              <td>TXP-4563</td>
+              <td class="danger">High</td>
+              <td class="warning">Pending Review</td>
+              <td class="primary">Investigate</td>
+            </tr>
+            <tr>
+              <td>Malware Alert</td>
+              <td>MLW-8742</td>
+              <td class="warning">Medium</td>
+              <td class="success">Resolved</td>
+              <td class="primary">View Report</td>
+            </tr>
+            <tr>
+              <td>Suspicious Login</td>
+              <td>SLG-3249</td>
+              <td class="danger">High</td>
+              <td class="warning">Under Investigation</td>
+              <td class="primary">Analyze</td>
+            </tr>
+            <tr>
+              <td>Unauthorized Access</td>
+              <td>UAA-1023</td>
+              <td class="danger">Critical</td>
+              <td class="warning">Pending</td>
+              <td class="primary">Take Action</td>
+            </tr>
+          </tbody>
+        </table>
+        <a href="#">View All Security Logs</a>
+      </div>
+    </main>
+
+    <!-- Right Side Content -->
     <div class="right">
-
-
-  <div class="recent_updates">
-     <h2>Users Achievements</h2>
-   <div class="updates">
-      <div class="update">
-         <div class="profile-photo">
-            <img src="./images/profile-4.jpg" alt=""/>
-         </div>
-        <div class="message">
-           <p><b>Babar</b> resolved malware alert</p>
+      <div class="recent_updates">
+        <h2>Users Achievements</h2>
+        <div class="updates">
+          <div class="update">
+            <div class="profile-photo">
+              <img src="./images/profile-4.jpg" alt=""/>
+            </div>
+            <div class="message">
+              <p><b>Babar</b> resolved malware alert</p>
+            </div>
+          </div>
+          <div class="update">
+            <div class="profile-photo">
+              <img src="./images/profile-3.jpg" alt=""/>
+            </div>
+            <div class="message">
+              <p><b>Ali</b> resolved Phishing Simulation</p>
+            </div>
+          </div>
+          <div class="update">
+            <div class="profile-photo">
+              <img src="./images/profile-2.jpg" alt=""/>
+            </div>
+            <div class="message">
+              <p><b>Ramzan</b> resolved malware alert</p>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="update">
-        <div class="profile-photo">
-        <img src="./images/profile-3.jpg" alt=""/>
-        </div>
-       <div class="message">
-          <p><b>Ali</b> resolved Phishing Simulation</p>
-       </div>
-     </div>
-     <div class="update">
-      <div class="profile-photo">
-         <img src="./images/profile-2.jpg" alt=""/>
-      </div>
-     <div class="message">
-        <p><b>Ramzan</b> resolved malware alert</p>
-     </div>
-   </div>
-  </div>
-  </div>
 
+      <div class="security-analytics">
+        <h2>Security Analytics</h2>
+        <div class="item phishing">
+          <div class="icon">
+            <span class="material-symbols-sharp">security</span>
+          </div>
+          <div class="right_text">
+            <div class="info">
+              <h3>Phishing Attempts</h3>
+              <small class="text-muted">Last seen 2 Hours</small>
+            </div>
+            <h5 class="danger">+12%</h5>
+            <h3>234</h3>
+          </div>
+        </div>
 
-  <div class="security-analytics">
-    <h2>Security Analytics</h2>
-  
-    <!-- Phishing Attempts -->
-    <div class="item phishing">
-      <div class="icon">
-        <span class="material-symbols-sharp">security</span>
-      </div>
-      <div class="right_text">
-        <div class="info">
-          <h3>Phishing Attempts</h3>
-          <small class="text-muted">Last seen 2 Hours</small>
+        <div class="item user-reports">
+          <div class="icon">
+            <span class="material-symbols-sharp">report</span>
+          </div>
+          <div class="right_text">
+            <div class="info">
+              <h3>User Reports</h3>
+              <small class="text-muted">Last 24 Hours</small>
+            </div>
+            <h5 class="success">+5%</h5>
+            <h3>512</h3>
+          </div>
         </div>
-        <h5 class="danger">+12%</h5>
-        <h3>234</h3>
-      </div>
-    </div>
-  
-  
-    <!-- User Security Reports -->
-    <div class="item user-reports">
-      <div class="icon">
-        <span class="material-symbols-sharp">report</span>
-      </div>
-      <div class="right_text">
-        <div class="info">
-          <h3>User Reports</h3>
-          <small class="text-muted">Last 24 Hours</small>
-        </div>
-        <h5 class="success">+5%</h5>
-        <h3>512</h3>
       </div>
     </div>
   </div>
-  
-   
-  
 
-</div>
-
-</div>
-
-
-   </div>
-
-
-
-   <script>
-    const  sideMenu = document.querySelector('aside');
-const menuBtn = document.querySelector('#menu_bar');
-const closeBtn = document.querySelector('#close_btn');
-
-
-const themeToggler = document.querySelector('.theme-toggler');
-
-
-
-menuBtn.addEventListener('click',()=>{
-       sideMenu.style.display = "block"
-})
-closeBtn.addEventListener('click',()=>{
-    sideMenu.style.display = "none"
-})
-
-themeToggler.addEventListener('click',()=>{
-     document.body.classList.toggle('dark-theme-variables')
-     themeToggler.querySelector('span:nth-child(1').classList.toggle('active')
-     themeToggler.querySelector('span:nth-child(2').classList.toggle('active')
-})
-   </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const currentPath = window.location.pathname;
+      document.querySelectorAll("aside .sidebar a").forEach(link => {
+        if (link.getAttribute("href") === currentPath) {
+          link.classList.add("active");
+        } else {
+          link.classList.remove("active");
+        }
+      });
+    });
+  </script>
 </body>
 </html>
