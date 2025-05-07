@@ -271,3 +271,20 @@ exports.SubscribeInNewsLetter= async (req,res)=>{
   res.status(200);
 
 }
+
+exports.submitFeedback = async (req, res) => {
+  try {
+    if (!req.session.user) return res.redirect('/auth/login');
+
+      const Feedback = require("../Models/feedback");
+
+      const userId = req.session.user.id;
+
+      const {name, role, feedbackText } = req.body;
+      const newFeedback = new Feedback({userId, name, role, feedbackText });
+      await newFeedback.save();
+      res.status(200).json({ message: 'Feedback submitted successfully' });
+  } catch (error) {
+      res.status(500).json({ error: 'An error occurred while saving feedback' });
+  }
+};
