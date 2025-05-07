@@ -69,7 +69,13 @@
                             <td><%= sim.type %></td>
                             <td><%= new Date(sim.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></td>
                             <td><%= sim.level ? sim.level.charAt(0).toUpperCase() + sim.level.slice(1) : 'Normal' %></td>
-                            <td><%= sim.duration ? sim.duration : 'No Duration' %></td>
+                            <td>
+                                <%= sim.duration
+                                      ? (sim.duration >= 60
+                                          ? (sim.duration / 60).toFixed(2) + ' min'
+                                          : sim.duration + ' min')
+                                      : 'No Duration' %>
+                              </td>
                             <td><%= sim.score %>%</td>
                         </tr>
                     <% }) %>
