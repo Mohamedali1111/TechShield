@@ -39,6 +39,7 @@ router.get('/learning', MainController.LoadLearning);
 router.get('/contact', MainController.LoadContact);
 router.get('/about', MainController.LoadAbout);
 router.get('/dashboard', MainController.LoadDashboard);
+router.get('/news', MainController.LoadNews);
 router.get('/manage', MainController.LoadManagement);
 
 

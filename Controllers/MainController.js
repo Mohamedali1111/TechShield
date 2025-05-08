@@ -112,6 +112,10 @@ exports.LoadModules=(req,res)=>{
   res.render('dashboard/trainingModules');
 }
 
+exports.LoadNews=(req,res)=>{
+  res.render('dashboard/newsletter');
+}
+
 exports.LoadManagement=(req,res)=>{
   res.render('dashboard/ModuleManagement');
 }

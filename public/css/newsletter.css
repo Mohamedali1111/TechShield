@@ -1,5 +1,6 @@
 main {
-    padding: 2rem;
+    padding: 0.25rem;
+    padding-top: 0px;
   }
   .subscriber-container {
     background-color: #011c22;
