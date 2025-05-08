@@ -116,6 +116,10 @@ exports.LoadNews=(req,res)=>{
   res.render('dashboard/newsletter');
 }
 
+exports.LoadFeedback=(req,res)=>{
+  res.render('dashboard/FeedbackManagement');
+}
+
 exports.LoadManagement=(req,res)=>{
   res.render('dashboard/ModuleManagement');
 }
