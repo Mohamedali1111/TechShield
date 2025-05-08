@@ -1,0 +1,263 @@
+body {
+    font-family: 'Nunito', sans-serif;
+    background: #01272e;
+    color: white;
+    margin: 0;
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns: 14rem auto;
+  }
+
+  main {
+    padding: 2rem;
+  }
+
+  h1.section-title {
+    font-size: 2.5rem;
+    color: #00C7A9;
+    margin-bottom: 1.5rem;
+  }
+
+  .published-feedback {
+    background: #011c22;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 255, 255, 0.2);
+  }
+
+  .feedback-card {
+    background: #012229;
+    padding: 1.5rem;
+    border-radius: 0.8rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 255, 255, 0.15);
+  }
+
+  .feedback-card h3 {
+    color: #00C7A9;
+    font-size: 1.3rem;
+  }
+
+  .feedback-card p {
+    color: #c1c7ce;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+  }
+  .published-feedback-section {
+margin-top: 40px;
+}
+
+.published-feedback-section h2 {
+color: #00c7a9;
+font-size: 1.8rem;
+margin-bottom: 1rem;
+}
+
+.published-feedback-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 20px;
+}
+
+.feedback-card {
+background-color: #011c22;
+padding: 15px;
+border-radius: 12px;
+box-shadow: 0 4px 8px rgba(0, 255, 255, 0.1);
+text-align: center;
+}
+
+.avatar {
+background-color: #00c7a9;
+color: #01272e;
+width: 50px;
+height: 50px;
+margin: 0 auto 10px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: bold;
+font-size: 1.2rem;
+}
+
+.feedback-text {
+font-size: 0.9rem;
+color: #d0e7e5;
+margin-bottom: 10px;
+}
+
+.user-name {
+font-weight: bold;
+color: #00c7a9;
+margin-bottom: 3px;
+}
+
+.user-role {
+font-size: 0.8rem;
+font-style: italic;
+color: #aaa;
+}
+.container {
+display: grid;
+grid-template-columns: 14rem auto;
+}
+
+main {
+padding: 2rem;
+}
+
+.feedback-management-box {
+background: #011c22;
+padding: 2rem;
+border-radius: 1rem;
+box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+}
+
+.feedback-management-box h1 {
+color: white;
+font-size: 2.4rem;
+margin-bottom: 1.5rem;
+}
+
+.feedback-stats {
+display: flex;
+gap: 20px;
+margin-bottom: 2rem;
+}
+
+.stat-card {
+background: #01272e;
+padding: 1.2rem 1.5rem;
+border-radius: 0.8rem;
+flex: 1;
+text-align: center;
+box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+.stat-card h3 {
+color: #00c7a9;
+font-size: 1rem;
+margin-bottom: 0.5rem;
+}
+
+.stat-card p {
+color: white;
+font-size: 1.5rem;
+font-weight: bold;
+}
+.feedback-management-box h1 {
+color: white;
+font-size: 2.4rem;
+margin-bottom: 2rem;
+text-align: center;
+}
+.published-feedback-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 20px;
+margin-top: 1.5rem;
+}
+
+.feedback-card {
+background: #012229; /* Slightly lighter than the box */
+padding: 1.5rem;
+border-radius: 0.8rem;
+box-shadow: 0 0 12px rgba(0, 255, 255, 0.08);
+text-align: center;
+transition: transform 0.3s ease-in-out;
+}
+
+.feedback-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 0 16px rgba(0, 255, 255, 0.2);
+}
+
+.feedback-card p {
+color: #e0f7f7;
+margin: 1rem 0;
+font-style: italic;
+}
+
+.feedback-card .name {
+font-weight: bold;
+color: #00c7a9;
+}
+
+.feedback-card .role {
+font-size: 0.9rem;
+color: #c4dfe6;
+}
+.feedback-actions {
+display: flex;
+justify-content: center;
+gap: 10px;
+margin-top: 1rem;
+}
+
+.feedback-actions button {
+padding: 8px 14px;
+border: none;
+border-radius: 6px;
+font-weight: bold;
+cursor: pointer;
+transition: all 0.3s ease-in-out;
+}
+
+.btn-pin {
+background-color: #00c7a9;
+color: #01272e;
+}
+
+.btn-delete {
+background-color: #ff4d4d;
+color: white;
+}
+
+.feedback-actions button:hover {
+transform: scale(1.05);
+opacity: 0.9;
+}
+
+
+.section-title {
+font-size: 1.8rem;
+color: #ffffff;
+margin: 2rem 0 1rem 0;
+text-align: center;
+}
+
+.pending-feedback-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 20px;
+padding: 0 1rem;
+}
+
+.feedback-card.pending {
+background-color: #012229;
+border-left: 4px solid #ffaa00;
+}
+
+.btn-publish {
+background-color: #00c7a9;
+color: #01272e;
+}
+
+.btn-report {
+background-color: #ffaa00;
+color: #01272e;
+}
+
+.stars {
+font-size: 1.2rem;
+color: #f0c420;
+margin: 0.5rem 0;
+}
+
+.stars span {
+margin: 0 2px;
+}
