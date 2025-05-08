@@ -1,0 +1,398 @@
+main {
+    padding: 2rem;
+  }
+  .subscriber-container {
+    background-color: #011c22;
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 255, 255, 0.15);
+  }
+  h1 {
+    color: #00C7A9;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+  }
+  th, td {
+    padding: 1rem;
+    text-align: left;
+    color: #ffffff;
+    border-bottom: 1px solid #01272e;
+  }
+  th {
+    color: #00C7A9;
+  }
+  .action-btn {
+    background-color: #00C7A9;
+    color: #01272e;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s ease;
+  }
+  .action-btn:hover {
+    background-color: #00e6b1;
+  }
+  .send-email-form {
+    margin-top: 2rem;
+    background: #012229;
+    padding: 1.5rem;
+    border-radius: 1rem;
+  }
+  .send-email-form h2 {
+    color: #00C7A9;
+    margin-bottom: 1rem;
+  }
+  .send-email-form label {
+    display: block;
+    margin: 0.5rem 0 0.2rem;
+    color: #ffffff;
+  }
+  .send-email-form input,
+  .send-email-form textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 0.4rem;
+    border: none;
+    background: #011c22;
+    color: #ffffff;
+    margin-bottom: 1rem;
+  }
+  .send-email-form button {
+    width: 100%;
+  }
+
+  .newsletter-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+background: #011c22;
+padding: 1rem 2rem;
+border-radius: 1rem;
+margin-bottom: 2rem;
+box-shadow: 0 4px 12px rgba(0, 255, 255, 0.1);
+}
+
+.newsletter-header p {
+color: #ffffff;
+font-size: 1rem;
+}
+
+.chip-btn {
+padding: 10px 16px;
+background: #41f1b6;
+color: #01272e;
+border-radius: 6px;
+border: none;
+font-weight: bold;
+cursor: pointer;
+transition: 0.3s ease;
+}
+
+.chip-btn:hover {
+background: #36d9a3;
+}
+
+.status-chip {
+background: #00c7a9;
+padding: 4px 10px;
+border-radius: 20px;
+font-size: 0.8rem;
+color: #01272e;
+font-weight: bold;
+}
+
+table tbody tr:hover {
+background-color: rgba(255, 255, 255, 0.04);
+transition: 0.3s ease;
+}
+.subscriber-stats {
+display: flex;
+justify-content: flex-start;
+gap: 2rem;
+margin: 1.5rem 0;
+flex-wrap: wrap;
+}
+
+.stat-card {
+background: #011c22;
+padding: 1.2rem 2rem;
+border-radius: 1rem;
+box-shadow: 0 4px 10px rgba(0, 255, 255, 0.15);
+color: #ffffff;
+min-width: 200px;
+text-align: center;
+transition: transform 0.3s ease-in-out;
+}
+
+.stat-card h3 {
+font-size: 1.2rem;
+color: #00C7A9;
+margin-bottom: 0.5rem;
+}
+
+.stat-card p {
+font-size: 1.8rem;
+font-weight: bold;
+}
+.subscriber-table-wrapper {
+max-height: 350px;
+overflow-y: auto;
+margin-bottom: 2rem;
+border-radius: 12px;
+box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+}
+table {
+width: 100%;
+border-collapse: collapse;
+background-color: #011c22;
+border-radius: 10px;
+overflow: hidden;
+}
+
+thead {
+background: #012229;
+}
+
+th, td {
+padding: 1rem;
+text-align: left;
+color: white;
+border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+th {
+color: #00C7A9;
+font-weight: 600;
+font-size: 1rem;
+}
+
+tr:hover {
+background-color: rgba(0, 255, 255, 0.03);
+}
+
+/* === Page Container === */
+.subscriber-container {
+background: #011c22;
+padding: 2rem;
+border-radius: 1rem;
+box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+margin: 2rem;
+}
+
+/* === Page Header === */
+.subscriber-container h1 {
+text-align: center;
+color: #ffffff;
+font-size: 2.8rem;
+font-weight: 800;
+margin-bottom: 2rem;
+}
+
+/* === Header Stats === */
+.stats-header {
+display: flex;
+justify-content: space-between;
+gap: 1.5rem;
+margin-bottom: 2rem;
+flex-wrap: wrap;
+}
+
+.stats-card {
+flex: 1;
+background: #012229;
+border-radius: 1rem;
+padding: 1.5rem;
+text-align: center;
+box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+.stats-card h3 {
+color: #00C7A9;
+font-size: 1rem;
+margin-bottom: 0.5rem;
+}
+
+.stats-card p {
+font-size: 1.8rem;
+font-weight: 700;
+color: #ffffff;
+}
+
+/* === Table Section === */
+.subscriber-table-wrapper {
+max-height: 300px;
+overflow-y: auto;
+margin-bottom: 2rem;
+border-radius: 1rem;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+background-color: #011c22;
+}
+
+thead {
+background-color: #012229;
+}
+
+th, td {
+padding: 1rem;
+text-align: left;
+color: white;
+border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+th {
+color: #00C7A9;
+font-size: 1rem;
+}
+
+tr:hover {
+background-color: rgba(0, 255, 255, 0.03);
+}
+
+.action-btn {
+background-color: #00C7A9;
+color: #01272e;
+padding: 8px 14px;
+border-radius: 6px;
+border: none;
+font-weight: bold;
+cursor: pointer;
+transition: 0.3s;
+}
+
+.action-btn:hover {
+background-color: #00b3a0;
+}
+
+/* === Email Form === */
+.send-email-form {
+background: #012229;
+padding: 2rem;
+border-radius: 1rem;
+box-shadow: 0 0 12px rgba(0, 255, 255, 0.1);
+}
+
+.send-email-form h2 {
+color: #ffffff;
+font-size: 1.5rem;
+margin-bottom: 1.5rem;
+}
+
+.send-email-form label {
+display: block;
+color: #00C7A9;
+margin-bottom: 0.5rem;
+font-weight: bold;
+}
+
+.send-email-form input,
+.send-email-form textarea {
+width: 100%;
+padding: 1rem;
+margin-bottom: 1.5rem;
+border-radius: 8px;
+background: #011c22;
+border: 1px solid #00C7A9;
+color: white;
+font-size: 1rem;
+outline: none;
+transition: 0.3s;
+}
+
+.send-email-form input:focus,
+.send-email-form textarea:focus {
+box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+}
+
+.send-email-form button {
+width: 100%;
+padding: 1rem;
+background: #00C7A9;
+color: #01272e;
+border: none;
+border-radius: 8px;
+font-weight: bold;
+font-size: 1rem;
+transition: all 0.3s ease-in-out;
+}
+
+.send-email-form button:hover {
+background: #00b3a0;
+}
+.subscriber-table-wrapper {
+border-radius: 1rem;
+overflow: hidden;
+margin-bottom: 2rem;
+}
+
+.subscriber-table-wrapper {
+max-height: 350px;
+overflow-y: auto;
+display: block;
+border-radius: 1rem;
+margin-top: 1rem;
+}
+
+/* Set fixed layout for better alignment */
+.subscriber-table {
+width: 100%;
+border-collapse: collapse;
+table-layout: fixed;
+}
+
+.subscriber-table thead th {
+position: sticky;
+top: 0;
+background-color: #012229;
+color: #00C7A9;
+padding: 1rem;
+text-align: left;
+z-index: 2;
+}
+
+.subscriber-table tbody td {
+padding: 1rem;
+color: white;
+border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.subscriber-table tbody tr:hover {
+background-color: rgba(0, 255, 255, 0.03);
+}
+
+.subscriber-table-wrapper {
+max-height: 350px;
+overflow-y: auto;
+}
+.subscriber-table-wrapper {
+max-height: 300px;
+overflow-y: auto;
+scrollbar-width: thin; /* Firefox */
+scrollbar-color: #00c7a9 #011c22;
+}
+
+/* Chrome, Edge, Safari */
+.subscriber-table-wrapper::-webkit-scrollbar {
+width: 10px;
+}
+
+.subscriber-table-wrapper::-webkit-scrollbar-track {
+background: #011c22;
+border-radius: 10px;
+}
+
+.subscriber-table-wrapper::-webkit-scrollbar-thumb {
+background-color: #00c7a9;
+border-radius: 10px;
+border: 2px solid #011c22;
+}
