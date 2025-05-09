@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/css/lessons&quizzes.css" />
+</head>
+<body>
+  <div class="container">
+    <%- include('../partials/adminSidebar') %>
+  
+    <main class="quiz-management-container">
+    <!-- Progress & Analytics Page: Part 1 - Header and Module Selection -->
+    <div class="lesson-management-container">
+      <div class="lesson-sidebar">
+        <h2>📚 Lesson Sections</h2>
+        <ul id="lessonSectionList">
+          <li class="active" data-section="section-0">Introduction</li>
+        </ul>
+        <button id="addSectionBtn" class="add-section-btn">+ Add Section</button>
+        
+      </div>
+    
+      <div class="lesson-editor">
+        <div class="lesson-header">
+          <input type="text" class="lesson-title-input" placeholder="Lesson Title" value="What Are Cybersecurity Principles?" />
+          <input type="number" class="xp-input" placeholder="XP Reward" value="50" />
+        </div>
+    
+        <div class="lesson-body">
+          <textarea class="lesson-intro-text" placeholder="Write your introduction here...">
+    In the interconnected digital world, cybersecurity principles serve as the foundation for protecting information systems from threats...
+          </textarea>
+        </div>
+    
+
+
+
+        <!-- Add New Part Form -->
+<div class="add-part-form">
+  <input type="text" placeholder="Section Title (e.g., Examples, Resources)" id="sectionTitle" />
+  <textarea placeholder="Section Content (markdown or HTML supported)" id="sectionContent"></textarea>
+  <button class="add-part-btn">➕ Add New Part</button>
+</div>
+
+<!-- Dynamic Parts Container -->
+<div id="dynamicPartsContainer">
+  <!-- Existing parts or new inserted parts will be displayed here -->
+</div>
+
+
+
+        <div class="editor-actions">
+          <button class="save-btn">💾 Save Lesson</button>
+          <button class="preview-btn">👁 Preview</button>
+        </div>
+      </div>
+    </div>
+    
+    
+  
+  
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const addPartBtn = document.querySelector('.add-part-btn');
+      const addSectionBtn = document.getElementById('addSectionBtn');
+      const sectionList = document.getElementById('lessonSectionList');
+      const dynamicContainer = document.getElementById('dynamicPartsContainer');
+      const titleInput = document.getElementById('sectionTitle');
+      const contentInput = document.getElementById('sectionContent');
+    
+      let sectionCounter = 1;
+      let currentSectionId = 'section-0'; // default is Introduction
+    
+      // Add New Section (sidebar + container)
+      addSectionBtn.addEventListener('click', () => {
+        const newSectionId = `section-${sectionCounter++}`;
+        const newSectionName = `Section ${sectionCounter}`;
+    
+        // Add to sidebar
+        const li = document.createElement('li');
+        li.textContent = newSectionName;
+        li.dataset.section = newSectionId;
+        sectionList.appendChild(li);
+    
+        // Create a container for parts of this section
+        const sectionDiv = document.createElement('div');
+        sectionDiv.classList.add('dynamic-part-section');
+        sectionDiv.id = newSectionId;
+        dynamicContainer.appendChild(sectionDiv);
+    
+        // Trigger click to make it active
+        li.click();
+      });
+    
+      // Add New Part inside current section
+      addPartBtn.addEventListener('click', () => {
+        const title = titleInput.value.trim();
+        const content = contentInput.value.trim();
+    
+        if (!title || !content) return alert('Please enter both title and content.');
+    
+        const part = document.createElement('div');
+        part.className = 'dynamic-part';
+        part.innerHTML = `
+          <h3>${title}</h3>
+          <p>${content.replace(/\n/g, '<br>')}</p>
+        `;
+    
+        const targetSection = document.getElementById(currentSectionId);
+        if (targetSection) {
+          targetSection.appendChild(part);
+        }
+    
+        // Reset form
+        titleInput.value = '';
+        contentInput.value = '';
+      });
+    
+      // Sidebar navigation
+      sectionList.addEventListener('click', (e) => {
+        if (e.target.tagName === 'LI') {
+          // Update active class
+          document.querySelectorAll('#lessonSectionList li').forEach(li => li.classList.remove('active'));
+          e.target.classList.add('active');
+    
+          currentSectionId = e.target.dataset.section;
+    
+          // Scroll to section
+          const targetSection = document.getElementById(currentSectionId);
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    
+      // Init: create default Introduction section container
+      const introSection = document.createElement('div');
+      introSection.classList.add('dynamic-part-section');
+      introSection.id = 'section-0';
+      dynamicContainer.appendChild(introSection);
+    });
+    </script>
+    
+    
+  
+</body>
+</html>
+
