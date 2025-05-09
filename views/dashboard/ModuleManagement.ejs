@@ -120,5 +120,17 @@
 });
 
 
+
+document.getElementById("add-quiz-btn").addEventListener("click", () => {
+  window.location.href = "/home/managequiz";
+});
+
+document.querySelectorAll(".edit-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const quizId = btn.dataset.quizId;
+    window.location.href = `/home/managequiz`;
+  });
+});
+
 </script>
 </html>
