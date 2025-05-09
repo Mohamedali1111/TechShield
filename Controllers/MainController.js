@@ -133,6 +133,10 @@ exports.LoadQuizManage=(req,res)=>{
   res.render('dashboard/quizManagement');
 }
 
+exports.LoadLessonManage=(req,res)=>{
+  res.render('dashboard/lessonManagement');
+}
+
 
 
 exports.LoadProgress=(req,res)=>{
