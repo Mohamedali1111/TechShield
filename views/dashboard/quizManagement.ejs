@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Management</title>
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/quizManagement.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <%- include('../partials/adminSidebar') %>
+  
+    <main class="quiz-management-container">
+      <div class="quiz-header">
+        <h1>Manage Quiz: Phishing Awareness</h1>
+      </div>
+  
+    
+  
+
+
+      <div class="quiz-section">
+        <h3>Quiz Performance & Submissions</h3>
+      
+        <div class="stats-cards">
+          <div class="stat-card"><h4>Total Users Took Quiz</h4><p>125</p></div>
+          <div class="stat-card"><h4>Average Score</h4><p>82%</p></div>
+          <div class="stat-card"><h4>Most Missed Question</h4><p>Question 6</p></div>
+          <div class="stat-card"><h4>Highest Score</h4><p>100%</p></div>
+        </div>
+      
+
+        <div class="quiz-section scroll-section">
+        <div class="recent-submissions">
+          <h4>Recent Submissions</h4>
+          <div class="scroll-box">
+          <table>
+            <thead>
+              <tr><th>User</th><th>Email</th><th>Score</th><th>Date</th><th>View</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mohamed Ali</td>
+                <td>mohamed.ali@gmail.com</td>
+                <td>95%</td>
+                <td>May 9, 2025</td>
+                <td><button class="view-btn">View</button></td>
+              </tr>
+              <tr>
+                <td>Laila Hassan</td>
+                <td>laila.hassan@outlook.com</td>
+                <td>78%</td>
+                <td>May 8, 2025</td>
+                <td><button class="view-btn">View</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+      <div class="quiz-settings-container">
+        <h2>Quiz Settings</h2>
+        <form action="/admin/quizzes/update-settings" method="POST">
+          <div class="settings-grid">
+            <div class="setting-field">
+              <label for="quizTitle">Title</label>
+              <input type="text" id="quizTitle" name="quizTitle" value="Phishing Awareness">
+            </div>
+      
+            <div class="setting-field">
+              <label for="linkedCategory">Linked Category</label>
+              <select id="linkedCategory" name="linkedCategory">
+                <option value="phishing" selected>Phishing</option>
+                <option value="malware">Malware</option>
+                <option value="social">Social Engineering</option>
+              </select>
+            </div>
+      
+            <div class="setting-field">
+              <label for="questionCount">Total Questions</label>
+              <input type="number" id="questionCount" name="questionCount" value="24" readonly>
+            </div>
+      
+            <div class="setting-field">
+              <label for="timeLimit">Time Limit (minutes)</label>
+              <input type="number" id="timeLimit" name="timeLimit" value="60">
+            </div>
+      
+            <div class="setting-field">
+              <label for="hintCount">Hints Available</label>
+              <input type="number" id="hintCount" name="hintCount" value="5">
+            </div>
+          </div>
+      
+          <div class="update-settings-btn">
+            <button type="submit" class="action-btn">Update Settings</button>
+          </div>
+        </form>
+      </div>
+      
+
+
+      <div class="quiz-section scroll-section">
+        <h3>Manage Questions & Hints</h3>
+        <div class="scroll-box">
+      
+        <div class="question-card">
+          <div class="question-header">
+            <span>Question 1</span>
+            <div class="question-actions">
+              <button class="edit-question-btn" data-id="QUESTION_ID">Edit</button>
+
+              <button class="delete-btn">Delete</button>
+            </div>
+          </div>
+          <p class="question-text">Which of the following is a red flag that an email is impersonating a trusted source?</p>
+          <ul class="answers-list">
+            <li class="correct">✔ Request for sensitive data</li>
+            <li>✖ Logo looks legitimate</li>
+            <li>✖ Email is from your company</li>
+          </ul>
+          <p class="hint">💡 <strong>Hint:</strong> Always be wary of emails requesting passwords or sensitive details.</p>
+        </div>
+
+
+
+
+
+        <div class="question-card">
+          <div class="question-header">
+            <span>Question 1</span>
+            <div class="question-actions">
+              <button class="edit-question-btn" data-id="QUESTION_ID">Edit</button>
+
+              <button class="delete-btn">Delete</button>
+            </div>
+          </div>
+          <p class="question-text">Which of the following is a red flag that an email is impersonating a trusted source?</p>
+          <ul class="answers-list">
+            <li class="correct">✔ Request for sensitive data</li>
+            <li>✖ Logo looks legitimate</li>
+            <li>✖ Email is from your company</li>
+          </ul>
+          <p class="hint">💡 <strong>Hint:</strong> Always be wary of emails requesting passwords or sensitive details.</p>
+        </div>
+
+
+
+
+
+
+        <div class="question-card">
+          <div class="question-header">
+            <span>Question 1</span>
+            <div class="question-actions">
+              <button class="edit-question-btn" data-id="QUESTION_ID">Edit</button>
+
+              <button class="delete-btn">Delete</button>
+            </div>
+          </div>
+          <p class="question-text">Which of the following is a red flag that an email is impersonating a trusted source?</p>
+          <ul class="answers-list">
+            <li class="correct">✔ Request for sensitive data</li>
+            <li>✖ Logo looks legitimate</li>
+            <li>✖ Email is from your company</li>
+          </ul>
+          <p class="hint">💡 <strong>Hint:</strong> Always be wary of emails requesting passwords or sensitive details.</p>
+        </div>
+
+
+
+
+
+        <div class="question-card">
+          <div class="question-header">
+            <span>Question 1</span>
+            <div class="question-actions">
+              <button class="edit-question-btn" data-id="QUESTION_ID">Edit</button>
+
+              <button class="delete-btn">Delete</button>
+            </div>
+          </div>
+          <p class="question-text">Which of the following is a red flag that an email is impersonating a trusted source?</p>
+          <ul class="answers-list">
+            <li class="correct">✔ Request for sensitive data</li>
+            <li>✖ Logo looks legitimate</li>
+            <li>✖ Email is from your company</li>
+          </ul>
+          <p class="hint">💡 <strong>Hint:</strong> Always be wary of emails requesting passwords or sensitive details.</p>
+        </div>
+
+
+
+
+
+        <div class="question-card">
+          <div class="question-header">
+            <span>Question 1</span>
+            <div class="question-actions">
+              <button class="edit-question-btn" data-id="QUESTION_ID">Edit</button>
+
+              <button class="delete-btn">Delete</button>
+            </div>
+          </div>
+          <p class="question-text">Which of the following is a red flag that an email is impersonating a trusted source?</p>
+          <ul class="answers-list">
+            <li class="correct">✔ Request for sensitive data</li>
+            <li>✖ Logo looks legitimate</li>
+            <li>✖ Email is from your company</li>
+          </ul>
+          <p class="hint">💡 <strong>Hint:</strong> Always be wary of emails requesting passwords or sensitive details.</p>
+        </div>
+ 
+        <button id="add-question-btn"  class="add-btn" class="action-btn">+ Add New Question</button>
+      </div>
+      </div>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <!-- Add New/Edit Question Modal -->
+<div class="modal" id="questionModal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeQuestionModal()">&times;</span>
+    <h2 id="modalTitle">Add New Question</h2>
+
+    <form id="questionForm">
+      <label for="questionText">Question</label>
+      <textarea id="questionText" name="questionText" rows="3" required></textarea>
+      <button type="button" class="generate-ai-btn" onclick="generateWithAI()">🤖 Generate with AI</button>
+
+      <label>Answer Options</label>
+      <div class="answers-group">
+        <input type="text" placeholder="Answer 1" name="answer1" required>
+        <button type="button" class="mark-correct-btn" onclick="markCorrect(this)">Mark as Correct</button>
+      </div>      
+      <div class="answers-group">
+        <input type="text" placeholder="Answer 1" name="answer1" required>
+        <button type="button" class="mark-correct-btn" onclick="markCorrect(this)">Mark as Correct</button>
+      </div>      
+      <div class="answers-group">
+        <input type="text" placeholder="Answer 1" name="answer1" required>
+        <button type="button" class="mark-correct-btn" onclick="markCorrect(this)">Mark as Correct</button>
+      </div>      
+      <div class="answers-group">
+        <input type="text" placeholder="Answer 1" name="answer1" required>
+        <button type="button" class="mark-correct-btn" onclick="markCorrect(this)">Mark as Correct</button>
+      </div>      
+
+      <label for="hint">Hint (optional)</label>
+      <textarea id="hint" name="hint" rows="2"></textarea>
+
+      <label for="hintImage">Hint Image (optional)</label>
+      <input type="file" id="hintImage" name="hintImage" accept="image/*">
+
+      <button type="submit" class="save-btn">Save Question</button>
+    </form>
+  </div>
+</div>
+      <!-- Questions Area will be continued in the next step -->
+    </main>
+  </div>
+</body>
+<script>
+  function openQuestionModal(isEdit = false) {
+    document.getElementById("questionModal").style.display = "block";
+    document.getElementById("modalTitle").innerText = isEdit ? "Edit Question" : "Add New Question";
+  }
+  
+  const modal = document.getElementById('questionModal');
+const form = document.getElementById('questionForm');
+const questionInput = document.getElementById('questionText');
+
+// Open modal when clicking “Add New Question”
+document.getElementById('add-question-btn').addEventListener('click', () => {
+  form.reset();
+  document.getElementById('modalTitle').innerText = "Add New Question";
+  modal.style.display = 'block';
+});
+
+// Open modal when clicking “Edit”
+document.querySelectorAll('.edit-question-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    form.reset(); // clear form before edit
+    const id = button.dataset.id;
+    const question = getQuestionData(id); // fake function for now
+    questionInput.value = question.text;
+    document.getElementById('modalTitle').innerText = "Edit Question";
+    modal.style.display = 'block';
+  });
+});
+
+// Close modal
+function closeQuestionModal() {
+  modal.style.display = 'none';
+}
+
+const hintTypeSelect = document.getElementById('hint-type');
+const hintTextInput = document.getElementById('hint-text');
+const hintImageInput = document.getElementById('hint-image');
+
+// Show modal for adding
+document.getElementById('add-question-btn').addEventListener('click', () => {
+  form.reset();
+  form.dataset.mode = 'add';
+  modal.classList.remove('hidden');
+});
+
+// Show modal for editing
+document.querySelectorAll('.edit-question-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.id;
+    // Fetch data for that question from the backend or dataset
+    const question = getQuestionData(id); // Replace with your real logic
+
+    form.dataset.mode = 'edit';
+    form.dataset.id = id;
+
+    questionInput.value = question.text;
+    hintTypeSelect.value = question.hintType;
+    hintTextInput.value = question.hintText || '';
+    modal.classList.remove('hidden');
+  });
+});
+
+// Close modal
+closeModalBtn.addEventListener('click', () => {
+  modal.classList.add('hidden');
+});
+
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+
+  const mode = form.dataset.mode;
+  const payload = {
+    questionText: questionInput.value,
+    hintType: hintTypeSelect.value,
+    hintText: hintTextInput.value,
+    hintImage: hintImageInput.files[0] || null
+  };
+
+  if (mode === 'add') {
+    // send POST to /admin/quiz/questions/add
+  } else if (mode === 'edit') {
+    const id = form.dataset.id;
+    // send POST to /admin/quiz/questions/edit/:id
+  }
+
+  modal.classList.add('hidden');
+});
+
+
+function getQuestionData(id) {
+  return {
+    text: "Which of these is a phishing sign?",
+    hintType: "text",
+    hintText: "Check the sender address"
+  };
+}
+
+
+
+
+function markCorrect(button) {
+  document.querySelectorAll('.mark-correct-btn').forEach(btn => {
+    btn.classList.remove('selected');
+    btn.innerText = "Mark as Correct";
+  });
+
+  button.classList.add('selected');
+  button.innerText = "✔ Correct Answer";
+}
+// Optional: style the active state
+
+
+
+
+function generateWithAI() {
+  document.getElementById('questionText').value = "What is a common phishing indicator?";
+  document.getElementsByName('answer1')[0].value = "Unexpected request for credentials";
+  document.getElementsByName('answer2')[0].value = "Greeting by your name";
+  document.getElementsByName('answer3')[0].value = "Proper grammar";
+  document.getElementsByName('answer4')[0].value = "Email from known sender";
+
+  // Auto-mark answer 1 as correct
+  markCorrect(document.querySelectorAll('.mark-correct-btn')[0]);
+}
+
+  </script>
+</html>
