@@ -1,0 +1,255 @@
+    /* Container for the analytics dashboard */
+    .analytics-container {
+        background: #011c22;
+        padding: 2rem;
+        min-height: 100vh;
+        color: white;
+      }
+      
+      /* Header */
+      .analytics-container h1 {
+        text-align: center;
+        color: white;
+        margin-bottom: 2rem;
+        font-size: 2.5rem;
+      }
+      
+      /* Module dropdown */
+      .module-selection {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 2rem;
+      }
+      
+      .module-selection select {
+        padding: 10px 16px;
+        background: #012229;
+        border: 2px solid #00C7A9;
+        border-radius: 8px;
+        color: white;
+        font-size: 1rem;
+      }
+      
+      .kpi-cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 1rem; /* Reduced spacing */
+      }
+      
+      .kpi-card {
+        flex: 1;
+        min-width: 200px;
+        background: #012229;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 255, 255, 0.1);
+      }
+      
+      .kpi-card h4 {
+        color: #00C7A9;
+        margin-bottom: 10px;
+      }
+      
+      .kpi-card p {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #ffffff;
+      }
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      /* Chart Sections */
+      .chart-section {
+        background: #012229;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 12px rgba(0, 255, 255, 0.1);
+      }
+      
+      .chart-section h3 {
+        color: #00C7A9;
+        margin-bottom: 1rem;
+        font-size: 1.6rem;
+        text-align: left;
+      }
+      
+      /* Chart Container */
+      .chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+      }
+      
+      /* User Activity Cards */
+      .user-activity {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 2rem;
+      }
+      
+      .activity-card {
+        flex: 1;
+        min-width: 250px;
+        background: #012229;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0, 255, 255, 0.1);
+        color: white;
+      }
+      
+      .activity-card h4 {
+        color: #00C7A9;
+        margin-bottom: 10px;
+      }
+      
+      .activity-card p {
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+      
+      /* Responsive Adjustments */
+      @media (max-width: 768px) {
+        .kpi-cards,
+        .user-activity {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+      
+      
+      
+      .chart-box {
+        background: #012229;
+        padding: 1.5rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        height: 300px;
+        box-shadow: 0 4px 8px rgba(0, 255, 255, 0.1);
+      }
+      
+      .chart-box canvas {
+        width: 100% !important;
+        height: 100% !important;
+      }
+      
+      .chart-section {
+        margin-top: 1rem; /* Add a small gap */
+      }
+      .analytics-container {
+        background: #011c22;
+        padding: 1.5rem 2rem; /* less top/bottom */
+        min-height: 100vh;
+        color: white;
+      }
+      
+      
+      
+      
+      
+      
+      
+      
+      .module-selector {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+        color: #ffffff;
+      }
+      
+      .module-selector label {
+        color: #00c7a9;
+        font-weight: bold;
+      }
+      
+      .module-selector select {
+        padding: 10px 14px;
+        background: #012229;
+        border: 2px solid #00C7A9;
+        border-radius: 8px;
+        color: #ffffff;
+        font-size: 1rem;
+        cursor: pointer;
+        outline: none;
+        transition: border-color 0.3s ease;
+      }
+      
+      .module-selector select:hover,
+      .module-selector select:focus {
+        border-color: #00e6b1;
+      }
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      .module-selection {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        background: #012229;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 10px rgba(0,255,255,0.05);
+      }
+      
+      .module-selection label {
+        color: white;
+        font-weight: bold;
+      }
+      
+      .module-selection select {
+        background: #011c22;
+        color: white;
+        border: 2px solid #00C7A9;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 1rem;
+      }
+      
+      /* Adjust spacing between KPI and charts */
+      .kpi-cards {
+        margin-bottom: 1rem;
+      }
+      
+      .chart-section {
+        margin-bottom: 1.5rem;
+      }
+      

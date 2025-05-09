@@ -43,7 +43,7 @@ router.get('/news', MainController.LoadNews);
 router.get('/feedbacks', MainController.LoadFeedback);
 router.get('/manage', MainController.LoadManagement);
 router.get('/managequiz', MainController.LoadQuizManage);
-
+router.get('/progress', MainController.LoadProgress);
 
 
 //learning hub routes

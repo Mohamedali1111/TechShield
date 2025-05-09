@@ -134,6 +134,10 @@ exports.LoadQuizManage=(req,res)=>{
 }
 
 
+
+exports.LoadProgress=(req,res)=>{
+  res.render('dashboard/progress&analytics');
+}
 exports.LoadSqlInstructions=async (req,res)=>{
   const levelMedium = await Model.exists({ level: "easy", passed: true });
   const levelHard=await Model.exists({ level: "medium", passed: true });

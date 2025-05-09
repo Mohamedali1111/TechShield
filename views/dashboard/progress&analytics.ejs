@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/css/progress&analytics.css" />
+
+</head>
+<style>
+
+</style>
+<body>
+  <div class="container">
+    <%- include('../partials/adminSidebar') %>
+  
+    <main class="quiz-management-container">
+    <!-- Progress & Analytics Page: Part 1 - Header and Module Selection -->
+    <div class="analytics-container">
+        <h1 class="analytics-title">
+          <span class="material-symbols-sharp">insert_chart</span>
+          Module Progress & Analytics
+        </h1>
+      
+        <div class="module-selection">
+          <label for="moduleSelect">Select Module:</label>
+          <select id="moduleSelect">
+            <option value="phishing">Phishing Awareness</option>
+            <option value="malware">Malware Prevention</option>
+            <option value="social">SQL Injection</option>
+          </select>
+        </div>
+      
+        <!-- KPI Cards -->
+        <div class="kpi-cards">
+          <div class="kpi-card"><h4>Total Users</h4><p>126</p></div>
+          <div class="kpi-card"><h4>Average Score</h4><p>84%</p></div>
+          <div class="kpi-card"><h4>Completion Rate</h4><p>76%</p></div>
+          <div class="kpi-card"><h4>Avg. Time Spent</h4><p>12m 45s</p></div>
+          <div class="kpi-card"><h4>Completed Quizzes</h4><p>86%</p></div>
+<div class="kpi-card"><h4>Failed Attempts</h4><p>18</p></div>
+
+        </div>
+      
+        <!-- Charts -->
+        <div class="chart-section">
+          <h3>Module Performance Over Time</h3>
+          <canvas id="performanceChart"></canvas>
+        </div>
+      
+        <div class="chart-section">
+          <h3>Completion Rate Distribution</h3>
+          <canvas id="completionChart"></canvas>
+        </div>
+      
+
+        <div class="chart-section">
+            <h3>User Enrollment Trend</h3>
+            <canvas id="enrollmentChart"></canvas>
+          </div>
+
+          
+
+          
+        <!-- User Activity -->
+        <div class="chart-section">
+          <h3>User Activity Insights</h3>
+          <div class="user-activity">
+            <div class="activity-card">
+              <h4>Most Active User</h4>
+              <p><strong>Youssef Anwar</strong></p>
+              <p>Lessons: 45 — Avg. Score: 92%</p>
+            </div>
+            <div class="activity-card">
+              <h4>Least Active User</h4>
+              <p><strong>Mohamed Samir</strong></p>
+              <p>Lessons: 5 — Avg. Score: 40%</p>
+            </div>
+            <div class="activity-card">
+              <h4>Top Scorer</h4>
+              <p><strong>Laila Hassan</strong></p>
+              <p>Quiz Avg: 98% — Last Active: 1 day ago</p>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+
+
+
+        
+      </div>
+      
+  
+    </main>
+  </div>
+</body>
+
+ <script>
+  // 📈 Performance Chart (Line)
+  const ctx1 = document.getElementById('performanceChart').getContext('2d');
+  new Chart(ctx1, {
+    type: 'line',
+    data: {
+      labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+      datasets: [{
+        label: 'Avg. Score',
+        data: [78, 82, 85, 88],
+        borderColor: '#00c7a9',
+        backgroundColor: 'rgba(0, 199, 169, 0.2)',
+        tension: 0.4,
+        fill: true
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { color: '#fff' }
+        },
+        x: {
+          ticks: { color: '#fff' }
+        }
+      },
+      plugins: {
+        legend: {
+          labels: { color: '#fff' }
+        }
+      }
+    }
+  });
+
+  // 📊 Completion Rate Chart (Bar)
+  const ctx2 = document.getElementById('completionChart').getContext('2d');
+  new Chart(ctx2, {
+    type: 'bar',
+    data: {
+      labels: ['0-25%', '26-50%', '51-75%', '76-100%'],
+      datasets: [{
+        label: 'Users',
+        data: [5, 10, 15, 40],
+        backgroundColor: ['#f44336', '#ff9800', '#ffc107', '#00c7a9']
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { color: '#fff' }
+        },
+        x: {
+          ticks: { color: '#fff' }
+        }
+      },
+      plugins: {
+        legend: {
+          labels: { color: '#fff' }
+        }
+      }
+    }
+  });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  const ctx3 = document.getElementById('enrollmentChart').getContext('2d');
+new Chart(ctx3, {
+  type: 'line',
+  data: {
+    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+    datasets: [{
+      label: 'New Users',
+      data: [5, 12, 18, 24],
+      borderColor: '#41f1b6',
+      backgroundColor: 'rgba(65, 241, 182, 0.2)',
+      fill: true,
+      tension: 0.4
+    }]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      y: { beginAtZero: true, ticks: { color: '#fff' } },
+      x: { ticks: { color: '#fff' } }
+    },
+    plugins: {
+      legend: { labels: { color: '#fff' } }
+    }
+  }
+});
+
+</script>
+
+
+</html>
