@@ -129,6 +129,11 @@ exports.LoadBadges=(req,res)=>{
 }
 
 
+exports.LoadQuizManage=(req,res)=>{
+  res.render('dashboard/quizManagement');
+}
+
+
 exports.LoadSqlInstructions=async (req,res)=>{
   const levelMedium = await Model.exists({ level: "easy", passed: true });
   const levelHard=await Model.exists({ level: "medium", passed: true });
