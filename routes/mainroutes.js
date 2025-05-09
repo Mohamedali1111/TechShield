@@ -44,7 +44,7 @@ router.get('/feedbacks', MainController.LoadFeedback);
 router.get('/manage', MainController.LoadManagement);
 router.get('/managequiz', MainController.LoadQuizManage);
 router.get('/progress', MainController.LoadProgress);
-
+router.get('/lessons', MainController.LoadLessons);
 
 //learning hub routes
 router.get('/security-basics', MainController.LoadSecurityBasics);
