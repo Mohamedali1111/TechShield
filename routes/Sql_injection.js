@@ -36,7 +36,7 @@ router.get('/EasyLevel/signin',EasyLevelController.checkIfSimulation,(req,res)=>
 
 //--------------------------------------- Start Medium Level Routes --------------------------
 
-router.get("/MediumLevel/",MediumLevelController.checkCurrentLevel,MediumLevelController.createsimulation);//start new simulation 
+router.get("/MediumLevel/",MediumLevelController.createsimulation);//start new simulation 
 router.post("/MediumLevel/getnews",MediumLevelController.checkCurrentLevel,MediumLevelController.GetNews);//search for news 
 router.post("/MediumLevel/submitmail",MediumLevelController.checkCurrentLevel,MediumLevelController.submitPoliticsMail);//politics mails news 
 router.get("/MediumLevel/fifaupdates",MediumLevelController.checkCurrentLevel,MediumLevelController.SearchFifaMatches)//search for fifa match updates 

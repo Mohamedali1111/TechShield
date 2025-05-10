@@ -148,12 +148,13 @@ exports.LoadLessons=(req,res)=>{
   res.render('dashboard/lessons&quizzes');
 }
 exports.LoadSqlInstructions=async (req,res)=>{
-  const levelMedium = await Model.exists({ level: "easy", passed: true });
-  const levelHard=await Model.exists({ level: "medium", passed: true });
+  const levelMedium = await Model.exists({ level: "easy", passed: true ,userId:req.session.user.id});
+  const levelHard=await Model.exists({ level: "medium", passed: true,userId:req.session.user.id });
   
   let rules={Medium:levelMedium!==null,
   Hard:levelHard!==null
 };
+
 
   res.render("SQLinstructions",{rules:rules});
 }

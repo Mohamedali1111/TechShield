@@ -382,6 +382,7 @@ async function submitReport(req,res){
             currentSimulation.passed=founded;
             currentSimulation.duration=duration;
             await currentSimulation.save();
+            console.log(`the new simulation status is ${currentSimulation.passed}`)
             
             res.status(200).json({message:" Answer has been submitted successfully "});
             delete req.session.SqlSimulation;
