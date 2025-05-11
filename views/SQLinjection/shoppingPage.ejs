@@ -531,7 +531,7 @@ button.confirm:hover {
     <header>
         <h1>🛒 SecureTech Store</h1>
         <input type="text" id="search-bar" class="search-bar" placeholder="Search for products...">
-        <button class="search-btn" onclick="productsearch()">🔍</button>
+        <button class="search-btn" onclick="searchproducts()">🔍</button>
         <div class="cart" onclick="openCheckout()">
             <i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span>
         </div>
@@ -550,8 +550,8 @@ button.confirm:hover {
             <option value="flash-drive">Flash Drive</option>
             <option value="vpn">VPN</option>
         </select>
-        <input type="number" id="min-price" placeholder="Min Price" min="0">
-        <input type="number" id="max-price" placeholder="Max Price" min="0">
+        <input type="text" id="min-price" placeholder="Min Price" >
+        <input type="text" id="max-price" placeholder="Max Price" >
         <button onclick="getProductsbyprice()">Apply Filters</button>
     </div>
 

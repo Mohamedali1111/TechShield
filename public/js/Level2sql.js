@@ -114,7 +114,7 @@ async function Submit(){
         
         alert(`Submission Failed : ${await result.json().message}`);
     }else{
-        window.location.href="/home";
+        window.location.href="/user/scores";
     }
 
 }

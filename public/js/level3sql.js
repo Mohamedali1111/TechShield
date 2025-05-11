@@ -33,11 +33,10 @@ async function searchproducts(){
 }
 
 async function getProductsbyprice(){
-    if(!min||!max){
-        return;
-    }
+
     const min =document.getElementById("min-price").value;
     const max = document.getElementById("max-price").value;
+
     const result=await fetch(`/sqlsimulation/HardLevel/productfilter?min=${min}&max=${max}`)
     const obj=await result.json();
     showResponsePopup(obj.message,JSON.stringify(obj.data,null,2));

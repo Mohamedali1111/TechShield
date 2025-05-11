@@ -237,7 +237,7 @@ async function SubmitAnswer(req,res){
             const Updatedstatus={passed:currentflag.flag===Answer,duration:duration};
       
             await simulationModel.findByIdAndUpdate(req.session.SqlSimulation.id,Updatedstatus,{new:false});
-            res.redirect("/home");
+            res.redirect("/user/scores");
             delete req.session.SqlSimulation;
         
 
