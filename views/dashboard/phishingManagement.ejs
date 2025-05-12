@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/css/lessons&quizzes.css" />
+</head>
+<body>
+  <div class="container">
+    <%- include('../partials/adminSidebar') %>
+  
+    <main class="quiz-management-container">
+   <div class="phishing-manager-container">
+  <h1 class="page-title">🎯 Manage Phishing Simulation</h1>
+
+  <div class="toggle-buttons">
+    <button class="toggle-tab active" data-target="mails-section">📩 Fake Mails</button>
+    <button class="toggle-tab" data-target="chats-section">💬 Simulated Chats</button>
+
+  </div>
+
+  <!-- 📨 Fake Emails Section -->
+  <div id="mails-section" class="phishing-section active">
+    <div class="section-header">
+      <h2>📬 Fake Emails</h2>
+      <button class="add-btn" onclick="openAddModal('mail')">+ Add Email</button>
+    </div>
+    <div class="phishing-list">
+      <!-- Example email row -->
+     <div class="phishing-card">
+  <h4><strong>Subject:</strong> Urgent Password Reset</h4>
+  <p><strong>From:</strong> it-support@yourbank.com</p>
+  <p><strong>Violated Principle:</strong> Confidentiality</p>
+
+  <div class="card-actions">
+    <button class="view-btn" onclick="openModal('Urgent Password Reset', 'it-support@yourbank.com', 'Click the link below to reset your password immediately...')">View</button>
+    <button class="edit-btn">Edit</button>
+    <button class="delete-btn">Delete</button>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+  <!-- 💬 Simulated Chats Section -->
+  <div id="chats-section" class="phishing-section">
+    <div class="section-header">
+      <h2>💬 Simulated Chat Scenarios</h2>
+      <button class="add-btn" onclick="openAddModal('chat')">+ Add Chat</button>
+    </div>
+    <div class="phishing-list">
+      <!-- Example chat row -->
+      <div class="phishing-card">
+  <h4><strong>Subject:</strong> Urgent Password Reset</h4>
+  <p><strong>From:</strong> it-support@yourbank.com</p>
+  <p><strong>Violated Principle:</strong> Confidentiality</p>
+
+  <div class="card-actions">
+    <button class="view-btn" onclick="openModal('Urgent Password Reset', 'it-support@yourbank.com', 'Click the link below to reset your password immediately...')">View</button>
+    <button class="edit-btn">Edit</button>
+    <button class="delete-btn">Delete</button>
+  </div>
+</div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<div id="detailsModal" class="modal">
+  <div class="modal-content enhanced-modal">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <h2 id="modalSubject" class="modal-subject">📩 Email Subject</h2>
+
+    <div class="modal-info">
+      <p><strong>From:</strong> <span id="modalSender">-</span></p>
+      <p><strong>Violated Principle:</strong> <span id="modalPrinciple">-</span></p>
+    </div>
+
+    <div class="modal-body">
+      <h4>Email Content:</h4>
+      <p id="modalContent">-</p>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Add New Simulation Modal -->
+<div id="addSimulationModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeAddModal()">&times;</span>
+    <h2 id="addModalTitle">➕ Add New Simulation</h2>
+
+    <div class="form-group">
+      <label for="simType">Type</label>
+      <select id="simType">
+        <option value="mail">Fake Email</option>
+        <option value="chat">Simulated Chat</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="simSubject">Subject / Scenario</label>
+      <input type="text" id="simSubject" placeholder="e.g., Urgent Password Reset or Boss Needs Help" />
+    </div>
+
+    <div class="form-group">
+      <label for="simSender">Sender (For Email)</label>
+      <input type="email" id="simSender" placeholder="e.g., support@yourbank.com" />
+    </div>
+
+    <div class="form-group">
+      <label for="simContent">Content</label>
+      <textarea id="simContent" placeholder="Enter the body message or simulated chat..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="simPrinciple">Violated Principle</label>
+      <select id="simPrinciple">
+        <option value="">Select one</option>
+        <option value="Confidentiality">Confidentiality</option>
+        <option value="Integrity">Integrity</option>
+        <option value="Availability">Availability</option>
+      </select>
+    </div>
+
+    <button class="add-btn" onclick="submitSimulation()">Submit</button>
+  </div>
+</div>
+
+    </main>
+  </div>
+
+<script>
+ document.addEventListener('DOMContentLoaded', () => {
+    const tabs = document.querySelectorAll('.toggle-tab');
+    const sections = document.querySelectorAll('.phishing-section');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Remove active class from all tabs
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        // Show only the matching section
+        const targetId = tab.dataset.target;
+        sections.forEach(section => {
+          section.classList.remove('active');
+          if (section.id === targetId) {
+            section.classList.add('active');
+          }
+        });
+      });
+    });
+  });
+function openModal(subject, sender, content, principle = '-') {
+  document.getElementById("modalSubject").innerText = subject;
+  document.getElementById("modalSender").innerText = sender;
+  document.getElementById("modalPrinciple").innerText = principle;
+  document.getElementById("modalContent").innerText = content;
+  document.getElementById("detailsModal").style.display = "block";
+}
+
+  function closeModal() {
+    document.getElementById("detailsModal").style.display = "none";
+  }
+
+  // Close modal on outside click
+  window.onclick = function (event) {
+    const modal = document.getElementById("detailsModal");
+    if (event.target === modal) {
+      closeModal();
+    }
+  };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  function openAddModal(type) {
+    document.getElementById('addSimulationModal').style.display = 'block';
+    document.getElementById('simType').value = type;
+    document.getElementById('addModalTitle').innerText = type === 'mail' ? "➕ Add New Fake Email" : "➕ Add New Simulated Chat";
+
+    // Optional: hide/show email fields dynamically
+    document.getElementById('simSender').parentElement.style.display = (type === 'mail') ? 'flex' : 'none';
+  }
+
+  function closeAddModal() {
+    document.getElementById('addSimulationModal').style.display = 'none';
+  }
+
+  function submitSimulation() {
+    const type = document.getElementById('simType').value;
+    const subject = document.getElementById('simSubject').value;
+    const sender = document.getElementById('simSender').value;
+    const content = document.getElementById('simContent').value;
+    const principle = document.getElementById('simPrinciple').value;
+
+    if (!subject || !content || !principle || (type === 'mail' && !sender)) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+
+    // 🔧 Replace this with backend call / dynamic insertion
+    alert(`New ${type === 'mail' ? 'Email' : 'Chat'} submitted successfully!`);
+
+    closeAddModal();
+  }
+  </script>
+</body>
+</html>
+
