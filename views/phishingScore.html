@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>404 - Access Blocked</title>
+  <link rel="stylesheet" href="404.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<style>
+.phishing-score-container {
+  padding: 2rem;
+  background: linear-gradient(to bottom, #01151a, #01272e);
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+}
+
+.page-title {
+  text-align: center;
+  color: #00c7a9;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.score-summary {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 2rem;
+}
+
+.score-card {
+  background: #012229;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+}
+
+.score-card h2 {
+  color: #00c7a9;
+  margin-bottom: 1rem;
+}
+
+.score-card p {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.mistake-section, .advice-section {
+  margin-top: 2rem;
+}
+
+.mistake-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.mistake-card {
+  background: #011c22;
+  padding: 1.5rem;
+  border-left: 4px solid #f44336;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.1);
+}
+
+.mistake-card h3 {
+  color: #ff5252;
+}
+
+.mistake-card p {
+  color: #ddd;
+  margin-top: 0.5rem;
+}
+
+.violated {
+  color: #ff8a80;
+  font-weight: bold;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.advice-section ul {
+  list-style: disc inside;
+  padding-left: 2rem;
+  color: #00c7a9;
+  font-weight: 500;
+}
+/* Center score section and align cards */
+.score-summary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  margin: 0 auto 3rem auto;
+}
+
+/* Style the cards better */
+.summary-card {
+  background: #012229;
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 255, 255, 0.1);
+  min-width: 200px;
+  transition: 0.3s ease;
+}
+
+.summary-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+/* Mistake section */
+.mistakes-section {
+  margin: 3rem auto;
+  max-width: 900px;
+}
+
+.mistake-card {
+  background: #011c22;
+  border-left: 5px solid #ff4d4d;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(255, 77, 77, 0.15);
+  transition: 0.3s ease;
+}
+
+.mistake-card h4 {
+  color: #ff4d4d;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.mistake-card p {
+  color: #e0e0e0;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+
+.mistake-card .violated {
+  color: #ff8080;
+  font-weight: bold;
+}
+
+/* How to improve section */
+.improve-section {
+  margin: 3rem auto;
+  max-width: 900px;
+}
+
+.improve-section ul {
+  list-style: none;
+  padding-left: 1rem;
+}
+
+.improve-section li {
+  padding-left: 1.5rem;
+  margin-bottom: 0.8rem;
+  color: #aafaf0;
+  position: relative;
+  font-size: 0.95rem;
+}
+
+.improve-section li::before {
+  content: "✅";
+  position: absolute;
+  left: 0;
+  color: #00c7a9;
+}
+
+/* Title */
+.score-container h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #00c7a9;
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+/* === Overall Layout === */
+.score-container {
+  padding: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  font-family: 'Nunito', sans-serif;
+  color: white;
+}
+
+/* === Page Title === */
+.score-container h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #00c7a9;
+  margin-bottom: 3rem;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+/* === Score Summary Cards === */
+.score-summary {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 3.5rem;
+}
+
+.summary-card {
+  background: #011c22;
+  border: 2px solid #00c7a9;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+  padding: 2rem 2.5rem;
+  border-radius: 15px;
+  min-width: 220px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.summary-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+.summary-card h3 {
+  color: #00c7a9;
+  margin-bottom: 0.6rem;
+  font-size: 1.2rem;
+}
+
+.summary-card p {
+  font-size: 2.4rem;
+  font-weight: bold;
+  color: white;
+}
+
+/* === Mistakes Section === */
+.mistakes-section {
+  margin-bottom: 3rem;
+}
+
+.mistakes-section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  color: white;
+  gap: 10px;
+}
+
+.mistake-card {
+  background: #021920;
+  border-left: 5px solid #ff4d4d;
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 14px rgba(255, 77, 77, 0.1);
+}
+
+.mistake-card h4 {
+  color: #ff4d4d;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.mistake-card p {
+  color: #dddddd;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+
+.violated {
+  color: #ff8080;
+  font-weight: bold;
+}
+
+/* === Tips Section === */
+.improve-section {
+  background: #011c22;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.08);
+  border-left: 5px solid #ffc107;
+}
+
+.improve-section h2 {
+  font-size: 1.6rem;
+  color: #ffc107;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.improve-section ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.improve-section li {
+  position: relative;
+  padding-left: 1.8rem;
+  margin-bottom: 1rem;
+  color: #aafaf0;
+  font-size: 0.95rem;
+}
+
+.improve-section li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #00c7a9;
+  font-size: 1rem;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .score-summary {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .summary-card {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .improve-section {
+    padding: 1.5rem;
+  }
+}
+
+</style>
+<body>
+<main class="phishing-score-container">
+  <h1 class="page-title">🎯 Phishing Simulation Score</h1>
+
+  <section class="score-summary">
+    <div class="score-card">
+      <h2>Total Score</h2>
+      <p id="totalScore">85%</p>
+    </div>
+    <div class="score-card">
+      <h2>Status</h2>
+      <p id="statusText">Passed</p>
+    </div>
+  </section>
+
+  <section class="mistake-section">
+    <h2>🔍 Mistakes & Feedback</h2>
+    <div class="mistake-list">
+      <div class="mistake-card">
+        <h3>📧 Opened Suspicious Email</h3>
+        <p>You clicked a suspicious link from an unknown sender. Always check the domain and verify the sender before clicking.</p>
+        <span class="violated">Violated Principle: Confidentiality</span>
+      </div>
+
+      <div class="mistake-card">
+        <h3>🔗 Clicked on a Fake URL</h3>
+        <p>The URL had unusual characters and didn’t match the legitimate domain. Double-check URLs before taking action.</p>
+        <span class="violated">Violated Principle: Integrity</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="advice-section">
+    <h2>💡 How to Improve</h2>
+    <ul>
+      <li>Hover over links to check URLs before clicking.</li>
+      <li>Verify the sender email domain carefully.</li>
+      <li>Look for spelling mistakes or urgent tones in messages.</li>
+    </ul>
+  </section>
+</main>
+
+</body>
+</html>
