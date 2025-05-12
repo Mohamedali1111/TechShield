@@ -99,7 +99,7 @@ async function submitflag(){
     });
     
     if(result.redirected){
-        window.location.href="/home"
+        window.location.href="/user/scores"
     }
 
 

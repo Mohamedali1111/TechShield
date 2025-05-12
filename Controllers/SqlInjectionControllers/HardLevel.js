@@ -235,6 +235,9 @@ async function SubmitAnswer(req,res){
 
            //update the status according to the submitted answer 
             const Updatedstatus={passed:currentflag.flag===Answer,duration:duration};
+            if(Updatedstatus.passed){
+                Updatedstatus.score=100;
+            }
       
             await simulationModel.findByIdAndUpdate(req.session.SqlSimulation.id,Updatedstatus,{new:false});
             res.redirect("/user/scores");

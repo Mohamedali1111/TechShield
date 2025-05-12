@@ -381,6 +381,9 @@ async function submitReport(req,res){
 
             currentSimulation.passed=founded;
             currentSimulation.duration=duration;
+            if(founded){
+                currentSimulation.score=100;
+            }
             await currentSimulation.save();
             console.log(`the new simulation status is ${currentSimulation.passed}`)
             

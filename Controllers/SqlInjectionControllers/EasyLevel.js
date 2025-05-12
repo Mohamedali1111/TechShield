@@ -167,8 +167,8 @@ async function Signin(req,res){
         if(rows.length>0){
             const duration =getDurationInSeconds(currentSimulation.date);
             await Simulation.updateOne(
-                { _id: req.session.SqlSimulation.id, passed: false },
-                { passed: true, duration: duration }
+                { _id: req.session.SqlSimulation.id, passed: false ,score:0},
+                { passed: true, duration: duration,score:100 }
             ); 
         }
         res.status(200).json({data:rows})
