@@ -137,6 +137,10 @@ exports.LoadLessonManage=(req,res)=>{
   res.render('dashboard/lessonManagement');
 }
 
+exports.LoadPhishingManage=(req,res)=>{
+  res.render('dashboard/phishingManagement');
+}
+
 
 
 exports.LoadProgress=(req,res)=>{
