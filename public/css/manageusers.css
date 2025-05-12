@@ -408,3 +408,23 @@ h1 {
     margin-bottom: 10px;
   }
     
+
+
+
+
+
+
+
+
+
+  body {
+        margin: 0;
+        font-family: 'Nunito', sans-serif;
+        background-color: #011c22;
+        color: white;
+      }
+  
+      .hub-container {
+        padding: 2rem;
+      }
+  
