@@ -93,6 +93,9 @@
                                    
                                     <button class="details-btn" onclick="ShowDescription('<%=org.name%>')">ℹ️ Details</button>
                                     <button class="assign-btn" onclick="openAssignModal('<%=org._id%>')">👤 Assign</button>
+                                    <% if (org.moderator) { %>
+                                        <button class="remove-mod-btn" onclick="removeModerator('<%=org._id%>')">❌ Remove Moderator</button>
+                                    <% } %>
                                 </td> 
                             </tr>
                             <%})%>
@@ -131,149 +134,6 @@
           
     </div>
 </div>
-
-
-
-
-
-
-
-
-
-<div id="addUserModal" class="modal">
-    <div class="modal-content">
-      <h2>Add New User</h2>
-      <form onsubmit="submitNewUser(event)">
-        <input type="text" id="newUserName" placeholder="Full Name" required>
-        <input type="email" id="newUserEmail" placeholder="Email Address" required>
-        <button type="submit" class="submit-btn">Add User</button>
-      </form>
-      <div class="modal-footer">
-        <button class="modal-close" onclick="closeAddUserModal()">Close</button>
-      </div>
-    </div>
-  </div>
-
-  
-
-
-
-
-
-
-
-  <!-- Add Organization Modal -->
-<div id="addOrgModal" class="modal">
-    <div class="modal-content">
-      <h2>Add New Organization</h2>
-      <form onsubmit="addOrganization(event)" id="AddOrgForm">
-        <!-- Image File Upload -->
-        <input type="file" id="orgImage" accept="image/*" required onchange="previewOrgImage(event)" name="image">
-        <img id="orgImagePreview" style="display: none; width: 100px; margin: 10px auto; border-radius: 10px;" />
-  
-        <input type="text" id="orgName" name="name" placeholder="Organization Name" required>
-        <textarea id="orgDescription" placeholder="Description" name="description" required></textarea>
-        <input type="text" id="orgInd" placeholder="Organization Industry" name="industry" required>
-        <button type="submit" class="submit-btn">Add Organization</button>
-      </form>
-      <div class="modal-footer">
-        <button class="modal-close" onclick="closeAddOrgModal()">Close</button>
-      </div>
-    </div>
-  </div>
-    </div>
-</main>
-</div>
-
-
-<script>
-    // Sample Data
-    let users = [
-        { name: "Ali Ahmed", email: "ali@example.com", level: "Level 1" },
-        { name: "Sara Khalid", email: "sara@example.com", level: "Level 2" }
-    ];
-
-    let organizations = [
-        { name: "TechShield Inc.", industry: "Cybersecurity", size: "500+" },
-        { name: "SafeNet Solutions", industry: "Data Security", size: "200+" }
-    ];
-
-    function showSection(sectionId) {
-        document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
-        document.getElementById(sectionId).classList.add('active');
-
-        document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
-        document.querySelector(`.toggle-btn[onclick="showSection('${sectionId}')"]`).classList.add('active');
-    }
-
-    function loadUsers() {
-        const userList = document.getElementById("userList");
-        userList.innerHTML = users.map((user, index) => `
-            <tr>
-                <td>${user.name}</td>
-                <td>${user.email}</td>
-                <td>${user.level}</td>
-                <td class="action-buttons">
-                    <button class="edit-btn">✏️ Edit</button>
-                    <button class="delete-btn">🗑️ Delete</button>
-                    <button class="upgrade-btn">⬆️ Upgrade</button>
-                    <button class="details-btn" onclick="showDetails(${index})">ℹ️ Details</button>
-                </td>
-            </tr>
-        `).join('');
-    }
-
-    function loadOrganizations() {
-        const orgList = document.getElementById("orgList");
-        orgList.innerHTML = organizations.map((org, index) => `
-    <tr>
-        <td>${org.name}</td>
-        <td>${org.industry}</td>
-        <td>${org.size}</td>
-        <td>${org.moderator ? org.moderator.name : '<em>Not Assigned</em>'}</td>
-        <td class="action-buttons">
-            <button class="delete-btn">🗑️ Delete</button>
-            <button class="details-btn">ℹ️ Details</button>
-            <button class="assign-btn" onclick="openAssignModal(${index})">👤 Assign</button>
-        </td>
-    </tr>
-`).join('');
-
-    }
-
-    function showDetails(index) {
-        const user = users[index];
-        
-        document.getElementById("userName").innerText = `Name: ${user.name}`;
-        document.getElementById("userEmail").innerText = `Email: ${user.email}`;
-        document.getElementById("userLevel").innerText = `Level: ${user.level}`;
-        document.getElementById("userModal").classList.add("active");
-    }
-
-    function closeModal() {
-        document.getElementById("userModal").classList.remove("active");
-    }
-
-    loadUsers();
-  
-
-
-
-
-
-
-function closeAssignModal() {
-    document.getElementById('assignModal').classList.remove('active');
-}
-
-function submitModerator(e) {
-    e.preventDefault();
-    const name = document.getElementById('modName').value;
-    const email = document.getElementById('modEmail').value;
-    organizations[selectedOrgIndex].moderator = { name, email };
-    closeAssignModal();
-    loadOrganizations();
-}
 
 
 
@@ -328,8 +188,19 @@ function previewOrgImage(event) {
     }
 }
 
+<script>
+function showSection(sectionId) {
+    document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
 
+    document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelector(`.toggle-btn[onclick="showSection('${sectionId}')"]`).classList.add('active');
 
+    // Load organizations when switching to organizations section
+    if (sectionId === 'organizations') {
+        LoadOrganizations();
+    }
+}
 </script>
 
 </body>

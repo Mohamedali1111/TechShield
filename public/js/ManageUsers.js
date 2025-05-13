@@ -93,13 +93,14 @@ async function LoadOrganizations(){
         <td> ${org.name} </td>
         <td> ${org.industry} </td>
         <td> ${org.members.length} </td>
-        <td> ${org.moderator?org.moderator.name:"Not Assigned"} </td>
+        <td> ${org.moderator ? org.moderator.name : "Not Assigned"} </td>
         <td class="action-buttons">
            
             <button class="delete-btn" onclick="deleteOrg('${org.name}',this)">🗑️ Delete</button>
            
             <button class="details-btn" onclick="ShowDescription('${org.name}')">ℹ️ Details</button>
             <button class="assign-btn" onclick="openAssignModal('${org._id}')">👤 Assign</button>
+            ${org.moderator ? `<button class="remove-mod-btn" onclick="removeModerator('${org._id}')">❌ Remove Moderator</button>` : ''}
         </td> 
     </tr>
         `
@@ -107,4 +108,37 @@ async function LoadOrganizations(){
       });
    
 }
+
+async function removeModerator(organizationId) {
+    if (!confirm('Are you sure you want to remove this moderator?')) {
+        return;
+    }
+
+    try {
+        const response = await fetch('/admin/delete/OrgMod', {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ OrgId: organizationId })
+        });
+
+        const data = await response.json();
+        alert(data.message);
+        
+        // Reload the organizations list to reflect changes
+        await LoadOrganizations();
+    } catch (error) {
+        console.error('Error removing moderator:', error);
+        alert('Failed to remove moderator. Please try again.');
+    }
+}
+
+// Add event listener for page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Load organizations if we're on the organizations section
+    if (document.getElementById('organizations').classList.contains('active')) {
+        LoadOrganizations();
+    }
+});
 
