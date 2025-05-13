@@ -270,7 +270,8 @@ async function LoadMyOrgPage(req,res){
     const org = await OrgModel.findOne({ members: req.session.user.id }).populate('members', 'name email');
     
     if (!org) {
-      return res.status(404).json({ "message": "You are not a member of any organization" });
+      //render the error page (404) not found 
+      return res.redirect("/user/error");
     }
 
     // Get raw rankings for simulations
