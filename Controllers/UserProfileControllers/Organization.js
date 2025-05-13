@@ -273,6 +273,19 @@ async function LoadMyOrgPage(req,res){
       PhishRankInOrg(org)
     ]);
 
+    // Calculate averages
+    const sqlAverage = SqlRank.length > 0 
+      ? Math.round(SqlRank.reduce((acc, curr) => acc + (curr.score === "NA" ? 0 : curr.score), 0) / SqlRank.length)
+      : 0;
+
+    const malwareAverage = MalwareRank.length > 0
+      ? Math.round(MalwareRank.reduce((acc, curr) => acc + (curr.score === "NA" ? 0 : curr.score), 0) / MalwareRank.length)
+      : 0;
+
+    const phishingAverage = PhishingRank.length > 0
+      ? Math.round(PhishingRank.reduce((acc, curr) => acc + (curr.score === "NA" ? 0 : curr.score), 0) / PhishingRank.length)
+      : 0;
+
     // Process SQL rankings
     SqlRank = SqlRank
       .filter(entry => entry.score !== "NA")
@@ -320,6 +333,9 @@ async function LoadMyOrgPage(req,res){
       SqlRank,
       MalwareRank,
       PhishingRank,
+      sqlAverage,
+      malwareAverage,
+      phishingAverage,
       formattedDateDash
     });
   } catch(error) {
