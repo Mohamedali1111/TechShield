@@ -470,7 +470,7 @@ async function SqlRankInOrg(org){
     if (b.score === "NA") return -1;
     return b.score - a.score;
   });
-  console.log(allScores)
+
 
   return allScores;
 }
@@ -500,7 +500,7 @@ async function MalwareRankInOrg(org){
     if (b.score === "NA") return -1;
     return b.score - a.score;
   });
-  console.log(allScores)
+  
   return allScores;
 }
 
@@ -540,7 +540,7 @@ async function PhishRankInOrg(org){
     if (b.score === "NA") return -1;
     return b.score - a.score;
   });
-  console.log(allScores)
+
   return allScores;
 }
 

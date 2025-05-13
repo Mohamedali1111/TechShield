@@ -185,7 +185,69 @@ async function CheckOrgExistance(name){
     res.status(200).json(data);
   }
   
-  
+  async function GetUserById(req, res) {
+    try {
+        const user = await UserModel.findById(req.params.id, 'name email role isModerator');
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+        res.json(user);
+    } catch (error) {
+        console.error('Error fetching user:', error);
+        res.status(500).json({ message: 'Internal server error' });
+    }
+  }
+
+  async function DeleteUser(req, res) {
+    try {
+        const user = await UserModel.findById(req.params.id);
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+        
+        // Don't allow deleting admin users
+        if (user.role === 'Admin') {
+            return res.status(403).json({ message: 'Cannot delete admin users' });
+        }
+        
+        await UserModel.findByIdAndDelete(req.params.id);
+        res.json({ message: 'User deleted successfully' });
+    } catch (error) {
+        console.error('Error deleting user:', error);
+        res.status(500).json({ message: 'Internal server error' });
+    }
+  }
+
+async function BulkDeleteUsers(req, res) {
+    try {
+        const { userIds } = req.body;
+
+        if (!Array.isArray(userIds) || userIds.length === 0) {
+            return res.status(400).json({ message: 'No users selected for deletion' });
+        }
+
+        // First check if any of the selected users is an admin
+        const users = await UserModel.find({ _id: { $in: userIds } });
+        const hasAdmin = users.some(user => user.role === 'Admin');
+
+        if (hasAdmin) {
+            return res.status(403).json({ message: 'Cannot delete admin users' });
+        }
+
+        // Delete all selected non-admin users
+        const result = await UserModel.deleteMany({
+            _id: { $in: userIds },
+            role: { $ne: 'Admin' }
+        });
+
+        res.json({
+            message: `Successfully deleted ${result.deletedCount} users`
+        });
+    } catch (error) {
+        console.error('Error in bulk delete users:', error);
+        res.status(500).json({ message: 'Internal server error' });
+    }
+}
 
 module.exports={
     CreateNewOrg,
@@ -193,5 +255,8 @@ module.exports={
     DeleteModerator,
     GetAllOrganizations,
     DeleteOrg,
-    GetAllOrganizationsResponse
+    GetAllOrganizationsResponse,
+    GetUserById,
+    DeleteUser,
+    BulkDeleteUsers
 }

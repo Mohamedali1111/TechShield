@@ -38,18 +38,38 @@
                 <table class="data-table">
                     <thead>
                         <tr>
+                            <th style="width: 40px;"><input type="checkbox" id="selectAllUsers" onclick="toggleAllUsers()"></th>
                             <th>User</th>
                             <th>Email</th>
-                            <th>Level</th>
+                            <th>Role</th>
+                            <th>Status</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
-                    <tbody id="userList"></tbody>
+                    <tbody id="userList">
+                        <% Users.forEach(user => { %>
+                            <tr>
+                                <td style="text-align: center;">
+                                    <input type="checkbox" class="user-checkbox" value="<%= user._id %>" <%= user.role === 'Admin' ? 'disabled' : '' %>>
+                                </td>
+                                <td><%= user.name %></td>
+                                <td><%= user.email %></td>
+                                <td><%= user.role %></td>
+                                <td><%= user.isModerator ? 'Moderator' : 'Regular User' %></td>
+                                <td class="action-buttons">
+                                    <button class="edit-btn" onclick="editUser('<%= user._id %>')">✏️ Edit</button>
+                                    <button class="delete-btn" onclick="deleteUser('<%= user._id %>')">🗑️ Delete</button>
+                                    <button class="details-btn" onclick="showUserDetails('<%= user._id %>')">ℹ️ Details</button>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
                 </table>
 
                 <div class="table-footer">
                     <button class="add-btn" onclick="openAddUserModal()">➕ Add New User</button>
-                  </div>
+                    <button class="delete-btn bulk-delete-btn" onclick="deleteSelectedUsers()" style="margin-left: 10px;">🗑️ Delete Selected</button>
+                </div>
                   
             </div>
 
@@ -135,14 +155,25 @@
     </div>
 </div>
 
-
-
-
-
-
-
-
-
+<!-- Add Organization Modal -->
+<div id="addOrgModal" class="modal">
+    <div class="modal-content">
+        <h2>Add New Organization</h2>
+        <form onsubmit="addOrganization(event)" id="AddOrgForm">
+            <!-- Image File Upload -->
+            <input type="file" id="orgImage" accept="image/*" required onchange="previewOrgImage(event)" name="image">
+            <img id="orgImagePreview" style="display: none; width: 100px; margin: 10px auto; border-radius: 10px;" />
+    
+            <input type="text" id="orgName" name="name" placeholder="Organization Name" required>
+            <textarea id="orgDescription" placeholder="Description" name="description" required></textarea>
+            <input type="text" id="orgInd" placeholder="Organization Industry" name="industry" required>
+            <button type="submit" class="submit-btn">Add Organization</button>
+        </form>
+        <div class="modal-footer">
+            <button class="modal-close" onclick="closeAddOrgModal()">Close</button>
+        </div>
+    </div>
+</div>
 
 function openAddUserModal() {
   document.getElementById("addUserModal").classList.add("active");

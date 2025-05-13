@@ -1,13 +1,13 @@
 const express = require('express');
 const router = express.Router();
 //import Authentication Controller 
-const AuthController =require("../Controllers/AuthenticationControllers/AuthController")
+const AuthController = require("../Controllers/AuthenticationControllers/AuthController")
 //controller to response with pages 
-const AdminMainController=require("../Controllers/AdminControllers/mainController");
+const AdminMainController = require("../Controllers/AdminControllers/mainController");
 //controller to handle the organozation operations 
-const AdminOrgController=require("../Controllers/AdminControllers/Users&OrgControllers")
+const AdminOrgController = require("../Controllers/AdminControllers/Users&OrgControllers")
 //import multer middleware to save organization images
-const upload =require("../middlewares/MulterConfig")
+const upload = require("../middlewares/MulterConfig")
 //verify that user are signed in before any operation 
 // router.use(AuthController.checkSignIn);
 //verify that the current user is admin
@@ -15,15 +15,21 @@ const upload =require("../middlewares/MulterConfig")
 
 //-------------------------------------Pages Routes ----------------------------------
 //response with the dashboard page 
-router.get("/dashboard",AdminMainController.LoadDashboard);
-router.get('/users',AdminMainController.LoadUsers);
-router.get("/GetOrganizations",AdminOrgController.GetAllOrganizationsResponse);
+router.get("/dashboard", AdminMainController.LoadDashboard);
+router.get('/users', AdminMainController.LoadUsers);
+router.get("/GetOrganizations", AdminOrgController.GetAllOrganizationsResponse);
 //---------------------------------End Pages routes ---------------------------
 
 //---------------------------Organization operations routes -------------------------------
-router.post('/create/Org', upload.single('image'),AdminOrgController.CreateNewOrg);
-router.post('/update/OrgMod',AdminOrgController.assignModerator);
-router.delete('/delete/OrgMod',AdminOrgController.DeleteModerator);
-router.delete('/delete/Org',AdminOrgController.DeleteOrg)
+router.post('/create/Org', upload.single('image'), AdminOrgController.CreateNewOrg);
+router.post('/update/OrgMod', AdminOrgController.assignModerator);
+router.delete('/delete/OrgMod', AdminOrgController.DeleteModerator);
+router.delete('/delete/Org', AdminOrgController.DeleteOrg)
 //-------------------------End Organization operations routes -----------------
-module.exports=router;
+
+//---------------------------User Management Routes -------------------------------
+router.get('/user/:id', AdminOrgController.GetUserById);
+router.delete('/user/:id', AdminOrgController.DeleteUser);
+//-------------------------End User Management Routes -----------------
+
+module.exports = router;
