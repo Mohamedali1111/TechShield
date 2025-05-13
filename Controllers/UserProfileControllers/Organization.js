@@ -8,6 +8,9 @@ const AuthController =require("../AuthenticationControllers/AuthController")
 const PhishingSim=require("../../Models/PhishingSimulation");
 const SqlSim=require("../../Models/SqlSimulation")
 const MalwareSim=require("../../Models/MalwareSimulation")
+const PhishingQuiz = require("../../Models/PhishingQuiz")
+const SQLQuiz = require("../../Models/SQLInjectionQuiz")
+const MalwareQuiz = require("../../Models/MalwareQuiz")
 //--------------------------------Organization Moderator Functions START---------------------------
 //add new users to the organizaton
 
@@ -266,14 +269,21 @@ async function LoadMyOrgPage(req,res){
   try{
     const org = await OrgModel.findById("6822868ed78427c65efdf1d3").populate('members', 'name email');
     
-    // Get raw rankings
+    // Get raw rankings for simulations
     let [SqlRank, MalwareRank, PhishingRank] = await Promise.all([
       SqlRankInOrg(org),
       MalwareRankInOrg(org),
       PhishRankInOrg(org)
     ]);
 
-    // Calculate averages
+    // Get raw rankings for assessments
+    let [SqlQuizRank, MalwareQuizRank, PhishingQuizRank] = await Promise.all([
+      SqlQuizRankInOrg(org),
+      MalwareQuizRankInOrg(org),
+      PhishingQuizRankInOrg(org)
+    ]);
+
+    // Calculate simulation averages
     const sqlAverage = SqlRank.length > 0 
       ? Math.round(SqlRank.reduce((acc, curr) => acc + (curr.score === "NA" ? 0 : curr.score), 0) / SqlRank.length)
       : 0;
@@ -286,43 +296,28 @@ async function LoadMyOrgPage(req,res){
       ? Math.round(PhishingRank.reduce((acc, curr) => acc + (curr.score === "NA" ? 0 : curr.score), 0) / PhishingRank.length)
       : 0;
 
-    // Process SQL rankings
-    SqlRank = SqlRank
-      .filter(entry => entry.score !== "NA")
-      .sort((a, b) => b.score - a.score)
-      .map((entry, index) => ({
-        rank: index + 1,
-        name: entry.userName,
-        level: entry.level.charAt(0).toUpperCase() + entry.level.slice(1),
-        score: entry.score,
-        date: entry.date,
-        isTop: index === 0
-      }));
+    // Calculate assessment averages
+    const sqlQuizAverage = SqlQuizRank.length > 0
+      ? Math.round(SqlQuizRank.reduce((acc, curr) => acc + (curr.score === "NA" ? 0 : curr.score), 0) / SqlQuizRank.length)
+      : 0;
 
-    // Process Malware rankings
-    MalwareRank = MalwareRank
-      .filter(entry => entry.score !== "NA")
-      .sort((a, b) => b.score - a.score)
-      .map((entry, index) => ({
-        rank: index + 1,
-        name: entry.userName,
-        score: entry.score,
-        date: entry.date,
-        isTop: index === 0
-      }));
+    const malwareQuizAverage = MalwareQuizRank.length > 0
+      ? Math.round(MalwareQuizRank.reduce((acc, curr) => acc + (curr.score === "NA" ? 0 : curr.score), 0) / MalwareQuizRank.length)
+      : 0;
 
-    // Process Phishing rankings
-    PhishingRank = PhishingRank
-      .filter(entry => entry.score !== "NA")
-      .sort((a, b) => b.score - a.score)
-      .map((entry, index) => ({
-        rank: index + 1,
-        name: entry.userName,
-        level: entry.level.charAt(0).toUpperCase() + entry.level.slice(1),
-        score: entry.score,
-        date: entry.date,
-        isTop: index === 0
-      }));
+    const phishingQuizAverage = PhishingQuizRank.length > 0
+      ? Math.round(PhishingQuizRank.reduce((acc, curr) => acc + (curr.score === "NA" ? 0 : curr.score), 0) / PhishingQuizRank.length)
+      : 0;
+
+    // Process simulation rankings
+    SqlRank = processRankings(SqlRank);
+    MalwareRank = processRankings(MalwareRank);
+    PhishingRank = processRankings(PhishingRank);
+
+    // Process assessment rankings
+    SqlQuizRank = processRankings(SqlQuizRank);
+    MalwareQuizRank = processRankings(MalwareQuizRank);
+    PhishingQuizRank = processRankings(PhishingQuizRank);
 
     const today = new Date();
     const formattedDate = today.toLocaleDateString('en-GB');
@@ -330,18 +325,105 @@ async function LoadMyOrgPage(req,res){
     
     res.render("UserProfile/organization-overview", {
       org: org,
+      // Simulation data
       SqlRank,
       MalwareRank,
       PhishingRank,
       sqlAverage,
       malwareAverage,
       phishingAverage,
+      // Assessment data
+      SqlQuizRank,
+      MalwareQuizRank,
+      PhishingQuizRank,
+      sqlQuizAverage,
+      malwareQuizAverage,
+      phishingQuizAverage,
       formattedDateDash
     });
   } catch(error) {
     console.log(`An error happened ${error.stack}`);
     res.status(500).json({"message": "Internal Server Error"});
   }
+}
+
+// Helper function to process rankings
+function processRankings(rankings) {
+  return rankings
+    .filter(entry => entry.score !== "NA")
+    .sort((a, b) => b.score - a.score)
+    .map((entry, index) => ({
+      rank: index + 1,
+      name: entry.userName,
+      level: entry.level ? entry.level.charAt(0).toUpperCase() + entry.level.slice(1) : undefined,
+      score: entry.score,
+      date: entry.date,
+      isTop: index === 0
+    }));
+}
+
+// New functions to get assessment rankings
+async function SqlQuizRankInOrg(org) {
+  let allScores = [];
+  
+  await Promise.all(
+    org.members.map(async (member) => {
+      const quiz = await SQLQuiz.findOne({ userId: member._id })
+        .sort({ overallAccuracy: -1 })
+        .select('overallAccuracy date')
+        .exec();
+            
+      allScores.push({
+        userName: member.name,
+        score: quiz ? quiz.overallAccuracy : "NA",
+        date: formatDate(quiz?.date)
+      });
+    })
+  );
+
+  return allScores;
+}
+
+async function MalwareQuizRankInOrg(org) {
+  let allScores = [];
+  
+  await Promise.all(
+    org.members.map(async (member) => {
+      const quiz = await MalwareQuiz.findOne({ userId: member._id })
+        .sort({ overallAccuracy: -1 })
+        .select('overallAccuracy date')
+        .exec();
+            
+      allScores.push({
+        userName: member.name,
+        score: quiz ? quiz.overallAccuracy : "NA",
+        date: formatDate(quiz?.date)
+      });
+    })
+  );
+
+  return allScores;
+}
+
+async function PhishingQuizRankInOrg(org) {
+  let allScores = [];
+  
+  await Promise.all(
+    org.members.map(async (member) => {
+      const quiz = await PhishingQuiz.findOne({ userId: member._id })
+        .sort({ overallAccuracy: -1 })
+        .select('overallAccuracy date')
+        .exec();
+            
+      allScores.push({
+        userName: member.name,
+        score: quiz ? quiz.overallAccuracy : "NA",
+        date: formatDate(quiz?.date)
+      });
+    })
+  );
+
+  return allScores;
 }
 //--------------------------------User Functions END-------------------------------------------
 

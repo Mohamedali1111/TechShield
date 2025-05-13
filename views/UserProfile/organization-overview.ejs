@@ -37,17 +37,31 @@
                   </div>
                   
                 <div class="org-stats">
+                  <!-- Simulation Stats -->
                   <div class="stat-box">
                     <h3><%=phishingAverage%>%</h3>
-                    <p>Average Phishing Score</p>
+                    <p>Average Phishing Simulation</p>
                   </div>
                   <div class="stat-box">
                     <h3><%=malwareAverage%>%</h3>
-                    <p>Average Malware Score</p>
+                    <p>Average Malware Simulation</p>
                   </div>
                   <div class="stat-box">
                     <h3><%=sqlAverage%>%</h3>
-                    <p>Average SQL Score</p>
+                    <p>Average SQL Simulation</p>
+                  </div>
+                  <!-- Assessment Stats -->
+                  <div class="stat-box">
+                    <h3><%=phishingQuizAverage%>%</h3>
+                    <p>Average Phishing Assessment</p>
+                  </div>
+                  <div class="stat-box">
+                    <h3><%=malwareQuizAverage%>%</h3>
+                    <p>Average Malware Assessment</p>
+                  </div>
+                  <div class="stat-box">
+                    <h3><%=sqlQuizAverage%>%</h3>
+                    <p>Average SQL Assessment</p>
                   </div>
                 </div>
               </div>
@@ -63,9 +77,12 @@
                 <input type="text" id="searchInput" class="ranking-search" placeholder="Search by name...">
 
                 <div class="filter-buttons">
-                  <button class="filter-btn active" data-filter="phishing">Phishing</button>
-                  <button class="filter-btn" data-filter="malware">Malware</button>
-                  <button class="filter-btn" data-filter="sql">SQL Injection</button>
+                  <button class="filter-btn active" data-filter="phishing">Phishing Simulation</button>
+                  <button class="filter-btn" data-filter="malware">Malware Simulation</button>
+                  <button class="filter-btn" data-filter="sql">SQL Simulation</button>
+                  <button class="filter-btn" data-filter="phishing-quiz">Phishing Assessment</button>
+                  <button class="filter-btn" data-filter="malware-quiz">Malware Assessment</button>
+                  <button class="filter-btn" data-filter="sql-quiz">SQL Assessment</button>
                 </div>
               
                 <div class="ranking-tables">
@@ -154,6 +171,94 @@
                         <% if(SqlRank.length === 0) { %>
                           <tr>
                             <td colspan="5" class="no-data">No attempts yet</td>
+                          </tr>
+                        <% } %>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- Assessment Tables -->
+                  <!-- Phishing Quiz -->
+                  <div class="scroll-table-container filter-group phishing-quiz hidden">
+                    <table class="ranking-table">
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Name</th>
+                          <th>Score</th>
+                          <th>Completed</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <% PhishingQuizRank.forEach(entry => { %>
+                          <tr>
+                            <td><%= entry.rank %></td>
+                            <td><%= entry.name %> <% if(entry.isTop) { %><span class="badge-tag">Top</span><% } %></td>
+                            <td><%= entry.score %>%</td>
+                            <td><%= entry.date %></td>
+                          </tr>
+                        <% }); %>
+                        <% if(PhishingQuizRank.length === 0) { %>
+                          <tr>
+                            <td colspan="4" class="no-data">No attempts yet</td>
+                          </tr>
+                        <% } %>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- Malware Quiz -->
+                  <div class="scroll-table-container filter-group malware-quiz hidden">
+                    <table class="ranking-table">
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Name</th>
+                          <th>Score</th>
+                          <th>Completed</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <% MalwareQuizRank.forEach(entry => { %>
+                          <tr>
+                            <td><%= entry.rank %></td>
+                            <td><%= entry.name %> <% if(entry.isTop) { %><span class="badge-tag">Top</span><% } %></td>
+                            <td><%= entry.score %>%</td>
+                            <td><%= entry.date %></td>
+                          </tr>
+                        <% }); %>
+                        <% if(MalwareQuizRank.length === 0) { %>
+                          <tr>
+                            <td colspan="4" class="no-data">No attempts yet</td>
+                          </tr>
+                        <% } %>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- SQL Quiz -->
+                  <div class="scroll-table-container filter-group sql-quiz hidden">
+                    <table class="ranking-table">
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Name</th>
+                          <th>Score</th>
+                          <th>Completed</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <% SqlQuizRank.forEach(entry => { %>
+                          <tr>
+                            <td><%= entry.rank %></td>
+                            <td><%= entry.name %> <% if(entry.isTop) { %><span class="badge-tag">Top</span><% } %></td>
+                            <td><%= entry.score %>%</td>
+                            <td><%= entry.date %></td>
+                          </tr>
+                        <% }); %>
+                        <% if(SqlQuizRank.length === 0) { %>
+                          <tr>
+                            <td colspan="4" class="no-data">No attempts yet</td>
                           </tr>
                         <% } %>
                       </tbody>
