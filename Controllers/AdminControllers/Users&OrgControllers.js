@@ -84,6 +84,11 @@ async function CheckOrgExistance(name){
         await UserModel.findByIdAndUpdate(user._id, { isModerator: false });
         return res.status(404).json({ message: 'Organization not found' });
       }
+
+      // 4. Update session if this user is currently logged in
+      if (req.session && req.session.user && req.session.user.id === user._id.toString()) {
+        req.session.user.isModerator = true;
+      }
   
       res.status(200).json({
         message: 'Moderator assigned successfully'
@@ -124,6 +129,11 @@ async function CheckOrgExistance(name){
           { isModerator: false },
           { new: true }
         );
+
+        // Update session if this user is currently logged in
+        if (req.session && req.session.user && req.session.user.id === moderatorId.toString()) {
+          req.session.user.isModerator = false;
+        }
       }
 
       //response with 200 ok 
