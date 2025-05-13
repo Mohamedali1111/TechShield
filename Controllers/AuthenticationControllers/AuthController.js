@@ -156,8 +156,8 @@ exports.signIn = async (req, res) => {
       id: user._id,
       email: user.email,
       role: user.role,
-      name:user.name
-
+      name: user.name,
+      isModerator: user.isModerator
     };
     const token = jwt.sign(req.session.user, process.env.SecretKey, { expiresIn: '12h' });
     user=user.toObject();

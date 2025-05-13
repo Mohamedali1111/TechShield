@@ -41,6 +41,10 @@ const userSchema = new mongoose.Schema({
     enum: ['Standard User ', 'Admin','Power User'],
     default: 'Standard User '
   },
+  isModerator: {
+    type: Boolean,
+    default: false
+  }
 });
 
 // Compare password to the hashed one method

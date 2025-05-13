@@ -65,9 +65,14 @@ async function CheckOrgExistance(name){
         return res.status(404).json({ message: 'Moderator user not found' });
       }
 
-      
+      // 2. Update user to be a moderator
+      await UserModel.findByIdAndUpdate(
+        user._id,
+        { isModerator: true },
+        { new: true }
+      );
   
-      // 2. Update organization with moderator ID
+      // 3. Update organization with moderator ID
       const updatedOrg = await OrgModel.findByIdAndUpdate(
         organizationId,
         { moderator: user._id },
@@ -75,6 +80,8 @@ async function CheckOrgExistance(name){
       );
   
       if (!updatedOrg) {
+        // If org not found, revert user moderator status
+        await UserModel.findByIdAndUpdate(user._id, { isModerator: false });
         return res.status(404).json({ message: 'Organization not found' });
       }
   
