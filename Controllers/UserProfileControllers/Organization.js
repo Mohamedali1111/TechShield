@@ -264,122 +264,186 @@ async function GetAllOrganizationsPage(req,res){
 
 async function LoadMyOrgPage(req,res){
   try{
-    const org =await OrgModel.findById("68137cfe969eaf1c0a5ef19e").populate('members', 'name email');
-    const SqlRank= await SqlRankInOrg(org);
-    const MalwareRank =await MalwareRankInOrg(org);
-    const PhishingRank =await PhishRankInOrg(org);
+    const org = await OrgModel.findById("6822868ed78427c65efdf1d3").populate('members', 'name email');
     
-    res.render("UserProfile/organization-overview")
-  }catch(error){
-    console.log(`An error happened ${error.stack}`)
+    // Get raw rankings
+    let [SqlRank, MalwareRank, PhishingRank] = await Promise.all([
+      SqlRankInOrg(org),
+      MalwareRankInOrg(org),
+      PhishRankInOrg(org)
+    ]);
+
+    // Process SQL rankings
+    SqlRank = SqlRank
+      .filter(entry => entry.score !== "NA")
+      .sort((a, b) => b.score - a.score)
+      .map((entry, index) => ({
+        rank: index + 1,
+        name: entry.userName,
+        level: entry.level.charAt(0).toUpperCase() + entry.level.slice(1),
+        score: entry.score,
+        date: entry.date,
+        isTop: index === 0
+      }));
+
+    // Process Malware rankings
+    MalwareRank = MalwareRank
+      .filter(entry => entry.score !== "NA")
+      .sort((a, b) => b.score - a.score)
+      .map((entry, index) => ({
+        rank: index + 1,
+        name: entry.userName,
+        score: entry.score,
+        date: entry.date,
+        isTop: index === 0
+      }));
+
+    // Process Phishing rankings
+    PhishingRank = PhishingRank
+      .filter(entry => entry.score !== "NA")
+      .sort((a, b) => b.score - a.score)
+      .map((entry, index) => ({
+        rank: index + 1,
+        name: entry.userName,
+        level: entry.level.charAt(0).toUpperCase() + entry.level.slice(1),
+        score: entry.score,
+        date: entry.date,
+        isTop: index === 0
+      }));
+
+    const today = new Date();
+    const formattedDate = today.toLocaleDateString('en-GB');
+    const formattedDateDash = formattedDate.replace(/\//g, '-');
+    
+    res.render("UserProfile/organization-overview", {
+      org: org,
+      SqlRank,
+      MalwareRank,
+      PhishingRank,
+      formattedDateDash
+    });
+  } catch(error) {
+    console.log(`An error happened ${error.stack}`);
+    res.status(500).json({"message": "Internal Server Error"});
   }
-  
 }
 //--------------------------------User Functions END-------------------------------------------
 
 //-------------------------------- Common Pages ------------------------------------------------
-async function SqlRankInOrg(org){
+function formatDate(date) {
+  if (!date || date === "Not Attempt") return "Not Attempt";
+  const d = new Date(date);
+  return `${d.getDate().toString().padStart(2, '0')}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getFullYear()}`;
+}
 
-  const memberResults = await Promise.all(
+async function SqlRankInOrg(org){
+  let allScores = [];
+
+  // Get scores for all members
+  await Promise.all(
     org.members.map(async (member) => {
       const levels = ['easy', 'medium', 'hard'];
   
-      const topScores = await Promise.all(
+      // Get scores for each level
+      const scores = await Promise.all(
         levels.map(async (level) => {
-          let score="NA" ;
-          let date="Not Attempt";
           const topSim = await SqlSim.findOne({ userId: member._id, level })
             .sort({ score: -1 })
             .select('score date')
             .exec();
-            if(topSim){
-              score=topSim.score;
-              date=topSim.date;
-            }
-  
-  
+            
           return {
-            level,
-            score:score,
-            date: date
+            userName: member.name,
+            level: level,
+            score: topSim ? topSim.score : "NA",
+            date: formatDate(topSim?.date)
           };
         })
       );
-  
-  
-      return {
-        user: member,
-        scoresByLevel: topScores
-      };
+      
+      // Add all scores to the main array
+      allScores = [...allScores, ...scores];
     })
-  )
- 
- 
-return memberResults;
+  );
 
+  // Sort by score (putting "NA" scores at the end)
+  allScores.sort((a, b) => {
+    if (a.score === "NA") return 1;
+    if (b.score === "NA") return -1;
+    return b.score - a.score;
+  });
+  console.log(allScores)
+
+  return allScores;
 }
 
 async function MalwareRankInOrg(org){
+  let allScores = [];
 
-  const memberResults = await Promise.all(
+  // Get scores for all members
+  await Promise.all(
     org.members.map(async (member) => {
-  
-      const Trial = 
-      await MalwareSim.findOne({ userId: member._id })
-      .sort({ score: -1 })
-      .select('score date')       
-      .exec();
-  
-      return {
-        user: member,
-        trial:Trial
-      };
+      const Trial = await MalwareSim.findOne({ userId: member._id })
+        .sort({ score: -1 })
+        .select('score date')       
+        .exec();
+
+      allScores.push({
+        userName: member.name,
+        score: Trial ? Trial.score : "NA",
+        date: formatDate(Trial?.date)
+      });
     })
-  )
- 
+  );
 
-return memberResults;
-
+  // Sort by score (putting "NA" scores at the end)
+  allScores.sort((a, b) => {
+    if (a.score === "NA") return 1;
+    if (b.score === "NA") return -1;
+    return b.score - a.score;
+  });
+  console.log(allScores)
+  return allScores;
 }
 
 async function PhishRankInOrg(org){
-  const memberResults = await Promise.all(
+  let allScores = [];
+
+  // Get scores for all members
+  await Promise.all(
     org.members.map(async (member) => {
       const levels = ['easy', 'medium', 'hard'];
   
-      const topScores = await Promise.all(
+      // Get scores for each level
+      const scores = await Promise.all(
         levels.map(async (level) => {
-          let score="NA" ;
-          let date="Not Attempt";
-          const topSim = await PhishingSim.findOne({ userId: member._id, simulationLevel:level })
-            .sort({ score: -1 })
+          const topSim = await PhishingSim.findOne({ userId: member._id, simulationLevel: level })
+            .sort({ totalScore: -1 })
             .select('totalScore date')
             .exec();
-            if(topSim){
-              score=topSim.totalScore;
-              date=topSim.date;
-            }
-            console.log(topSim)
-  
-  
+            
           return {
-            level,
-            score:score,
-            date: date
+            userName: member.name,
+            level: level,
+            score: topSim ? topSim.totalScore : "NA",
+            date: formatDate(topSim?.date)
           };
         })
       );
-  
-  
-      return {
-        user: member,
-        scoresByLevel: topScores
-      };
+      
+      // Add all scores to the main array
+      allScores = [...allScores, ...scores];
     })
-  )
- 
- 
-return memberResults;
+  );
+
+  // Sort by score (putting "NA" scores at the end)
+  allScores.sort((a, b) => {
+    if (a.score === "NA") return 1;
+    if (b.score === "NA") return -1;
+    return b.score - a.score;
+  });
+  console.log(allScores)
+  return allScores;
 }
 
 

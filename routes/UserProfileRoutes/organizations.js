@@ -13,5 +13,7 @@ const router = express.Router();
  router.get("/all",UserOrgController.GetAllOrganizationsPage);
 
  router.get("/members",UserOrgController.LoadOrgManagePage);
+
+ router.get("/myorg",UserOrgController.LoadMyOrgPage)
 //--------------------------End Organization routes -----------------------------
 module.exports=router;
