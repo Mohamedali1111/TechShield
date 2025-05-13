@@ -267,8 +267,12 @@ async function GetAllOrganizationsPage(req,res){
 
 async function LoadMyOrgPage(req,res){
   try{
-    const org = await OrgModel.findById("6822868ed78427c65efdf1d3").populate('members', 'name email');
+    const org = await OrgModel.findOne({ members: req.session.user.id }).populate('members', 'name email');
     
+    if (!org) {
+      return res.status(404).json({ "message": "You are not a member of any organization" });
+    }
+
     // Get raw rankings for simulations
     let [SqlRank, MalwareRank, PhishingRank] = await Promise.all([
       SqlRankInOrg(org),
