@@ -99,15 +99,31 @@ async function CheckOrgExistance(name){
     try{
       //get the Organization Id 
       const {OrgId}=req.body;
+      
+      // First get the organization to find the moderator's ID
+      const org = await OrgModel.findById(OrgId);
+      if(!org){
+        res.status(400).json({"Message":"No Organization founded with this id "})
+        return;
+      }
+
+      // Get the moderator's ID before setting it to null
+      const moderatorId = org.moderator;
+
       //Set the moderator to Null 
       const updatedOrg = await OrgModel.findByIdAndUpdate(
         OrgId,
         { moderator: null },
         { new: true }
       );
-      if(!updatedOrg){
-        res.status(400).json({"Message":"No Organization founded with this id "})
-        return;
+
+      // Update the user's isModerator status to false
+      if(moderatorId) {
+        await UserModel.findByIdAndUpdate(
+          moderatorId,
+          { isModerator: false },
+          { new: true }
+        );
       }
 
       //response with 200 ok 
