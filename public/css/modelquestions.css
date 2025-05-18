@@ -354,3 +354,268 @@ input[type="number"]:focus {
   display: block;
   margin-top: 0.5rem;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* === POPUP OVERLAY === */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(1, 28, 34, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* === POPUP CONTENT BOX === */
+.popup-content {
+  background-color: #012229;
+  padding: 2.2rem 2.8rem;
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(0, 255, 204, 0.2);
+  text-align: center;
+  max-width: 480px;
+  width: 90%;
+  border: 2px solid #00c7a9;
+  animation: slideInUp 0.5s ease-out;
+}
+
+/* === TITLE === */
+.popup-content h2 {
+  color: #00c7a9;
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+/* === PARAGRAPH CONTENT === */
+.popup-content p {
+  color: #ffffff;
+  font-size: 1.08rem;
+  margin: 0.6rem 0;
+  line-height: 1.5;
+}
+
+/* === GO HOME BUTTON === */
+.home-btn {
+  margin-top: 2rem;
+  padding: 12px 28px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #012229;
+  background-color: #00c7a9;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 255, 204, 0.3);
+  transition: 0.3s ease-in-out;
+}
+
+.home-btn:hover {
+  background-color: #00b298;
+  transform: scale(1.06);
+}
+
+/* === ANIMATIONS === */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+
+
+
+
+
+
+
+
+.popup-content {
+  background-color: #012229;
+  padding: 2.6rem 3rem;
+  border-radius: 18px;
+  box-shadow: 0 0 30px rgba(0, 255, 204, 0.3);
+  text-align: left;
+  max-width: 600px;
+  width: 90%;
+  border: 2px solid #00c7a9;
+  animation: slideInUp 0.5s ease-out;
+  color: white;
+  position: relative;
+}
+.popup-content h2 {
+  color: #00c7a9;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 1.8rem;
+  text-align: center;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.popup-content p {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  margin: 0.7rem 0;
+  text-align: center;
+}
+.home-btn {
+  margin: 2rem auto 0;
+  display: block;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.popup-content {
+  background-color: #012229;
+  padding: 2.6rem 3rem;
+  border-radius: 18px;
+  box-shadow: 0 0 30px rgba(0, 255, 204, 0.3);
+  max-width: 600px;
+  width: 90%;
+  border: 2px solid #00c7a9;
+  animation: slideInUp 0.5s ease-out;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Keep everything centered */
+  gap: 0.8rem;
+  text-align: left;
+}
+.popup-content h2 {
+  color: #00c7a9;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start; /* Align heading left within center layout */
+}
+
+.popup-content p {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  margin: 0;
+  width: 100%;
+  max-width: 500px;
+}
+
+.home-btn {
+  margin-top: 1.6rem;
+  padding: 12px 28px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #012229;
+  background-color: #00c7a9;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 255, 204, 0.3);
+  transition: 0.3s ease-in-out;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.popup-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.popup-body p {
+  font-size: 1.15rem;
+  margin: 0.6rem 0;
+  line-height: 1.6;
+  white-space: normal;
+  word-break: break-word;
+}
+.popup-content h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00c7a9;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  gap: 0.5rem;
+  text-align: center;
+}

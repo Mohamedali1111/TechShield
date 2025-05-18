@@ -229,9 +229,59 @@
 
     </main>
   </div>
+  <!-- Recommendation Popup -->
+<div id="recommendationPopup" class="popup-overlay" style="display: none;">
+  <div class="popup-content">
+   <h2><span class="material-symbols-sharp icon">target</span> Personalized Recommendation</h2>
+
+<div class="popup-body">
+  <p><strong>Recommended Module:</strong> <span id="popupModule">phishing</span></p>
+  <p><strong>Reason:</strong> <span id="popupReason">You access public Wi-Fi and store sensitive data.</span></p>
+  <p><strong>Confidence:</strong> <span id="popupConfidence">89%</span></p>
+</div>
+
+
+<button onclick="window.location.href='/home/'" class="home-btn">🏠 Back to Home</button>
+
+  </div>
+</div>
+
         <%- include('partials/footer') %>
 
 
     <%- include('partials/scripts') %>
 </body>
+<script>
+document.getElementById('feedbackForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  // Collect form data
+  const formData = new FormData(this);
+  const data = {};
+  for (const [key, value] of formData.entries()) {
+    if (value === 'true') data[key] = true;
+    else if (value === 'false') data[key] = false;
+    else if (!isNaN(value)) data[key] = Number(value);
+    else data[key] = value;
+  }
+
+  // 🔁 MOCKED response
+  const mockResponse = {
+    recommended_module: "phishing",
+    reason: "You access public Wi-Fi and store sensitive data.",
+    confidence: 89
+  };
+
+  // Fill popup content
+  document.getElementById('popupModule').textContent = mockResponse.recommended_module;
+  document.getElementById('popupReason').textContent = mockResponse.reason;
+  document.getElementById('popupConfidence').textContent = `${mockResponse.confidence}%`;
+
+  // Show popup
+  document.getElementById('recommendationPopup').style.display = 'flex';
+});
+</script>
+
+
+
 </html>
