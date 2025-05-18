@@ -100,6 +100,10 @@ exports.LoadContact=(req,res)=>{
   res.render('contactUs');
 }
 
+exports.LoadCustom=(req,res)=>{
+  res.render('modelquestions');
+}
+
 exports.LoadAbout=(req,res)=>{
   res.render('aboutUs');
 }

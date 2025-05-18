@@ -47,7 +47,7 @@ router.get('/managelesson', MainController.LoadLessonManage);
 router.get('/managephishing', MainController.LoadPhishingManage);
 router.get('/progress', MainController.LoadProgress);
 router.get('/lessons', MainController.LoadLessons);
-
+router.get('/custom', MainController.LoadCustom);
 //learning hub routes
 router.get('/security-basics', MainController.LoadSecurityBasics);
 router.get('/cyberPrincibles', MainController.LoadcyberPrinciples);
