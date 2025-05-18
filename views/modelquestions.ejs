@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customize Learning</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+  <%- include('/partials/navbar') %>
+
+    <main>
+    <div class="model-feedback-container">
+  <h1 class="model-title">🎯 Customize Your Learning Experience</h1>
+  <p class="model-desc">Please answer the following to help us tailor the platform to your preferences.</p>
+
+<form id="feedbackForm">
+  <div class="questions-scroll">
+
+    <!-- 1. daily_computer_hours -->
+    <div class="question-box animate">
+      <label><span class="material-symbols-sharp icon">quiz</span>
+        1. How many hours do you use the computer daily? (0–24)
+      </label>
+      <input type="number" id="daily_computer_hours" name="daily_computer_hours" min="0" max="24">
+    </div>
+
+    <!-- 2. email_frequency -->
+    <div class="question-box animate">
+      <label><span class="material-symbols-sharp icon">quiz</span>
+        2. How frequently do you check email?
+      </label>
+      <div class="rating-options">
+        <input type="radio" id="email_frequency_1" name="email_frequency" value="1"><label for="email_frequency_1">1</label>
+        <input type="radio" id="email_frequency_2" name="email_frequency" value="2"><label for="email_frequency_2">2</label>
+        <input type="radio" id="email_frequency_3" name="email_frequency" value="3"><label for="email_frequency_3">3</label>
+        <input type="radio" id="email_frequency_4" name="email_frequency" value="4"><label for="email_frequency_4">4</label>
+        <input type="radio" id="email_frequency_5" name="email_frequency" value="5"><label for="email_frequency_5">5</label>
+      </div>
+    </div>
+
+    <!-- 3. social_media_frequency -->
+    <div class="question-box animate">
+      <label><span class="material-symbols-sharp icon">quiz</span>
+        3. How often do you use social media?
+      </label>
+      <div class="rating-options">
+        <input type="radio" id="social_media_frequency_1" name="social_media_frequency" value="1"><label for="social_media_frequency_1">1</label>
+        <input type="radio" id="social_media_frequency_2" name="social_media_frequency" value="2"><label for="social_media_frequency_2">2</label>
+        <input type="radio" id="social_media_frequency_3" name="social_media_frequency" value="3"><label for="social_media_frequency_3">3</label>
+        <input type="radio" id="social_media_frequency_4" name="social_media_frequency" value="4"><label for="social_media_frequency_4">4</label>
+        <input type="radio" id="social_media_frequency_5" name="social_media_frequency" value="5"><label for="social_media_frequency_5">5</label>
+      </div>
+    </div>
+
+    <!-- 4. online_shopping_frequency -->
+    <div class="question-box animate">
+      <label><span class="material-symbols-sharp icon">quiz</span>
+        4. How often do you shop online?
+      </label>
+      <div class="rating-options">
+        <input type="radio" id="online_shopping_frequency_1" name="online_shopping_frequency" value="1"><label for="online_shopping_frequency_1">1</label>
+        <input type="radio" id="online_shopping_frequency_2" name="online_shopping_frequency" value="2"><label for="online_shopping_frequency_2">2</label>
+        <input type="radio" id="online_shopping_frequency_3" name="online_shopping_frequency" value="3"><label for="online_shopping_frequency_3">3</label>
+        <input type="radio" id="online_shopping_frequency_4" name="online_shopping_frequency" value="4"><label for="online_shopping_frequency_4">4</label>
+        <input type="radio" id="online_shopping_frequency_5" name="online_shopping_frequency" value="5"><label for="online_shopping_frequency_5">5</label>
+      </div>
+    </div>
+
+    <!-- 5–14: Boolean Questions -->
+    <!-- uses_windows -->
+    <div class="question-box animate">
+      <label><span class="material-symbols-sharp icon">quiz</span>
+        5. Do you use Windows?
+      </label>
+      <div class="toggle-options">
+        <input type="radio" id="uses_windows_true" name="uses_windows" value="true"><label for="uses_windows_true">True</label>
+        <input type="radio" id="uses_windows_false" name="uses_windows" value="false"><label for="uses_windows_false">False</label>
+      </div>
+    </div>
+
+    <!-- uses_mac -->
+    <div class="question-box animate">
+      <label><span class="material-symbols-sharp icon">quiz</span>
+        6. Do you use a Mac?
+      </label>
+      <div class="toggle-options">
+        <input type="radio" id="uses_mac_true" name="uses_mac" value="true"><label for="uses_mac_true">True</label>
+        <input type="radio" id="uses_mac_false" name="uses_mac" value="false"><label for="uses_mac_false">False</label>
+      </div>
+    </div>
+
+    <!-- uses_mobile -->
+    <div class="question-box animate">
+      <label><span class="material-symbols-sharp icon">quiz</span>
+        7. Do you use a mobile phone?
+      </label>
+      <div class="toggle-options">
+        <input type="radio" id="uses_mobile_true" name="uses_mobile" value="true"><label for="uses_mobile_true">True</label>
+        <input type="radio" id="uses_mobile_false" name="uses_mobile" value="false"><label for="uses_mobile_false">False</label>
+      </div>
+    </div>
+
+    <!-- uses_tablet -->
+    <div class="question-box animate">
+      <label><span class="material-symbols-sharp icon">quiz</span>
+        8. Do you use a tablet?
+      </label>
+      <div class="toggle-options">
+        <input type="radio" id="uses_tablet_true" name="uses_tablet" value="true"><label for="uses_tablet_true">True</label>
+        <input type="radio" id="uses_tablet_false" name="uses_tablet" value="false"><label for="uses_tablet_false">False</label>
+      </div>
+    </div>
+
+    <!-- does_online_banking -->
+    <div class="question-box animate">
+      <label><span class="material-symbols-sharp icon">quiz</span>
+        9. Do you perform online banking?
+      </label>
+      <div class="toggle-options">
+        <input type="radio" id="does_online_banking_true" name="does_online_banking" value="true"><label for="does_online_banking_true">True</label>
+        <input type="radio" id="does_online_banking_false" name="does_online_banking" value="false"><label for="does_online_banking_false">False</label>
+      </div>
+    </div>
+
+    <!-- uses_work_email -->
+    <div class="question-box animate">
+      <label><span class="material-symbols-sharp icon">quiz</span>
+        10. Do you use a work email?
+      </label>
+      <div class="toggle-options">
+        <input type="radio" id="uses_work_email_true" name="uses_work_email" value="true"><label for="uses_work_email_true">True</label>
+        <input type="radio" id="uses_work_email_false" name="uses_work_email" value="false"><label for="uses_work_email_false">False</label>
+      </div>
+    </div>
+
+    <!-- uses_public_wifi -->
+    <div class="question-box animate">
+      <label><span class="material-symbols-sharp icon">quiz</span>
+        11. Do you use public Wi-Fi?
+      </label>
+      <div class="toggle-options">
+        <input type="radio" id="uses_public_wifi_true" name="uses_public_wifi" value="true"><label for="uses_public_wifi_true">True</label>
+        <input type="radio" id="uses_public_wifi_false" name="uses_public_wifi" value="false"><label for="uses_public_wifi_false">False</label>
+      </div>
+    </div>
+
+    <!-- stores_sensitive_data -->
+    <div class="question-box animate">
+      <label><span class="material-symbols-sharp icon">quiz</span>
+        12. Do you store sensitive data?
+      </label>
+      <div class="toggle-options">
+        <input type="radio" id="stores_sensitive_data_true" name="stores_sensitive_data" value="true"><label for="stores_sensitive_data_true">True</label>
+        <input type="radio" id="stores_sensitive_data_false" name="stores_sensitive_data" value="false"><label for="stores_sensitive_data_false">False</label>
+      </div>
+    </div>
+
+    <!-- 15. concern_identity_theft -->
+    <div class="question-box animate">
+      <label><span class="material-symbols-sharp icon">quiz</span>
+        13. How concerned are you about identity theft?
+      </label>
+      <div class="rating-options">
+        <input type="radio" id="concern_identity_theft_1" name="concern_identity_theft" value="1"><label for="concern_identity_theft_1">1</label>
+        <input type="radio" id="concern_identity_theft_2" name="concern_identity_theft" value="2"><label for="concern_identity_theft_2">2</label>
+        <input type="radio" id="concern_identity_theft_3" name="concern_identity_theft" value="3"><label for="concern_identity_theft_3">3</label>
+        <input type="radio" id="concern_identity_theft_4" name="concern_identity_theft" value="4"><label for="concern_identity_theft_4">4</label>
+        <input type="radio" id="concern_identity_theft_5" name="concern_identity_theft" value="5"><label for="concern_identity_theft_5">5</label>
+      </div>
+    </div>
+
+    <!-- 16. concern_financial_fraud -->
+    <div class="question-box animate">
+      <label><span class="material-symbols-sharp icon">quiz</span>
+        14. How concerned are you about financial fraud?
+      </label>
+      <div class="rating-options">
+        <input type="radio" id="concern_financial_fraud_1" name="concern_financial_fraud" value="1"><label for="concern_financial_fraud_1">1</label>
+        <input type="radio" id="concern_financial_fraud_2" name="concern_financial_fraud" value="2"><label for="concern_financial_fraud_2">2</label>
+        <input type="radio" id="concern_financial_fraud_3" name="concern_financial_fraud" value="3"><label for="concern_financial_fraud_3">3</label>
+        <input type="radio" id="concern_financial_fraud_4" name="concern_financial_fraud" value="4"><label for="concern_financial_fraud_4">4</label>
+        <input type="radio" id="concern_financial_fraud_5" name="concern_financial_fraud" value="5"><label for="concern_financial_fraud_5">5</label>
+      </div>
+    </div>
+
+    <!-- 17. concern_data_privacy -->
+    <div class="question-box animate">
+      <label><span class="material-symbols-sharp icon">quiz</span>
+        15. How concerned are you about data privacy?
+      </label>
+      <div class="rating-options">
+        <input type="radio" id="concern_data_privacy_1" name="concern_data_privacy" value="1"><label for="concern_data_privacy_1">1</label>
+        <input type="radio" id="concern_data_privacy_2" name="concern_data_privacy" value="2"><label for="concern_data_privacy_2">2</label>
+        <input type="radio" id="concern_data_privacy_3" name="concern_data_privacy" value="3"><label for="concern_data_privacy_3">3</label>
+        <input type="radio" id="concern_data_privacy_4" name="concern_data_privacy" value="4"><label for="concern_data_privacy_4">4</label>
+        <input type="radio" id="concern_data_privacy_5" name="concern_data_privacy" value="5"><label for="concern_data_privacy_5">5</label>
+      </div>
+    </div>
+
+    <!-- 18. concern_device_security -->
+    <div class="question-box animate">
+      <label><span class="material-symbols-sharp icon">quiz</span>
+        16. How concerned are you about your device security?
+      </label>
+      <div class="rating-options">
+        <input type="radio" id="concern_device_security_1" name="concern_device_security" value="1"><label for="concern_device_security_1">1</label>
+        <input type="radio" id="concern_device_security_2" name="concern_device_security" value="2"><label for="concern_device_security_2">2</label>
+        <input type="radio" id="concern_device_security_3" name="concern_device_security" value="3"><label for="concern_device_security_3">3</label>
+        <input type="radio" id="concern_device_security_4" name="concern_device_security" value="4"><label for="concern_device_security_4">4</label>
+        <input type="radio" id="concern_device_security_5" name="concern_device_security" value="5"><label for="concern_device_security_5">5</label>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="submit-area">
+      <button type="submit" class="submit-btn">🚀 Submit Feedback</button>
+    </div>
+
+  </div>
+</form>
+
+
+
+</div>
+
+    </main>
+  </div>
+        <%- include('/partials/footer') %>
+
+
+    <%- include('/partials/scripts') %>
+</body>
+</html>
