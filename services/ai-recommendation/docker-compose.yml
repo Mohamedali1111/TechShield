@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  ai-recommendation-service:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./model:/app/model  # Mount the model directory to persist trained models
+    environment:
+      - PYTHONUNBUFFERED=1  # Ensures Python output is sent straight to container log
+    restart: unless-stopped 
