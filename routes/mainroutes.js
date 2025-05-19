@@ -70,5 +70,6 @@ router.get("/myOrg",UserOrgController.LoadMyOrgPage)
 
 router.post("/submit-feedback", MainController.submitFeedback);
 
+router.post("/api/model-feedback", MainController.handleModelFeedback);
 
 module.exports = router;

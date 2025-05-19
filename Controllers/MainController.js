@@ -1,4 +1,5 @@
 const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '../.env') });
 const phishingSimulation = require("../Models/PhishingSimulation");
 const securityBasicsData = require('../data/securityBasics');
 const cyberPrinciplesData = require('../data/cyberPrinciples');
@@ -136,7 +137,7 @@ exports.LoadBadges=(req,res)=>{
 exports.LoadQuizManage=(req,res)=>{
   res.render('dashboard/quizManagement');
 }
-
+ 
 exports.LoadLessonManage=(req,res)=>{
   res.render('dashboard/lessonManagement');
 }
@@ -221,7 +222,7 @@ exports.LoadMailBody = async (req, res) => {
   }
 
   try {
-    //check for simulation time witihin the boundries 
+    //check for simulation time witihn the boundries 
     let checker =await checkSimulationTime();
     if(!checker){
       return ; 
@@ -323,3 +324,49 @@ exports.submitFeedback = async (req, res) => {
       res.status(500).json({ error: 'An error occurred while saving feedback' });
   }
 };
+
+exports.handleModelFeedback = async (req, res) => {
+    try {
+        const userData = req.body;
+        
+        // Get the AI service URL from environment variables
+        const aiServiceUrl = process.env.AiModelUrl;
+        
+        if (!aiServiceUrl) {
+            throw new Error('AI service URL not configured');
+        }
+
+        // Make request to AI service
+        const response = await fetch(`${aiServiceUrl}/recommend`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(userData)
+        });
+
+        if (!response.ok) {
+            throw new Error('AI service response was not ok');
+        }
+
+        const aiResponse = await response.json();
+
+        // Get the first (highest confidence) recommendation
+        const topRecommendation = aiResponse.all_recommendations[0];
+
+        // Send the AI service response back to the client
+        res.json({
+            recommended_module: topRecommendation.module,
+            reason: topRecommendation.reason,
+            confidence: Math.round(topRecommendation.confidence * 100) // Convert to percentage
+        });
+
+    } catch (error) {
+        console.log('Error in handleModelFeedback:', error);
+        res.status(500).json({
+            error: 'Failed to process model feedback',
+            message: error.message
+        });
+    }
+}
+
