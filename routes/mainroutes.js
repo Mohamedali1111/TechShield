@@ -40,7 +40,7 @@ router.get('/contact', MainController.LoadContact);
 router.get('/about', MainController.LoadAbout);
 router.get('/dashboard', MainController.LoadDashboard);
 router.get('/news', MainController.LoadNews);
-router.get('/feedbacks', MainController.LoadFeedback);
+
 router.get('/manage', MainController.LoadManagement);
 router.get('/managequiz', MainController.LoadQuizManage);
 router.get('/managelesson', MainController.LoadLessonManage);

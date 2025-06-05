@@ -1,5 +1,7 @@
 const express = require('express');
 const router = express.Router();
+//import Feedback Controller 
+const FeedbackController=require("../Controllers/AdminControllers/Feedbacks");
 //import Authentication Controller 
 const AuthController = require("../Controllers/AuthenticationControllers/AuthController")
 //controller to response with pages 
@@ -32,4 +34,8 @@ router.get('/user/:id', AdminOrgController.GetUserById);
 router.delete('/user/:id', AdminOrgController.DeleteUser);
 //-------------------------End User Management Routes -----------------
 
-module.exports = router;
+//----------------------------Feedback managment routes -----------------
+router.get('/feedbacks', FeedbackController.LoadFeedback);
+
+//--------------------------- End Feedback Management routes ----------------
+module.exports = router

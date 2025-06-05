@@ -18,61 +18,37 @@
         <div class="feedback-stats">
           <div class="stat-card">
             <h3>Total Feedbacks</h3>
-            <p>32</p>
+            <p><%=published.length+unpublished.length%></p>
           </div>
           <div class="stat-card">
             <h3>Pending Reviews</h3>
-            <p>5</p>
+            <p><%=unpublished.length%></p>
           </div>
           <div class="stat-card">
             <h3>Published</h3>
-            <p>27</p>
+            <p><%=published.length%></p>
           </div>
         </div>
   
         <!-- Published Feedback Section Here -->
         <h2 class="section-title">Published Feedback</h2>
         <div class="published-feedback-grid">
+          <%published.forEach((obj)=>{%>
           <div class="feedback-card">
-            <div class="avatar">Y</div>
-            <p class="feedback-text">“Very realistic simulations. Loved the interactive parts!”</p>
-            <p class="user-name">Youssef Anwar</p>
-            <p class="user-role">Pen Tester</p>
+            <div class="avatar"><%=obj.name.charAt(0)%></div>
+            <p class="feedback-text"><%=obj.feedbackText%></p>
+            <p class="user-name"><%=obj.name%></p>
+            <p class="user-role"><%=obj.role%></p>
           
             <div class="feedback-actions">
               <button class="btn-pin">Archive</button>
               <button class="btn-delete">🗑 Delete</button>
             </div>
           </div>
+          <%})%>
 
 
-          <div class="feedback-card">
-            <div class="avatar">Y</div>
-            <p class="feedback-text">“Very realistic simulations. Loved the interactive parts!”</p>
-            <p class="user-name">Youssef Anwar</p>
-            <p class="user-role">Pen Tester</p>
           
-            <div class="feedback-actions">
-              <button class="btn-pin">Archive</button>
-              <button class="btn-delete">🗑 Delete</button>
-            </div>
-          </div>
-          
-        
-          <div class="feedback-card">
-            <div class="avatar">Y</div>
-            <p class="feedback-text">“Very realistic simulations. Loved the interactive parts!”</p>
-            <div class="stars">
-              <span>★</span><span>★</span><span>★</span><span>☆</span><span>☆</span>
-            </div>
-            <p class="user-name">Youssef Anwar</p>
-            <p class="user-role">Pen Tester</p>
-          
-            <div class="feedback-actions">
-              <button class="btn-pin">Archive</button>
-              <button class="btn-delete">🗑 Delete</button>
-            </div>
-          </div>
 
 
          
@@ -85,35 +61,21 @@
     <h2 class="section-title">Pending Feedback</h2>
 
 <div class="pending-feedback-grid">
-  <div class="feedback-card pending">
-    <div class="avatar">S</div>
-    <p class="feedback-text">“This platform is okay, but I wish the UI was more modern.”</p>
-    <div class="stars">
-      <span>★</span><span>★</span><span>★</span><span>☆</span><span>☆</span>
+  <%unpublished.forEach((obj)=>{%>
+    <div class="feedback-card pending">
+      <div class="avatar"><%=obj.name.charAt(0)%></div>
+      <p class="feedback-text"><%=obj.feedbackText%></p>
+      <p class="user-name"><%=obj.name%></p>
+      <p class="user-role"><%=obj.role%></p>
+    
+      <div class="feedback-actions">
+        <button class="btn-pin">Archive</button>
+        <button class="btn-delete">🗑 Delete</button>
+      </div>
     </div>
-    <p class="user-name">Sara El-Masry</p>
-    <p class="user-role">UI Designer</p>
-  
-    <div class="feedback-actions">
-      <button class="btn-publish">✅ Publish</button>
-      <button class="btn-delete">🗑 Delete</button>
-      <button class="btn-report">⚠️ Report</button>
-    </div>
-  </div>
+    <%})%>
   
 
-  <div class="feedback-card pending">
-    <div class="avatar">K</div>
-    <p class="feedback-text">“Didn't enjoy it much. Simulations were too basic.”</p>
-    <p class="user-name">Kareem Hossam</p>
-    <p class="user-role">Junior Analyst</p>
-
-    <div class="feedback-actions">
-      <button class="btn-publish">✅ Publish</button>
-      <button class="btn-delete">🗑 Delete</button>
-      <button class="btn-report">⚠️ Report</button>
-    </div>
-  </div>
 
 
 </div>
