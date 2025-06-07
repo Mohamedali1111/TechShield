@@ -39,3 +39,10 @@ router.get('/feedbacks', FeedbackController.LoadFeedback);
 
 //--------------------------- End Feedback Management routes ----------------
 module.exports = router
+
+//----------------------------Lessons And Quizzes managment routes -----------------
+const lessonsAndquizzesController = require("../Controllers/AdminControllers/lessons&quizzesController");
+
+router.get('/lessons', lessonsAndquizzesController.getLessonsAndQuizzes);
+
+router.get('/quiz-management/:type', lessonsAndquizzesController.renderQuizManagementPage);

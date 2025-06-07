@@ -42,7 +42,7 @@ router.get('/dashboard', MainController.LoadDashboard);
 router.get('/news', MainController.LoadNews);
 
 router.get('/manage', MainController.LoadManagement);
-router.get('/managequiz', MainController.LoadQuizManage);
+// router.get('/managequiz', MainController.LoadQuizManage);
 router.get('/managelesson', MainController.LoadLessonManage);
 router.get('/managephishing', MainController.LoadPhishingManage);
 router.get('/progress', MainController.LoadProgress);
