@@ -98,23 +98,24 @@
     
         <!-- Quizzes Section -->
         <div id="quizzes-section" class="section">
-            <div class="search-bar">
-                <input type="text" placeholder="🔍 Search by title..." oninput="filterCards(this.value, 'lessons-section')">
-              </div>
-              
-          <div class="card-list">
-            <div class="item-card">
-              <h4>Email Security Quiz</h4>
-              <p>Questions: 10 — Time: 15 min</p>
-              <div class="card-actions">
-                <button class="view-btn"  onclick="location.href='/home/managequiz'">View</button>
-                <button class="edit-btn"  onclick="location.href='/home/managequiz'">Edit</button>
-                <button class="delete-btn">Delete</button>
-              </div>
-            </div>
-            <!-- More quizzes here -->
+          <div class="search-bar">
+            <input type="text" placeholder="🔍 Search by title..." oninput="filterCards(this.value, 'quizzes-section')">
           </div>
-        </div>
+        
+          <div class="card-list">
+            <% quizzes.forEach(quiz => { %>
+              <div class="item-card">
+                <h4><%= quiz.title %></h4>
+                <p>Questions: <%= quiz.numQuestions %> — Time: <%= quiz.time %> min</p>
+                <div class="card-actions">
+                  <button class="view-btn" onclick="redirectToQuizManagement(this)" data-type="<%= quiz.title %>">View</button>
+                  <!-- <button class="edit-btn" onclick="location.href='<%= quiz.path %>'">Edit</button> -->
+                  <!-- <button class="delete-btn">Delete</button> -->
+                </div>
+              </div>
+            <% }); %>
+          </div>
+        </div>        
       </div>
     
   
@@ -153,6 +154,22 @@
   });
 }
 
+    function redirectToQuizManagement(button) {
+        const quizType = button.getAttribute('data-type');
+        let quizPath = '';
+
+        if (quizType === 'Phishing Quizzes') {
+            quizPath = 'quiz-management/phishing';
+        } else if (quizType === 'Malware Quizzes') {
+            quizPath = 'quiz-management/malware';
+        } else if (quizType === 'SQL Injection Quizzes') {
+            quizPath = 'quiz-management/sql';
+        }
+
+        if (quizPath) {
+            location.href = quizPath;
+        }
+    }
   </script>
 </body>
 </html>
