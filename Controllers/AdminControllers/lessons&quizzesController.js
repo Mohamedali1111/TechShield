@@ -81,9 +81,76 @@ const renderQuizManagementPage = async (req, res) => {
   }
 };
 
-module.exports = {
-  getLessonsAndQuizzes,
-  renderQuizManagementPage
+const addQuestion = async (req, res) => {
+  const { quizTitle, questionBody, answers, rightChoice, targetedCategory } = req.body;
+  const hintImage = req.file ? `/images/${req.file.filename}` : undefined;
+
+  let QuestionModel;
+
+  try {
+    switch (quizTitle) {
+      case 'Malware Awareness':
+        QuestionModel = MalwareQuestion;
+        break;
+      case 'SQL Injection Awareness':
+        QuestionModel = SQLInjectionQuestion;
+        break;
+      case 'Phishing Awareness':
+        QuestionModel = PrinciplesQuestion;
+        break;
+      default:
+        console.log(quizTitle);
+        return res.status(400).send('Invalid quiz title');
+    }
+
+    const question = new QuestionModel({
+      questionBody,
+      choices: Array.isArray(answers) ? answers : [answers],
+      rightChoice,
+      hintImage,
+      targetedCategory: targetedCategory,
+      targetedPrinciple: targetedCategory 
+    });
+
+    await question.save();
+    res.redirect(req.get('Referrer') || '/quiz-management/:type');
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('Failed to add question');
+  }
 };
 
+const deleteQuestion = async (req, res) => {
+  const { quizTitle, questionId } = req.params;
 
+  let QuestionModel;
+
+  switch (quizTitle) {
+    case 'Malware Awareness':
+      QuestionModel = MalwareQuestion;
+      break;
+    case 'SQL Injection Awareness':
+      QuestionModel = SQLInjectionQuestion;
+      break;
+    case 'Phishing Awareness':
+      QuestionModel = PrinciplesQuestion;
+      break;
+    default:
+      return res.status(400).send('Invalid quiz title');
+  }
+
+  try {
+    await QuestionModel.findByIdAndDelete(questionId);
+    res.redirect(req.get('Referrer') || '/quiz-management/:type');
+  } catch (err) {
+    console.error('Error deleting question:', err);
+    res.status(500).send('Failed to delete question');
+  }
+};
+
+module.exports = {
+  getLessonsAndQuizzes,
+  renderQuizManagementPage,
+  addQuestion,
+  deleteQuestion
+};
