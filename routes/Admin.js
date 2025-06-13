@@ -38,11 +38,22 @@ router.delete('/user/:id', AdminOrgController.DeleteUser);
 router.get('/feedbacks', FeedbackController.LoadFeedback);
 
 //--------------------------- End Feedback Management routes ----------------
-module.exports = router
 
 //----------------------------Lessons And Quizzes managment routes -----------------
 const lessonsAndquizzesController = require("../Controllers/AdminControllers/lessons&quizzesController");
+const multer = require('multer');
+const path = require('path');
+const uploadhint = multer({
+  dest: path.join(__dirname, '../public/images')
+});
 
 router.get('/lessons', lessonsAndquizzesController.getLessonsAndQuizzes);
 
 router.get('/quiz-management/:type', lessonsAndquizzesController.renderQuizManagementPage);
+
+router.post('/quiz-management/:type', uploadhint.single('hintImage'), lessonsAndquizzesController.addQuestion);
+
+router.post('/quiz-management/:quizTitle/delete/:questionId', lessonsAndquizzesController.deleteQuestion);
+//--------------------------- End Lessons And Quizzes managment routes ----------------
+
+module.exports = router
