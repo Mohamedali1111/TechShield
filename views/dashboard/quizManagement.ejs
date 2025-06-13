@@ -51,46 +51,6 @@
         </div>
       </div>
 
-      <!-- <div class="quiz-settings-container">
-        <h2>Quiz Settings</h2>
-        <form action="/admin/quizzes/update-settings" method="POST">
-          <div class="settings-grid">
-            <div class="setting-field">
-              <label for="quizTitle">Title</label>
-              <input type="text" id="quizTitle" name="quizTitle" value="Phishing Awareness">
-            </div>
-      
-            <div class="setting-field">
-              <label for="linkedCategory">Linked Category</label>
-              <select id="linkedCategory" name="linkedCategory">
-                <option value="phishing" selected>Phishing</option>
-                <option value="malware">Malware</option>
-                <option value="social">Social Engineering</option>
-              </select>
-            </div>
-      
-            <div class="setting-field">
-              <label for="questionCount">Total Questions</label>
-              <input type="number" id="questionCount" name="questionCount" value="24" readonly>
-            </div>
-      
-            <div class="setting-field">
-              <label for="timeLimit">Time Limit (minutes)</label>
-              <input type="number" id="timeLimit" name="timeLimit" value="60">
-            </div>
-      
-            <div class="setting-field">
-              <label for="hintCount">Hints Available</label>
-              <input type="number" id="hintCount" name="hintCount" value="5">
-            </div>
-          </div>
-      
-          <div class="update-settings-btn">
-            <button type="submit" class="action-btn">Update Settings</button>
-          </div>
-        </form>
-      </div> -->
-
       <div class="quiz-section scroll-section">
         <h3>Manage Questions & Hints</h3>
         <div class="scroll-box">
@@ -99,8 +59,9 @@
               <div class="question-header">
                 <span>Question <%= index + 1 %></span>
                 <div class="question-actions">
-                  <!-- <button class="edit-question-btn" data-id="<%= q._id %>">Edit</button> -->
-                  <button class="delete-btn">Delete</button>
+                  <form id="delete-form-<%= q._id %>" method="POST" action="/admin/quiz-management/<%= quizTitle %>/delete/<%= q._id %>" style="display:inline;">
+                    <button type="button" class="delete-btn" onclick="openDeleteModal('<%= q._id %>')">Delete</button>
+                  </form>                         
                 </div>
               </div>
               <p class="question-text"><%= q.questionBody %></p>
@@ -119,193 +80,165 @@
           <button id="add-question-btn" class="add-btn">+ Add New Question</button>
         </div>
       </div>
-      
 
+      <div class="modal" id="questionModal">
+        <div class="modal-content">
+          <span class="close-btn" onclick="closeQuestionModal()">&times;</span>
+          <h2 id="modalTitle">Add New Question</h2>
+          <form id="questionForm" method="POST" action="/admin/quiz-management/<%= quizTitle %>" enctype="multipart/form-data" onsubmit="return closeModalAfterSubmit()">
+            <input type="hidden" name="quizTitle" value="<%= quizTitle %>">
 
+            <label for="questionText">Question</label>
+            <textarea id="questionText" name="questionBody" rows="3" required></textarea>
+            <button type="button" class="generate-ai-btn" onclick="generateWithAI()">🤖 Generate with AI</button>
 
+            <label>Answer Options</label>
+            <div class="answers-group">
+              <input type="text" placeholder="Answer 1" name="answers" required>
+              <button type="button" class="mark-correct-btn" onclick="markCorrect(this)">Mark as Correct</button>
+            </div>
+            <div class="answers-group">
+              <input type="text" placeholder="Answer 2" name="answers" required>
+              <button type="button" class="mark-correct-btn" onclick="markCorrect(this)">Mark as Correct</button>
+            </div>
+            <div class="answers-group">
+              <input type="text" placeholder="Answer 3" name="answers" required>
+              <button type="button" class="mark-correct-btn" onclick="markCorrect(this)">Mark as Correct</button>
+            </div>
+            <div class="answers-group">
+              <input type="text" placeholder="Answer 4" name="answers" required>
+              <button type="button" class="mark-correct-btn" onclick="markCorrect(this)">Mark as Correct</button>
+            </div>
 
+            <input type="hidden" name="rightChoice" id="rightChoice">
 
+            <label for="category">Targeted Category</label>
+            <div class="select-wrapper">
+              <select name="targetedCategory" id="category" required>
+              <% if (quizTitle === 'Phishing Awareness') { %>
+                <% [
+                  "Impersonation of Trusted Sources",
+                  "Sense of Urgency",
+                  "Requests for Sensitive Information",
+                  "Suspicious Links and URL Spoofing",
+                  "Unexpected Attachments or Links",
+                  "Poor Grammar and Spelling",
+                  "Unusual Sender Address",
+                  "Generic Greetings and Lack of Personalization"
+                ].forEach(p => { %>
+                  <option value="<%= p %>"><%= p %></option>
+                <% }) %>
+              <% } else if (quizTitle === 'Malware Awareness') { %>
+                <% ["Computer Virus", "Ransomware", "Worm", "Trojan Horse"].forEach(m => { %>
+                  <option value="<%= m %>"><%= m %></option>
+                <% }) %>
+              <% } else if (quizTitle === 'SQL Injection Awareness') { %>
+                <% [
+                  "Basic SQL Injection",
+                  "Union-Based Injection",
+                  "Blind SQL Injection",
+                  "Error-Based Injection",
+                  "Second-Order SQL Injection"
+                ].forEach(s => { %>
+                  <option value="<%= s %>"><%= s %></option>
+                <% }) %>
+              <% } %>
+            </select>
+            </div>
 
+            <label for="hint">Hint (optional)</label>
+            <textarea id="hint" name="hint" rows="2"></textarea>
 
+            <label for="hintImage">Hint Image (optional)</label>
+            <input type="file" id="hintImage" name="hintImage" accept="image/*">
 
-
-
-
-
-
-
-
-
-
-
-      <!-- Add New/Edit Question Modal -->
-<div class="modal" id="questionModal">
-  <div class="modal-content">
-    <span class="close-btn" onclick="closeQuestionModal()">&times;</span>
-    <h2 id="modalTitle">Add New Question</h2>
-
-    <form id="questionForm">
-      <label for="questionText">Question</label>
-      <textarea id="questionText" name="questionText" rows="3" required></textarea>
-      <button type="button" class="generate-ai-btn" onclick="generateWithAI()">🤖 Generate with AI</button>
-
-      <label>Answer Options</label>
-      <div class="answers-group">
-        <input type="text" placeholder="Answer 1" name="answer1" required>
-        <button type="button" class="mark-correct-btn" onclick="markCorrect(this)">Mark as Correct</button>
-      </div>      
-      <div class="answers-group">
-        <input type="text" placeholder="Answer 1" name="answer1" required>
-        <button type="button" class="mark-correct-btn" onclick="markCorrect(this)">Mark as Correct</button>
-      </div>      
-      <div class="answers-group">
-        <input type="text" placeholder="Answer 1" name="answer1" required>
-        <button type="button" class="mark-correct-btn" onclick="markCorrect(this)">Mark as Correct</button>
-      </div>      
-      <div class="answers-group">
-        <input type="text" placeholder="Answer 1" name="answer1" required>
-        <button type="button" class="mark-correct-btn" onclick="markCorrect(this)">Mark as Correct</button>
-      </div>      
-
-      <label for="hint">Hint (optional)</label>
-      <textarea id="hint" name="hint" rows="2"></textarea>
-
-      <label for="hintImage">Hint Image (optional)</label>
-      <input type="file" id="hintImage" name="hintImage" accept="image/*">
-
-      <button type="submit" class="save-btn">Save Question</button>
-    </form>
-  </div>
-</div>
-      <!-- Questions Area will be continued in the next step -->
+            <button type="submit" class="save-btn">Save Question</button>
+          </form>
+        </div>
+      </div>
     </main>
   </div>
-</body>
-<script>
-  function openQuestionModal(isEdit = false) {
-    document.getElementById("questionModal").style.display = "block";
-    document.getElementById("modalTitle").innerText = isEdit ? "Edit Question" : "Add New Question";
-  }
-  
-  const modal = document.getElementById('questionModal');
-const form = document.getElementById('questionForm');
-const questionInput = document.getElementById('questionText');
 
-// Open modal when clicking “Add New Question”
-document.getElementById('add-question-btn').addEventListener('click', () => {
-  form.reset();
-  document.getElementById('modalTitle').innerText = "Add New Question";
-  modal.style.display = 'block';
-});
+  <script>
+    function closeQuestionModal() {
+      document.getElementById("questionModal").style.display = "none";
+    }
 
-// Open modal when clicking “Edit”
-document.querySelectorAll('.edit-question-btn').forEach(button => {
-  button.addEventListener('click', () => {
-    form.reset(); // clear form before edit
-    const id = button.dataset.id;
-    const question = getQuestionData(id); // fake function for now
-    questionInput.value = question.text;
-    document.getElementById('modalTitle').innerText = "Edit Question";
-    modal.style.display = 'block';
-  });
-});
+    function showPopupMessage(message) {
+      const popup = document.getElementById('popup-message');
+      const text = document.getElementById('popup-text');
+      text.textContent = message;
+      popup.classList.remove('hidden');
+      setTimeout(() => {
+        popup.classList.add('hidden');
+      }, 5000); 
+    }
 
-// Close modal
-function closeQuestionModal() {
-  modal.style.display = 'none';
-}
+    function closeModalAfterSubmit() {
+      const rightChoice = document.getElementById("rightChoice").value;
+      if (!rightChoice) {
+        showPopupMessage("Please select the correct answer before submitting");
+        return false;
+      }
 
-const hintTypeSelect = document.getElementById('hint-type');
-const hintTextInput = document.getElementById('hint-text');
-const hintImageInput = document.getElementById('hint-image');
+      document.getElementById("questionModal").style.display = "none";
+      return true;
+    }
 
-// Show modal for adding
-document.getElementById('add-question-btn').addEventListener('click', () => {
-  form.reset();
-  form.dataset.mode = 'add';
-  modal.classList.remove('hidden');
-});
+    function generateWithAI() {
+      showPopupMessage("This feature is not available at this time");
+    }
 
-// Show modal for editing
-document.querySelectorAll('.edit-question-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const id = btn.dataset.id;
-    // Fetch data for that question from the backend or dataset
-    const question = getQuestionData(id); // Replace with your real logic
+    function markCorrect(button) {
+      document.querySelectorAll('.mark-correct-btn').forEach(btn => {
+        btn.classList.remove('selected');
+        btn.innerText = "Mark as Correct";
+      });
+      button.classList.add('selected');
+      button.innerText = "✔ Correct Answer";
+      document.getElementById('rightChoice').value = button.previousElementSibling.value;
+    }
 
-    form.dataset.mode = 'edit';
-    form.dataset.id = id;
+    document.getElementById('add-question-btn').addEventListener('click', () => {
+      document.getElementById('questionForm').reset();
+      document.getElementById('modalTitle').innerText = "Add New Question";
+      document.getElementById("questionModal").style.display = "block";
+    });
 
-    questionInput.value = question.text;
-    hintTypeSelect.value = question.hintType;
-    hintTextInput.value = question.hintText || '';
-    modal.classList.remove('hidden');
-  });
-});
+    let currentDeleteId = null;
 
-// Close modal
-closeModalBtn.addEventListener('click', () => {
-  modal.classList.add('hidden');
-});
+    function openDeleteModal(id) {
+      currentDeleteId = id;
+      document.getElementById('delete-question-modal').classList.remove('hidden-delete-modal');
+    }
 
+    function closeDeleteModal() {
+      document.getElementById('delete-question-modal').classList.add('hidden-delete-modal');
+      currentDeleteId = null;
+    }
 
-form.addEventListener('submit', e => {
-  e.preventDefault();
-
-  const mode = form.dataset.mode;
-  const payload = {
-    questionText: questionInput.value,
-    hintType: hintTypeSelect.value,
-    hintText: hintTextInput.value,
-    hintImage: hintImageInput.files[0] || null
-  };
-
-  if (mode === 'add') {
-    // send POST to /admin/quiz/questions/add
-  } else if (mode === 'edit') {
-    const id = form.dataset.id;
-    // send POST to /admin/quiz/questions/edit/:id
-  }
-
-  modal.classList.add('hidden');
-});
-
-
-function getQuestionData(id) {
-  return {
-    text: "Which of these is a phishing sign?",
-    hintType: "text",
-    hintText: "Check the sender address"
-  };
-}
-
-
-
-
-function markCorrect(button) {
-  document.querySelectorAll('.mark-correct-btn').forEach(btn => {
-    btn.classList.remove('selected');
-    btn.innerText = "Mark as Correct";
-  });
-
-  button.classList.add('selected');
-  button.innerText = "✔ Correct Answer";
-}
-// Optional: style the active state
-
-
-
-
-function generateWithAI() {
-  document.getElementById('questionText').value = "What is a common phishing indicator?";
-  document.getElementsByName('answer1')[0].value = "Unexpected request for credentials";
-  document.getElementsByName('answer2')[0].value = "Greeting by your name";
-  document.getElementsByName('answer3')[0].value = "Proper grammar";
-  document.getElementsByName('answer4')[0].value = "Email from known sender";
-
-  // Auto-mark answer 1 as correct
-  markCorrect(document.querySelectorAll('.mark-correct-btn')[0]);
-}
-
+    function confirmDelete() {
+      if (currentDeleteId) {
+        document.getElementById(`delete-form-${currentDeleteId}`).submit();
+      }
+    }
   </script>
+
+    <div id="delete-question-modal" class="delete-modal hidden-delete-modal">
+      <div class="delete-modal-content">
+        <p>Are you sure you want to delete this question?</p>
+        <div class="delete-modal-actions">
+          <button onclick="confirmDelete()" class="confirm-delete-btn">Confirm</button>
+          <button onclick="closeDeleteModal()" class="cancel-delete-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="popup-message" class="popup-message hidden">
+      <span id="popup-text"></span>
+    </div>  
+
+</body>
 </html>
+
+
