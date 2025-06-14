@@ -96,7 +96,7 @@ const addQuestion = async (req, res) => {
         QuestionModel = SQLInjectionQuestion;
         break;
       case 'Phishing Awareness':
-        QuestionModel = PrinciplesQuestion;
+        QuestionModel = PhishingQuestion;
         break;
       default:
         console.log(quizTitle);
@@ -133,7 +133,7 @@ const deleteQuestion = async (req, res) => {
       QuestionModel = SQLInjectionQuestion;
       break;
     case 'Phishing Awareness':
-      QuestionModel = PrinciplesQuestion;
+      QuestionModel = PhishingQuestion;
       break;
     default:
       return res.status(400).send('Invalid quiz title');
