@@ -6,6 +6,7 @@
   <title>Manage Feedback Reviews</title>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/FeedbackManagement.css">
+  <script src="/js/AdminFeedbacks.js"></script>
 </head>
 <body>
   <div class="container">
@@ -41,8 +42,8 @@
             <p class="user-role"><%=obj.role%></p>
           
             <div class="feedback-actions">
-              <button class="btn-pin">Archive</button>
-              <button class="btn-delete">🗑 Delete</button>
+              <button class="btn-pin" onclick="updateFB('<%=obj._id%>',false)">Archive</button>
+              <button class="btn-delete" onclick="deleteFB('<%=obj._id%>')">🗑 Delete</button>
             </div>
           </div>
           <%})%>
@@ -69,8 +70,8 @@
       <p class="user-role"><%=obj.role%></p>
     
       <div class="feedback-actions">
-        <button class="btn-pin">Publish</button>
-        <button class="btn-delete">🗑 Delete</button>
+        <button class="btn-pin" onclick="updateFB('<%=obj._id%>',true)">Publish</button>
+        <button class="btn-delete" onclick="deleteFB('<%=obj._id%>')">🗑 Delete</button>
       </div>
     </div>
     <%})%>
