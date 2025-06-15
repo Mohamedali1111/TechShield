@@ -19,6 +19,34 @@ async function LoadFeedback(req,res){
     }
    
 }
+
+//chnage the feedback status 
+async function changestatus(req,res){
+  try{
+    const {id,status}=req.body
+    await FeedbackModel.findByIdAndUpdate(id,{published:status});
+    res.status(200).json({message:"the status has been updated "});
+  }catch(error){
+    console.log(`An error happened in the change feedback status function : ${error.stack}`);
+    res.status(500).json({"message":"Internal Server Error"})
+  }
+  
+}
+
+async function deleteFeedback(req,res){
+  try{
+    const {id}=req.body;
+    await FeedbackModel.findByIdAndDelete(id);
+    res.status(200).json({message:"the feedback has been deleted"});
+  }catch(error){
+    console.log(`An error happened in the change feedback status function : ${error.stack}`);
+    res.status(500).json({"message":"Internal Server Error"})
+  }
+ 
+
+}
   module.exports={
-    LoadFeedback
+    LoadFeedback,
+    changestatus,
+    deleteFeedback
   }

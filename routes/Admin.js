@@ -36,6 +36,8 @@ router.delete('/user/:id', AdminOrgController.DeleteUser);
 
 //----------------------------Feedback managment routes -----------------
 router.get('/feedbacks', FeedbackController.LoadFeedback);
+router.put('/feedbacks/update',FeedbackController.changestatus);
+router.delete('/feedbacks/delete',FeedbackController.deleteFeedback)
 
 //--------------------------- End Feedback Management routes ----------------
 
@@ -55,5 +57,7 @@ router.post('/quiz-management/:type', uploadhint.single('hintImage'), lessonsAnd
 
 router.post('/quiz-management/:quizTitle/delete/:questionId', lessonsAndquizzesController.deleteQuestion);
 //--------------------------- End Lessons And Quizzes managment routes ----------------
+
+
 
 module.exports = router
