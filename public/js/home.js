@@ -104,7 +104,17 @@ document.addEventListener("DOMContentLoaded", function () {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name, role, feedbackText })
         })
-        .then(res => res.json())
+        .then(async (res)=>{
+            if(res.redirected){
+                window.location.href=res.url;
+                throw new Error('Redirecting — stop further execution');
+            }else{
+                return  res.json();
+            }
+           
+        }
+            
+            )
         .then(data => {
             // Hide Form & Show Success Message
             document.getElementById("feedbackForm").style.display = "none";

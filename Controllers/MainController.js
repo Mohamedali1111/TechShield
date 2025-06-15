@@ -310,7 +310,7 @@ exports.SubscribeInNewsLetter= async (req,res)=>{
 
 exports.submitFeedback = async (req, res) => {
   try {
-    if (!req.session.user) return res.redirect('/auth/login');
+    if (!req.session.user) return res.redirect('/home/signin');
 
       const Feedback = require("../Models/feedback");
 
