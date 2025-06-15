@@ -300,33 +300,20 @@
             <h1 class="display-6 mb-5" style="color: #E0F7FA;">What Users Say About Our Platform</h1>
         </div>
         <div class="owl-carousel testimonial-carousel wow fadeInUp" data-wow-delay="0.1s">
-            <!-- Testimonial 1 -->
-            <div class="testimonial-item text-center">
-                <div class="profile-placeholder mx-auto mb-4">J</div>
-                <div class="testimonial-text rounded text-center p-4" style="background-color: #026575; color: #CCEFF2;">
-                    <p>“The cybersecurity simulations are very realistic. I feel much more confident identifying phishing attempts and potential malware threats.”</p>
-                    <h5 class="mb-1" style="color: #00E0A5;">John Doe</h5>
-                    <span class="fst-italic" style="color: #A8DEE0;">IT Specialist</span>
+            <%feedbacks.forEach((fb)=>{%>
+       
+                <div class="testimonial-item text-center">
+                    <div class="profile-placeholder mx-auto mb-4"><%=fb.name.charAt(0)%></div>
+                    <div class="testimonial-text rounded text-center p-4" style="background-color: #026575; color: #CCEFF2;">
+                        <p><%=fb.feedbackText%></p>
+                        <h5 class="mb-1" style="color: #00E0A5;"><%=fb.name%></h5>
+                        <span class="fst-italic" style="color: #A8DEE0;"><%=fb.role%></span>
+                    </div>
                 </div>
-            </div>
-            <!-- Testimonial 2 -->
-            <div class="testimonial-item text-center">
-                <div class="profile-placeholder mx-auto mb-4">J</div>
-                <div class="testimonial-text rounded text-center p-4" style="background-color: #026575; color: #CCEFF2;">
-                    <p>“This platform has transformed how I approach cybersecurity. The interactive lessons and feedback made learning engaging and effective.”</p>
-                    <h5 class="mb-1" style="color: #00E0A5;">Jane Smith</h5>
-                    <span class="fst-italic" style="color: #A8DEE0;">Network Engineer</span>
-                </div>
-            </div>
-            <!-- Testimonial 3 -->
-            <div class="testimonial-item text-center">
-                <div class="profile-placeholder mx-auto mb-4">A</div>
-                <div class="testimonial-text rounded text-center p-4" style="background-color: #026575; color: #CCEFF2;">
-                    <p>“The simulated cyber attacks were eye-opening. I now understand the importance of cybersecurity and feel prepared to protect our data.”</p>
-                    <h5 class="mb-1" style="color: #00E0A5;">Alex Johnson</h5>
-                    <span class="fst-italic" style="color: #A8DEE0;">Cybersecurity Analyst</span>
-                </div>
-            </div>
+     <%})%>
+    
+    
+       
         </div>
     </div>
 </div>

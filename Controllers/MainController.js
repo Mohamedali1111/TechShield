@@ -13,6 +13,7 @@ const Model =require ("../Models/SqlSimulation")
 const UserModel =require("../Models/UserModel")
 const ProfileController=require("../Controllers/UserProfileControllers/ProfileSectionsController")
 const NewsLetterModel=require("../Models/NewsLetter")
+const FeedBackModel=require("../Models/feedback")
 exports.LoadSignUp=(req,res)=>{
     res.render('signup');
 }
@@ -21,8 +22,9 @@ exports.LoadSignIn=(req,res)=>{
   res.render('signin');
 }
 
-exports.LoadHome = (req, res) => {
-  res.render('index'); 
+exports.LoadHome = async (req, res) => {
+const feedbacks= await FeedBackModel.find({published:true});
+  res.render('index',{feedbacks:feedbacks}); 
 };
 
 exports.LoadInstrucions=(req,res)=>{
